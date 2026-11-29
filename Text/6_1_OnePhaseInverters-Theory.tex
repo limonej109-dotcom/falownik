@@ -430,18 +430,21 @@ W~modulacji szerokości impulsów (ang.~\textit{Pulse Width Modulation}, PWM)
 napięcie wyjściowe ma postać ciągu impulsów o~stałej amplitudzie i~zmiennej
 szerokości, którego wartość średnia w~każdym okresie łączeń odwzorowuje
 wartość chwilową przebiegu zadanego~\cite[s.~191--193, 200]{mohan2012}.
-W~komparacyjnej (porównawczej) sinusoidalnej modulacji PWM
-sygnał modulujący (referencyjny)
-$U_\mathrm{ref}$ porównywany jest z~sygnałem nośnym $U_\mathrm{tri}$
-o~przebiegu trójkątnym. Częstotliwość sygnału referencyjnego jest równa
-częstotliwości podstawowej napięcia wyjściowego $f_1$, a~częstotliwość
-sygnału nośnego częstotliwości kluczowania.
-Częstotliwość $f_\mathrm{s}$, jest wielokrotnie większa od $f_1$~\cite[s.~9, 20]{instrukcja},
-\cite[s.~191--192]{mohan2012}.
-Sygnał referencyjny jest zazwyczaj sinusoidalny, ale może mieć też inny
-kształt, np.~trapezowy lub będący sumą przebiegów sinusoidalnych o~różnych
-częstotliwościach~\cite[s.~9]{instrukcja}. W~wyniku porównania powstaje dwustanowy sygnał PWM, który steruje stanem
-łączników~\cite[s.~9--10]{instrukcja}, \cite[s.~191--192]{mohan2012}.
+W~komparacyjnej (porównawczej) sinusoidalnej modulacji PWM porównywane są
+dwa sygnały:
+\begin{itemize}
+  \item \textbf{sygnał referencyjny (modulujący)} $U_\mathrm{ref}$, którego
+    częstotliwość jest równa częstotliwości podstawowej napięcia wyjściowego
+    $f_1$. Jest on zazwyczaj sinusoidalny, ale może mieć też inny kształt,
+    np.~trapezowy lub będący sumą przebiegów sinusoidalnych o~różnych
+    częstotliwościach~\cite[s.~9]{instrukcja},
+  \item \textbf{sygnał nośny} $U_\mathrm{tri}$ o~przebiegu trójkątnym, którego
+    częstotliwość $f_\mathrm{s}$ jest równa częstotliwości łączeń
+    (kluczowania) tranzystorów i~wielokrotnie większa od
+    $f_1$~\cite[s.~9, 20]{instrukcja}, \cite[s.~191--192]{mohan2012}.
+\end{itemize}
+W~wyniku porównania obu sygnałów powstaje dwustanowy sygnał PWM, który
+steruje stanem łączników~\cite[s.~9--10]{instrukcja}, \cite[s.~191--192]{mohan2012}.
 Właściwości modulacji opisują dwa współczynniki:
 \begin{itemize}
   \item \textbf{współczynnik głębokości modulacji amplitudowej}
