@@ -438,24 +438,31 @@ $U_\mathrm{ref}$ o~częstotliwości $f_1$ porównywany jest z~sygnałem nośnym
 $U_\mathrm{tri}$ o~przebiegu trójkątnym i~częstotliwości $f_\mathrm{s}$.
 W~wyniku porównania powstaje dwustanowy sygnał PWM, który steruje stanem
 łączników~\cite[s.~9--10]{instrukcja}, \cite[s.~191--192]{mohan2012}.
-Właściwości modulacji opisują dwa współczynniki -- współczynnik głębokości
-modulacji amplitudowej:
-\begin{equation}
-  m_\mathrm{a} = \frac{\hat{U}_\mathrm{ref}}{\hat{U}_\mathrm{tri}}
-  \label{eq:ma}
-\end{equation}
-oraz współczynnik modulacji częstotliwościowej:
-\begin{equation}
-  m_\mathrm{f} = \frac{f_\mathrm{s}}{f_1},
-  \label{eq:mf}
-\end{equation}
-gdzie:
-\begin{conditions}
-  \hat{U}_\mathrm{ref} & amplituda sygnału referencyjnego, \\
-  \hat{U}_\mathrm{tri} & amplituda sygnału nośnego, \\
-  f_\mathrm{s}         & częstotliwość sygnału nośnego (częstotliwość łączeń), \\
-  f_1                  & częstotliwość podstawowa napięcia wyjściowego.
-\end{conditions}
+Właściwości modulacji opisują dwa współczynniki:
+\begin{itemize}
+  \item \textbf{współczynnik głębokości modulacji amplitudowej}, który decyduje
+    o~amplitudzie składowej podstawowej napięcia wyjściowego:
+    \begin{equation}
+      m_\mathrm{a} = \frac{\hat{U}_\mathrm{ref}}{\hat{U}_\mathrm{tri}},
+      \label{eq:ma}
+    \end{equation}
+    gdzie:
+    \begin{conditions}
+      \hat{U}_\mathrm{ref} & amplituda sygnału referencyjnego, \\
+      \hat{U}_\mathrm{tri} & amplituda sygnału nośnego;
+    \end{conditions}
+  \item \textbf{współczynnik modulacji częstotliwościowej}, który decyduje
+    o~położeniu wyższych harmonicznych w~widmie napięcia wyjściowego:
+    \begin{equation}
+      m_\mathrm{f} = \frac{f_\mathrm{s}}{f_1},
+      \label{eq:mf}
+    \end{equation}
+    gdzie:
+    \begin{conditions}
+      f_\mathrm{s} & częstotliwość sygnału nośnego (częstotliwość łączeń), \\
+      f_1          & częstotliwość podstawowa napięcia wyjściowego.
+    \end{conditions}
+\end{itemize}
 
 Jeżeli $m_\mathrm{f}$ jest liczbą całkowitą, modulację nazywa się
 synchroniczną, w~przeciwnym razie -- asynchroniczną. Przy małych
