@@ -438,44 +438,43 @@ $U_\mathrm{ref}$ o~częstotliwości $f_1$ porównywany jest z~sygnałem nośnym
 $U_\mathrm{tri}$ o~przebiegu trójkątnym i~częstotliwości $f_\mathrm{s}$.
 W~wyniku porównania powstaje dwustanowy sygnał PWM, który steruje stanem
 łączników~\cite[s.~9--10]{instrukcja}, \cite[s.~191--192]{mohan2012}.
-Właściwości modulacji opisują dwa współczynniki: współczynnik głębokości
-modulacji amplitudowej
-\begin{equation}
-  m_\mathrm{a} = \frac{\hat{U}_\mathrm{ref}}{\hat{U}_\mathrm{tri}}
-  \label{eq:ma}
-\end{equation}
-oraz współczynnik modulacji częstotliwościowej
-\begin{equation}
-  m_\mathrm{f} = \frac{f_\mathrm{s}}{f_1},
-  \label{eq:mf}
-\end{equation}
-gdzie:
-\begin{conditions}
-  \hat{U}_\mathrm{ref} & amplituda sygnału referencyjnego, \\
-  \hat{U}_\mathrm{tri} & amplituda sygnału nośnego, \\
-  f_\mathrm{s}         & częstotliwość sygnału nośnego (częstotliwość łączeń), \\
-  f_1                  & częstotliwość podstawowa napięcia wyjściowego.
-\end{conditions}
-
-\textbf{Współczynnik $\boldsymbol{m_\mathrm{a}}$} decyduje o~amplitudzie
-składowej podstawowej napięcia wyjściowego. W~zakresie liniowym,
-$0 \leq m_\mathrm{a} \leq 1$, amplituda ta jest proporcjonalna do
-$m_\mathrm{a}$. Dla $m_\mathrm{a} > 1$ występuje nadmodulacja, a~przy bardzo
-dużych wartościach $m_\mathrm{a}$ falownik przechodzi w~pracę
-półokresową~\cite[s.~11--12]{instrukcja}.
-
-\textbf{Współczynnik $\boldsymbol{m_\mathrm{f}}$} decyduje o~położeniu wyższych
-harmonicznych w~widmie napięcia wyjściowego. Jeżeli $m_\mathrm{f}$ jest liczbą
-całkowitą, modulację nazywa się synchroniczną, w~przeciwnym razie --
-asynchroniczną. Przy małych wartościach $m_\mathrm{f}$ modulacja
-asynchroniczna wprowadza subharmoniczne i~niesymetrię przebiegu wyjściowego,
-dlatego zaleca się wtedy modulację synchroniczną. Dla $m_\mathrm{f} > 21$
-efekty te stają się pomijalne i~częstotliwość nośna może być stała,
-niezależna od częstotliwości wyjściowej~\cite[s.~9]{instrukcja},
-\cite[podrozdz.~8-2-1]{mohan2003}. W~falownikach tranzystorowych
-o~częstotliwości wyjściowej \SI{50}{\hertz} i~częstotliwości łączeń od
-\SI{10}{\kilo\hertz} do \SI{50}{\kilo\hertz} współczynnik $m_\mathrm{f}$
-wynosi od 200 do 1000, więc warunek ten jest spełniony z~dużym zapasem.
+Właściwości modulacji opisują dwa współczynniki:
+\begin{itemize}
+  \item \textbf{współczynnik głębokości modulacji amplitudowej}
+    \begin{equation}
+      m_\mathrm{a} = \frac{\hat{U}_\mathrm{ref}}{\hat{U}_\mathrm{tri}},
+      \label{eq:ma}
+    \end{equation}
+    \begin{itemize}
+      \item $0 \leq m_\mathrm{a} \leq 1$ -- zakres liniowy, amplituda proporcjonalna do $m_\mathrm{a}$,
+      \item $m_\mathrm{a} > 1$ -- nadmodulacja, pojawiają się harmoniczne niskich rzędów,
+      \item $m_\mathrm{a} \gg 1$ -- praca półokresowa (przebieg prostokątny).
+    \end{itemize}
+    Współczynnik $m_\mathrm{a}$ jest stosunkiem amplitudy sygnału
+    referencyjnego $\hat{U}_\mathrm{ref}$ do amplitudy sygnału nośnego
+    $\hat{U}_\mathrm{tri}$ i~decyduje o~amplitudzie składowej podstawowej
+    napięcia wyjściowego~\cite[s.~9, 11--12]{instrukcja};
+  \item \textbf{współczynnik modulacji częstotliwościowej}
+    \begin{equation}
+      m_\mathrm{f} = \frac{f_\mathrm{s}}{f_1},
+      \label{eq:mf}
+    \end{equation}
+    \begin{itemize}
+      \item $m_\mathrm{f}$ całkowity -- modulacja synchroniczna,
+      \item $m_\mathrm{f}$ niecałkowity -- modulacja asynchroniczna,
+      \item $m_\mathrm{f} > 21$ -- częstotliwość nośna może być stała.
+    \end{itemize}
+    Współczynnik $m_\mathrm{f}$ jest stosunkiem częstotliwości sygnału nośnego
+    (częstotliwości łączeń) $f_\mathrm{s}$ do częstotliwości podstawowej
+    napięcia wyjściowego $f_1$ i~decyduje o~położeniu wyższych harmonicznych
+    w~widmie napięcia wyjściowego. Przy małych wartościach $m_\mathrm{f}$
+    modulacja asynchroniczna wprowadza subharmoniczne i~niesymetrię napięcia,
+    dlatego stosuje się wtedy modulację synchroniczną. Dla $m_\mathrm{f} > 21$
+    efekty te są pomijalne~\cite[s.~9]{instrukcja},
+    \cite[podrozdz.~8-2-1]{mohan2003}. W~falownikach tranzystorowych
+    o~częstotliwości wyjściowej \SI{50}{\hertz} i~częstotliwości łączeń od
+    \SI{10}{\kilo\hertz} do \SI{50}{\kilo\hertz} wynosi on od 200 do 1000.
+\end{itemize}
 
 \subsubsection*{Modulacja dwubiegunowa (bipolarna)}
 
