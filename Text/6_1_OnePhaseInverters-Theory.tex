@@ -385,12 +385,13 @@ przebiegiem prostokątnym o~częstotliwości $f_1$ i~współczynniku wypełnieni
 50\,\%, lecz sygnały sterujące prącą łącznmików są względem siebie przesunięte w fazie o czas:
 gałęzi~a o~czas~\cite[s.~8]{instrukcja}:
 \begin{equation}
-  t_\mathrm{przes} = \frac{\delta}{2\pi}\, T_1,
+  t_\mathrm{shift} = \frac{\alpha}{2\pi}\, T_1,
   \label{eq:przesuniecie}
 \end{equation}
 gdzie:
 \begin{conditions}
-  \delta & kąt przesunięcia fazowego między sygnałami sterującymi gałęzi a~i~b, \\
+  \alpha & kąt przesunięcia fazowego między sygnałami sterującymi gałęzi a~i~b,
+           regulowany w~zakresie $0 \le \alpha \le \pi$, \\
   T_1    & okres napięcia wyjściowego, $T_1 = 1/f_1$.
 \end{conditions}
 
@@ -399,30 +400,29 @@ $+U_\mathrm{DC}$ (przewodzą $Q_1$ i~$Q_4$) albo $-U_\mathrm{DC}$ (przewodzą
 $Q_2$ i~$Q_3$). Gdy gałęzie są w~tym samym stanie, przewodzą oba łączniki
 górne albo oba dolne i~napięcie wyjściowe jest równe zeru
 (rys.~\ref{fig:mostek-stany}e i~\ref{fig:mostek-stany}f). W~każdym półokresie
-powstaje więc jeden impuls napięcia o~szerokości równej kątowi $\delta$,
-otoczony przedziałami stanu zerowego o~łącznej szerokości $\pi - \delta$.
+powstaje więc jeden impuls napięcia o~szerokości równej kątowi $\alpha$,
+otoczony przedziałami stanu zerowego o~łącznej szerokości $\pi - \alpha$.
 Amplituda harmonicznej rzędu $n$ napięcia wyjściowego
 wynosi~\cite[s.~8--9]{instrukcja}, \cite[podrozdz.~8-3-2-4, wzór (8-37)]{mohan2003}:
 \begin{equation}
   \hat{U}_{\mathrm{o}(n)} = \frac{4}{n\pi}\, U_\mathrm{DC}
-  \sin\!\left(\frac{n\delta}{2}\right), \qquad n = 1, 3, 5, \ldots,
-  \quad \delta \in [0, \pi].
+  \sin\!\left(\frac{n\alpha}{2}\right), \qquad n = 1, 3, 5, \ldots
   \label{eq:pojedynczy-impuls}
 \end{equation}
 
-Zmieniając kąt $\delta$, można płynnie regulować napięcie wyjściowe przy
-stałym napięciu $U_\mathrm{DC}$. Dla $\delta = 0$ obie gałęzie przełączają
+Zmieniając kąt $\alpha$, można płynnie regulować napięcie wyjściowe przy
+stałym napięciu $U_\mathrm{DC}$. Dla $\alpha = 0$ obie gałęzie przełączają
 się jednocześnie i~napięcie wyjściowe jest stale równe zeru, a~dla
-$\delta = \pi$ (przesunięcie o~pół okresu) metoda przechodzi w~sterowanie
+$\alpha = \pi$ (przesunięcie o~pół okresu) metoda przechodzi w~sterowanie
 półokresowe, w~którym amplituda składowej podstawowej osiąga największą
 wartość $\frac{4}{\pi}\,U_\mathrm{DC}$~\cite[s.~9, 18]{instrukcja}. Zależność
-amplitudy od kąta $\delta$ jest nieliniowa (sinusoidalna). Łączniki nadal
+amplitudy od kąta $\alpha$ jest nieliniowa (sinusoidalna). Łączniki nadal
 przełączają się z~częstotliwością $f_1$, więc straty łączeniowe są małe.
 
 Wadą metody jest duża zawartość harmonicznych niskich rzędów. Ich amplitudy
-również zależą od kąta $\delta$: dla $\delta = 2\pi/3$ znika harmoniczna
+również zależą od kąta $\alpha$: dla $\alpha = 2\pi/3$ znika harmoniczna
 trzecia i~jej wielokrotności, jednak harmoniczne 5, 7. i~kolejne pozostają.
-Przy małych wartościach $\delta$, czyli przy niskim napięciu wyjściowym,
+Przy małych wartościach $\alpha$, czyli przy niskim napięciu wyjściowym,
 udział harmonicznych w~stosunku do składowej podstawowej silnie
 rośnie~\cite[podrozdz.~8-3-2-4]{mohan2003}. Uzyskanie napięcia zbliżonego do
 sinusoidalnego wymaga więc dużego filtru wyjściowego.
