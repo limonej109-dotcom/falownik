@@ -449,8 +449,12 @@ Właściwości modulacji opisują dwa współczynniki:
     gdzie:
     \begin{conditions}
       \hat{U}_\mathrm{ref} & amplituda sygnału referencyjnego, \\
-      \hat{U}_\mathrm{tri} & amplituda sygnału nośnego;
+      \hat{U}_\mathrm{tri} & amplituda sygnału nośnego.
     \end{conditions}
+    W~zakresie liniowym, $0 \leq m_\mathrm{a} \leq 1$, amplituda składowej
+    podstawowej jest proporcjonalna do $m_\mathrm{a}$. Dla $m_\mathrm{a} > 1$
+    występuje nadmodulacja, a~przy bardzo dużych wartościach $m_\mathrm{a}$
+    falownik przechodzi w~pracę półokresową~\cite[s.~11--12]{instrukcja};
   \item \textbf{współczynnik modulacji częstotliwościowej}, który decyduje
     o~położeniu wyższych harmonicznych w~widmie napięcia wyjściowego:
     \begin{equation}
@@ -462,6 +466,10 @@ Właściwości modulacji opisują dwa współczynniki:
       f_\mathrm{s} & częstotliwość sygnału nośnego (częstotliwość łączeń), \\
       f_1          & częstotliwość podstawowa napięcia wyjściowego.
     \end{conditions}
+    Współczynnik $m_\mathrm{f}$ powinien być znacznie większy od jedności.
+    W~falownikach tranzystorowych o~częstotliwości wyjściowej \SI{50}{\hertz}
+    i~częstotliwości łączeń od \SI{10}{\kilo\hertz} do \SI{50}{\kilo\hertz}
+    wynosi on od 200 do 1000.
 \end{itemize}
 
 Jeżeli $m_\mathrm{f}$ jest liczbą całkowitą, modulację nazywa się
