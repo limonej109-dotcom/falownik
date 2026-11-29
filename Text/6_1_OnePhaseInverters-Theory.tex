@@ -604,7 +604,7 @@ $+U_\mathrm{DC}$ i~$0$, a~w~ujemnym między $0$ i~$-U_\mathrm{DC}$~\cite[s.~11--
 Amplituda składowej podstawowej w~zakresie liniowym jest taka sama jak
 w~modulacji bipolarnej i~opisuje ją zależność~\eqref{eq:uo1}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Pictures/2_Theory/rozdz2_pwm_unipolarna}
   \caption{Zasada unipolarnej modulacji SPWM: sygnał nośny i~sygnały
@@ -680,25 +680,6 @@ zestawiono w~tabeli~\ref{tab:porownanie-pwm}.
   \zrodlo{opracowanie własne na podstawie~\cite[s.~10--12]{instrukcja},
     \cite[podrozdz.~8-3-2]{mohan2003}}
 \end{table}
-
-\subsubsection*{Realizacja cyfrowa}
-
-We współczesnych falownikach modulację PWM realizuje się cyfrowo,
-z~wykorzystaniem liczników sprzętowych mikrokontrolerów lub układów FPGA.
-Sygnał nośny o~przebiegu trójkątnym odpowiada licznikowi pracującemu
-w~trybie zliczania w~górę i~w~dół (ang.~\textit{center-aligned mode}),
-a~funkcję komparatora pełni rejestr porównania, do którego wpisuje się
-wartość proporcjonalną do $\frac{1}{2}\left(1 + m_\mathrm{a}\sin\theta_k\right)$,
-gdzie $\theta_k$ jest kątem fazowym przebiegu referencyjnego w~$k$-tym
-okresie łączeń. Ponieważ wartość referencyjna aktualizowana jest raz
-lub dwa razy w~okresie łączeń, mówi się o~próbkowaniu regularnym
-symetrycznym lub asymetrycznym, w~odróżnieniu od próbkowania naturalnego
-występującego w~analogowym modulatorze komparacyjnym. Przy dużych
-wartościach $m_\mathrm{f}$ różnice między tymi metodami są
-pomijalne~\cite[podrozdz.~3.6]{holmes2003}. Liczniki przeznaczone do sterowania
-przekształtnikami mają zazwyczaj wbudowane generatory komplementarnych
-sygnałów z~programowanym czasem martwym oraz wejścia awaryjnego
-wyłączenia, co upraszcza realizację zabezpieczeń.
 
 % ---------------------------------------------------------------------
 \section{Zastosowania falowników w~energoelektronice}
