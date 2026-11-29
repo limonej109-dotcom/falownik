@@ -527,23 +527,8 @@ Ponieważ gałąź~b pracuje komplementarnie do gałęzi~a
 stanami aktywnymi, a~stan zerowy nie występuje
 (tab.~\ref{tab:stany-mostka}). Napięcie wyjściowe przyjmuje więc tylko
 dwie wartości, $+U_\mathrm{DC}$ i~$-U_\mathrm{DC}$, i~w~każdym okresie
-łączeń zmienia znak -- stąd nazwa metody (rys.~\ref{fig:pwm-bipolarna}
+łączeń zmienia znak (rys.~\ref{fig:pwm-bipolarna}
 oraz rys.~\ref{fig:mostek-stany}a--d)~\cite[s.~20]{instrukcja}.
-
-Informację o~przebiegu zadanym niesie czas trwania impulsów. Współczynnik
-wypełnienia gałęzi~a w~okresie łączeń wynosi~\cite[s.~191--192]{mohan2012}:
-\begin{equation}
-  d_\mathrm{a} = \frac{1}{2}\left(1 + \frac{U_\mathrm{ref}}{\hat{U}_\mathrm{tri}}\right),
-  \label{eq:da-bip}
-\end{equation}
-a~po podstawieniu $s_\mathrm{b} = 1 - s_\mathrm{a}$
-do~\eqref{eq:mostek} wartość średnia napięcia wyjściowego w~okresie łączeń
-jest równa:
-\begin{equation}
-  \bar{u}_\mathrm{o} = \left(2 d_\mathrm{a} - 1\right) U_\mathrm{DC}
-  = \frac{U_\mathrm{ref}}{\hat{U}_\mathrm{tri}}\, U_\mathrm{DC}.
-  \label{eq:uo-sr-bip}
-\end{equation}
 Gdy sygnał referencyjny jest dodatni, impulsy $+U_\mathrm{DC}$ są dłuższe
 od impulsów $-U_\mathrm{DC}$ i~wartość średnia jest dodatnia. Przy
 przejściu $U_\mathrm{ref}$ przez zero oba impulsy mają jednakową
@@ -571,11 +556,10 @@ podstawowej napięcia wyjściowego wynosi~\cite[s.~11--12]{instrukcja},
 
 Widmo napięcia wyjściowego (rys.~\ref{fig:widma}a) zawiera, oprócz
 składowej podstawowej, grupy harmonicznych skupione wokół częstotliwości
-nośnej i~jej wielokrotności, tzn.~wokół rzędów $m_\mathrm{f}$,
-$2m_\mathrm{f}$, $3m_\mathrm{f}$ itd.~\cite[s.~193]{mohan2012}. Najsilniejsza jest harmoniczna rzędu
+nośnej i~jej wielokrotności. Najsilniejsza jest harmoniczna rzędu
 $m_\mathrm{f}$, której amplituda dla $m_\mathrm{a} = 0{,}8$ przekracza
 amplitudę składowej podstawowej. Dla $m_\mathrm{a} > 1$ (nadmodulacja)
-zależność~\eqref{eq:uo1} przestaje obowiązywać -- amplituda składowej
+zależność~\eqref{eq:uo1} przestaje obowiązywać. Amplituda składowej
 podstawowej rośnie nieliniowo aż do wartości $\frac{4}{\pi}U_\mathrm{DC}$,
 odpowiadającej pracy z~przebiegiem prostokątnym, a~w~widmie pojawiają się
 harmoniczne niskich rzędów~\cite[s.~11--12]{instrukcja}, \cite[podrozdz.~8-2-1]{mohan2003}.
