@@ -553,25 +553,14 @@ podstawowej napięcia wyjściowego wynosi~\cite[s.~11--12]{instrukcja},
   \zrodlo{opracowanie własne}
 \end{figure}
 
-Widmo napięcia wyjściowego pokazano na rys.~\ref{fig:widma}a. Gdyby
-sygnał referencyjny był stały, wszystkie impulsy miałyby jednakową
-szerokość, a~napięcie zawierałoby harmoniczne wyłącznie przy
-wielokrotnościach częstotliwości łączeń: $f_\mathrm{s}$, $2f_\mathrm{s}$,
-$3f_\mathrm{s}$ itd. Ponieważ sygnał referencyjny zmienia się
-z~częstotliwością $f_1$, szerokość impulsów również się zmienia i~obok
-każdej z~tych częstotliwości pojawiają się prążki boczne odległe od niej
-o~wielokrotności $f_1$. Harmoniczne występują więc przy częstotliwościach
-$k_1 f_\mathrm{s} \pm k_2 f_1$, gdzie $k_1$ i~$k_2$ są liczbami
-naturalnymi~\cite[s.~192, rys.~12.8, wzór~(12.5)]{mohan2012},
-\cite[podrozdz.~8-3-1]{mohan2003}.
-
-Najsilniejsza jest harmoniczna o~częstotliwości $f_\mathrm{s}$, której
-amplituda jest porównywalna z~amplitudą składowej
-podstawowej~\cite[podrozdz.~8-3-1, tab.~8-1]{mohan2003}. Najniższa wyższa
-harmoniczna ma częstotliwość $f_\mathrm{s} - 2f_1$. Leży ona daleko od
-częstotliwości podstawowej, dlatego harmoniczne łatwo wytłumić filtrem
-dolnoprzepustowym~\cite[s.~202]{mohan2012},
-\cite[podrozdz.~8-3-1]{mohan2003}.
+Napięcie wyjściowe falownika nie jest sinusoidą, lecz ciągiem impulsów.
+Oprócz składowej podstawowej o~częstotliwości $f_1$ zawiera ono więc
+składowe o~wyższych częstotliwościach, czyli harmoniczne. W~modulacji PWM
+harmoniczne leżą w~pobliżu częstotliwości łączeń $f_\mathrm{s}$ i~jej
+wielokrotności (rys.~\ref{fig:widma}a)~\cite[s.~192]{mohan2012},
+\cite[podrozdz.~8-3-1]{mohan2003}. Ponieważ $f_\mathrm{s}$ jest wielokrotnie
+większa od $f_1$, harmoniczne łatwo usunąć filtrem dolnoprzepustowym,
+który przepuszcza składową podstawową~\cite[s.~202]{mohan2012}.
 
 Dla $m_\mathrm{a} > 1$ (nadmodulacja) zależność~\eqref{eq:uo1} przestaje
 obowiązywać. Amplituda składowej podstawowej rośnie nieliniowo aż do
