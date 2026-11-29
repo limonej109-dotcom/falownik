@@ -513,12 +513,43 @@ Właściwości modulacji opisują dwa współczynniki:
 
 \subsubsection*{Modulacja dwubiegunowa (bipolarna)}
 
-W~modulacji bipolarnej (dwubiegunowej) łączniki przełączane są parami po
-przekątnej mostka: gdy $U_\mathrm{ref} > U_\mathrm{tri}$, załączone są
-łączniki $Q_1$ i~$Q_4$, a~w~przeciwnym przypadku łączniki $Q_2$ i~$Q_3$.
-Gałąź~b pracuje więc komplementarnie do gałęzi~a, a~napięcie wyjściowe przyjmuje wyłącznie wartości
-$+U_\mathrm{DC}$ oraz $-U_\mathrm{DC}$ (rys.~\ref{fig:pwm-bipolarna}
+W~modulacji bipolarnej (dwubiegunowej) do sterowania całym mostkiem
+wystarcza jeden komparator, porównujący sygnał referencyjny $U_\mathrm{ref}$
+z~sygnałem nośnym $U_\mathrm{tri}$. Jego wyjście steruje bezpośrednio
+gałęzią~a, a~po zanegowaniu gałęzią~b. Łączniki przełączane są więc parami
+po przekątnej mostka: gdy $U_\mathrm{ref} > U_\mathrm{tri}$, załączone są
+$Q_1$ i~$Q_4$, a~w~przeciwnym przypadku $Q_2$ i~$Q_3$. Między wyłączeniem
+jednej pary a~załączeniem drugiej wprowadzany jest czas
+martwy~\cite[s.~10, 20]{instrukcja}, \cite[podrozdz.~8-3-2-1]{mohan2003}.
+
+Ponieważ gałąź~b pracuje komplementarnie do gałęzi~a
+($s_\mathrm{b} = 1 - s_\mathrm{a}$), mostek przechodzi wyłącznie między
+stanami aktywnymi, a~stan zerowy nie występuje
+(tab.~\ref{tab:stany-mostka}). Napięcie wyjściowe przyjmuje więc tylko
+dwie wartości, $+U_\mathrm{DC}$ i~$-U_\mathrm{DC}$, i~w~każdym okresie
+łączeń zmienia znak -- stąd nazwa metody (rys.~\ref{fig:pwm-bipolarna}
 oraz rys.~\ref{fig:mostek-stany}a--d)~\cite[s.~20]{instrukcja}.
+
+Informację o~przebiegu zadanym niesie czas trwania impulsów. Współczynnik
+wypełnienia gałęzi~a w~okresie łączeń wynosi~\cite[s.~191--192]{mohan2012}:
+\begin{equation}
+  d_\mathrm{a} = \frac{1}{2}\left(1 + \frac{U_\mathrm{ref}}{\hat{U}_\mathrm{tri}}\right),
+  \label{eq:da-bip}
+\end{equation}
+a~po podstawieniu $s_\mathrm{b} = 1 - s_\mathrm{a}$
+do~\eqref{eq:mostek} wartość średnia napięcia wyjściowego w~okresie łączeń
+jest równa:
+\begin{equation}
+  \bar{u}_\mathrm{o} = \left(2 d_\mathrm{a} - 1\right) U_\mathrm{DC}
+  = \frac{U_\mathrm{ref}}{\hat{U}_\mathrm{tri}}\, U_\mathrm{DC}.
+  \label{eq:uo-sr-bip}
+\end{equation}
+Gdy sygnał referencyjny jest dodatni, impulsy $+U_\mathrm{DC}$ są dłuższe
+od impulsów $-U_\mathrm{DC}$ i~wartość średnia jest dodatnia. Przy
+przejściu $U_\mathrm{ref}$ przez zero oba impulsy mają jednakową
+szerokość, a~w~ujemnym półokresie przeważają impulsy $-U_\mathrm{DC}$.
+Wartość średnia napięcia wyjściowego odwzorowuje więc przebieg
+sinusoidalny sygnału referencyjnego.
 W~zakresie liniowym amplituda składowej
 podstawowej napięcia wyjściowego wynosi~\cite[s.~11--12]{instrukcja},
 \cite[podrozdz.~8-3-2-1]{mohan2003}:
