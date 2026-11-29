@@ -555,12 +555,23 @@ podstawowej napięcia wyjściowego wynosi~\cite[s.~11--12]{instrukcja},
 
 Napięcie wyjściowe falownika nie jest sinusoidą, lecz ciągiem impulsów.
 Oprócz składowej podstawowej o~częstotliwości $f_1$ zawiera ono więc
-składowe o~wyższych częstotliwościach, czyli harmoniczne. W~modulacji PWM
-harmoniczne leżą w~pobliżu częstotliwości łączeń $f_\mathrm{s}$ i~jej
-wielokrotności (rys.~\ref{fig:widma}a)~\cite[s.~192]{mohan2012},
-\cite[podrozdz.~8-3-1]{mohan2003}. Ponieważ $f_\mathrm{s}$ jest wielokrotnie
-większa od $f_1$, harmoniczne łatwo usunąć filtrem dolnoprzepustowym,
-który przepuszcza składową podstawową~\cite[s.~202]{mohan2012}.
+składowe o~wyższych częstotliwościach, czyli harmoniczne
+(rys.~\ref{fig:widma}a).
+
+Łączniki przełączane są z~częstotliwością $f_\mathrm{s}$, więc napięcie
+wyjściowe ma postać przebiegu prostokątnego powtarzającego się co okres
+łączeń. Gdyby wszystkie impulsy miały jednakową szerokość, widmo
+zawierałoby pojedyncze prążki o~częstotliwościach $f_\mathrm{s}$,
+$2f_\mathrm{s}$, $3f_\mathrm{s}$ itd. W~modulacji PWM szerokość impulsów
+zmienia się jednak w~rytm sygnału referencyjnego o~częstotliwości $f_1$.
+Powoduje to pojawienie się obok każdego z~tych prążków mniejszych prążków
+bocznych, odległych od niego o~wielokrotności
+$f_1$~\cite[s.~192]{mohan2012}, \cite[podrozdz.~8-3-1]{mohan2003}.
+
+Ponieważ $f_\mathrm{s}$ jest wielokrotnie większa od $f_1$, harmoniczne
+leżą daleko od składowej podstawowej i~łatwo je usunąć filtrem
+dolnoprzepustowym, który przepuszcza składową
+podstawową~\cite[s.~202]{mohan2012}.
 
 Dla $m_\mathrm{a} > 1$ (nadmodulacja) zależność~\eqref{eq:uo1} przestaje
 obowiązywać. Amplituda składowej podstawowej rośnie nieliniowo aż do
