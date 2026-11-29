@@ -543,16 +543,6 @@ podstawowej napięcia wyjściowego wynosi~\cite[s.~11--12]{instrukcja},
   \label{eq:uo1}
 \end{equation}
 
-\begin{figure}[htbp]
-  \centering
-  \input{Pictures/2_Theory/rozdz2_pwm_bipolarna}
-  \caption{Zasada bipolarnej modulacji SPWM: sygnał nośny i~referencyjny
-    (u~góry) oraz napięcie wyjściowe falownika mostkowego wraz ze składową
-    podstawową (u~dołu); $m_\mathrm{a} = 0{,}8$, $m_\mathrm{f} = 9$}
-  \label{fig:pwm-bipolarna}
-  \zrodlo{opracowanie własne}
-\end{figure}
-
 Napięcie wyjściowe falownika nie jest sinusoidą, lecz ciągiem impulsów.
 Oprócz składowej podstawowej o~częstotliwości $f_1$ zawiera ono więc
 składowe o~wyższych częstotliwościach, czyli harmoniczne
@@ -571,6 +561,16 @@ Ponieważ $f_\mathrm{s}$ jest wielokrotnie większa od $f_1$, harmoniczne
 leżą daleko od składowej podstawowej i~łatwo je usunąć filtrem
 dolnoprzepustowym, który przepuszcza składową
 podstawową~\cite[s.~202]{mohan2012}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{Pictures/2_Theory/rozdz2_pwm_bipolarna}
+  \caption{Zasada bipolarnej modulacji SPWM: sygnał nośny i~referencyjny
+    (u~góry) oraz napięcie wyjściowe falownika mostkowego wraz ze składową
+    podstawową (u~dołu); $m_\mathrm{a} = 0{,}8$, $m_\mathrm{f} = 9$}
+  \label{fig:pwm-bipolarna}
+  \zrodlo{opracowanie własne}
+\end{figure}
 
 Dla $m_\mathrm{a} > 1$ (nadmodulacja) zależność~\eqref{eq:uo1} przestaje
 obowiązywać. Amplituda składowej podstawowej rośnie nieliniowo aż do
