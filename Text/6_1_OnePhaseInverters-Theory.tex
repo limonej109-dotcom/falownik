@@ -553,25 +553,25 @@ podstawowej napięcia wyjściowego wynosi~\cite[s.~11--12]{instrukcja},
   \zrodlo{opracowanie własne}
 \end{figure}
 
-Widmo napięcia wyjściowego pokazano na rys.~\ref{fig:widma}a. Harmoniczna
-rzędu $h$ ma częstotliwość $h f_1$, a~ponieważ
-$m_\mathrm{f} = f_\mathrm{s}/f_1$, harmoniczna rzędu $m_\mathrm{f}$ ma
-częstotliwość równą częstotliwości łączeń $f_\mathrm{s}$. Napięcie
-wyjściowe zmienia się skokowo w~każdym okresie łączeń, dlatego oprócz
-składowej podstawowej zawiera harmoniczne o~częstotliwościach
-$f_\mathrm{s}$, $2f_\mathrm{s}$, $3f_\mathrm{s}$ itd. W~widmie tworzą one
-grupy wokół rzędów $m_\mathrm{f}$, $2m_\mathrm{f}$, $3m_\mathrm{f}$.
-Grupy, a~nie pojedyncze prążki, powstają dlatego, że szerokość impulsów
-zmienia się z~częstotliwością $f_1$~\cite[podrozdz.~8-3-1]{mohan2003},
-\cite[s.~192, rys.~12.8, wzór~(12.5)]{mohan2012}.
+Widmo napięcia wyjściowego pokazano na rys.~\ref{fig:widma}a. Gdyby
+sygnał referencyjny był stały, wszystkie impulsy miałyby jednakową
+szerokość, a~napięcie zawierałoby harmoniczne wyłącznie przy
+wielokrotnościach częstotliwości łączeń: $f_\mathrm{s}$, $2f_\mathrm{s}$,
+$3f_\mathrm{s}$ itd. Ponieważ sygnał referencyjny zmienia się
+z~częstotliwością $f_1$, szerokość impulsów również się zmienia i~obok
+każdej z~tych częstotliwości pojawiają się prążki boczne odległe od niej
+o~wielokrotności $f_1$. Harmoniczne występują więc przy częstotliwościach
+$k_1 f_\mathrm{s} \pm k_2 f_1$, gdzie $k_1$ i~$k_2$ są liczbami
+naturalnymi~\cite[s.~192, rys.~12.8, wzór~(12.5)]{mohan2012},
+\cite[podrozdz.~8-3-1]{mohan2003}.
 
-Najsilniejsza jest harmoniczna rzędu $m_\mathrm{f}$, której amplituda jest
-porównywalna z~amplitudą składowej
-podstawowej~\cite[podrozdz.~8-3-1, tab.~8-1]{mohan2003}. Najniższą wyższą
-harmoniczną jest harmoniczna rzędu $m_\mathrm{f} - 2$ (na
-rys.~\ref{fig:widma} jest to harmoniczna rzędu 19). Leży ona daleko od
+Najsilniejsza jest harmoniczna o~częstotliwości $f_\mathrm{s}$, której
+amplituda jest porównywalna z~amplitudą składowej
+podstawowej~\cite[podrozdz.~8-3-1, tab.~8-1]{mohan2003}. Najniższa wyższa
+harmoniczna ma częstotliwość $f_\mathrm{s} - 2f_1$. Leży ona daleko od
 częstotliwości podstawowej, dlatego harmoniczne łatwo wytłumić filtrem
-wyjściowym~\cite[podrozdz.~8-3-1]{mohan2003}.
+dolnoprzepustowym~\cite[s.~202]{mohan2012},
+\cite[podrozdz.~8-3-1]{mohan2003}.
 
 Dla $m_\mathrm{a} > 1$ (nadmodulacja) zależność~\eqref{eq:uo1} przestaje
 obowiązywać. Amplituda składowej podstawowej rośnie nieliniowo aż do
@@ -622,12 +622,13 @@ w~modulacji bipolarnej i~opisuje ją zależność~\eqref{eq:uo1}.
 Impulsy napięć obu gałęzi są względem siebie przesunięte, dlatego
 napięcie wyjściowe zawiera impulsy o~częstotliwości $2f_\mathrm{s}$, choć
 każdy łącznik przełączany jest z~częstotliwością $f_\mathrm{s}$.
-Harmoniczne skupione wokół rzędów $m_\mathrm{f}$, $3m_\mathrm{f}$ itd.
-występują w~napięciach obu gałęzi w~tej samej fazie, więc w~napięciu
-wyjściowym, będącym ich różnicą, się znoszą. W~widmie
-(rys.~\ref{fig:widma}b) pierwsza grupa harmonicznych występuje więc dopiero
-w~otoczeniu rzędu $2m_\mathrm{f}$, tak jakby częstotliwość łączeń była
-dwukrotnie większa~\cite[s.~12]{instrukcja}, \cite[podrozdz.~8-3-2-2]{mohan2003}.
+Harmoniczne skupione wokół częstotliwości $f_\mathrm{s}$,
+$3f_\mathrm{s}$ itd. występują w~napięciach obu gałęzi w~tej samej fazie,
+więc w~napięciu wyjściowym, będącym ich różnicą, się
+znoszą~\cite[s.~192]{mohan2012}. W~widmie (rys.~\ref{fig:widma}b) pierwsza
+grupa harmonicznych występuje więc dopiero wokół $2f_\mathrm{s}$, tak jakby
+częstotliwość łączeń była dwukrotnie większa~\cite[s.~12]{instrukcja},
+\cite[podrozdz.~8-3-2-2]{mohan2003}.
 
 Mniejszy jest również skok napięcia wyjściowego przy pojedynczym
 przełączeniu, który wynosi $U_\mathrm{DC}$, a~nie $2U_\mathrm{DC}$.
@@ -647,7 +648,7 @@ wyjściowego lub obniżenie częstotliwości łączeń, a~tym samym strat
   \input{Pictures/2_Theory/rozdz2_widma}
   \caption{Widma amplitudowe napięcia wyjściowego falownika mostkowego
     odniesione do $U_\mathrm{DC}$ dla $m_\mathrm{a} = 0{,}8$
-    i~$m_\mathrm{f} = 21$}
+    i~$f_\mathrm{s} = 21 f_1$}
   \label{fig:widma}
   \zrodlo{opracowanie własne, obliczenia numeryczne (FFT)}
 \end{figure}
@@ -672,7 +673,7 @@ w~tabeli~\ref{tab:porownanie-pwm}.
     Skok napięcia przy przełączeniu & $2U_\mathrm{DC}$ & $U_\mathrm{DC}$ \\
     $\hat U_{\mathrm{o}(1)}$ w~zakresie liniowym & $m_\mathrm{a}U_\mathrm{DC}$ & $m_\mathrm{a}U_\mathrm{DC}$ \\
     Częstotliwość impulsów $u_\mathrm{o}$ & $f_\mathrm{s}$ & $2f_\mathrm{s}$ \\
-    Pierwsza grupa harmonicznych & wokół $m_\mathrm{f}$ & wokół $2m_\mathrm{f}$ \\
+    Pierwsza grupa harmonicznych & wokół $f_\mathrm{s}$ & wokół $2f_\mathrm{s}$ \\
     Maks. tętnienia prądu dławika & $U_\mathrm{DC}/(2L_\mathrm{f}f_\mathrm{s})$
       & $U_\mathrm{DC}/(8L_\mathrm{f}f_\mathrm{s})$ \\
     Liczba niezależnych sygnałów sterujących & 1 & 2 \\
