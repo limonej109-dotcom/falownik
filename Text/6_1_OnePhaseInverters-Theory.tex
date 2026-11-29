@@ -569,12 +569,31 @@ podstawowej napięcia wyjściowego wynosi~\cite[s.~11--12]{instrukcja},
   \zrodlo{opracowanie własne}
 \end{figure}
 
-Widmo napięcia wyjściowego (rys.~\ref{fig:widma}a) zawiera, oprócz
-składowej podstawowej, grupy harmonicznych skupione wokół częstotliwości
-nośnej i~jej wielokrotności, tzn.~wokół rzędów $m_\mathrm{f}$,
-$2m_\mathrm{f}$, $3m_\mathrm{f}$ itd.~\cite[s.~193]{mohan2012}. Najsilniejsza jest harmoniczna rzędu
-$m_\mathrm{f}$, której amplituda dla $m_\mathrm{a} = 0{,}8$ przekracza
-amplitudę składowej podstawowej. Dla $m_\mathrm{a} > 1$ (nadmodulacja)
+Widmo napięcia wyjściowego pokazano na rys.~\ref{fig:widma}a. Składowa
+podstawowa ma amplitudę $m_\mathrm{a} U_\mathrm{DC}$, co wynika
+z~zależności~\eqref{eq:uo-sr-bip}. Pozostała część przebiegu jest związana
+z~samymi przełączeniami, które powtarzają się z~częstotliwością nośną.
+Harmoniczne skupiają się więc wokół częstotliwości $f_\mathrm{s}$ i~jej
+wielokrotności, tzn.~wokół rzędów $m_\mathrm{f}$, $2m_\mathrm{f}$,
+$3m_\mathrm{f}$ itd. Ponieważ szerokość impulsów zmienia się
+z~częstotliwością $f_1$, każda z~tych grup składa się z~prążków bocznych
+o~rzędach
+\begin{equation}
+  h = k\, m_\mathrm{f} \pm j,
+  \label{eq:rzedy-harm}
+\end{equation}
+gdzie dla nieparzystych $k$ liczba $j$ jest parzysta, a~dla parzystych
+$k$ -- nieparzysta~\cite[podrozdz.~8-3-1]{mohan2003},
+\cite[s.~193]{mohan2012}. Przy nieparzystym $m_\mathrm{f}$ przebieg ma
+symetrię półokresową i~zawiera wyłącznie harmoniczne nieparzyste,
+a~w~zakresie liniowym najniższą wyższą harmoniczną jest harmoniczna rzędu
+$m_\mathrm{f} - 2$~\cite[podrozdz.~8-3-1]{mohan2003}. Harmoniczne leżą więc
+daleko od częstotliwości podstawowej i~mogą być skutecznie tłumione przez
+filtr wyjściowy o~częstotliwości granicznej znacznie mniejszej od
+$f_\mathrm{s}$. Najsilniejsza jest harmoniczna rzędu $m_\mathrm{f}$, której
+amplituda dla $m_\mathrm{a} = 0{,}8$ przekracza amplitudę składowej
+podstawowej, ponieważ każde przełączenie powoduje skok napięcia
+o~$2U_\mathrm{DC}$. Dla $m_\mathrm{a} > 1$ (nadmodulacja)
 zależność~\eqref{eq:uo1} przestaje obowiązywać -- amplituda składowej
 podstawowej rośnie nieliniowo aż do wartości $\frac{4}{\pi}U_\mathrm{DC}$,
 odpowiadającej pracy z~przebiegiem prostokątnym, a~w~widmie pojawiają się
@@ -622,11 +641,13 @@ w~modulacji bipolarnej i~opisuje ją zależność~\eqref{eq:uo1}.
 
 Ponieważ impulsy napięć obu gałęzi przesunięte są względem siebie, napięcie
 wyjściowe zawiera impulsy o~częstotliwości $2f_\mathrm{s}$, mimo że każdy
-łącznik przełączany jest z~częstotliwością $f_\mathrm{s}$. W~widmie
-napięcia wyjściowego (rys.~\ref{fig:widma}b) harmoniczne skupione wokół
-nieparzystych wielokrotności częstotliwości nośnej ulegają wzajemnej
-kompensacji, a~pierwsza grupa harmonicznych występuje w~otoczeniu rzędu
-$2m_\mathrm{f}$~\cite[s.~12]{instrukcja}, \cite[podrozdz.~8-3-2-2]{mohan2003}. Skok napięcia wyjściowego przy
+łącznik przełączany jest z~częstotliwością $f_\mathrm{s}$. Harmoniczne
+napięć obu gałęzi skupione wokół nieparzystych wielokrotności
+częstotliwości nośnej są ze sobą w~fazie i~w~napięciu wyjściowym
+(różnicy napięć gałęzi) się znoszą, natomiast wokół parzystych
+wielokrotności są w~przeciwfazie i~się sumują. W~widmie napięcia
+wyjściowego (rys.~\ref{fig:widma}b) pierwsza grupa harmonicznych występuje
+więc dopiero w~otoczeniu rzędu $2m_\mathrm{f}$~\cite[s.~12]{instrukcja}, \cite[podrozdz.~8-3-2-2]{mohan2003}. Skok napięcia wyjściowego przy
 pojedynczym przełączeniu wynosi $U_\mathrm{DC}$, a~nie $2U_\mathrm{DC}$.
 Przy analogicznych założeniach jak dla zależności~\eqref{eq:tetnienia-bip}
 maksymalne tętnienia prądu dławika wynoszą:
