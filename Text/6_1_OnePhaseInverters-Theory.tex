@@ -516,14 +516,13 @@ Właściwości modulacji opisują dwa współczynniki:
 W~modulacji bipolarnej (dwubiegunowej) do sterowania całym mostkiem
 wystarcza jeden komparator, porównujący sygnał referencyjny $U_\mathrm{ref}$
 z~sygnałem nośnym $U_\mathrm{tri}$. Jego wyjście steruje bezpośrednio
-gałęzią~a, a~po zanegowaniu gałęzią~b. Łączniki przełączane są więc parami
+gałęzią~a, po zanegowaniu gałęzią~b. Łączniki przełączane są więc parami
 po przekątnej mostka: gdy $U_\mathrm{ref} > U_\mathrm{tri}$, załączone są
 $Q_1$ i~$Q_4$, a~w~przeciwnym przypadku $Q_2$ i~$Q_3$. Między wyłączeniem
 jednej pary a~załączeniem drugiej wprowadzany jest czas
 martwy~\cite[s.~10, 20]{instrukcja}, \cite[podrozdz.~8-3-2-1]{mohan2003}.
 
-Ponieważ gałąź~b pracuje komplementarnie do gałęzi~a
-($s_\mathrm{b} = 1 - s_\mathrm{a}$), mostek przechodzi wyłącznie między
+Ponieważ gałąź~b pracuje komplementarnie do gałęzi~a, mostek przechodzi wyłącznie między
 stanami aktywnymi, a~stan zerowy nie występuje
 (tab.~\ref{tab:stany-mostka}). Napięcie wyjściowe przyjmuje więc tylko
 dwie wartości, $+U_\mathrm{DC}$ i~$-U_\mathrm{DC}$, i~w~każdym okresie
@@ -598,13 +597,13 @@ wynosi:
 
 W~modulacji unipolarnej (jednobiegunowej) każda gałąź mostka sterowana
 jest niezależnie. Gałąź~a przełączana jest na podstawie porównania sygnału
-nośnego z~sygnałem $U_\mathrm{ref}$, a~gałąź~b -- na podstawie porównania
+nośnego z~sygnałem $U_\mathrm{ref}$, a~gałąź~b poprzez porównania
 tego samego sygnału nośnego z~sygnałem odwróconym $-U_\mathrm{ref}$
 (rys.~\ref{fig:pwm-unipolarna}). Wykorzystywane są przy tym również stany
 zerowe mostka (tab.~\ref{tab:stany-mostka},
 rys.~\ref{fig:mostek-stany}e i~\ref{fig:mostek-stany}f). W~dodatnim półokresie składowej
 podstawowej napięcie wyjściowe przełącza się między wartościami
-$+U_\mathrm{DC}$ i~$0$, a~w~ujemnym -- między $0$ i~$-U_\mathrm{DC}$~\cite[s.~11--12]{instrukcja}.
+$+U_\mathrm{DC}$ i~$0$, a~w~ujemnym między $0$ i~$-U_\mathrm{DC}$~\cite[s.~11--12]{instrukcja}.
 Amplituda składowej podstawowej w~zakresie liniowym jest taka sama jak
 w~modulacji bipolarnej i~opisuje ją zależność~\eqref{eq:uo1}.
 
