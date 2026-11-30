@@ -57,11 +57,16 @@ kanałów sterowania bramkowego.
 Magistrala DC jest zasilana z~zasilacza laboratoryjnego, który nie może
 przyjmować prądu (wymaganie F1). Kondensatory magistrali muszą więc
 przenieść tę część prądu mostka, której nie dostarcza zasilacz, oraz
-energię zwracaną z~obciążenia. Zastosowano dwa rodzaje kondensatorów:
-kondensator elektrolityczny, który przejmuje składowe wolnozmienne prądu
-i~ogranicza tętnienia napięcia $U_\mathrm{DC}$, oraz kondensator foliowy
-przy tranzystorach, który zamyka pętlę komutacyjną mostka. Obliczenia
-przeprowadzono dla granicznego punktu pracy: $U_\mathrm{DC} = \SI{100}{\volt}$,
+energię zwracaną z~obciążenia. Prąd mostka zawiera dwie grupy składowych
+o~różnych wymaganiach. Składowa o~częstotliwości $2f_1$ wymaga dużej
+pojemności, którą przy małych wymiarach zapewniają kondensatory
+elektrolityczne. Kondensatory te mają jednak dużą rezystancję
+i~indukcyjność szeregową, więc składowe o~częstotliwości łączeń i~szybkie
+zmiany prądu przy przełączeniach przejmuje kondensator foliowy, który ma
+małą indukcyjność własną, ale małą pojemność. Dlatego wymagania dla obu
+rodzajów kondensatorów wyznaczono osobno, a~dobrane elementy przedstawiono
+na końcu podrozdziału. Obliczenia przeprowadzono dla granicznego punktu
+pracy: $U_\mathrm{DC} = \SI{100}{\volt}$,
 $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$ (próg zabezpieczenia nadprądowego),
 $f_1 = \SI{50}{\hertz}$, $m_\mathrm{a} = 1$.
 
@@ -129,10 +134,16 @@ o~częstotliwości łączeń i~jej wielokrotnościach, które zamykają się prz
 kondensatory magistrali~\cite[s.~203]{mohan2012}.
 
 % ---------------------------------------------------------------------
-\subsection{Kondensator elektrolityczny}
+\subsection{Wymagania dla kondensatora elektrolitycznego}
 \label{subsec:kondensator-elektrolityczny}
 
 \subsubsection*{Pojemność}
+
+Pojemność kondensatora ogranicza tętnienia napięcia magistrali
+o~częstotliwości $2f_1$. Tętnienia te muszą być małe, aby napięcie
+$U_\mathrm{DC}$ można było uznać za stałe, jak założono przy analizie
+falownika w~rozdziale~\ref{chap: Falowniki jednofazowe - podstawy teoretyczne},
+i~aby nie zniekształcały napięcia wyjściowego.
 
 Prąd kondensatora jest różnicą prądu zasilacza $i_\mathrm{z}$ i~prądu
 pobieranego przez mostek:
@@ -184,8 +195,8 @@ podstawieniu~\eqref{eq:Id2} otrzymuje się:
   \label{eq:dUdc}
 \end{equation}
 Tętnienia zależą tylko od amplitudy prądu wyjściowego, a~nie od napięcia
-$U_\mathrm{DC}$. Przyjmując dopuszczalne tętnienia międzyszczytowe
-równe \SI{10}{\percent} napięcia $U_\mathrm{DC}$, otrzymuje się wymaganą
+$U_\mathrm{DC}$. Przyjęto dopuszczalne tętnienia międzyszczytowe równe \SI{10}{\percent}
+napięcia $U_\mathrm{DC}$. Z~wzoru~\eqref{eq:dUdc} wynika wymagana
 pojemność:
 \begin{equation}
   C_\mathrm{DC} \geq \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 \cdot 0{,}1\,U_\mathrm{DC}}
@@ -193,51 +204,38 @@ pojemność:
   \approx \SI{1,59}{\milli\farad}.
   \label{eq:Cmin}
 \end{equation}
-Zastosowano trzy połączone równolegle kondensatory Nichicon LGG2C222MELB45
-o~pojemności \SI{2200}{\micro\farad} każdy~\cite{nichicon_lgg}, czyli
-$C_\mathrm{DC} = \SI{6,6}{\milli\farad}$. % SPRAWDZIĆ: typ kondensatora na płytce mocy
-Dla tej pojemności tętnienia wynoszą:
-\begin{equation}
-  \Delta U_\mathrm{DC}
-  = \frac{1 \cdot \SI{10}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{6,6}{\milli\farad}}
-  \approx \SI{2,4}{\volt},
-  \label{eq:dUdc-wynik}
-\end{equation}
-czyli \SI{2,4}{\percent} napięcia $U_\mathrm{DC}$.
 
 \subsubsection*{Napięcie znamionowe}
 
-Największe napięcie magistrali występuje po zadziałaniu zabezpieczenia
-nadprądowego. Wszystkie tranzystory zostają wtedy wyłączone, a~energia
-indukcyjności obciążenia $L$ przepływa przez diody zwrotne do
-kondensatora, ponieważ zasilacz nie może jej przyjąć. Z~bilansu energii
+Napięcie znamionowe kondensatora musi być większe od największego napięcia
+magistrali. Występuje ono po zadziałaniu zabezpieczenia nadprądowego.
+Wszystkie tranzystory zostają wtedy wyłączone, a~energia indukcyjności
+obciążenia $L$ przepływa przez diody zwrotne do kondensatora, ponieważ
+zasilacz nie może jej przyjąć. Z~bilansu energii
 \begin{equation}
   \frac{1}{2} C_\mathrm{DC} U_\mathrm{DC,max}^2
   = \frac{1}{2} C_\mathrm{DC} U_\mathrm{DC}^2 + \frac{1}{2} L \hat{I}_\mathrm{o}^2
   \label{eq:energia-zwrot}
 \end{equation}
-i~warunku $U_\mathrm{DC,max} \leq U_\mathrm{R}$ wynika największa
-dopuszczalna indukcyjność obciążenia:
+i~warunku $U_\mathrm{DC,max} \leq U_\mathrm{R}$, gdzie $U_\mathrm{R}$ to
+napięcie znamionowe kondensatora, wynika największa dopuszczalna
+indukcyjność obciążenia:
 \begin{equation}
-  L_\mathrm{max} = \frac{C_\mathrm{DC}\left(U_\mathrm{R}^2 - U_\mathrm{DC}^2\right)}{\hat{I}_\mathrm{o}^2},
+  L_\mathrm{max} = \frac{C_\mathrm{DC}\left(U_\mathrm{R}^2 - U_\mathrm{DC}^2\right)}{\hat{I}_\mathrm{o}^2}.
   \label{eq:Lmax}
 \end{equation}
-gdzie $U_\mathrm{R}$ to napięcie znamionowe kondensatora. Pominięcie strat
-w~diodach i~rezystancji obciążenia daje oszacowanie z~zapasem. Dla
-$U_\mathrm{R} = \SI{160}{\volt}$~\cite{nichicon_lgg} otrzymuje się:
-\begin{equation}
-  L_\mathrm{max}
-  = \frac{\SI{6,6}{\milli\farad} \cdot \left(160^2 - 100^2\right)\,\si{\volt\squared}}{\left(\SI{10}{\ampere}\right)^2}
-  \approx \SI{1,03}{\henry},
-  \label{eq:Lmax-wynik}
-\end{equation}
-co z~dużym zapasem
-przekracza indukcyjności obciążeń laboratoryjnych. Napięcie \SI{160}{\volt}
-jest mniejsze od napięcia przebicia tranzystorów (\SI{200}{\volt}).
+Pominięcie strat w~diodach i~rezystancji obciążenia daje oszacowanie
+z~zapasem. Napięcie znamionowe należy więc dobrać tak, aby $L_\mathrm{max}$
+z~zapasem przekraczało indukcyjności obciążeń laboratoryjnych, a~jednocześnie
+nie przekraczało napięcia przebicia tranzystorów (\SI{200}{\volt}), które
+również wyznacza górną granicę napięcia magistrali.
 
 \subsubsection*{Prąd tętnień}
 
-Największy prąd kondensatorów występuje przy modulacji bipolarnej
+Prąd przemienny kondensatora nagrzewa go przez straty w~rezystancji
+szeregowej (ESR), co skraca jego trwałość. Wartość skuteczna tego prądu nie
+może więc przekraczać dopuszczalnego prądu tętnień podanego w~karcie
+katalogowej. Największy prąd występuje przy modulacji bipolarnej
 i~obciążeniu czysto biernym. W~modulacji bipolarnej
 $|s_\mathrm{a} - s_\mathrm{b}| = 1$, więc ze wzoru~\eqref{eq:id} wartość
 skuteczna prądu mostka jest równa wartości skutecznej prądu wyjściowego.
@@ -259,21 +257,15 @@ wzoru~\eqref{eq:Id2}, a~pozostała część prądu to składowe o~częstotliwoś
   = \sqrt{7{,}07^2 - 3{,}54^2}\ \si{\ampere} \approx \SI{6,12}{\ampere}.
   \label{eq:Ic-hf}
 \end{align}
-Przy równym podziale między trzy kondensatory na jeden przypada:
-\begin{equation}
-  \frac{I_{\mathrm{C}2}}{3} \approx \SI{1,18}{\ampere} < \SI{2,9}{\ampere},
-  \qquad
-  \frac{I_{\mathrm{C,HF}}}{3} \approx \SI{2,04}{\ampere} < \SI{4,35}{\ampere},
-  \label{eq:Ic-1}
-\end{equation}
-gdzie \SI{2,9}{\ampere} i~\SI{4,35}{\ampere} to dopuszczalne prądy tętnień
-kondensatora przy \SI{120}{\hertz} i~\SI{50}{\kilo\hertz}~\cite{nichicon_lgg}.
+Suma dopuszczalnych prądów tętnień równolegle połączonych kondensatorów
+musi być większa od obu tych wartości przy odpowiednich częstotliwościach.
+
 
 % ---------------------------------------------------------------------
-\subsection{Kondensator foliowy}
+\subsection{Wymagania dla kondensatora foliowego}
 \label{subsec:kondensator-foliowy}
 
-\subsubsection*{Indukcyjność pętli komutacyjnej}
+\subsubsection*{Indukcyjność własna}
 
 Przy przełączaniu prąd w~pętli utworzonej przez kondensator magistrali
 i~gałąź mostka zmienia się o~$\hat{I}_\mathrm{o}$ w~czasie kilkudziesięciu
@@ -282,18 +274,19 @@ nanosekund. Na indukcyjności tej pętli $L_\sigma$ powstaje przepięcie
   \Delta u = L_\sigma \frac{\mathrm{d}i}{\mathrm{d}t},
   \label{eq:przepiecie}
 \end{equation}
-które dodaje się do $U_\mathrm{DC}$ na wyłączanym tranzystorze. Na przykład przy zmianie prądu o~\SI{10}{\ampere} w~czasie
-\SI{50}{\nano\second} i~indukcyjności pętli \SI{50}{\nano\henry}:
+które dodaje się do $U_\mathrm{DC}$ na wyłączanym tranzystorze. Na przykład
+przy zmianie prądu o~\SI{10}{\ampere} w~czasie \SI{50}{\nano\second}
+i~indukcyjności pętli \SI{50}{\nano\henry}:
 \begin{equation}
   \Delta u = \SI{50}{\nano\henry} \cdot \frac{\SI{10}{\ampere}}{\SI{50}{\nano\second}}
   = \SI{10}{\volt}.
   \label{eq:przepiecie-wynik}
-\end{equation} Kondensator elektrolityczny ma dużą indukcyjność własną
-i~ze względu na wymiary nie może stać tuż przy tranzystorach. Pętlę
-komutacyjną zamykają więc dwa kondensatory foliowe TDK B32774D4106K000
-(\SI{10}{\micro\farad}, \SI{450}{\volt}) o~indukcyjności własnej
-\SI{24}{\nano\henry}~\cite{tdk_b32774}, umieszczone przy
-tranzystorach~\cite[s.~203]{mohan2012}. % SPRAWDZIĆ: typ i rozmieszczenie kondensatorów foliowych
+\end{equation}
+Kondensator elektrolityczny ma dużą indukcyjność własną i~ze względu na
+wymiary nie może stać tuż przy tranzystorach. Pętlę komutacyjną musi więc
+zamykać kondensator o~możliwie małej indukcyjności własnej, umieszczony
+przy tranzystorach~\cite[s.~203]{mohan2012}. Wymaganie to spełniają
+kondensatory foliowe.
 
 \subsubsection*{Pojemność}
 
@@ -359,26 +352,74 @@ połączenia $L_\mathrm{e} = \SI{50}{\nano\henry}$ wymagana pojemność wynosi:
   = \SI{5}{\micro\farad}.
   \label{eq:Cf-wynik}
 \end{equation}
-Zastosowano dwa kondensatory \SI{10}{\micro\farad}
-(łącznie \SI{20}{\micro\farad}). Spadek napięcia ze wzoru~\eqref{eq:lc-rozwiazanie}
-wynosi wtedy:
+
+\subsubsection*{Napięcie znamionowe i~prąd tętnień}
+
+Napięcie znamionowe kondensatora foliowego musi, tak jak elektrolitycznego,
+przekraczać największe napięcie magistrali. Ponieważ nie wiadomo dokładnie,
+jak składowe o~częstotliwości łączeń rozdzielą się między kondensatory,
+przyjęto z~zapasem, że kondensatory foliowe muszą przenieść je w~całości,
+czyli $I_{\mathrm{C,HF}} \approx \SI{6,1}{\ampere}$
+(wzór~\eqref{eq:Ic-hf}).
+
+% ---------------------------------------------------------------------
+\subsection{Wybrane kondensatory}
+\label{subsec:wybrane-kondensatory}
+
+\subsubsection*{Kondensatory elektrolityczne}
+
+Zastosowano trzy połączone równolegle kondensatory Nichicon LGG2C222MELB45
+o~pojemności \SI{2200}{\micro\farad} i~napięciu znamionowym
+\SI{160}{\volt}~\cite{nichicon_lgg}, czyli
+$C_\mathrm{DC} = \SI{6,6}{\milli\farad}$. % SPRAWDZIĆ: typ kondensatora na płytce mocy
+Pojemność ta jest ponad czterokrotnie większa od wymaganej
+(wzór~\eqref{eq:Cmin}), a~tętnienia wynoszą:
+\begin{equation}
+  \Delta U_\mathrm{DC}
+  = \frac{1 \cdot \SI{10}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{6,6}{\milli\farad}}
+  \approx \SI{2,4}{\volt},
+  \label{eq:dUdc-wynik}
+\end{equation}
+czyli \SI{2,4}{\percent} napięcia $U_\mathrm{DC}$. Dla
+$U_\mathrm{R} = \SI{160}{\volt}$ największa dopuszczalna indukcyjność
+obciążenia wynosi:
+\begin{equation}
+  L_\mathrm{max}
+  = \frac{\SI{6,6}{\milli\farad} \cdot \left(160^2 - 100^2\right)\,\si{\volt\squared}}{\left(\SI{10}{\ampere}\right)^2}
+  \approx \SI{1,03}{\henry},
+  \label{eq:Lmax-wynik}
+\end{equation}
+co z~dużym zapasem przekracza indukcyjności obciążeń laboratoryjnych,
+a~napięcie \SI{160}{\volt} jest mniejsze od napięcia przebicia tranzystorów.
+Przy równym podziale prądu między trzy kondensatory na jeden przypada:
+\begin{equation}
+  \frac{I_{\mathrm{C}2}}{3} \approx \SI{1,18}{\ampere} < \SI{2,9}{\ampere},
+  \qquad
+  \frac{I_{\mathrm{C,HF}}}{3} \approx \SI{2,04}{\ampere} < \SI{4,35}{\ampere},
+  \label{eq:Ic-1}
+\end{equation}
+gdzie \SI{2,9}{\ampere} i~\SI{4,35}{\ampere} to dopuszczalne prądy tętnień
+kondensatora przy \SI{120}{\hertz} i~\SI{50}{\kilo\hertz}~\cite{nichicon_lgg}.
+
+\subsubsection*{Kondensatory foliowe}
+
+Zastosowano dwa kondensatory foliowe TDK B32774D4106K000 o~pojemności
+\SI{10}{\micro\farad}, napięciu znamionowym \SI{450}{\volt} i~indukcyjności
+własnej \SI{24}{\nano\henry}~\cite{tdk_b32774}, umieszczone przy
+tranzystorach. % SPRAWDZIĆ: typ i rozmieszczenie kondensatorów foliowych
+Ich łączna pojemność \SI{20}{\micro\farad} daje spadek napięcia przy
+przełączeniu:
 \begin{equation}
   \Delta U_\mathrm{f}
   = \SI{10}{\ampere} \cdot \sqrt{\frac{\SI{50}{\nano\henry}}{\SI{20}{\micro\farad}}}
   = \SI{0,5}{\volt} < \SI{1}{\volt},
   \label{eq:dUf-wynik}
 \end{equation}
-więc przyjęte kryterium jest spełnione z~zapasem.
+więc przyjęte kryterium jest spełnione z~zapasem. Dopuszczalny prąd jednego
+kondensatora wynosi \SI{8}{\ampere} przy \SI{10}{\kilo\hertz}~\cite{tdk_b32774},
+czyli więcej niż $I_{\mathrm{C,HF}}$.
 
-\subsubsection*{Prąd tętnień}
-
-Dopuszczalny prąd jednego kondensatora foliowego wynosi \SI{8}{\ampere} przy
-\SI{10}{\kilo\hertz}~\cite{tdk_b32774}. Jest to więcej niż wartość
-skuteczna wszystkich składowych prądu magistrali o~częstotliwości łączeń
-(najwyżej \SI{6,1}{\ampere}), więc kondensator nie zostanie przeciążony
-nawet wtedy, gdyby przenosił je w~całości.
-
-Parametry dobranych kondensatorów zestawiono z~wymaganiami
+Wymagania i~parametry wybranych kondensatorów zestawiono
 w~tabeli~\ref{tab:kondensatory-dc}.
 
 \begin{table}[H]
