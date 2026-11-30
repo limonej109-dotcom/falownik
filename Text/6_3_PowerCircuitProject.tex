@@ -225,15 +225,37 @@ jest mniejsze od napięcia przebicia tranzystorów (\SI{200}{\volt}).
 
 \subsubsection*{Prąd tętnień}
 
-Wartość skuteczną prądu kondensatorów wyznaczono ze wzoru~\eqref{eq:id}
-dla obu metod modulacji. Największa jest przy modulacji bipolarnej
-i~obciążeniu czysto biernym: składowa o~częstotliwości $2f_1$ wynosi wtedy
-\SI{3,5}{\ampere}, a~składowe o~częstotliwości łączeń \SI{6,1}{\ampere}.
-Przy równym podziale między trzy kondensatory na każdy przypada
-\SI{1,2}{\ampere} składowej $2f_1$ i~\SI{2,0}{\ampere} składowych
-o~częstotliwości łączeń. Jest to mniej niż dopuszczalny prąd tętnień
-jednego kondensatora: \SI{2,9}{\ampere} przy \SI{120}{\hertz}
-i~\SI{4,35}{\ampere} przy \SI{50}{\kilo\hertz}~\cite{nichicon_lgg}.
+Największy prąd kondensatorów występuje przy modulacji bipolarnej
+i~obciążeniu czysto biernym. W~modulacji bipolarnej
+$|s_\mathrm{a} - s_\mathrm{b}| = 1$, więc ze wzoru~\eqref{eq:id} wartość
+skuteczna prądu mostka jest równa wartości skutecznej prądu wyjściowego.
+Przy $\varphi = \SI{90}{\degree}$ składowa stała $I_\mathrm{d} = 0$, więc
+cały ten prąd płynie przez kondensatory:
+\begin{equation}
+  I_\mathrm{C} = \frac{\hat{I}_\mathrm{o}}{\sqrt{2}}
+  = \frac{\SI{10}{\ampere}}{\sqrt{2}} \approx \SI{7,07}{\ampere}.
+  \label{eq:Ic}
+\end{equation}
+Wartość skuteczna składowej o~częstotliwości $2f_1$ wynika ze
+wzoru~\eqref{eq:Id2}, a~pozostała część prądu to składowe o~częstotliwości
+łączeń:
+\begin{align}
+  I_{\mathrm{C}2} &= \frac{\hat{I}_{\mathrm{d}2}}{\sqrt{2}}
+  = \frac{\SI{5}{\ampere}}{\sqrt{2}} \approx \SI{3,54}{\ampere},
+  \label{eq:Ic-skladowe} \\
+  I_{\mathrm{C,HF}} &= \sqrt{I_\mathrm{C}^2 - I_{\mathrm{C}2}^2}
+  = \sqrt{7{,}07^2 - 3{,}54^2}\ \si{\ampere} \approx \SI{6,12}{\ampere}.
+  \label{eq:Ic-hf}
+\end{align}
+Przy równym podziale między trzy kondensatory na jeden przypada:
+\begin{equation}
+  \frac{I_{\mathrm{C}2}}{3} \approx \SI{1,18}{\ampere} < \SI{2,9}{\ampere},
+  \qquad
+  \frac{I_{\mathrm{C,HF}}}{3} \approx \SI{2,04}{\ampere} < \SI{4,35}{\ampere},
+  \label{eq:Ic-1}
+\end{equation}
+gdzie \SI{2,9}{\ampere} i~\SI{4,35}{\ampere} to dopuszczalne prądy tętnień
+kondensatora przy \SI{120}{\hertz} i~\SI{50}{\kilo\hertz}~\cite{nichicon_lgg}.
 
 % ---------------------------------------------------------------------
 \subsection{Kondensator foliowy}
