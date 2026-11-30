@@ -148,11 +148,16 @@ otrzymuje się:
   + \frac{\hat{I}_{\mathrm{d}2}}{2\omega_1 C_\mathrm{DC}} \sin\left(2\omega_1 t - \varphi\right).
   \label{eq:udc-t}
 \end{equation}
-Amplituda tętnień jest iloczynem amplitudy prądu i~reaktancji kondensatora
-przy częstotliwości $2f_1$~\cite[s.~119]{mohan2012}. Wartość międzyszczytowa
-tętnień, po podstawieniu~\eqref{eq:Id2}, wynosi:
+Amplituda tętnień, czyli współczynnik przed sinusem we
+wzorze~\eqref{eq:udc-t}, jest iloczynem amplitudy prądu i~reaktancji
+kondensatora przy częstotliwości $2f_1$~\cite[s.~119]{mohan2012}. Napięcie
+zmienia się od $U_\mathrm{DC} - \hat{I}_{\mathrm{d}2}/(2\omega_1 C_\mathrm{DC})$
+do $U_\mathrm{DC} + \hat{I}_{\mathrm{d}2}/(2\omega_1 C_\mathrm{DC})$, więc
+wartość międzyszczytowa tętnień jest dwa razy większa od amplitudy. Po
+podstawieniu~\eqref{eq:Id2} otrzymuje się:
 \begin{equation}
   \Delta U_\mathrm{DC}
+  = 2 \cdot \frac{\hat{I}_{\mathrm{d}2}}{2\omega_1 C_\mathrm{DC}}
   = \frac{\hat{I}_{\mathrm{d}2}}{\omega_1 C_\mathrm{DC}}
   = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 C_\mathrm{DC}}.
   \label{eq:dUdc}
@@ -244,21 +249,39 @@ skokiem prądu $\hat{I}_\mathrm{o}$, otrzymuje się równania:
 \begin{equation}
   L_\mathrm{e}\frac{\mathrm{d}i_\mathrm{e}}{\mathrm{d}t} = U_\mathrm{DC} - u_\mathrm{f},
   \qquad
-  C_\mathrm{f}\frac{\mathrm{d}u_\mathrm{f}}{\mathrm{d}t} = i_\mathrm{e} - \hat{I}_\mathrm{o}.
+  C_\mathrm{f}\frac{\mathrm{d}u_\mathrm{f}}{\mathrm{d}t} = i_\mathrm{e} - \hat{I}_\mathrm{o},
   \label{eq:lc-rownania}
 \end{equation}
-Ich rozwiązanie dla $u_\mathrm{f}(0) = U_\mathrm{DC}$ i~$i_\mathrm{e}(0) = 0$
-ma postać:
+gdzie $u_\mathrm{f}$ to napięcie kondensatora foliowego, a~$i_\mathrm{e}$
+prąd płynący od kondensatora elektrolitycznego. Spadek napięcia kondensatora
+foliowego oznaczono przez $x = U_\mathrm{DC} - u_\mathrm{f}$. Z~drugiego
+równania~\eqref{eq:lc-rownania} wynika
+$\mathrm{d}x/\mathrm{d}t = (\hat{I}_\mathrm{o} - i_\mathrm{e})/C_\mathrm{f}$.
+Po zróżniczkowaniu tej zależności i~podstawieniu pierwszego równania
+otrzymuje się równanie oscylatora harmonicznego:
 \begin{equation}
-  u_\mathrm{f}(t) = U_\mathrm{DC} - \hat{I}_\mathrm{o} \sqrt{\frac{L_\mathrm{e}}{C_\mathrm{f}}}
-  \sin\frac{t}{\sqrt{L_\mathrm{e} C_\mathrm{f}}},
+  \frac{\mathrm{d}^2 x}{\mathrm{d}t^2}
+  = -\frac{1}{C_\mathrm{f}}\frac{\mathrm{d}i_\mathrm{e}}{\mathrm{d}t}
+  = -\frac{x}{L_\mathrm{e} C_\mathrm{f}}
+  = -\omega_0^2\, x,
+  \qquad \omega_0 = \frac{1}{\sqrt{L_\mathrm{e} C_\mathrm{f}}}.
+  \label{eq:lc-oscylator}
+\end{equation}
+Warunki początkowe $u_\mathrm{f}(0) = U_\mathrm{DC}$ i~$i_\mathrm{e}(0) = 0$
+dają $x(0) = 0$ oraz
+$\left.\mathrm{d}x/\mathrm{d}t\right|_{t=0} = \hat{I}_\mathrm{o}/C_\mathrm{f}$.
+Rozwiązaniem spełniającym te warunki jest:
+\begin{equation}
+  x(t) = \frac{\hat{I}_\mathrm{o}}{\omega_0 C_\mathrm{f}} \sin\omega_0 t
+  = \hat{I}_\mathrm{o} \sqrt{\frac{L_\mathrm{e}}{C_\mathrm{f}}} \sin\omega_0 t.
   \label{eq:lc-rozwiazanie}
 \end{equation}
-gdzie $u_\mathrm{f}$ to napięcie kondensatora foliowego, a~$i_\mathrm{e}$
-prąd płynący od kondensatora elektrolitycznego. Z~warunku, aby największy
-spadek napięcia nie przekroczył wartości dopuszczalnej
-$\Delta U_\mathrm{f,dop}$, wynika:
+Największy spadek napięcia występuje, gdy $\sin\omega_0 t = 1$, i~wynosi
+$\hat{I}_\mathrm{o}\sqrt{L_\mathrm{e}/C_\mathrm{f}}$. Z~warunku, aby nie
+przekroczył on wartości dopuszczalnej $\Delta U_\mathrm{f,dop}$:
 \begin{equation}
+  \hat{I}_\mathrm{o} \sqrt{\frac{L_\mathrm{e}}{C_\mathrm{f}}} \leq \Delta U_\mathrm{f,dop}
+  \quad\Rightarrow\quad
   C_\mathrm{f} \geq L_\mathrm{e}\left(\frac{\hat{I}_\mathrm{o}}{\Delta U_\mathrm{f,dop}}\right)^2.
   \label{eq:Cf-min}
 \end{equation}
