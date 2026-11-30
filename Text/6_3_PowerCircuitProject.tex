@@ -134,29 +134,50 @@ kondensatory magistrali~\cite[s.~203]{mohan2012}.
 
 \subsubsection*{Pojemność}
 
-Prąd kondensatora jest różnicą prądu zasilacza i~prądu mostka,
-$i_\mathrm{C} = i_\mathrm{z} - \bar{i}_\mathrm{d}$, przy czym
-$i_\mathrm{z} \geq 0$. Przy obciążeniu czysto biernym ($\varphi = \SI{90}{\degree}$)
-składowa stała $I_\mathrm{d}$ jest równa zeru, a~prąd $\bar{i}_\mathrm{d}$
-przez połowę czasu jest ujemny. Zasilacz nie dostarcza wtedy prądu i~całą
-składową $i_{\mathrm{d}2}$ przenosi kondensator. Ten najbardziej
-niekorzystny przypadek przyjęto do obliczeń. Całkując równanie
-$C_\mathrm{DC}\,\mathrm{d}u_\mathrm{DC}/\mathrm{d}t = -i_{\mathrm{d}2}$,
-otrzymuje się:
+Prąd kondensatora jest różnicą prądu zasilacza $i_\mathrm{z}$ i~prądu
+pobieranego przez mostek:
 \begin{equation}
-  u_\mathrm{DC}(t) = U_\mathrm{DC}
+  i_\mathrm{C} = i_\mathrm{z} - \bar{i}_\mathrm{d},
+  \qquad i_\mathrm{z} \geq 0.
+  \label{eq:wezel}
+\end{equation}
+Przy obciążeniu czysto biernym ($\varphi = \SI{90}{\degree}$) składowa stała
+$I_\mathrm{d}$ jest równa zeru, a~prąd $\bar{i}_\mathrm{d}$ przez połowę
+czasu jest ujemny. Zasilacz nie dostarcza wtedy prądu ($i_\mathrm{z} = 0$)
+i~całą składową $i_{\mathrm{d}2}$ przenosi kondensator:
+\begin{equation}
+  i_\mathrm{C} = -i_{\mathrm{d}2}
+  = \hat{I}_{\mathrm{d}2} \cos\left(2\omega_1 t - \varphi\right).
+  \label{eq:ic-bierne}
+\end{equation}
+Ten najbardziej niekorzystny przypadek przyjęto do obliczeń. Napięcie
+kondensatora otrzymuje się, całkując jego prąd:
+\begin{equation}
+  \begin{split}
+  u_\mathrm{DC}(t)
+  &= U_\mathrm{DC} + \frac{1}{C_\mathrm{DC}} \int i_\mathrm{C}\, \mathrm{d}t
+   = U_\mathrm{DC} + \frac{\hat{I}_{\mathrm{d}2}}{C_\mathrm{DC}}
+    \int \cos\left(2\omega_1 t - \varphi\right) \mathrm{d}t \\
+  &= U_\mathrm{DC}
   + \frac{\hat{I}_{\mathrm{d}2}}{2\omega_1 C_\mathrm{DC}} \sin\left(2\omega_1 t - \varphi\right).
+  \end{split}
   \label{eq:udc-t}
 \end{equation}
 Amplituda tętnień, czyli współczynnik przed sinusem we
 wzorze~\eqref{eq:udc-t}, jest iloczynem amplitudy prądu i~reaktancji
 kondensatora przy częstotliwości $2f_1$~\cite[s.~119]{mohan2012}. Napięcie
-zmienia się od $U_\mathrm{DC} - \hat{I}_{\mathrm{d}2}/(2\omega_1 C_\mathrm{DC})$
-do $U_\mathrm{DC} + \hat{I}_{\mathrm{d}2}/(2\omega_1 C_\mathrm{DC})$, więc
-wartość międzyszczytowa tętnień jest dwa razy większa od amplitudy. Po
+zmienia się w~granicach:
+\begin{equation}
+  u_\mathrm{DC,min} = U_\mathrm{DC} - \frac{\hat{I}_{\mathrm{d}2}}{2\omega_1 C_\mathrm{DC}},
+  \qquad
+  u_\mathrm{DC,max} = U_\mathrm{DC} + \frac{\hat{I}_{\mathrm{d}2}}{2\omega_1 C_\mathrm{DC}}.
+  \label{eq:udc-granice}
+\end{equation}
+Wartość międzyszczytowa tętnień jest różnicą tych wartości. Po
 podstawieniu~\eqref{eq:Id2} otrzymuje się:
 \begin{equation}
   \Delta U_\mathrm{DC}
+  = u_\mathrm{DC,max} - u_\mathrm{DC,min}
   = 2 \cdot \frac{\hat{I}_{\mathrm{d}2}}{2\omega_1 C_\mathrm{DC}}
   = \frac{\hat{I}_{\mathrm{d}2}}{\omega_1 C_\mathrm{DC}}
   = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 C_\mathrm{DC}}.
@@ -255,8 +276,12 @@ skokiem prądu $\hat{I}_\mathrm{o}$, otrzymuje się równania:
 gdzie $u_\mathrm{f}$ to napięcie kondensatora foliowego, a~$i_\mathrm{e}$
 prąd płynący od kondensatora elektrolitycznego. Spadek napięcia kondensatora
 foliowego oznaczono przez $x = U_\mathrm{DC} - u_\mathrm{f}$. Z~drugiego
-równania~\eqref{eq:lc-rownania} wynika
-$\mathrm{d}x/\mathrm{d}t = (\hat{I}_\mathrm{o} - i_\mathrm{e})/C_\mathrm{f}$.
+równania~\eqref{eq:lc-rownania} wynika:
+\begin{equation}
+  \frac{\mathrm{d}x}{\mathrm{d}t} = -\frac{\mathrm{d}u_\mathrm{f}}{\mathrm{d}t}
+  = \frac{\hat{I}_\mathrm{o} - i_\mathrm{e}}{C_\mathrm{f}}.
+  \label{eq:lc-dx}
+\end{equation}
 Po zróżniczkowaniu tej zależności i~podstawieniu pierwszego równania
 otrzymuje się równanie oscylatora harmonicznego:
 \begin{equation}
@@ -268,8 +293,12 @@ otrzymuje się równanie oscylatora harmonicznego:
   \label{eq:lc-oscylator}
 \end{equation}
 Warunki początkowe $u_\mathrm{f}(0) = U_\mathrm{DC}$ i~$i_\mathrm{e}(0) = 0$
-dają $x(0) = 0$ oraz
-$\left.\mathrm{d}x/\mathrm{d}t\right|_{t=0} = \hat{I}_\mathrm{o}/C_\mathrm{f}$.
+dają:
+\begin{equation}
+  x(0) = 0, \qquad
+  \left.\frac{\mathrm{d}x}{\mathrm{d}t}\right|_{t=0} = \frac{\hat{I}_\mathrm{o}}{C_\mathrm{f}}.
+  \label{eq:lc-warunki}
+\end{equation}
 Rozwiązaniem spełniającym te warunki jest:
 \begin{equation}
   x(t) = \frac{\hat{I}_\mathrm{o}}{\omega_0 C_\mathrm{f}} \sin\omega_0 t
