@@ -51,11 +51,11 @@ w~projektowanym stanowisku zastosowano izolowane zasilanie każdego z~czterech
 kanałów sterowania bramkowego.
 
 
-\section{Dobór kondensatorów magistrali DC}
-\label{sec: Dobór kondensatorów magistrali DC}
+\section{Dobór kondensatorów obwodu prądu stałego}
+\label{sec: Dobór kondensatorów obwodu prądu stałego}
 
-Magistrala DC jest zasilana z~zasilacza laboratoryjnego, który nie może
-przyjmować prądu (wymaganie F1). Kondensatory magistrali muszą więc
+Obwód prądu stałego jest zasilany z~zasilacza laboratoryjnego, który nie może
+przyjmować prądu (wymaganie F1). Kondensatory tego obwodu muszą więc
 przenieść tę część prądu mostka, której nie dostarcza zasilacz, oraz
 energię zwracaną z~obciążenia. Prąd mostka zawiera dwie grupy składowych
 o~różnych wymaganiach. Składowa o~częstotliwości $2f_1$ wymaga dużej
@@ -71,16 +71,16 @@ $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$ (próg zabezpieczenia nadprądowego),
 $f_1 = \SI{50}{\hertz}$, $m_\mathrm{a} = 1$.
 
 % ---------------------------------------------------------------------
-\subsection{Prąd pobierany przez mostek z~magistrali DC}
+\subsection{Prąd pobierany przez mostek z~obwodu prądu stałego}
 \label{subsec:prad-magistrali}
 
-Prąd pobierany przez mostek z~magistrali wynosi~\cite[s.~197]{mohan2012}:
+Prąd pobierany przez mostek z~obwodu prądu stałego wynosi~\cite[s.~197]{mohan2012}:
 \begin{equation}
   i_\mathrm{d} = \left(s_\mathrm{a} - s_\mathrm{b}\right) i_\mathrm{o}.
   \label{eq:id}
 \end{equation}
 Po uśrednieniu w~okresie łączeń, przy założeniu bezstratnego mostka, moc
-pobierana z~magistrali jest równa mocy oddawanej do
+pobierana z~obwodu prądu stałego jest równa mocy oddawanej do
 obciążenia~\cite[s.~202]{mohan2012}:
 \begin{equation}
   U_\mathrm{DC}\, \bar{i}_\mathrm{d} = \bar{u}_\mathrm{o}\, i_\mathrm{o}.
@@ -101,7 +101,7 @@ otrzymuje się~\cite[s.~202]{mohan2012}:
 \end{equation}
 gdzie:
 \begin{conditions}
-  I_\mathrm{d}    & składowa stała prądu magistrali DC, \\
+  I_\mathrm{d}    & składowa stała prądu pobieranego przez mostek, \\
   i_{\mathrm{d}2} & składowa prądu o~częstotliwości $2f_1$, \\
   \varphi         & kąt przesunięcia fazowego prądu względem napięcia wyjściowego.
 \end{conditions}
@@ -128,10 +128,10 @@ wzoru~\eqref{eq:Id2-ogolny} napięcie $U_\mathrm{DC}$ się skraca:
   \label{eq:Id2}
 \end{equation}
 Amplituda składowej $i_{\mathrm{d}2}$ zależy więc tylko od współczynnika
-modulacji i~amplitudy prądu wyjściowego, a~nie od napięcia magistrali.
+modulacji i~amplitudy prądu wyjściowego, a~nie od napięcia $U_\mathrm{DC}$.
 Różnica $i_\mathrm{d} - \bar{i}_\mathrm{d}$ zawiera ponadto składowe
 o~częstotliwości łączeń i~jej wielokrotnościach, które zamykają się przez
-kondensatory magistrali~\cite[s.~203]{mohan2012}.
+kondensatory obwodu prądu stałego~\cite[s.~203]{mohan2012}.
 
 % ---------------------------------------------------------------------
 \subsection{Wymagania dla kondensatora elektrolitycznego}
@@ -139,7 +139,7 @@ kondensatory magistrali~\cite[s.~203]{mohan2012}.
 
 \subsubsection*{Pojemność}
 
-Pojemność kondensatora ogranicza tętnienia napięcia magistrali
+Pojemność kondensatora ogranicza tętnienia napięcia obwodu prądu stałego
 o~częstotliwości $2f_1$. Tętnienia te muszą być małe, aby napięcie
 $U_\mathrm{DC}$ można było uznać za stałe, jak założono przy analizie
 falownika w~rozdziale~\ref{chap: Falowniki jednofazowe - podstawy teoretyczne},
@@ -197,7 +197,7 @@ podstawieniu~\eqref{eq:Id2} otrzymuje się:
 Tętnienia zależą tylko od amplitudy prądu wyjściowego, a~nie od napięcia
 $U_\mathrm{DC}$. Przyjęto kryterium, zgodnie z~którym tętnienia
 międzyszczytowe nie mogą przekraczać \SI{10}{\percent} napięcia
-magistrali:
+obwodu prądu stałego:
 \begin{equation}
   \Delta U_\mathrm{DC} \leq 0{,}1\,U_\mathrm{DC}.
   \label{eq:kryterium-tetnien}
@@ -220,7 +220,7 @@ pojemność:
 \subsubsection*{Napięcie znamionowe}
 
 Napięcie znamionowe kondensatora musi być większe od największego napięcia
-magistrali. Występuje ono po zadziałaniu zabezpieczenia nadprądowego.
+obwodu prądu stałego. Występuje ono po zadziałaniu zabezpieczenia nadprądowego.
 Wszystkie tranzystory zostają wtedy wyłączone, a~energia indukcyjności
 obciążenia $L$ przepływa przez diody zwrotne do kondensatora, ponieważ
 zasilacz nie może jej przyjąć. Z~bilansu energii
@@ -240,7 +240,7 @@ Pominięcie strat w~diodach i~rezystancji obciążenia daje oszacowanie
 z~zapasem. Napięcie znamionowe należy więc dobrać tak, aby $L_\mathrm{max}$
 z~zapasem przekraczało indukcyjności obciążeń laboratoryjnych, a~jednocześnie
 nie przekraczało napięcia przebicia tranzystorów (\SI{200}{\volt}), które
-również wyznacza górną granicę napięcia magistrali.
+również wyznacza górną granicę napięcia obwodu prądu stałego.
 
 \subsubsection*{Prąd tętnień}
 
@@ -279,7 +279,7 @@ musi być większa od obu tych wartości przy odpowiednich częstotliwościach.
 
 \subsubsection*{Indukcyjność własna}
 
-Przy przełączaniu prąd w~pętli utworzonej przez kondensator magistrali
+Przy przełączaniu prąd w~pętli utworzonej przez kondensator obwodu prądu stałego
 i~gałąź mostka zmienia się o~$\hat{I}_\mathrm{o}$ w~czasie kilkudziesięciu
 nanosekund. Na indukcyjności tej pętli $L_\sigma$ powstaje przepięcie
 \begin{equation}
@@ -370,7 +370,7 @@ połączenia $L_\mathrm{e} = \SI{50}{\nano\henry}$ wymagana pojemność wynosi:
 \subsubsection*{Napięcie znamionowe i~prąd tętnień}
 
 Napięcie znamionowe kondensatora foliowego musi, tak jak elektrolitycznego,
-przekraczać największe napięcie magistrali. Ponieważ nie wiadomo dokładnie,
+przekraczać największe napięcie obwodu prądu stałego. Ponieważ nie wiadomo dokładnie,
 jak składowe o~częstotliwości łączeń rozdzielą się między kondensatory,
 przyjęto z~zapasem, że kondensatory foliowe muszą przenieść je w~całości,
 czyli $I_{\mathrm{C,HF}} \approx \SI{6,1}{\ampere}$
@@ -441,7 +441,7 @@ w~tabeli~\ref{tab:kondensatory-dc}.
 
 \begin{table}[H]
   \centering
-  \caption{Zestawienie wymagań i~parametrów kondensatorów magistrali DC}
+  \caption{Zestawienie wymagań i~parametrów kondensatorów obwodu prądu stałego}
   \label{tab:kondensatory-dc}
   \small
   \begin{tabular}{@{}L{42mm} L{50mm} L{53mm}@{}}

@@ -90,7 +90,7 @@ szkielety z nagłówkami podrozdziałów.
   ```latex
   gdzie:
   \begin{conditions}
-    U_\mathrm{DC} & napięcie obwodu pośredniczącego, \\
+    U_\mathrm{DC} & napięcie obwodu prądu stałego, \\
     f_\mathrm{s}  & częstotliwość łączeń.
   \end{conditions}
   ```
@@ -123,8 +123,11 @@ szkielety z nagłówkami podrozdziałów.
 
 | Symbol | Znaczenie |
 |--------|-----------|
-| `U_\mathrm{DC}` | napięcie obwodu pośredniczącego (DC) |
-| `C_\mathrm{DC}` | pojemność obwodu pośredniczącego |
+| `U_\mathrm{DC}` | napięcie obwodu prądu stałego (DC) |
+| `C_\mathrm{DC}` | pojemność obwodu prądu stałego |
+
+Nazewnictwo (ustalone z autorem 2026-11-30): zawsze „obwód prądu stałego”, nie „magistrala DC”
+ani „obwód pośredniczący”.
 | `u_\mathrm{o}`, `i_\mathrm{o}` | napięcie i prąd wyjściowy falownika |
 | `u_\mathrm{aN}`, `u_\mathrm{bN}` | napięcia gałęzi a i b względem bieguna N |
 | `s_\mathrm{a}`, `s_\mathrm{b}` | funkcje przełączające gałęzi |
