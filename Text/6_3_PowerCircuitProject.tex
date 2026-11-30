@@ -196,8 +196,14 @@ pojemność:
 Zastosowano trzy połączone równolegle kondensatory Nichicon LGG2C222MELB45
 o~pojemności \SI{2200}{\micro\farad} każdy~\cite{nichicon_lgg}, czyli
 $C_\mathrm{DC} = \SI{6,6}{\milli\farad}$. % SPRAWDZIĆ: typ kondensatora na płytce mocy
-Dla tej pojemności tętnienia wynoszą \SI{2,4}{\volt}, czyli
-\SI{2,4}{\percent} napięcia $U_\mathrm{DC}$.
+Dla tej pojemności tętnienia wynoszą:
+\begin{equation}
+  \Delta U_\mathrm{DC}
+  = \frac{1 \cdot \SI{10}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{6,6}{\milli\farad}}
+  \approx \SI{2,4}{\volt},
+  \label{eq:dUdc-wynik}
+\end{equation}
+czyli \SI{2,4}{\percent} napięcia $U_\mathrm{DC}$.
 
 \subsubsection*{Napięcie znamionowe}
 
@@ -218,8 +224,14 @@ dopuszczalna indukcyjność obciążenia:
 \end{equation}
 gdzie $U_\mathrm{R}$ to napięcie znamionowe kondensatora. Pominięcie strat
 w~diodach i~rezystancji obciążenia daje oszacowanie z~zapasem. Dla
-$U_\mathrm{R} = \SI{160}{\volt}$~\cite{nichicon_lgg} otrzymuje się
-$L_\mathrm{max} \approx \SI{1}{\henry}$, co z~dużym zapasem
+$U_\mathrm{R} = \SI{160}{\volt}$~\cite{nichicon_lgg} otrzymuje się:
+\begin{equation}
+  L_\mathrm{max}
+  = \frac{\SI{6,6}{\milli\farad} \cdot \left(160^2 - 100^2\right)\,\si{\volt\squared}}{\left(\SI{10}{\ampere}\right)^2}
+  \approx \SI{1,03}{\henry},
+  \label{eq:Lmax-wynik}
+\end{equation}
+co z~dużym zapasem
 przekracza indukcyjności obciążeń laboratoryjnych. Napięcie \SI{160}{\volt}
 jest mniejsze od napięcia przebicia tranzystorów (\SI{200}{\volt}).
 
@@ -270,10 +282,13 @@ nanosekund. Na indukcyjności tej pętli $L_\sigma$ powstaje przepięcie
   \Delta u = L_\sigma \frac{\mathrm{d}i}{\mathrm{d}t},
   \label{eq:przepiecie}
 \end{equation}
-które dodaje się do $U_\mathrm{DC}$ na wyłączanym tranzystorze. Przy
-zmianie prądu o~\SI{10}{\ampere} w~czasie \SI{50}{\nano\second}
-każde \SI{50}{\nano\henry} indukcyjności pętli daje \SI{10}{\volt}
-przepięcia. Kondensator elektrolityczny ma dużą indukcyjność własną
+które dodaje się do $U_\mathrm{DC}$ na wyłączanym tranzystorze. Na przykład przy zmianie prądu o~\SI{10}{\ampere} w~czasie
+\SI{50}{\nano\second} i~indukcyjności pętli \SI{50}{\nano\henry}:
+\begin{equation}
+  \Delta u = \SI{50}{\nano\henry} \cdot \frac{\SI{10}{\ampere}}{\SI{50}{\nano\second}}
+  = \SI{10}{\volt}.
+  \label{eq:przepiecie-wynik}
+\end{equation} Kondensator elektrolityczny ma dużą indukcyjność własną
 i~ze względu na wymiary nie może stać tuż przy tranzystorach. Pętlę
 komutacyjną zamykają więc dwa kondensatory foliowe TDK B32774D4106K000
 (\SI{10}{\micro\farad}, \SI{450}{\volt}) o~indukcyjności własnej
@@ -338,10 +353,22 @@ przekroczył on wartości dopuszczalnej $\Delta U_\mathrm{f,dop}$:
 Przyjęto kryterium, zgodnie z~którym spadek napięcia przy przełączeniu
 nie powinien przekraczać $\Delta U_\mathrm{f,dop} = \SI{1}{\volt}$, czyli
 \SI{1}{\percent} napięcia $U_\mathrm{DC}$. Dla szacunkowej indukcyjności
-połączenia $L_\mathrm{e} = \SI{50}{\nano\henry}$ wymagana pojemność wynosi
-\SI{5}{\micro\farad}. Zastosowano dwa kondensatory \SI{10}{\micro\farad}
-(łącznie \SI{20}{\micro\farad}), które spełniają przyjęte kryterium
-z~zapasem.
+połączenia $L_\mathrm{e} = \SI{50}{\nano\henry}$ wymagana pojemność wynosi:
+\begin{equation}
+  C_\mathrm{f} \geq \SI{50}{\nano\henry} \cdot \left(\frac{\SI{10}{\ampere}}{\SI{1}{\volt}}\right)^2
+  = \SI{5}{\micro\farad}.
+  \label{eq:Cf-wynik}
+\end{equation}
+Zastosowano dwa kondensatory \SI{10}{\micro\farad}
+(łącznie \SI{20}{\micro\farad}). Spadek napięcia ze wzoru~\eqref{eq:lc-rozwiazanie}
+wynosi wtedy:
+\begin{equation}
+  \Delta U_\mathrm{f}
+  = \SI{10}{\ampere} \cdot \sqrt{\frac{\SI{50}{\nano\henry}}{\SI{20}{\micro\farad}}}
+  = \SI{0,5}{\volt} < \SI{1}{\volt},
+  \label{eq:dUf-wynik}
+\end{equation}
+więc przyjęte kryterium jest spełnione z~zapasem.
 
 \subsubsection*{Prąd tętnień}
 
