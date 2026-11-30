@@ -101,14 +101,29 @@ gdzie:
   \varphi         & kąt przesunięcia fazowego prądu względem napięcia wyjściowego.
 \end{conditions}
 Składowa $i_{\mathrm{d}2}$ wynika z~pulsacji mocy chwilowej odbiornika
-jednofazowego. Jej amplituda nie zależy od kąta $\varphi$ ani od metody
-modulacji. Po podstawieniu $\hat{U}_{\mathrm{o}(1)} = m_\mathrm{a} U_\mathrm{DC}$
-(wzór~\eqref{eq:uo1}) wynosi ona:
+jednofazowego. Ze wzoru~\eqref{eq:id-sr} jej amplituda wynosi:
 \begin{equation}
-  \hat{I}_{\mathrm{d}2} = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2}
+  \hat{I}_{\mathrm{d}2} = \frac{\hat{U}_{\mathrm{o}(1)} \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
+  = \frac{S}{U_\mathrm{DC}},
+  \label{eq:Id2-ogolny}
+\end{equation}
+gdzie $S = \hat{U}_{\mathrm{o}(1)}\hat{I}_\mathrm{o}/2$ to moc pozorna
+odbiornika. Amplituda ta nie zależy więc od kąta $\varphi$, czyli jest
+taka sama przy obciążeniu rezystancyjnym i~biernym. W~zakresie liniowym
+modulacji amplituda składowej podstawowej napięcia wyjściowego wynosi
+$\hat{U}_{\mathrm{o}(1)} = m_\mathrm{a} U_\mathrm{DC}$ zarówno dla modulacji
+bipolarnej, jak i~unipolarnej (wzór~\eqref{eq:uo1}). Po podstawieniu do
+wzoru~\eqref{eq:Id2-ogolny} napięcie $U_\mathrm{DC}$ się skraca:
+\begin{equation}
+  \hat{I}_{\mathrm{d}2}
+  = \frac{m_\mathrm{a} U_\mathrm{DC}\, \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
+  = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2}
+  = \frac{1 \cdot \SI{10}{\ampere}}{2}
   = \SI{5}{\ampere}.
   \label{eq:Id2}
 \end{equation}
+Amplituda składowej $i_{\mathrm{d}2}$ zależy więc tylko od współczynnika
+modulacji i~amplitudy prądu wyjściowego, a~nie od napięcia magistrali.
 Różnica $i_\mathrm{d} - \bar{i}_\mathrm{d}$ zawiera ponadto składowe
 o~częstotliwości łączeń i~jej wielokrotnościach, które zamykają się przez
 kondensatory magistrali~\cite[s.~203]{mohan2012}.
