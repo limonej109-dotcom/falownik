@@ -57,7 +57,8 @@
       w/.style={line width=1.2pt}]
     \useasboundingbox (-1.25,-0.75) rectangle (9.45,6.45);
     % zrodlo i kondensator obwodu DC
-    \draw[stannie] (0,0) to[V, l=$U_\mathrm{DC}$, invert] (0,6);
+    \draw[stannie] (0,0) to[V, invert] (0,6);
+    \draw[-{Latex[length=2mm]}] (-0.6,1.9) -- node[left]{$U_\mathrm{DC}$} (-0.6,4.1);
     \draw[stannie] (0,6) -- (1.4,6);
     \draw[stannie] (0,0) -- (1.4,0);
     \draw[\cC] (1.4,6) to[C, l=$C_\mathrm{DC}$, color=\cC] (1.4,0);
@@ -97,7 +98,7 @@
     \node[below left] at (3.6,3) {a};
     \node[below right] at (7.6,3) {b};
     % napiecie wyjsciowe (strzalka do zacisku a)
-    \draw[-{Latex[length=2mm]}, black!70] (7.3,2.35) -- (5.0,2.35);
+    \draw[-{Latex[length=2mm]}, black] (7.3,2.35) -- (5.0,2.35);
     \node[below, font=\small] at (6.1,2.35) {$u_\mathrm{o} = \uo$};
     % kierunek pradu
     \ifcase#1\or

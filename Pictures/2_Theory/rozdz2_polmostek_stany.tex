@@ -25,9 +25,12 @@
       prad/.style={stanakt, line width=1.4pt, -{Latex[length=3.2mm, width=2.6mm]}}]
     \useasboundingbox (-1.25,-0.6) rectangle (7.35,6.45);
     % zrodlo i szyny
-    \draw[stannie] (0,0) to[V, l=$U_\mathrm{DC}$, invert] (0,6);
+    \draw[stannie] (0,0) to[V, invert] (0,6);
+    \draw[-{Latex[length=2mm]}] (-0.6,1.9) -- node[left]{$U_\mathrm{DC}$} (-0.6,4.1);
     \draw[stannie] (0,6) -- (2.2,6);
     \draw[stannie] (0,0) -- (2.2,0);
+    \node[above] at (0.9,6) {P};
+    \node[below] at (0.9,0) {N};
     \draw[\cTopL] (2.2,6) -- (3.2,6);
     \draw[\cTop] (3.2,6) -- (6.4,6);
     \draw[\cBotL] (2.2,0) -- (3.2,0);
@@ -53,7 +56,7 @@
     \node[below left] at (2.2,3) {a};
     \node[right] at (6.4,3) {0};
     % napiecie wyjsciowe
-    \draw[-{Latex[length=2mm]}, black!70] (6.05,2.4) -- (4.0,2.4);
+    \draw[-{Latex[length=2mm]}, black] (6.05,2.4) -- (4.0,2.4);
     \node[below, font=\small] at (5.05,2.4) {$u_\mathrm{o} = \uo$};
     % kierunek pradu
     \ifcase#1\or
