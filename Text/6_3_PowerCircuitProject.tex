@@ -80,48 +80,22 @@ nadprądowego), $f_1 = \SI{50}{\hertz}$ i~$m_\mathrm{a} = 1$.
 \subsection{Prąd pobierany przez mostek z~magistrali DC}
 \label{subsec:prad-magistrali}
 
-\subsubsection*{Wartość chwilowa}
-
-Prąd $i_\mathrm{d}$ wypływający z~dodatniego bieguna magistrali jest sumą
-prądów łączników górnych obu gałęzi. Łącznik górny gałęzi~a przewodzi
-przy $s_\mathrm{a} = 1$ i~płynie przez niego wtedy prąd tej gałęzi
-$i_\mathrm{a}$, niezależnie od tego, czy przewodzi tranzystor, czy dioda
-zwrotna. Przy $s_\mathrm{a} = 0$ prąd gałęzi płynie przez łącznik dolny
-do bieguna ujemnego. To samo dotyczy gałęzi~b. W~mostku~H prądy gałęzi są
-równe $i_\mathrm{a} = i_\mathrm{o}$ oraz $i_\mathrm{b} = -i_\mathrm{o}$,
-więc~\cite[s.~197]{mohan2012}:
+Prąd pobierany przez mostek z~dodatniego bieguna magistrali płynie przez
+łączniki górne tych gałęzi, które są w~stanie $s = 1$. Ponieważ
+$i_\mathrm{a} = i_\mathrm{o}$ i~$i_\mathrm{b} = -i_\mathrm{o}$,
+prąd ten wynosi~\cite[s.~197]{mohan2012}:
 \begin{equation}
-  i_\mathrm{d} = s_\mathrm{a}\, i_\mathrm{a} + s_\mathrm{b}\, i_\mathrm{b}
-  = \left(s_\mathrm{a} - s_\mathrm{b}\right) i_\mathrm{o}.
+  i_\mathrm{d} = \left(s_\mathrm{a} - s_\mathrm{b}\right) i_\mathrm{o}.
   \label{eq:id}
 \end{equation}
-Prąd $i_\mathrm{d}$ ma więc postać impulsów o~wartości $+i_\mathrm{o}$,
-$-i_\mathrm{o}$ lub~$0$, zmieniających się z~częstotliwością łączeń.
-
-\subsubsection*{Wartość średnia w~okresie łączeń}
-
-Ponieważ $f_\mathrm{s} \gg f_1$, w~czasie jednego okresu łączeń prąd
-$i_\mathrm{o}$ można uznać za stały. Uśrednienie wzoru~\eqref{eq:id}
-w~okresie $T_\mathrm{s}$ zastępuje funkcje przełączające współczynnikami
-wypełnienia $D_\mathrm{a}$ i~$D_\mathrm{b}$:
-\begin{equation}
-  \bar{i}_\mathrm{d} = \left(D_\mathrm{a} - D_\mathrm{b}\right) i_\mathrm{o}.
-  \label{eq:id-D}
-\end{equation}
-Z~zależności~\eqref{eq:uaN-sr} wynika, że
-$\bar{u}_\mathrm{o} = \bar{u}_\mathrm{aN} - \bar{u}_\mathrm{bN}
-= (D_\mathrm{a} - D_\mathrm{b})\, U_\mathrm{DC}$. Po podstawieniu do
-wzoru~\eqref{eq:id-D} otrzymuje się:
+Jest to ciąg impulsów o~wartości $+i_\mathrm{o}$, $-i_\mathrm{o}$ lub~$0$.
+Po uśrednieniu w~okresie łączeń, przy założeniu bezstratnego mostka, moc
+pobierana z~magistrali jest równa mocy oddawanej do
+obciążenia~\cite[s.~202]{mohan2012}:
 \begin{equation}
   U_\mathrm{DC}\, \bar{i}_\mathrm{d} = \bar{u}_\mathrm{o}\, i_\mathrm{o}.
   \label{eq:bilans-mocy}
 \end{equation}
-Wzór~\eqref{eq:bilans-mocy} jest bilansem mocy bezstratnego mostka: moc
-pobierana z~magistrali w~każdym okresie łączeń jest równa mocy oddawanej
-do obciążenia. Ten sam wynik otrzymuje się bezpośrednio, przyrównując moc
-wejściową i~wyjściową~\cite[s.~202]{mohan2012}.
-
-\subsubsection*{Składowe prądu przy sinusoidalnym napięciu i~prądzie wyjściowym}
 
 Przyjęto sinusoidalne przebiegi napięcia wyjściowego (uśrednionego
 w~okresie łączeń) i~prądu wyjściowego:
