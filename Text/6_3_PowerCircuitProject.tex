@@ -54,6 +54,311 @@ kanałów sterowania bramkowego.
 \section{Dobór kondensatorów magistrali DC}
 \label{sec: Dobór kondensatorów magistrali DC}
 
+Funkcje kondensatora obwodu pośredniczącego $C_\mathrm{DC}$ opisano
+w~podrozdziale~\ref{sec: Zasada działania falowników napięcia}.
+W~projektowanym stanowisku magistrala DC jest zasilana z~zasilacza
+laboratoryjnego, który może oddawać prąd, ale nie może go przyjmować
+(wymaganie F1). Kondensator musi więc przejąć całą energię zwracaną
+z~obciążenia. Dobór kondensatorów obejmuje cztery zagadnienia: pojemność,
+wynikającą z~dopuszczalnych tętnień napięcia $U_\mathrm{DC}$, napięcie
+znamionowe, dopuszczalny prąd tętnień oraz ograniczenie indukcyjności
+pętli komutacyjnej mostka. Obliczenia przeprowadzono dla granicznego
+punktu pracy stanowiska: $U_\mathrm{DC} = \SI{100}{\volt}$, amplituda
+prądu wyjściowego $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$ (próg
+zadziałania zabezpieczenia nadprądowego), $f_1 = \SI{50}{\hertz}$
+i~$m_\mathrm{a} = 1$.
+
+\subsubsection*{Prąd pobierany przez mostek z~magistrali DC}
+
+Prąd płynący z~magistrali DC do mostka jest iloczynem prądu wyjściowego
+i~różnicy funkcji przełączających gałęzi:
+\begin{equation}
+  i_\mathrm{d} = \left(s_\mathrm{a} - s_\mathrm{b}\right) i_\mathrm{o}.
+  \label{eq:id}
+\end{equation}
+Przy sinusoidalnym napięciu wyjściowym
+$\bar{u}_\mathrm{o} = \hat{U}_{\mathrm{o}(1)} \sin\omega_1 t$
+i~prądzie $i_\mathrm{o} = \hat{I}_\mathrm{o} \sin(\omega_1 t - \varphi)$
+wartość prądu $i_\mathrm{d}$ uśredniona w~okresie łączeń wynika
+z~bilansu mocy bezstratnego mostka~\cite[s.~202]{mohan2012}:
+\begin{equation}
+  \bar{i}_\mathrm{d}
+  = \frac{\bar{u}_\mathrm{o}\, i_\mathrm{o}}{U_\mathrm{DC}}
+  = \underbrace{\frac{\hat{U}_{\mathrm{o}(1)} \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
+      \cos\varphi}_{I_\mathrm{d}}
+  \; \underbrace{- \frac{\hat{U}_{\mathrm{o}(1)} \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
+      \cos\left(2\omega_1 t - \varphi\right)}_{i_{\mathrm{d}2}},
+  \label{eq:id-sr}
+\end{equation}
+gdzie:
+\begin{conditions}
+  I_\mathrm{d}       & składowa stała prądu magistrali DC, \\
+  i_{\mathrm{d}2}    & składowa prądu o~częstotliwości $2f_1$, \\
+  \varphi            & kąt przesunięcia fazowego prądu względem napięcia wyjściowego, \\
+  \omega_1           & pulsacja składowej podstawowej, $\omega_1 = 2\pi f_1$.
+\end{conditions}
+
+Składowa $i_{\mathrm{d}2}$ wynika z~pulsacji mocy chwilowej odbiornika
+jednofazowego i~nie zależy od metody modulacji. Po podstawieniu
+$\hat{U}_{\mathrm{o}(1)} = m_\mathrm{a} U_\mathrm{DC}$ (wzór~\eqref{eq:uo1})
+jej amplituda wynosi $\hat{I}_{\mathrm{d}2} = m_\mathrm{a}\hat{I}_\mathrm{o}/2$,
+czyli \SI{5}{\ampere} w~granicznym punkcie pracy. Oprócz składowych
+opisanych wzorem~\eqref{eq:id-sr} prąd $i_\mathrm{d}$ zawiera składowe
+o~częstotliwości łączeń i~jej wielokrotnościach, które również muszą
+zamknąć się przez kondensator~\cite[s.~203]{mohan2012}.
+
+\subsubsection*{Pojemność}
+
+Część składowej $i_{\mathrm{d}2}$, którą przejmuje kondensator, zależy
+od charakteru obciążenia. Przy obciążeniu rezystancyjnym ($\varphi = 0$)
+prąd $\bar{i}_\mathrm{d}$ nie zmienia znaku i~zasilacz może dostarczać
+również składową o~częstotliwości $2f_1$. Wraz ze wzrostem kąta $\varphi$
+pojawiają się przedziały czasu, w~których $\bar{i}_\mathrm{d} < 0$,
+a~przy obciążeniu czysto biernym ($\varphi = \SI{90}{\degree}$) wartość
+średnia prądu jest równa zeru. Ponieważ zasilacz nie przyjmuje prądu,
+cała składowa $i_{\mathrm{d}2}$ płynie wtedy przez kondensator
+$C_\mathrm{DC}$. Ten najbardziej niekorzystny przypadek przyjęto do
+doboru pojemności. Reaktancja kondensatora przy częstotliwości $2f_1$
+wynosi $1/(2\omega_1 C_\mathrm{DC})$~\cite[s.~119]{mohan2012}, więc
+międzyszczytowa wartość tętnień napięcia magistrali wynosi:
+\begin{equation}
+  \Delta U_\mathrm{DC}
+  = \frac{2\hat{I}_{\mathrm{d}2}}{2\omega_1 C_\mathrm{DC}}
+  = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 C_\mathrm{DC}}.
+  \label{eq:dUdc}
+\end{equation}
+Tętnienia nie zależą od napięcia $U_\mathrm{DC}$, a~jedynie od amplitudy
+prądu wyjściowego. Ich wartość względna rośnie więc przy obniżaniu
+napięcia zasilacza.
+
+Przyjęto, że w~granicznym punkcie pracy tętnienia międzyszczytowe nie
+powinny przekraczać \SI{10}{\percent} napięcia $U_\mathrm{DC}$. Z~wzoru~\eqref{eq:dUdc}
+wynika wymagana pojemność:
+\begin{equation}
+  C_\mathrm{DC} \geq \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 \cdot 0{,}1\,U_\mathrm{DC}}
+  = \frac{1 \cdot \SI{10}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{10}{\volt}}
+  \approx \SI{1,59}{\milli\farad}.
+  \label{eq:Cmin}
+\end{equation}
+Zastosowano jeden kondensator elektrolityczny aluminiowy o~pojemności
+\SI{2200}{\micro\farad}. Pierwotnie planowano dwa takie kondensatory
+(\SI{4,4}{\milli\farad}), jednak nie zmieściły się one na płytce obwodu
+mocy. Przy pojemności \SI{2,2}{\milli\farad} tętnienia w~granicznym punkcie
+pracy wynoszą $\Delta U_\mathrm{DC} \approx \SI{7,2}{\volt}$, czyli
+\SI{7,2}{\percent} napięcia \SI{100}{\volt}. Przy napięciu \SI{50}{\volt}
+i~tej samej amplitudzie prądu jest to już ok.~\SI{14,5}{\percent}.
+
+Tętnienia napięcia magistrali modulują amplitudę napięcia wyjściowego.
+Iloczyn składowej podstawowej o~częstotliwości $f_1$ i~tętnień
+o~częstotliwości $2f_1$ daje w~napięciu wyjściowym trzecią harmoniczną
+o~amplitudzie $m_\mathrm{a}\Delta U_\mathrm{DC}/4$. Odniesiona do
+składowej podstawowej wynosi ona $\Delta U_\mathrm{DC}/(4U_\mathrm{DC})$,
+czyli ok.~\SI{1,8}{\percent} w~granicznym punkcie pracy. Zniekształcenie
+to jest małe, ale mierzalne. Można je pokazać na stanowisku, porównując
+widmo napięcia wyjściowego przy obciążeniu rezystancyjnym i~indukcyjnym.
+
+\subsubsection*{Napięcie znamionowe}
+
+Napięcie znamionowe kondensatora musi być większe od największego napięcia
+magistrali, z~uwzględnieniem tętnień oraz wzrostu napięcia przy zwrocie
+energii z~obciążenia. Najbardziej niekorzystny jest stan po zadziałaniu
+zabezpieczenia nadprądowego. Wszystkie tranzystory zostają wtedy wyłączone,
+a~energia zgromadzona w~indukcyjności obciążenia $L$ przepływa przez diody
+zwrotne do kondensatora. Z~bilansu energii
+\begin{equation}
+  \frac{1}{2} C_\mathrm{DC}\left(U_\mathrm{DC,max}^2 - U_\mathrm{DC}^2\right)
+  = \frac{1}{2} L \hat{I}_\mathrm{o}^2
+  \label{eq:energia-zwrot}
+\end{equation}
+wynika największa indukcyjność obciążenia, przy której napięcie
+kondensatora nie przekroczy jego napięcia znamionowego $U_\mathrm{R}$:
+\begin{equation}
+  L_\mathrm{max} = \frac{C_\mathrm{DC}\left(U_\mathrm{R}^2 - U_\mathrm{DC}^2\right)}{\hat{I}_\mathrm{o}^2}.
+  \label{eq:Lmax}
+\end{equation}
+Wybrano kondensator Nichicon LGG2C222MELB45 o~napięciu znamionowym
+$U_\mathrm{R} = \SI{160}{\volt}$~\cite{nichicon_lgg}. % SPRAWDZIĆ: typ kondensatora na płytce mocy
+Dla tego kondensatora $L_\mathrm{max} \approx \SI{340}{\milli\henry}$.
+Indukcyjności obciążeń stosowanych w~laboratorium są zwykle rzędu
+kilkudziesięciu milihenrów. Na przykład dla $L = \SI{50}{\milli\henry}$
+napięcie magistrali wzrasta po wyłączeniu tranzystorów ze \SI{100}{\volt}
+do ok.~\SI{111}{\volt}. Napięcie \SI{160}{\volt} jest jednocześnie
+mniejsze od napięcia przebicia tranzystorów IRFP260MPbF (\SI{200}{\volt}),
+więc to kondensator, a~nie tranzystory, wyznacza górną granicę
+napięcia magistrali.
+
+\subsubsection*{Prąd tętnień}
+
+Prąd przemienny płynący przez kondensator wydziela ciepło w~jego
+rezystancji szeregowej (ESR, ang.~\textit{Equivalent Series Resistance}).
+Dlatego wartość skuteczna tego prądu nie może przekraczać wartości
+dopuszczalnej, podanej w~karcie katalogowej. Wartość skuteczną prądu
+$i_\mathrm{d}$ w~okresie składowej podstawowej wyznaczono z~zależności~\eqref{eq:id},
+przy pominięciu tętnień prądu wyjściowego. W~modulacji bipolarnej
+$|s_\mathrm{a} - s_\mathrm{b}| = 1$ w~każdej chwili, więc
+\begin{equation}
+  I_{\mathrm{d,rms}}^2 = \frac{\hat{I}_\mathrm{o}^2}{2}.
+  \label{eq:id-rms-bip}
+\end{equation}
+W~modulacji unipolarnej mostek jest dołączony do magistrali tylko przez
+część okresu łączeń, równą $m_\mathrm{a}|\sin\omega_1 t|$
+(podrozdział~\ref{subsec:unipolarna}). Po scałkowaniu w~półokresie
+składowej podstawowej otrzymuje się:
+\begin{equation}
+  I_{\mathrm{d,rms}}^2
+  = \frac{1}{\pi}\int_0^\pi m_\mathrm{a}\sin\theta \,
+    \hat{I}_\mathrm{o}^2 \sin^2(\theta - \varphi)\,\mathrm{d}\theta
+  = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}^2}{\pi}
+    \left(1 + \frac{\cos 2\varphi}{3}\right).
+  \label{eq:id-rms-uni}
+\end{equation}
+Składowa stała $I_\mathrm{d}$ płynie z~zasilacza, a~pozostała część prądu
+przez kondensator:
+\begin{equation}
+  I_\mathrm{C}^2 = I_{\mathrm{d,rms}}^2 - I_\mathrm{d}^2,
+  \label{eq:Ic}
+\end{equation}
+gdzie $I_\mathrm{C}$ to wartość skuteczna prądu kondensatora. Prąd ten
+rozdzielono na składową o~częstotliwości $2f_1$
+($I_{\mathrm{C}2} = \hat{I}_{\mathrm{d}2}/\sqrt{2}$) i~składową wielkiej
+częstotliwości
+$I_{\mathrm{C,HF}} = \sqrt{I_\mathrm{C}^2 - I_{\mathrm{C}2}^2}$.
+Wyniki dla granicznego punktu pracy zestawiono w~tabeli~\ref{tab:prad-kondensatora}.
+Sprawdzono je symulacją numeryczną przebiegu~\eqref{eq:id} dla
+$m_\mathrm{f} = 400$. Różnice między obliczeniami analitycznymi
+a~symulacją nie przekraczały \SI{0,05}{\ampere}.
+
+Dopuszczalny prąd tętnień kondensatora LGG2C222MELB45 wynosi
+\SI{2,9}{\ampere} przy \SI{120}{\hertz} i~\SI{4,35}{\ampere} przy
+\SI{50}{\kilo\hertz}, w~temperaturze \SI{105}{\celsius}~\cite{nichicon_lgg}.
+Straty mocy w~ESR od poszczególnych składowych sumują się, więc obciążenie
+kondensatora oceniono współczynnikiem
+\begin{equation}
+  k_\mathrm{C} = \sqrt{\left(\frac{I_{\mathrm{C}2}}{I_\mathrm{R,LF}}\right)^2
+    + \left(\frac{I_{\mathrm{C,HF}}}{I_\mathrm{R,HF}}\right)^2} \leq 1,
+  \label{eq:kc}
+\end{equation}
+gdzie:
+\begin{conditions}
+  I_\mathrm{R,LF} & dopuszczalny prąd tętnień przy małej częstotliwości (\SI{120}{\hertz}), \\
+  I_\mathrm{R,HF} & dopuszczalny prąd tętnień przy dużej częstotliwości (\SI{50}{\kilo\hertz}).
+\end{conditions}
+
+\begin{table}[htb]
+  \centering
+  \caption{Wartości skuteczne prądu kondensatora magistrali DC w~granicznym
+    punkcie pracy ($U_\mathrm{DC} = \SI{100}{\volt}$,
+    $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$, $m_\mathrm{a} = 1$)}
+  \label{tab:prad-kondensatora}
+  \small
+  \begin{tabular}{@{}L{50mm} C{20mm} C{20mm} C{20mm} C{20mm}@{}}
+    \toprule
+    & \multicolumn{2}{c}{$\varphi = 0$}
+    & \multicolumn{2}{c}{$\varphi = \SI{90}{\degree}$} \\
+    \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+    \textbf{Wielkość} & bipolarna & unipolarna & bipolarna & unipolarna \\
+    \midrule
+    $I_\mathrm{d}$, \si{\ampere}            & 5,00 & 5,00 & 0    & 0    \\
+    $I_\mathrm{C}$, \si{\ampere}            & 5,00 & 4,18 & 7,07 & 4,61 \\
+    $I_{\mathrm{C}2}$, \si{\ampere}         & 3,54 & 3,54 & 3,54 & 3,54 \\
+    $I_{\mathrm{C,HF}}$, \si{\ampere}       & 3,54 & 2,22 & 6,12 & 2,95 \\
+    $k_\mathrm{C}$ (tylko składowa HF)      & 0,81 & 0,51 & --   & --   \\
+    $k_\mathrm{C}$ (wszystkie składowe)     & --   & --   & 1,86 & 1,40 \\
+    \bottomrule
+  \end{tabular}
+  \zrodlo{opracowanie własne}
+\end{table}
+
+Przy obciążeniu rezystancyjnym składową $2f_1$ dostarcza zasilacz, więc
+kondensator przenosi tylko składową wielkiej częstotliwości. Współczynnik
+obciążenia wynosi wtedy 0,81 dla modulacji bipolarnej i~0,51 dla
+unipolarnej. Przy obciążeniu czysto biernym kondensator przenosi cały
+prąd przemienny i~dopuszczalny prąd tętnień zostaje przekroczony
+1,86-krotnie (modulacja bipolarna) i~1,40-krotnie (modulacja unipolarna).
+Ponieważ $k_\mathrm{C}$ jest proporcjonalny do $\hat{I}_\mathrm{o}$,
+długotrwała praca z~obciążeniem silnie indukcyjnym wymaga ograniczenia
+amplitudy prądu wyjściowego do ok.~\SI{5,4}{\ampere} przy modulacji
+bipolarnej i~ok.~\SI{7,2}{\ampere} przy unipolarnej. Wartości katalogowe
+dotyczą temperatury \SI{105}{\celsius} i~trwałości \SI{2000}{\hour}.
+W~laboratorium temperatura otoczenia jest znacznie niższa, a~pomiary trwają
+krótko, więc krótkotrwała praca z~pełnym prądem nie uszkodzi kondensatora.
+Ograniczenie to należy jednak uwzględnić w~instrukcji stanowiska. Przy
+pierwotnie planowanych dwóch kondensatorach prąd rozkładałby się na oba,
+a~współczynnik $k_\mathrm{C}$ nie przekraczałby 0,93 w~żadnym z~rozpatrywanych
+przypadków.
+
+\subsubsection*{Kondensator w~pętli komutacyjnej}
+
+Kondensator elektrolityczny ma znaczną indukcyjność własną (ESL, ang.
+\textit{Equivalent Series Inductance}), wynikającą z~budowy i~długości
+wyprowadzeń. Przy przełączaniu prąd w~pętli utworzonej przez kondensator
+i~gałąź mostka zmienia się w~ciągu kilkudziesięciu nanosekund, a~każdy
+nanohenr indukcyjności tej pętli powoduje przepięcie na wyłączanym
+tranzystorze. Dlatego równolegle do kondensatora elektrolitycznego, możliwie
+blisko tranzystorów, dołączono kondensator foliowy polipropylenowy
+o~małej indukcyjności własnej~\cite[s.~203]{mohan2012}. Zastosowano kondensator
+TDK B32774D4106K000 o~pojemności \SI{10}{\micro\farad} i~napięciu
+znamionowym \SI{450}{\volt}~\cite{tdk_b32774}. % SPRAWDZIĆ: typ, liczba i rozmieszczenie kondensatorów foliowych na płytce mocy
+
+Kondensator foliowy nie odciąża w~istotny sposób kondensatora
+elektrolitycznego w~zakresie częstotliwości łączeń. Na przykład przy częstotliwości \SI{20}{\kilo\hertz}
+jego reaktancja wynosi ok.~\SI{0,8}{\ohm}, a~impedancja kondensatora
+elektrolitycznego jest bliska jego ESR. Z~katalogowej wartości
+$\mathrm{tg}\,\delta \leq 0{,}15$ przy \SI{120}{\hertz}~\cite{nichicon_lgg}
+wynika $\mathrm{ESR} \leq \SI{0,09}{\ohm}$, a~przy większych
+częstotliwościach ESR maleje. Kondensator foliowy przejmuje więc głównie
+najszybsze zmiany prądu podczas przełączeń, a~składowa o~częstotliwości
+łączeń płynie przez kondensator elektrolityczny. Z~tego powodu w~analizie
+prądu tętnień całą składową $I_{\mathrm{C,HF}}$ przypisano kondensatorowi
+elektrolitycznemu.
+
+\subsubsection*{Rozładowanie kondensatora}
+
+Przy napięciu \SI{100}{\volt} kondensator \SI{2,2}{\milli\farad}
+gromadzi energię $W = C_\mathrm{DC}U_\mathrm{DC}^2/2 = \SI{11}{\joule}$
+i~po odłączeniu zasilacza utrzymuje niebezpieczne napięcie
+(podrozdział~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}).
+Do rozładowania służy przycisk SW1, który dołącza do magistrali łańcuch
+pięciu rezystorów R37--R41 o~rezystancji \SI{120}{\ohm} każdy
+(łącznie \SI{600}{\ohm}). Stała czasowa rozładowania wynosi
+$\tau = \SI{600}{\ohm} \cdot \SI{2,2}{\milli\farad} \approx \SI{1,3}{\second}$,
+więc po ok.~\SI{6,6}{\second} ($5\tau$) napięcie spada poniżej \SI{1}{\volt}.
+Moc wydzielana w~chwili naciśnięcia przycisku wynosi \SI{16,7}{\watt},
+czyli ok.~\SI{3,3}{\watt} na każdy rezystor, i~maleje wykładniczo.
+Obecność napięcia na magistrali sygnalizuje dioda D3.
+
+Parametry dobranych kondensatorów zestawiono z~wymaganiami
+w~tabeli~\ref{tab:kondensatory-dc}.
+
+\begin{table}[H]
+  \centering
+  \caption{Zestawienie wymagań i~parametrów kondensatorów magistrali DC}
+  \label{tab:kondensatory-dc}
+  \small
+  \begin{tabular}{@{}L{42mm} L{48mm} L{55mm}@{}}
+    \toprule
+    \textbf{Parametr} & \textbf{Wymaganie} & \textbf{Zastosowany kondensator} \\
+    \midrule
+    Pojemność magistrali
+      & $\geq \SI{1,59}{\milli\farad}$ (wzór~\eqref{eq:Cmin})
+      & \SI{2200}{\micro\farad} (LGG2C222MELB45) \\
+    Napięcie znamionowe
+      & $> \SI{111}{\volt}$ (dla $L \leq \SI{50}{\milli\henry}$)
+      & \SI{160}{\volt} \\
+    Prąd tętnień (obc. R)
+      & $k_\mathrm{C} \leq 1$
+      & $k_\mathrm{C} = 0{,}81$ / $0{,}51$ (bip./unip.) \\
+    Prąd tętnień (obc. bierne)
+      & $k_\mathrm{C} \leq 1$
+      & $k_\mathrm{C} = 1{,}86$ / $1{,}40$; ograniczenie $\hat{I}_\mathrm{o}$ \\
+    Pętla komutacyjna
+      & mała ESL, blisko tranzystorów
+      & \SI{10}{\micro\farad}/\SI{450}{\volt}, PP (B32774D4106K000) \\
+    \bottomrule
+  \end{tabular}
+  \zrodlo{opracowanie własne}
+\end{table}
+
 \section{Analiza strat mocy}
 \label{sec: Analiza strat mocy}
 

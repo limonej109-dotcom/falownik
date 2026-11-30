@@ -178,6 +178,10 @@ z autorem, czy nadal są aktualne.
 
 ## 6. Otwarte sprawy w tekście
 
+- Podrozdział 4.3 (2026-11-30): potwierdzić z autorem typy kondensatorów na płytce mocy
+  (przyjęto Nichicon LGG2C222MELB45 i TDK B32774D4106K000, wpisy `nichicon_lgg`, `tdk_b32774`
+  z komentarzem `% SPRAWDZIĆ`), liczbę kondensatorów foliowych oraz kryterium tętnień 10 % U_DC.
+  Obliczenia: `Scripts/obliczenia_rozdz4_kondensator.py`.
 - `Config/Bibliography.bib`, wpis `instrukcja`: uzupełnić autorów i rok
   instrukcji „Falowniki jednofazowe – zajęcia symulacyjne” (AGH, KEiASPE).
 - Pozycje `barlik1998`, `rashid2014`, `bose2002`, `kjaer2005`, `murai1987`,
