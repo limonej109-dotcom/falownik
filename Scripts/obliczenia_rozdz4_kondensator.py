@@ -13,7 +13,8 @@ import numpy as np
 U_DC = 100.0      # V
 I_O = 10.0        # A, amplituda prądu wyjściowego (próg zabezpieczenia)
 F1 = 50.0         # Hz
-C_DC = 2.2e-3     # F
+C_DC = 6.6e-3     # F (3 x 2200 uF)
+N_C = 3           # liczba kondensatorów elektrolitycznych
 MA = 1.0
 MF = 400          # f_s = 20 kHz (wynik praktycznie nie zależy od f_s)
 
@@ -65,7 +66,7 @@ for phi_deg in (0, 90):
             rms2 = MA * I_O ** 2 * (1 + np.cos(2 * phi) / 3) / np.pi
         ac_an = np.sqrt(rms2 - I_d ** 2)
         hf_an = np.sqrt(ac_an ** 2 - (0.5 * MA * I_O) ** 2 / 2)
-        obc = np.sqrt((lf / I_R_LF) ** 2 + (hf / I_R_HF) ** 2)
+        obc = np.sqrt((lf / N_C / I_R_LF) ** 2 + (hf / N_C / I_R_HF) ** 2)
         print(f"phi={phi_deg:2d}  {nazwa:10s}  I_d={dc:5.2f} ({I_d:5.2f})  "
               f"I_d2={a2:5.2f}  AC={rms_ac:5.2f} ({ac_an:5.2f})  "
               f"LF={lf:5.2f}  HF={hf:5.2f} ({hf_an:5.2f})  "

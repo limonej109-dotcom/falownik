@@ -193,11 +193,11 @@ pojemność:
   \approx \SI{1,59}{\milli\farad}.
   \label{eq:Cmin}
 \end{equation}
-Zastosowano kondensator Nichicon LGG2C222MELB45 o~pojemności
-\SI{2200}{\micro\farad}~\cite{nichicon_lgg}. % SPRAWDZIĆ: typ kondensatora na płytce mocy
-Dla tej pojemności tętnienia wynoszą \SI{7,2}{\volt}, czyli
-\SI{7,2}{\percent} napięcia $U_\mathrm{DC}$. Planowany pierwotnie drugi
-kondensator nie zmieścił się na płytce obwodu mocy.
+Zastosowano trzy połączone równolegle kondensatory Nichicon LGG2C222MELB45
+o~pojemności \SI{2200}{\micro\farad} każdy~\cite{nichicon_lgg}, czyli
+$C_\mathrm{DC} = \SI{6,6}{\milli\farad}$. % SPRAWDZIĆ: typ kondensatora na płytce mocy
+Dla tej pojemności tętnienia wynoszą \SI{2,4}{\volt}, czyli
+\SI{2,4}{\percent} napięcia $U_\mathrm{DC}$.
 
 \subsubsection*{Napięcie znamionowe}
 
@@ -219,22 +219,21 @@ dopuszczalna indukcyjność obciążenia:
 gdzie $U_\mathrm{R}$ to napięcie znamionowe kondensatora. Pominięcie strat
 w~diodach i~rezystancji obciążenia daje oszacowanie z~zapasem. Dla
 $U_\mathrm{R} = \SI{160}{\volt}$~\cite{nichicon_lgg} otrzymuje się
-$L_\mathrm{max} \approx \SI{340}{\milli\henry}$, co z~dużym zapasem
+$L_\mathrm{max} \approx \SI{1}{\henry}$, co z~dużym zapasem
 przekracza indukcyjności obciążeń laboratoryjnych. Napięcie \SI{160}{\volt}
 jest mniejsze od napięcia przebicia tranzystorów (\SI{200}{\volt}).
 
 \subsubsection*{Prąd tętnień}
 
-Wartość skuteczną prądu kondensatora wyznaczono ze wzoru~\eqref{eq:id}
-dla obu metod modulacji. Przy obciążeniu rezystancyjnym kondensator
-przenosi tylko składowe o~częstotliwości łączeń (\SI{3,5}{\ampere} dla
-modulacji bipolarnej, \SI{2,2}{\ampere} dla unipolarnej), co mieści się
-w~dopuszczalnym prądzie tętnień \SI{4,35}{\ampere} przy
-\SI{50}{\kilo\hertz}~\cite{nichicon_lgg}. Przy obciążeniu czysto biernym
-dochodzi składowa $i_{\mathrm{d}2}$ i~dopuszczalny prąd zostaje przekroczony.
-Przy pracy ciągłej z~obciążeniem silnie indukcyjnym amplitudę prądu
-wyjściowego należy więc ograniczyć do ok.~\SI{5,4}{\ampere} (modulacja
-bipolarna) lub \SI{7,2}{\ampere} (unipolarna).
+Wartość skuteczną prądu kondensatorów wyznaczono ze wzoru~\eqref{eq:id}
+dla obu metod modulacji. Największa jest przy modulacji bipolarnej
+i~obciążeniu czysto biernym: składowa o~częstotliwości $2f_1$ wynosi wtedy
+\SI{3,5}{\ampere}, a~składowe o~częstotliwości łączeń \SI{6,1}{\ampere}.
+Przy równym podziale między trzy kondensatory na każdy przypada
+\SI{1,2}{\ampere} składowej $2f_1$ i~\SI{2,0}{\ampere} składowych
+o~częstotliwości łączeń. Jest to mniej niż dopuszczalny prąd tętnień
+jednego kondensatora: \SI{2,9}{\ampere} przy \SI{120}{\hertz}
+i~\SI{4,35}{\ampere} przy \SI{50}{\kilo\hertz}~\cite{nichicon_lgg}.
 
 % ---------------------------------------------------------------------
 \subsection{Kondensator foliowy}
@@ -254,10 +253,10 @@ zmianie prądu o~\SI{10}{\ampere} w~czasie \SI{50}{\nano\second}
 każde \SI{50}{\nano\henry} indukcyjności pętli daje \SI{10}{\volt}
 przepięcia. Kondensator elektrolityczny ma dużą indukcyjność własną
 i~ze względu na wymiary nie może stać tuż przy tranzystorach. Pętlę
-komutacyjną zamyka więc kondensator foliowy TDK B32774D4106K000
+komutacyjną zamykają więc dwa kondensatory foliowe TDK B32774D4106K000
 (\SI{10}{\micro\farad}, \SI{450}{\volt}) o~indukcyjności własnej
-\SI{24}{\nano\henry}~\cite{tdk_b32774}, umieszczony przy
-tranzystorach~\cite[s.~203]{mohan2012}. % SPRAWDZIĆ: typ, liczba i rozmieszczenie kondensatorów foliowych
+\SI{24}{\nano\henry}~\cite{tdk_b32774}, umieszczone przy
+tranzystorach~\cite[s.~203]{mohan2012}. % SPRAWDZIĆ: typ i rozmieszczenie kondensatorów foliowych
 
 \subsubsection*{Pojemność}
 
@@ -314,14 +313,17 @@ przekroczył on wartości dopuszczalnej $\Delta U_\mathrm{f,dop}$:
   C_\mathrm{f} \geq L_\mathrm{e}\left(\frac{\hat{I}_\mathrm{o}}{\Delta U_\mathrm{f,dop}}\right)^2.
   \label{eq:Cf-min}
 \end{equation}
-Dla szacunkowej indukcyjności połączenia $L_\mathrm{e} = \SI{50}{\nano\henry}$
-i~$\Delta U_\mathrm{f,dop} = \SI{1}{\volt}$ (\SI{1}{\percent} napięcia
-$U_\mathrm{DC}$) wymagana pojemność wynosi \SI{5}{\micro\farad}. Zastosowany
-kondensator \SI{10}{\micro\farad} spełnia ten warunek z~dwukrotnym zapasem.
+Przyjęto kryterium, zgodnie z~którym spadek napięcia przy przełączeniu
+nie powinien przekraczać $\Delta U_\mathrm{f,dop} = \SI{1}{\volt}$, czyli
+\SI{1}{\percent} napięcia $U_\mathrm{DC}$. Dla szacunkowej indukcyjności
+połączenia $L_\mathrm{e} = \SI{50}{\nano\henry}$ wymagana pojemność wynosi
+\SI{5}{\micro\farad}. Zastosowano dwa kondensatory \SI{10}{\micro\farad}
+(łącznie \SI{20}{\micro\farad}), które spełniają przyjęte kryterium
+z~zapasem.
 
 \subsubsection*{Prąd tętnień}
 
-Dopuszczalny prąd kondensatora foliowego wynosi \SI{8}{\ampere} przy
+Dopuszczalny prąd jednego kondensatora foliowego wynosi \SI{8}{\ampere} przy
 \SI{10}{\kilo\hertz}~\cite{tdk_b32774}. Jest to więcej niż wartość
 skuteczna wszystkich składowych prądu magistrali o~częstotliwości łączeń
 (najwyżej \SI{6,1}{\ampere}), więc kondensator nie zostanie przeciążony
@@ -339,21 +341,21 @@ w~tabeli~\ref{tab:kondensatory-dc}.
     \toprule
     \textbf{Kryterium} & \textbf{Wymaganie} & \textbf{Wartość katalogowa} \\
     \midrule
-    \multicolumn{3}{@{}l}{\textit{Kondensator elektrolityczny Nichicon LGG2C222MELB45}} \\
+    \multicolumn{3}{@{}l}{\textit{Kondensatory elektrolityczne Nichicon LGG2C222MELB45 (3 szt.)}} \\
     Pojemność
       & $\geq \SI{1,59}{\milli\farad}$ (wzór~\eqref{eq:Cmin})
-      & \SI{2200}{\micro\farad} \\
+      & $3 \times \SI{2200}{\micro\farad} = \SI{6,6}{\milli\farad}$ \\
     Napięcie znamionowe
       & $> U_\mathrm{DC,max}$ (wzór~\eqref{eq:energia-zwrot})
       & \SI{160}{\volt} \\
     Prąd tętnień
-      & spełnione dla obciążenia R; dla biernego ograniczenie $\hat{I}_\mathrm{o}$
+      & \SI{1,2}{\ampere} ($2f_1$), \SI{2,0}{\ampere} ($f_\mathrm{s}$) na kondensator
       & \SI{2,9}{\ampere} (\SI{120}{\hertz}), \SI{4,35}{\ampere} (\SI{50}{\kilo\hertz}) \\
     \midrule
-    \multicolumn{3}{@{}l}{\textit{Kondensator foliowy TDK B32774D4106K000}} \\
+    \multicolumn{3}{@{}l}{\textit{Kondensatory foliowe TDK B32774D4106K000 (2 szt.)}} \\
     Pojemność
       & $\geq \SI{5}{\micro\farad}$ (wzór~\eqref{eq:Cf-min})
-      & \SI{10}{\micro\farad} \\
+      & $2 \times \SI{10}{\micro\farad}$ \\
     Indukcyjność własna
       & możliwie mała
       & \SI{24}{\nano\henry} \\
