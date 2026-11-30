@@ -348,113 +348,11 @@ Zadaniem układu sterowania jest takie wyznaczenie chwil przełączeń łącznik
 aby składowa podstawowa napięcia wyjściowego miała zadaną amplitudę
 i~częstotliwość, a~harmoniczne wyższych rzędów były jak najmniejsze lub
 przesunięte w~zakres częstotliwości, w~którym można je łatwo odfiltrować.
-W~podrozdziale omówiono cztery metody sterowania jednofazowych falowników
-napięcia: metodę półokresową, metodę modulacji szerokości pojedynczego impulsu
-w~półokresie oraz dwie odmiany komparacyjnej metody sinusoidalnej modulacji
-szerokości impulsów: dwubiegunową oraz ~jednobiegunową~\cite[s.~5--12]{instrukcja}.
-Metody te różnią się częstotliwością przełączania łączników, możliwością
-regulacji napięcia wyjściowego oraz zawartością wyższych harmonicznych
-w~napięciu wyjściowym.
-
-\subsubsection*{Metoda półokresowa}
-
-W~metodzie półokresowej (ang.~\textit{square-wave operation}) łączniki
-sterowane są przebiegiem prostokątnym, którego częstotliwość jest równa
-częstotliwości napięcia wyjściowego $f_1$, a~współczynnik wypełnienia wynosi
-50\,\% (w~praktyce pomniejszony o~czas martwy). Na wyjściu falownika powstaje
-przemienny przebieg prostokątny~\cite[s.~6]{instrukcja}.
-
-W~falowniku mostkowym tranzystory leżące na przekątnej mostka ($Q_1$
-i~$Q_4$ oraz $Q_2$ i~$Q_3$) załączane są parami na przemian, więc mostek
-przechodzi kolejno przez stany aktywny dodatni i~aktywny ujemny
-(tab.~\ref{tab:stany-mostka}), a~stan zerowy nie
-występuje~\cite[s.~7]{instrukcja}. Przebiegi sygnałów sterujących,
-napięcia i~prądu wyjściowego pokazano na rys.~\ref{fig:polokresowa}.
-
-Symetria przebiegu sterującego sprawia, że napięcie wyjściowe nie zawiera
-składowej stałej ani harmonicznych parzystych. Amplitudy harmonicznych
-opisują zależności~\eqref{eq:polmostek-harm} i~\eqref{eq:mostek-harm}.
-Zależą one wyłącznie od napięcia $U_\mathrm{DC}$. W~falowniku mostkowym
-amplituda składowej podstawowej jest równa $\frac{4}{\pi}\,U_\mathrm{DC}$.
-Widmo zawiera harmoniczne niskich rzędów (3., 5., 7.,~\ldots) o~amplitudach
-odwrotnie proporcjonalnych do rzędu~\cite[s.~6--8]{instrukcja},
-\cite[podrozdz.~8-2-2]{mohan2003}. Metodę tę stosuje się głównie
-w~falownikach wysokiej częstotliwości współpracujących
-z~transformatorem~\cite[s.~15--17]{instrukcja}.
-
-\begin{figure}[htbp]
-  \centering
-  \input{Pictures/2_Theory/rozdz2_polokresowa}
-  \caption{Metoda półokresowa w~falowniku mostkowym: sygnały sterujące
-    tranzystorów, napięcie wyjściowe wraz ze składową podstawową oraz prąd
-    obciążenia}
-  \label{fig:polokresowa}
-  \zrodlo{opracowanie własne na podstawie~\cite[s.~7, rys.~6]{instrukcja}}
-\end{figure}
-
-\subsubsection*{Metoda modulacji szerokości pojedynczego impulsu w~półokresie}
-
-Metoda modulacji szerokości pojedynczego impulsu w~półokresie, nazywana
-również sterowaniem z~przesunięciem fazowym (ang.~\textit{phase-shift
-control}), dotyczy wyłącznie falownika mostkowego, ponieważ wymaga stanu
-zerowego. Każda z~gałęzi sterowana jest tak jak w~metodzie półokresowej
-przebiegiem prostokątnym o~częstotliwości $f_1$ i~współczynniku wypełnienia
-50\,\%, lecz sygnały sterujące pracą łączników obu gałęzi są względem
-siebie przesunięte w~fazie o~czas~\cite[s.~8]{instrukcja}:
-\begin{equation}
-  t_\mathrm{shift} = \frac{\alpha}{2\pi}\, T_1,
-  \label{eq:przesuniecie}
-\end{equation}
-gdzie:
-\begin{conditions}
-  \alpha & kąt przesunięcia fazowego między sygnałami sterującymi gałęzi a~i~b, \\
-  \multicolumn{1}{>{$}l<{$}@{${}\phantom{-}{}$}}{}
-         & regulowany w~zakresie: $0 \le \alpha \le \pi$, \\
-  T_1    & okres napięcia wyjściowego, $T_1 = 1/f_1$.
-\end{conditions}
-
-W~każdym półokresie
-powstaje więc jeden impuls napięcia o~szerokości równej kątowi $\alpha$,
-otoczony przedziałami stanu zerowego o~łącznej szerokości $\pi - \alpha$.
-W~ciągu okresu mostek przechodzi kolejno przez stany: aktywny dodatni,
-zerowy z~załączonymi łącznikami górnymi, aktywny ujemny i~zerowy
-z~załączonymi łącznikami dolnymi (tab.~\ref{tab:stany-mostka}). Przebiegi pokazano na
-rys.~\ref{fig:pojedynczy-impuls}~\cite[s.~9]{instrukcja}.
-Amplituda harmonicznej rzędu $n$ napięcia wyjściowego
-wynosi~\cite[s.~8--9]{instrukcja}, \cite[podrozdz.~8-3-2-4, wzór (8-37)]{mohan2003}:
-\begin{equation}
-  \hat{U}_{\mathrm{o}(n)} = \frac{4}{n\pi}\, U_\mathrm{DC}
-  \sin\!\left(\frac{n\alpha}{2}\right), \qquad n = 1, 3, 5, \ldots
-  \label{eq:pojedynczy-impuls}
-\end{equation}
-
-Zmieniając kąt $\alpha$, można płynnie regulować napięcie wyjściowe przy
-stałym napięciu $U_\mathrm{DC}$. Dla $\alpha = 0$ obie gałęzie przełączają
-się jednocześnie i~napięcie wyjściowe jest stale równe zeru, a~dla
-$\alpha = \pi$ (przesunięcie o~pół okresu) metoda przechodzi w~sterowanie
-półokresowe, w~którym amplituda składowej podstawowej osiąga największą
-wartość $\frac{4}{\pi}\,U_\mathrm{DC}$~\cite[s.~9, 18]{instrukcja}. Zależność
-amplitudy od kąta $\alpha$ jest nieliniowa (sinusoidalna). Łączniki nadal
-przełączają się z~częstotliwością $f_1$, więc straty łączeniowe są małe.
-
-Wadą metody jest duża zawartość harmonicznych niskich rzędów. Ich amplitudy
-również zależą od kąta $\alpha$: dla $\alpha = 2\pi/3$ znika harmoniczna
-trzecia i~jej wielokrotności, jednak harmoniczne 5., 7. i~kolejne pozostają.
-Przy małych wartościach $\alpha$, czyli przy niskim napięciu wyjściowym,
-udział harmonicznych w~stosunku do składowej podstawowej silnie
-rośnie~\cite[podrozdz.~8-3-2-4]{mohan2003}. Uzyskanie napięcia zbliżonego do
-sinusoidalnego wymaga więc dużego filtru wyjściowego.
-
-\begin{figure}[htbp]
-  \centering
-  \input{Pictures/2_Theory/rozdz2_pojedynczy_impuls}
-  \caption{Metoda modulacji szerokości pojedynczego impulsu w~półokresie:
-    sygnały sterujące tranzystorów, napięcie wyjściowe oraz prąd obciążenia}
-  \label{fig:pojedynczy-impuls}
-  \zrodlo{opracowanie własne na podstawie~\cite[s.~9, rys.~8]{instrukcja}}
-\end{figure}
-
-\subsubsection*{Komparacyjna metoda sinusoidalnej modulacji szerokości impulsów}
+W~podrozdziale szczegółowo omówiono dwie odmiany komparacyjnej metody
+sinusoidalnej modulacji szerokości impulsów: modulację bipolarną
+(podrozdz.~\ref{subsec:bipolarna}) i~unipolarną
+(podrozdz.~\ref{subsec:unipolarna}). Pozostałe metody sterowania
+przedstawiono skrótowo w~podrozdz.~\ref{subsec:pozostale}.
 
 W~modulacji szerokości impulsów (ang.~\textit{Pulse Width Modulation}, PWM)
 napięcie wyjściowe ma postać ciągu impulsów o~stałej amplitudzie i~zmiennej
@@ -511,7 +409,8 @@ Właściwości modulacji opisują dwa współczynniki:
     \cite[podrozdz.~8-2-1]{mohan2003}. 
 \end{itemize}
 
-\subsubsection*{Modulacja dwubiegunowa (bipolarna)}
+\subsection{Modulacja bipolarna}
+\label{subsec:bipolarna}
 
 W~modulacji bipolarnej (dwubiegunowej) do sterowania całym mostkiem
 wystarcza jeden komparator, porównujący sygnał referencyjny $U_\mathrm{ref}$
@@ -590,7 +489,8 @@ wynosi:
   \label{eq:tetnienia-bip}
 \end{equation}
 
-\subsubsection*{Modulacja jednobiegunowa (unipolarna)}
+\subsection{Modulacja unipolarna}
+\label{subsec:unipolarna}
 
 W~modulacji unipolarnej (jednobiegunowej) każda gałąź mostka sterowana
 jest niezależnie. Gałąź~a przełączana jest na podstawie porównania sygnału
@@ -680,6 +580,27 @@ zestawiono w~tabeli~\ref{tab:porownanie-pwm}.
   \zrodlo{opracowanie własne na podstawie~\cite[s.~10--12]{instrukcja},
     \cite[podrozdz.~8-3-2]{mohan2003}}
 \end{table}
+
+\subsection{Pozostałe metody sterowania}
+\label{subsec:pozostale}
+
+Oprócz modulacji PWM falowniki jednofazowe mogą być sterowane metodami,
+w~których łączniki przełączane są z~częstotliwością napięcia wyjściowego
+$f_1$. W~metodzie półokresowej (ang.~\textit{square-wave operation}) każda
+gałąź sterowana jest przebiegiem prostokątnym o~współczynniku wypełnienia
+50\,\%, a~na wyjściu powstaje napięcie prostokątne o~amplitudzie składowej
+podstawowej $\frac{4}{\pi}\,U_\mathrm{DC}$. W~metodzie modulacji szerokości
+pojedynczego impulsu w~półokresie (ang.~\textit{phase-shift control})
+sygnały sterujące obu gałęzi mostka są względem siebie przesunięte
+w~fazie, co pozwala regulować szerokość impulsu napięcia wyjściowego,
+a~tym samym jego wartość skuteczną~\cite[s.~6--9]{instrukcja},
+\cite[podrozdz.~8-3-2-4]{mohan2003}.
+
+Obie metody charakteryzują się małymi stratami łączeniowymi, jednak
+napięcie wyjściowe zawiera harmoniczne niskich rzędów (3., 5., 7.), których
+usunięcie wymaga dużego filtru. Z~tego względu stosuje się je głównie
+w~przekształtnikach wysokiej częstotliwości współpracujących
+z~transformatorem~\cite[s.~15--17]{instrukcja}.
 
 % ---------------------------------------------------------------------
 \section{Zastosowania falowników w~energoelektronice}
