@@ -195,8 +195,20 @@ podstawieniu~\eqref{eq:Id2} otrzymuje się:
   \label{eq:dUdc}
 \end{equation}
 Tętnienia zależą tylko od amplitudy prądu wyjściowego, a~nie od napięcia
-$U_\mathrm{DC}$. Przyjęto dopuszczalne tętnienia międzyszczytowe równe \SI{10}{\percent}
-napięcia $U_\mathrm{DC}$. Z~wzoru~\eqref{eq:dUdc} wynika wymagana
+$U_\mathrm{DC}$. Przyjęto kryterium, zgodnie z~którym tętnienia
+międzyszczytowe nie mogą przekraczać \SI{10}{\percent} napięcia
+magistrali:
+\begin{equation}
+  \Delta U_\mathrm{DC} \leq 0{,}1\,U_\mathrm{DC}.
+  \label{eq:kryterium-tetnien}
+\end{equation}
+Po podstawieniu wzoru~\eqref{eq:dUdc} do~\eqref{eq:kryterium-tetnien}
+otrzymuje się nierówność
+\begin{equation}
+  \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 C_\mathrm{DC}} \leq 0{,}1\,U_\mathrm{DC},
+  \label{eq:kryterium-podst}
+\end{equation}
+z~której po przekształceniu względem $C_\mathrm{DC}$ wynika wymagana
 pojemność:
 \begin{equation}
   C_\mathrm{DC} \geq \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 \cdot 0{,}1\,U_\mathrm{DC}}
