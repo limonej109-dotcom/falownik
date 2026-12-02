@@ -67,12 +67,10 @@ obu rodzajów kondensatorów wyznaczono osobno, a~dobrane elementy
 przedstawiono w~podrozdziale~\ref{subsec:wybrane-kondensatory}. Obliczenia
 przeprowadzono dla granicznego punktu pracy stanowiska:
 \begin{equation}
-  \begin{aligned}
-    U_\mathrm{DC} &= \SI{100}{\volt}, \\
-    \hat{I}_\mathrm{o} &= \SI{10}{\ampere}, \\
-    f_1 &= \SI{50}{\hertz}, \\
-    m_\mathrm{a} &= 1,
-  \end{aligned}
+  U_\mathrm{DC} = \SI{100}{\volt}, \qquad
+  \hat{I}_\mathrm{o} = \SI{10}{\ampere}, \qquad
+  f_1 = \SI{50}{\hertz}, \qquad
+  m_\mathrm{a} = 1,
   \label{eq:punkt-pracy}
 \end{equation}
 gdzie:
@@ -112,11 +110,9 @@ gdzie:
 \end{conditions}
 Napięcie i~prąd wyjściowy są sinusoidalne:
 \begin{equation}
-  \begin{aligned}
-    \bar{u}_\mathrm{o} &= \hat{U}_{\mathrm{o}(1)} \sin\omega_1 t, \\
-    i_\mathrm{o} &= \hat{I}_\mathrm{o} \sin\left(\omega_1 t - \varphi\right), \\
-    \omega_1 &= 2\pi f_1,
-  \end{aligned}
+  \bar{u}_\mathrm{o} = \hat{U}_{\mathrm{o}(1)} \sin\omega_1 t, \qquad
+  i_\mathrm{o} = \hat{I}_\mathrm{o} \sin\left(\omega_1 t - \varphi\right), \qquad
+  \omega_1 = 2\pi f_1,
   \label{eq:uo-io}
 \end{equation}
 gdzie:
@@ -129,11 +125,8 @@ gdzie:
 Po podstawieniu~\eqref{eq:uo-io} do~\eqref{eq:bilans-mocy} iloczyn sinusów
 rozpisano z~tożsamości
 \begin{equation}
-  \begin{aligned}
-    \sin\alpha \sin\beta &= \frac{1}{2}\left[\cos(\alpha - \beta) - \cos(\alpha + \beta)\right], \\
-    \alpha &= \omega_1 t, \\
-    \beta &= \omega_1 t - \varphi,
-  \end{aligned}
+  \sin\alpha \sin\beta = \frac{1}{2}\left[\cos(\alpha - \beta) - \cos(\alpha + \beta)\right],
+  \qquad \alpha = \omega_1 t, \quad \beta = \omega_1 t - \varphi,
   \label{eq:tozsamosc}
 \end{equation}
 co daje~\cite[s.~202]{mohan2012}:
