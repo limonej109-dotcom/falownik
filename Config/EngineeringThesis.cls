@@ -173,7 +173,7 @@
 \begin{center}
 {\fontspec{Inter}\fontsize{9pt}{10.5pt}\selectfont Krak\'{o}w, \@date}
 \end{center}
-\cleardoublepage
+\clearpage
 }
 
 %                              Footnote definition 
