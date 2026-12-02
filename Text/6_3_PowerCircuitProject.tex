@@ -54,18 +54,21 @@ kanałów sterowania bramkowego.
 \section{Dobór kondensatorów obwodu prądu stałego}
 \label{sec: Dobór kondensatorów obwodu prądu stałego}
 
-Obwód prądu stałego jest zasilany z~zasilacza laboratoryjnego, który nie
-może przyjmować prądu (wymaganie F1). Kondensatory tego obwodu muszą więc
-przenieść tę część prądu pobieranego przez mostek, której nie dostarcza
-zasilacz, oraz energię zwracaną z~obciążenia. Prąd ten zawiera składową
-o~podwójnej częstotliwości wyjściowej oraz składowe o~częstotliwości łączeń.
-Pierwsza wymaga dużej pojemności, którą przy małych wymiarach zapewniają
-kondensatory elektrolityczne. Kondensatory te mają jednak dużą rezystancję
-i~indukcyjność szeregową, dlatego szybkie zmiany prądu przy przełączeniach
+Obwód prądu stałego stanowiska jest zasilany z~zasilacza laboratoryjnego,
+który może oddawać prąd, ale nie może go przyjmować (wymaganie F1).
+Kondensatory tego obwodu dostarczają więc tę część prądu mostka, której nie
+pokrywa zasilacz, i~przejmują energię zwracaną z~obciążenia. Prąd mostka
+zawiera składową o~podwójnej częstotliwości napięcia wyjściowego oraz
+składowe o~częstotliwości łączeń. Ograniczenie tętnień wywołanych pierwszą
+z~nich wymaga dużej pojemności, którą przy niewielkich wymiarach zapewniają
+kondensatory elektrolityczne. Mają one jednak znaczną rezystancję
+i~indukcyjność szeregową, dlatego szybkie zmiany prądu podczas przełączeń
 przejmują kondensatory foliowe o~małej indukcyjności własnej. Wymagania dla
-obu rodzajów kondensatorów wyznaczono osobno, a~dobrane elementy
-przedstawiono w~podrozdziale~\ref{subsec:wybrane-kondensatory}. Obliczenia
-przeprowadzono dla granicznego punktu pracy stanowiska:
+obu rodzajów kondensatorów wyznaczono osobno
+(podrozdziały~\ref{subsec:kondensator-elektrolityczny}
+i~\ref{subsec:kondensator-foliowy}), a~dobrane elementy przedstawiono
+w~podrozdziale~\ref{subsec:wybrane-kondensatory}. Obliczenia przeprowadzono
+dla granicznego punktu pracy stanowiska:
 \begin{equation}
   U_\mathrm{DC} = \SI{100}{\volt}, \qquad
   \hat{I}_\mathrm{o} = \SI{10}{\ampere}, \qquad
@@ -379,17 +382,20 @@ gdzie:
   I_{\mathrm{C}2}   & wartość skuteczna składowej $2f_1$, \\
   I_{\mathrm{C,HF}} & wartość skuteczna składowych o~częstotliwości łączeń.
 \end{conditions}
-Dla $N_\mathrm{C}$ kondensatorów połączonych równolegle muszą być
-spełnione warunki:
+Przy równoległym połączeniu $N_\mathrm{C}$ jednakowych kondensatorów
+przyjęto, że prąd dzieli się między nie po równo. Obie składowe płyną przez
+kondensator jednocześnie, a~straty mocy wywołane każdą z~nich w~rezystancji
+szeregowej sumują się. Dopuszczalny prąd tętnień podany dla danej
+częstotliwości odpowiada tej samej dopuszczalnej mocy strat, dlatego
+obciążenie kondensatora oceniono współczynnikiem:
 \begin{equation}
-  \begin{aligned}
-    N_\mathrm{C}\, I_\mathrm{R,LF} &\geq I_{\mathrm{C}2}, \\
-    N_\mathrm{C}\, I_\mathrm{R,HF} &\geq I_{\mathrm{C,HF}},
-  \end{aligned}
+  k_\mathrm{C} = \sqrt{\left(\frac{I_{\mathrm{C}2}}{N_\mathrm{C}\, I_\mathrm{R,LF}}\right)^2
+    + \left(\frac{I_{\mathrm{C,HF}}}{N_\mathrm{C}\, I_\mathrm{R,HF}}\right)^2} \leq 1,
   \label{eq:wym-prad}
 \end{equation}
 gdzie:
 \begin{conditions}
+  k_\mathrm{C}    & współczynnik obciążenia kondensatora prądem tętnień, \\
   N_\mathrm{C}    & liczba kondensatorów elektrolitycznych, \\
   I_\mathrm{R,LF} & dopuszczalny prąd tętnień kondensatora przy \SI{120}{\hertz}, \\
   I_\mathrm{R,HF} & dopuszczalny prąd tętnień kondensatora przy \SI{50}{\kilo\hertz}.
@@ -575,12 +581,11 @@ przyjętej, a~napięcie po zadziałaniu zabezpieczenia pozostaje znacznie
 mniejsze od napięcia przebicia tranzystorów. Dopuszczalne prądy tętnień
 jednego kondensatora wynoszą \SI{2,9}{\ampere} przy \SI{120}{\hertz}
 i~\SI{4,35}{\ampere} przy \SI{50}{\kilo\hertz}~\cite{nichicon_lgg}, więc
-warunki~\eqref{eq:wym-prad} dla $N_\mathrm{C} = 3$ są spełnione:
+dla $N_\mathrm{C} = 3$ warunek~\eqref{eq:wym-prad} jest spełniony:
 \begin{equation}
-  \begin{aligned}
-    \frac{I_{\mathrm{C}2}}{N_\mathrm{C}} &= \frac{\SI{3,54}{\ampere}}{3} \approx \SI{1,18}{\ampere} < \SI{2,9}{\ampere}, \\
-    \frac{I_{\mathrm{C,HF}}}{N_\mathrm{C}} &= \frac{\SI{6,12}{\ampere}}{3} \approx \SI{2,04}{\ampere} < \SI{4,35}{\ampere}.
-  \end{aligned}
+  k_\mathrm{C} = \sqrt{\left(\frac{\SI{3,54}{\ampere}}{3 \cdot \SI{2,9}{\ampere}}\right)^2
+    + \left(\frac{\SI{6,12}{\ampere}}{3 \cdot \SI{4,35}{\ampere}}\right)^2}
+  \approx 0{,}62 \leq 1.
   \label{eq:Ic-1}
 \end{equation}
 
@@ -626,7 +631,7 @@ w~tabeli~\ref{tab:kondensatory-dc}.
       & $\geq \SI{128}{\volt}$, wzór~\eqref{eq:UR-wymaganie}
       & \SI{160}{\volt} \\
     Prąd tętnień
-      & \SI{1,18}{\ampere} ($2f_1$), \SI{2,04}{\ampere} ($f_\mathrm{s}$) na kondensator, wzór~\eqref{eq:Ic-1}
+      & $k_\mathrm{C} \leq 1$, wzór~\eqref{eq:wym-prad}; uzyskano $k_\mathrm{C} \approx 0{,}62$
       & \SI{2,9}{\ampere} (\SI{120}{\hertz}), \SI{4,35}{\ampere} (\SI{50}{\kilo\hertz}) \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Kondensatory foliowe TDK B32774D4106K000 (2 szt.)}} \\
