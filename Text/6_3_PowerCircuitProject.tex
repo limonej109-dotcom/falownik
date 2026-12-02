@@ -54,21 +54,13 @@ kanałów sterowania bramkowego.
 \section{Dobór kondensatorów obwodu prądu stałego}
 \label{sec: Dobór kondensatorów obwodu prądu stałego}
 
-Obwód prądu stałego stanowiska jest zasilany z~zasilacza laboratoryjnego,
-który może oddawać prąd, ale nie może go przyjmować (wymaganie F1).
-Kondensatory tego obwodu dostarczają więc tę część prądu mostka, której nie
-pokrywa zasilacz, i~przejmują energię zwracaną z~obciążenia. Prąd mostka
-zawiera składową o~podwójnej częstotliwości napięcia wyjściowego oraz
-składowe o~częstotliwości łączeń. Ograniczenie tętnień wywołanych pierwszą
-z~nich wymaga dużej pojemności, którą przy niewielkich wymiarach zapewniają
-kondensatory elektrolityczne. Mają one jednak znaczną rezystancję
-i~indukcyjność szeregową, dlatego szybkie zmiany prądu podczas przełączeń
-przejmują kondensatory foliowe o~małej indukcyjności własnej. Wymagania dla
-obu rodzajów kondensatorów wyznaczono osobno
-(podrozdziały~\ref{subsec:kondensator-elektrolityczny}
-i~\ref{subsec:kondensator-foliowy}), a~dobrane elementy przedstawiono
-w~podrozdziale~\ref{subsec:wybrane-kondensatory}. Obliczenia przeprowadzono
-dla granicznego punktu pracy stanowiska:
+Kondensatory obwodu prądu stałego utrzymują stałe napięcie $U_\mathrm{DC}$
+i~ograniczają jego zapady podczas przełączeń tranzystorów. Zastosowano dwa
+rodzaje kondensatorów: elektrolityczne o~dużej pojemności, które ograniczają
+tętnienia napięcia o~podwójnej częstotliwości wyjściowej, oraz foliowe
+o~małej indukcyjności własnej, które przejmują szybkie zmiany prądu przy
+przełączeniach. Obliczenia przeprowadzono dla granicznego punktu pracy
+stanowiska:
 \begin{equation}
   U_\mathrm{DC} = \SI{100}{\volt}, \qquad
   \hat{I}_\mathrm{o} = \SI{10}{\ampere}, \qquad
