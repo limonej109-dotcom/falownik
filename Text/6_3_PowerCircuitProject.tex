@@ -77,13 +77,15 @@ gdzie:
   \varphi                 & kąt przesunięcia fazowego prądu względem napięcia, \\
   t                       & czas.
 \end{conditions}
-Po podstawieniu~\eqref{eq:uo-io} do~\eqref{eq:bilans-mocy} i zastosowaniu tożsamości (4.5)
+Iloczyn funkcji sinus przekształca się za pomocą tożsamości:
 \begin{equation}
   \sin\alpha \sin\beta = \frac{1}{2}\left[\cos(\alpha - \beta) - \cos(\alpha + \beta)\right],
   \qquad \alpha = \omega_1 t, \quad \beta = \omega_1 t - \varphi,
   \label{eq:tozsamosc}
 \end{equation}
-co daje~\cite[s.~202]{mohan2012}:
+Po podstawieniu~\eqref{eq:uo-io} do~\eqref{eq:bilans-mocy}
+i~zastosowaniu tożsamości~\eqref{eq:tozsamosc} otrzymuje
+się~\cite[s.~202]{mohan2012}:
 \begin{equation}
   \bar{i}_\mathrm{DC}
   = \frac{\hat{U}_{\mathrm{o}(1)} \hat{I}_\mathrm{o}}{U_\mathrm{DC}}
