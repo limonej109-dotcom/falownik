@@ -54,20 +54,18 @@ kanałów sterowania bramkowego.
 \section{Dobór kondensatorów obwodu prądu stałego}
 \label{sec: Dobór kondensatorów obwodu prądu stałego}
 
-Obwód prądu stałego jest zasilany z~zasilacza laboratoryjnego, który nie może
-przyjmować prądu (wymaganie F1). Kondensatory tego obwodu muszą więc
-przenieść tę część prądu mostka, której nie dostarcza zasilacz, oraz
-energię zwracaną z~obciążenia. Prąd mostka zawiera dwie grupy składowych
-o~różnych wymaganiach. Składowa o~podwójnej częstotliwości wyjściowej
-wymaga dużej pojemności, którą przy małych wymiarach zapewniają kondensatory
-elektrolityczne. Kondensatory te mają jednak dużą rezystancję
-i~indukcyjność szeregową, więc składowe o~częstotliwości łączeń i~szybkie
-zmiany prądu przy przełączeniach przejmuje kondensator foliowy, który ma
-małą indukcyjność własną, ale małą pojemność. Dlatego wymagania dla obu
-rodzajów kondensatorów wyznaczono osobno, a~dobrane elementy przedstawiono
-na końcu podrozdziału. Każdy symbol objaśniono pod wzorem, w~którym
-występuje po raz pierwszy. Obliczenia przeprowadzono dla granicznego punktu
-pracy stanowiska:
+Obwód prądu stałego jest zasilany z~zasilacza laboratoryjnego, który nie
+może przyjmować prądu (wymaganie F1). Kondensatory tego obwodu muszą więc
+przenieść tę część prądu pobieranego przez mostek, której nie dostarcza
+zasilacz, oraz energię zwracaną z~obciążenia. Prąd ten zawiera składową
+o~podwójnej częstotliwości wyjściowej oraz składowe o~częstotliwości łączeń.
+Pierwsza wymaga dużej pojemności, którą przy małych wymiarach zapewniają
+kondensatory elektrolityczne. Kondensatory te mają jednak dużą rezystancję
+i~indukcyjność szeregową, dlatego szybkie zmiany prądu przy przełączeniach
+przejmują kondensatory foliowe o~małej indukcyjności własnej. Wymagania dla
+obu rodzajów kondensatorów wyznaczono osobno, a~dobrane elementy
+przedstawiono w~podrozdziale~\ref{subsec:wybrane-kondensatory}. Obliczenia
+przeprowadzono dla granicznego punktu pracy stanowiska:
 \begin{equation}
   U_\mathrm{DC} = \SI{100}{\volt}, \qquad
   \hat{I}_\mathrm{o} = \SI{10}{\ampere}, \qquad
@@ -77,7 +75,7 @@ pracy stanowiska:
 \end{equation}
 gdzie:
 \begin{conditions}
-  U_\mathrm{DC}      & napięcie obwodu prądu stałego (napięcie zasilacza), \\
+  U_\mathrm{DC}      & napięcie obwodu prądu stałego, \\
   \hat{I}_\mathrm{o} & amplituda prądu wyjściowego (próg zabezpieczenia nadprądowego), \\
   f_1                & częstotliwość składowej podstawowej napięcia wyjściowego, \\
   m_\mathrm{a}       & współczynnik modulacji amplitudowej.
@@ -85,32 +83,32 @@ gdzie:
 
 % ---------------------------------------------------------------------
 \subsection{Prąd pobierany przez mostek z~obwodu prądu stałego}
-\label{subsec:prad-magistrali}
+\label{subsec:prad-obwodu-dc}
 
-Prąd pobierany przez mostek z~obwodu prądu stałego wynosi~\cite[s.~197]{mohan2012}:
+Wartość chwilowa prądu pobieranego przez mostek wynosi~\cite[s.~197]{mohan2012}:
 \begin{equation}
-  i_\mathrm{d} = \left(s_\mathrm{a} - s_\mathrm{b}\right) i_\mathrm{o},
+  i_\mathrm{DC} = \left(s_\mathrm{a} - s_\mathrm{b}\right) i_\mathrm{o},
   \label{eq:id}
 \end{equation}
 gdzie:
 \begin{conditions}
-  i_\mathrm{d}                 & prąd pobierany przez mostek (wartość chwilowa), \\
-  s_\mathrm{a},\ s_\mathrm{b}  & funkcje przełączające gałęzi a~i~b (1: łącznik górny, 0: dolny), \\
-  i_\mathrm{o}                 & prąd wyjściowy falownika.
+  i_\mathrm{DC}               & prąd pobierany przez mostek z~obwodu prądu stałego, \\
+  s_\mathrm{a},\ s_\mathrm{b} & funkcje przełączające gałęzi a~i~b (1: łącznik górny, 0: dolny), \\
+  i_\mathrm{o}                & prąd wyjściowy falownika.
 \end{conditions}
 Po uśrednieniu w~okresie łączeń, przy założeniu bezstratnego mostka, moc
 pobierana z~obwodu prądu stałego jest równa mocy oddawanej do
 obciążenia~\cite[s.~202]{mohan2012}:
 \begin{equation}
-  U_\mathrm{DC}\, \bar{i}_\mathrm{d} = \bar{u}_\mathrm{o}\, i_\mathrm{o},
+  U_\mathrm{DC}\, \bar{i}_\mathrm{DC} = \bar{u}_\mathrm{o}\, i_\mathrm{o},
   \label{eq:bilans-mocy}
 \end{equation}
 gdzie:
 \begin{conditions}
-  \bar{i}_\mathrm{d} & prąd $i_\mathrm{d}$ uśredniony w~okresie łączeń, \\
-  \bar{u}_\mathrm{o} & napięcie wyjściowe uśrednione w~okresie łączeń.
+  \bar{i}_\mathrm{DC} & prąd $i_\mathrm{DC}$ uśredniony w~okresie łączeń, \\
+  \bar{u}_\mathrm{o}  & napięcie wyjściowe uśrednione w~okresie łączeń.
 \end{conditions}
-Przyjęto sinusoidalne przebiegi napięcia i~prądu wyjściowego:
+Napięcie i~prąd wyjściowy są sinusoidalne:
 \begin{equation}
   \bar{u}_\mathrm{o} = \hat{U}_{\mathrm{o}(1)} \sin\omega_1 t, \qquad
   i_\mathrm{o} = \hat{I}_\mathrm{o} \sin\left(\omega_1 t - \varphi\right), \qquad
@@ -121,176 +119,142 @@ gdzie:
 \begin{conditions}
   \hat{U}_{\mathrm{o}(1)} & amplituda składowej podstawowej napięcia wyjściowego, \\
   \omega_1                & pulsacja składowej podstawowej, \\
-  \varphi                 & kąt przesunięcia fazowego prądu względem napięcia wyjściowego, \\
+  \varphi                 & kąt przesunięcia fazowego prądu względem napięcia, \\
   t                       & czas.
 \end{conditions}
-Po podstawieniu~\eqref{eq:uo-io} do~\eqref{eq:bilans-mocy} w~wyrażeniu na
-$\bar{i}_\mathrm{d}$ pojawia się iloczyn dwóch sinusów, który rozpisano
-z~tożsamości:
+Po podstawieniu~\eqref{eq:uo-io} do~\eqref{eq:bilans-mocy} iloczyn sinusów
+rozpisano z~tożsamości
 \begin{equation}
   \sin\alpha \sin\beta = \frac{1}{2}\left[\cos(\alpha - \beta) - \cos(\alpha + \beta)\right],
+  \qquad \alpha = \omega_1 t, \quad \beta = \omega_1 t - \varphi,
   \label{eq:tozsamosc}
 \end{equation}
-gdzie:
-\begin{conditions}
-  \alpha,\ \beta & argumenty funkcji, tutaj $\alpha = \omega_1 t$ oraz $\beta = \omega_1 t - \varphi$.
-\end{conditions}
-Otrzymuje się~\cite[s.~202]{mohan2012}:
+co daje~\cite[s.~202]{mohan2012}:
 \begin{equation}
-  \bar{i}_\mathrm{d}
+  \bar{i}_\mathrm{DC}
   = \frac{\hat{U}_{\mathrm{o}(1)} \hat{I}_\mathrm{o}}{U_\mathrm{DC}}
     \sin\omega_1 t \sin\left(\omega_1 t - \varphi\right)
   = \underbrace{\frac{\hat{U}_{\mathrm{o}(1)} \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
-      \cos\varphi}_{I_\mathrm{d}}
+      \cos\varphi}_{I_\mathrm{DC}}
   \; \underbrace{- \frac{\hat{U}_{\mathrm{o}(1)} \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
-      \cos\left(2\omega_1 t - \varphi\right)}_{i_{\mathrm{d}2}},
+      \cos\left(2\omega_1 t - \varphi\right)}_{i_{\mathrm{DC}2}},
   \label{eq:id-sr}
 \end{equation}
 gdzie:
 \begin{conditions}
-  I_\mathrm{d}    & składowa stała prądu pobieranego przez mostek, \\
-  i_{\mathrm{d}2} & składowa prądu o~pulsacji $2\omega_1$ (częstotliwości $2f_1$).
+  I_\mathrm{DC}    & składowa stała prądu $\bar{i}_\mathrm{DC}$, \\
+  i_{\mathrm{DC}2} & składowa prądu $\bar{i}_\mathrm{DC}$ o~częstotliwości $2f_1$.
 \end{conditions}
-Składowa $i_{\mathrm{d}2}$ wynika z~pulsacji mocy chwilowej odbiornika
-jednofazowego. Jej amplituda, odczytana ze wzoru~\eqref{eq:id-sr}, wynosi:
+Składowa $i_{\mathrm{DC}2}$ wynika z~pulsacji mocy chwilowej odbiornika
+jednofazowego. Jej amplituda wynosi:
 \begin{equation}
-  \hat{I}_{\mathrm{d}2} = \frac{\hat{U}_{\mathrm{o}(1)} \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
+  \hat{I}_{\mathrm{DC}2} = \frac{\hat{U}_{\mathrm{o}(1)} \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
   = \frac{S}{U_\mathrm{DC}},
+  \qquad
+  S = \frac{\hat{U}_{\mathrm{o}(1)}\hat{I}_\mathrm{o}}{2} = U_\mathrm{o} I_\mathrm{o},
   \label{eq:Id2-ogolny}
 \end{equation}
 gdzie:
 \begin{conditions}
-  \hat{I}_{\mathrm{d}2} & amplituda składowej $i_{\mathrm{d}2}$, \\
-  S                     & moc pozorna odbiornika, określona wzorem~\eqref{eq:S}.
+  \hat{I}_{\mathrm{DC}2}      & amplituda składowej $i_{\mathrm{DC}2}$, \\
+  S                           & moc pozorna odbiornika, \\
+  U_\mathrm{o},\ I_\mathrm{o} & wartości skuteczne napięcia i~prądu wyjściowego.
 \end{conditions}
-Moc pozorna odbiornika wynosi:
+Moc pozorna nie zależy od kąta $\varphi$, więc amplituda
+$\hat{I}_{\mathrm{DC}2}$ jest taka sama przy obciążeniu rezystancyjnym
+i~biernym. Po podstawieniu zależności~\eqref{eq:uo1}, słusznej w~zakresie
+liniowym dla modulacji bipolarnej i~unipolarnej, napięcie $U_\mathrm{DC}$
+się skraca:
 \begin{equation}
-  S = \frac{\hat{U}_{\mathrm{o}(1)}\hat{I}_\mathrm{o}}{2}
-  = \frac{\hat{U}_{\mathrm{o}(1)}}{\sqrt{2}} \cdot \frac{\hat{I}_\mathrm{o}}{\sqrt{2}}
-  = U_\mathrm{o} I_\mathrm{o},
-  \label{eq:S}
-\end{equation}
-gdzie:
-\begin{conditions}
-  U_\mathrm{o},\ I_\mathrm{o} & wartości skuteczne składowej podstawowej napięcia i~prądu wyjściowego.
-\end{conditions}
-Moc pozorna nie zależy od kąta $\varphi$, więc amplituda~\eqref{eq:Id2-ogolny}
-jest taka sama przy obciążeniu rezystancyjnym i~biernym. W~zakresie
-liniowym, zarówno przy modulacji bipolarnej, jak i~unipolarnej, amplitudę
-składowej podstawowej napięcia wyjściowego określa wzór~\eqref{eq:uo1}.
-Po jego podstawieniu do wzoru~\eqref{eq:Id2-ogolny} napięcie
-$U_\mathrm{DC}$ się skraca:
-\begin{equation}
-  \hat{I}_{\mathrm{d}2}
+  \hat{I}_{\mathrm{DC}2}
   = \frac{m_\mathrm{a} U_\mathrm{DC}\, \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
   = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2}
   = \frac{1 \cdot \SI{10}{\ampere}}{2}
   = \SI{5}{\ampere}.
   \label{eq:Id2}
 \end{equation}
-Amplituda składowej $i_{\mathrm{d}2}$ zależy więc tylko od współczynnika
-modulacji i~amplitudy prądu wyjściowego, a~nie od napięcia obwodu prądu
-stałego. Prąd chwilowy~\eqref{eq:id} zawiera ponadto, w~stosunku do
-wartości uśrednionej~\eqref{eq:id-sr}, składowe o~częstotliwości łączeń
-i~jej wielokrotnościach, które zamykają się przez kondensatory obwodu prądu
-stałego~\cite[s.~203]{mohan2012}.
+Oprócz składowych~\eqref{eq:id-sr} prąd chwilowy~\eqref{eq:id} zawiera
+składowe o~częstotliwości łączeń i~jej wielokrotnościach, które również
+zamykają się przez kondensatory~\cite[s.~203]{mohan2012}.
 
 % ---------------------------------------------------------------------
-\subsection{Wymagania dla kondensatora elektrolitycznego}
+\subsection{Wymagania dla kondensatorów elektrolitycznych}
 \label{subsec:kondensator-elektrolityczny}
 
 \subsubsection*{Pojemność}
 
-Pojemność kondensatora ogranicza tętnienia napięcia obwodu prądu stałego
-o~częstotliwości $2f_1$. Tętnienia te muszą być małe, aby napięcie
-$U_\mathrm{DC}$ można było uznać za stałe, jak założono przy analizie
-falownika w~rozdziale~\ref{chap: Falowniki jednofazowe - podstawy teoretyczne},
-i~aby nie zniekształcały napięcia wyjściowego. Prąd kondensatora jest
-różnicą prądu zasilacza i~prądu pobieranego przez mostek:
+Pojemność kondensatorów ogranicza tętnienia napięcia o~częstotliwości
+$2f_1$. Tętnienia te muszą być małe, aby napięcie $U_\mathrm{DC}$ można było
+uznać za stałe, jak w~analizie z~rozdziału~\ref{chap: Falowniki jednofazowe - podstawy teoretyczne}.
+Prąd kondensatorów jest różnicą prądu zasilacza i~prądu mostka:
 \begin{equation}
-  i_\mathrm{C} = i_\mathrm{z} - \bar{i}_\mathrm{d},
+  i_\mathrm{C} = i_\mathrm{z} - \bar{i}_\mathrm{DC},
   \qquad i_\mathrm{z} \geq 0,
   \label{eq:wezel}
 \end{equation}
 gdzie:
 \begin{conditions}
   i_\mathrm{C} & prąd kondensatorów elektrolitycznych, \\
-  i_\mathrm{z} & prąd zasilacza, który nie może być ujemny.
+  i_\mathrm{z} & prąd zasilacza.
 \end{conditions}
-Przy obciążeniu czysto biernym kąt $\varphi$ wynosi \SI{90}{\degree},
-składowa stała $I_\mathrm{d}$ we wzorze~\eqref{eq:id-sr} jest równa zeru,
-a~prąd $\bar{i}_\mathrm{d}$ przez połowę czasu jest ujemny. Zasilacz nie
-dostarcza wtedy prądu i~całą składową $i_{\mathrm{d}2}$ przenosi kondensator:
+Najbardziej niekorzystne jest obciążenie czysto bierne
+($\varphi = \SI{90}{\degree}$). Składowa stała $I_\mathrm{DC}$ jest wtedy
+równa zeru, a~prąd $\bar{i}_\mathrm{DC}$ przez połowę okresu jest ujemny,
+więc zasilacz nie dostarcza prądu i~całą składową $i_{\mathrm{DC}2}$
+przenoszą kondensatory:
 \begin{equation}
   i_\mathrm{z} = 0
   \quad\Rightarrow\quad
-  i_\mathrm{C} = -i_{\mathrm{d}2}
-  = \hat{I}_{\mathrm{d}2} \cos\left(2\omega_1 t - \varphi\right).
+  i_\mathrm{C} = -i_{\mathrm{DC}2}
+  = \hat{I}_{\mathrm{DC}2} \cos\left(2\omega_1 t - \varphi\right).
   \label{eq:ic-bierne}
 \end{equation}
-Ten najbardziej niekorzystny przypadek przyjęto do obliczeń. Napięcie
-kondensatora otrzymuje się, całkując jego prąd:
+Napięcie kondensatorów otrzymuje się, całkując ich prąd:
 \begin{equation}
   \begin{split}
   u_\mathrm{DC}(t)
   &= U_\mathrm{DC} + \frac{1}{C_\mathrm{DC}} \int i_\mathrm{C}\, \mathrm{d}t
-   = U_\mathrm{DC} + \frac{\hat{I}_{\mathrm{d}2}}{C_\mathrm{DC}}
+   = U_\mathrm{DC} + \frac{\hat{I}_{\mathrm{DC}2}}{C_\mathrm{DC}}
     \int \cos\left(2\omega_1 t - \varphi\right) \mathrm{d}t \\
   &= U_\mathrm{DC}
-  + \frac{\hat{I}_{\mathrm{d}2}}{2\omega_1 C_\mathrm{DC}} \sin\left(2\omega_1 t - \varphi\right),
+  + \hat{U}_{\mathrm{DC}2} \sin\left(2\omega_1 t - \varphi\right),
+  \qquad
+  \hat{U}_{\mathrm{DC}2} = \frac{\hat{I}_{\mathrm{DC}2}}{2\omega_1 C_\mathrm{DC}},
   \end{split}
   \label{eq:udc-t}
 \end{equation}
 gdzie:
 \begin{conditions}
-  u_\mathrm{DC}(t) & wartość chwilowa napięcia obwodu prądu stałego, \\
-  C_\mathrm{DC}    & łączna pojemność kondensatorów elektrolitycznych.
+  u_\mathrm{DC}(t)       & wartość chwilowa napięcia obwodu prądu stałego, \\
+  C_\mathrm{DC}          & łączna pojemność kondensatorów elektrolitycznych, \\
+  \hat{U}_{\mathrm{DC}2} & amplituda tętnień napięcia.
 \end{conditions}
-Amplituda tętnień, czyli współczynnik przed sinusem we
-wzorze~\eqref{eq:udc-t}, jest iloczynem amplitudy prądu i~reaktancji
-kondensatora przy częstotliwości $2f_1$~\cite[s.~119]{mohan2012}. Napięcie
-zmienia się w~granicach:
-\begin{equation}
-  u_\mathrm{DC,min} = U_\mathrm{DC} - \frac{\hat{I}_{\mathrm{d}2}}{2\omega_1 C_\mathrm{DC}},
-  \qquad
-  u_\mathrm{DC,max} = U_\mathrm{DC} + \frac{\hat{I}_{\mathrm{d}2}}{2\omega_1 C_\mathrm{DC}},
-  \label{eq:udc-granice}
-\end{equation}
-gdzie:
-\begin{conditions}
-  u_\mathrm{DC,min},\ u_\mathrm{DC,max} & najmniejsza i~największa wartość napięcia $u_\mathrm{DC}(t)$.
-\end{conditions}
-Wartość międzyszczytowa tętnień jest różnicą tych wartości. Po
-podstawieniu~\eqref{eq:Id2} otrzymuje się:
+Amplituda tętnień jest iloczynem amplitudy prądu i~reaktancji kondensatora
+przy częstotliwości $2f_1$~\cite[s.~119]{mohan2012}. Wartość międzyszczytowa
+tętnień jest dwa razy większa. Po podstawieniu~\eqref{eq:Id2}:
 \begin{equation}
   \Delta U_\mathrm{DC}
-  = u_\mathrm{DC,max} - u_\mathrm{DC,min}
-  = 2 \cdot \frac{\hat{I}_{\mathrm{d}2}}{2\omega_1 C_\mathrm{DC}}
-  = \frac{\hat{I}_{\mathrm{d}2}}{\omega_1 C_\mathrm{DC}}
+  = 2\hat{U}_{\mathrm{DC}2}
+  = \frac{\hat{I}_{\mathrm{DC}2}}{\omega_1 C_\mathrm{DC}}
   = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 C_\mathrm{DC}},
   \label{eq:dUdc}
 \end{equation}
 gdzie:
 \begin{conditions}
-  \Delta U_\mathrm{DC} & wartość międzyszczytowa tętnień napięcia obwodu prądu stałego.
+  \Delta U_\mathrm{DC} & wartość międzyszczytowa tętnień napięcia.
 \end{conditions}
-Tętnienia zależą tylko od amplitudy prądu wyjściowego, a~nie od napięcia
-$U_\mathrm{DC}$. Przyjęto kryterium, zgodnie z~którym tętnienia
-międzyszczytowe nie mogą przekraczać \SI{10}{\percent} napięcia
-obwodu prądu stałego:
+Tętnienia nie zależą od napięcia $U_\mathrm{DC}$. Przyjęto kryterium,
+zgodnie z~którym tętnienia międzyszczytowe nie mogą przekraczać
+\SI{10}{\percent} napięcia obwodu prądu stałego:
 \begin{equation}
   \Delta U_\mathrm{DC} \leq 0{,}1\,U_\mathrm{DC}.
   \label{eq:kryterium-tetnien}
 \end{equation}
-Po podstawieniu wzoru~\eqref{eq:dUdc} do~\eqref{eq:kryterium-tetnien}
-otrzymuje się nierówność:
+Po podstawieniu~\eqref{eq:dUdc} do~\eqref{eq:kryterium-tetnien}
+i~przekształceniu względem $C_\mathrm{DC}$ otrzymuje się wymaganą pojemność:
 \begin{equation}
-  \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 C_\mathrm{DC}} \leq 0{,}1\,U_\mathrm{DC},
-  \label{eq:kryterium-podst}
-\end{equation}
-z~której po przekształceniu względem $C_\mathrm{DC}$ wynika wymagana
-pojemność:
-\begin{equation}
+  \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 C_\mathrm{DC}} \leq 0{,}1\,U_\mathrm{DC}
+  \quad\Rightarrow\quad
   C_\mathrm{DC} \geq \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 \cdot 0{,}1\,U_\mathrm{DC}}
   = \frac{1 \cdot \SI{10}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{10}{\volt}}
   \approx \SI{1,59}{\milli\farad}.
@@ -299,99 +263,80 @@ pojemność:
 
 \subsubsection*{Napięcie znamionowe}
 
-Napięcie znamionowe kondensatora musi być większe od największego napięcia
-obwodu prądu stałego. Występuje ono po zadziałaniu zabezpieczenia
-nadprądowego. Wszystkie tranzystory zostają wtedy wyłączone, a~energia
-indukcyjności obciążenia przepływa przez diody zwrotne do kondensatora,
-ponieważ zasilacz nie może jej przyjąć. Bilans energii ma postać:
+Największe napięcie obwodu prądu stałego występuje po zadziałaniu
+zabezpieczenia nadprądowego. Wszystkie tranzystory zostają wtedy wyłączone,
+a~energia zgromadzona w~indukcyjności obciążenia przepływa przez diody
+zwrotne do kondensatorów. Z~bilansu energii, przy pominięciu strat w~diodach
+i~rezystancji obciążenia, wynika:
 \begin{equation}
   \frac{1}{2} C_\mathrm{DC} U_\mathrm{DC,max}^2
-  = \frac{1}{2} C_\mathrm{DC} U_\mathrm{DC}^2 + \frac{1}{2} L \hat{I}_\mathrm{o}^2,
+  = \frac{1}{2} C_\mathrm{DC} U_\mathrm{DC}^2 + \frac{1}{2} L_\mathrm{o} \hat{I}_\mathrm{o}^2
+  \quad\Rightarrow\quad
+  U_\mathrm{DC,max} = \sqrt{U_\mathrm{DC}^2 + \frac{L_\mathrm{o} \hat{I}_\mathrm{o}^2}{C_\mathrm{DC}}},
   \label{eq:energia-zwrot}
 \end{equation}
 gdzie:
 \begin{conditions}
   U_\mathrm{DC,max} & największe napięcie obwodu prądu stałego, \\
-  L                 & indukcyjność obciążenia.
+  L_\mathrm{o}      & indukcyjność obciążenia.
 \end{conditions}
-Pominięcie strat w~diodach i~rezystancji obciążenia daje oszacowanie
-z~zapasem. Napięcie to nie może przekroczyć napięcia znamionowego
-kondensatora:
+Napięcie to nie może przekroczyć napięcia znamionowego kondensatorów, co
+wyznacza największą dopuszczalną indukcyjność obciążenia:
 \begin{equation}
-  U_\mathrm{DC,max} \leq U_\mathrm{R},
-  \label{eq:warunek-UR}
-\end{equation}
-gdzie:
-\begin{conditions}
-  U_\mathrm{R} & napięcie znamionowe kondensatora.
-\end{conditions}
-Z~wzorów~\eqref{eq:energia-zwrot} i~\eqref{eq:warunek-UR} wynika
-największa dopuszczalna indukcyjność obciążenia:
-\begin{equation}
-  L_\mathrm{max} = \frac{C_\mathrm{DC}\left(U_\mathrm{R}^2 - U_\mathrm{DC}^2\right)}{\hat{I}_\mathrm{o}^2},
+  U_\mathrm{DC,max} \leq U_\mathrm{R}
+  \quad\Rightarrow\quad
+  L_\mathrm{o,max} = \frac{C_\mathrm{DC}\left(U_\mathrm{R}^2 - U_\mathrm{DC}^2\right)}{\hat{I}_\mathrm{o}^2},
   \label{eq:Lmax}
 \end{equation}
 gdzie:
 \begin{conditions}
-  L_\mathrm{max} & największa dopuszczalna indukcyjność obciążenia.
+  U_\mathrm{R}      & napięcie znamionowe kondensatora, \\
+  L_\mathrm{o,max}  & największa dopuszczalna indukcyjność obciążenia.
 \end{conditions}
 Przyjęto, że indukcyjność obciążeń stosowanych na stanowisku nie przekracza
 \SI{100}{\milli\henry}. % SPRAWDZIĆ: największa indukcyjność obciążenia na stanowisku
-Po przekształceniu wzoru~\eqref{eq:energia-zwrot} i~podstawieniu
-najmniejszej dopuszczalnej pojemności~\eqref{eq:Cmin} największe napięcie
-obwodu prądu stałego wynosi:
+Dla najmniejszej dopuszczalnej pojemności~\eqref{eq:Cmin} wzór~\eqref{eq:energia-zwrot}
+daje:
 \begin{equation}
   U_\mathrm{DC,max}
-  = \sqrt{U_\mathrm{DC}^2 + \frac{L \hat{I}_\mathrm{o}^2}{C_\mathrm{DC}}}
   = \sqrt{\left(\SI{100}{\volt}\right)^2
     + \frac{\SI{100}{\milli\henry} \cdot \left(\SI{10}{\ampere}\right)^2}{\SI{1,59}{\milli\farad}}}
-  \approx \SI{128}{\volt}.
-  \label{eq:Udcmax-wymaganie}
-\end{equation}
-Z~warunku~\eqref{eq:warunek-UR} wynika wymagane napięcie znamionowe:
-\begin{equation}
+  \approx \SI{128}{\volt}
+  \quad\Rightarrow\quad
   U_\mathrm{R} \geq \SI{128}{\volt}.
   \label{eq:UR-wymaganie}
 \end{equation}
-Jednocześnie napięcie $U_\mathrm{DC,max}$ musi być wyraźnie mniejsze od
-napięcia przebicia tranzystorów (\SI{200}{\volt}), ponieważ przy wyłączaniu
-dodaje się do niego przepięcie na indukcyjności pętli komutacyjnej
+Napięcie $U_\mathrm{DC,max}$ musi być ponadto wyraźnie mniejsze od napięcia
+przebicia tranzystorów (\SI{200}{\volt}), ponieważ przy wyłączaniu dodaje
+się do niego przepięcie na indukcyjności pętli komutacyjnej
 (podrozdział~\ref{subsec:kondensator-foliowy}).
 
 \subsubsection*{Prąd tętnień}
 
-Prąd przemienny kondensatora nagrzewa go przez straty w~rezystancji
-szeregowej (ESR), co skraca jego trwałość. Wartość skuteczna tego prądu nie
-może więc przekraczać dopuszczalnego prądu tętnień podanego w~karcie
-katalogowej. Największy prąd występuje przy modulacji bipolarnej
-i~obciążeniu czysto biernym. W~modulacji bipolarnej jedna z~gałęzi jest
-zawsze w~stanie przeciwnym do drugiej, więc ze wzoru~\eqref{eq:id}:
+Prąd przemienny wydziela ciepło w~rezystancji szeregowej kondensatora
+(ESR, ang.~\textit{Equivalent Series Resistance}) i~skraca jego trwałość,
+dlatego jego wartość skuteczna nie może przekraczać dopuszczalnego prądu
+tętnień. Największy prąd występuje przy modulacji bipolarnej i~obciążeniu
+czysto biernym. W~modulacji bipolarnej gałęzie są zawsze w~przeciwnych
+stanach, więc ze wzoru~\eqref{eq:id} wartość skuteczna prądu mostka jest
+równa wartości skutecznej prądu wyjściowego, a~przy $I_\mathrm{DC} = 0$
+cały ten prąd płynie przez kondensatory:
 \begin{equation}
   \left|s_\mathrm{a} - s_\mathrm{b}\right| = 1
   \quad\Rightarrow\quad
-  I_\mathrm{d,rms} = I_\mathrm{o} = \frac{\hat{I}_\mathrm{o}}{\sqrt{2}},
-  \label{eq:Id-rms}
-\end{equation}
-gdzie:
-\begin{conditions}
-  I_\mathrm{d,rms} & wartość skuteczna prądu $i_\mathrm{d}$.
-\end{conditions}
-Przy obciążeniu czysto biernym składowa stała $I_\mathrm{d}$ jest równa
-zeru, więc cały ten prąd płynie przez kondensatory:
-\begin{equation}
-  I_\mathrm{C} = I_\mathrm{d,rms} = \frac{\hat{I}_\mathrm{o}}{\sqrt{2}}
+  I_\mathrm{C} = I_\mathrm{DC,rms} = I_\mathrm{o} = \frac{\hat{I}_\mathrm{o}}{\sqrt{2}}
   = \frac{\SI{10}{\ampere}}{\sqrt{2}} \approx \SI{7,07}{\ampere},
   \label{eq:Ic}
 \end{equation}
 gdzie:
 \begin{conditions}
-  I_\mathrm{C} & wartość skuteczna prądu kondensatorów.
+  I_\mathrm{C}      & wartość skuteczna prądu kondensatorów, \\
+  I_\mathrm{DC,rms} & wartość skuteczna prądu $i_\mathrm{DC}$.
 \end{conditions}
-Wartość skuteczna składowej o~częstotliwości $2f_1$ wynika
-ze wzoru~\eqref{eq:Id2}, a~pozostała część prądu to składowe
-o~częstotliwości łączeń:
+Prąd ten rozłożono na składową o~częstotliwości $2f_1$, wynikającą
+ze wzoru~\eqref{eq:Id2}, i~składowe o~częstotliwości łączeń:
 \begin{align}
-  I_{\mathrm{C}2} &= \frac{\hat{I}_{\mathrm{d}2}}{\sqrt{2}}
+  I_{\mathrm{C}2} &= \frac{\hat{I}_{\mathrm{DC}2}}{\sqrt{2}}
   = \frac{\SI{5}{\ampere}}{\sqrt{2}} \approx \SI{3,54}{\ampere},
   \label{eq:Ic-skladowe} \\
   I_{\mathrm{C,HF}} &= \sqrt{I_\mathrm{C}^2 - I_{\mathrm{C}2}^2}
@@ -400,167 +345,157 @@ o~częstotliwości łączeń:
 \end{align}
 gdzie:
 \begin{conditions}
-  I_{\mathrm{C}2}   & wartość skuteczna składowej $2f_1$ prądu kondensatorów, \\
+  I_{\mathrm{C}2}   & wartość skuteczna składowej $2f_1$, \\
   I_{\mathrm{C,HF}} & wartość skuteczna składowych o~częstotliwości łączeń.
 \end{conditions}
-Dopuszczalne prądy tętnień równolegle połączonych kondensatorów muszą
-spełniać warunki:
+Dla $N_\mathrm{C}$ kondensatorów połączonych równolegle muszą być
+spełnione warunki:
 \begin{equation}
-  n\, I_\mathrm{R,LF} \geq I_{\mathrm{C}2}, \qquad
-  n\, I_\mathrm{R,HF} \geq I_{\mathrm{C,HF}},
+  N_\mathrm{C}\, I_\mathrm{R,LF} \geq I_{\mathrm{C}2}, \qquad
+  N_\mathrm{C}\, I_\mathrm{R,HF} \geq I_{\mathrm{C,HF}},
   \label{eq:wym-prad}
 \end{equation}
 gdzie:
 \begin{conditions}
-  n               & liczba kondensatorów połączonych równolegle, \\
+  N_\mathrm{C}    & liczba kondensatorów elektrolitycznych, \\
   I_\mathrm{R,LF} & dopuszczalny prąd tętnień kondensatora przy \SI{120}{\hertz}, \\
   I_\mathrm{R,HF} & dopuszczalny prąd tętnień kondensatora przy \SI{50}{\kilo\hertz}.
 \end{conditions}
 
 % ---------------------------------------------------------------------
-\subsection{Wymagania dla kondensatora foliowego}
+\subsection{Wymagania dla kondensatorów foliowych}
 \label{subsec:kondensator-foliowy}
 
 \subsubsection*{Indukcyjność własna}
 
-Przy przełączaniu prąd w~pętli utworzonej przez kondensator obwodu prądu
-stałego i~gałąź mostka zmienia się o~$\hat{I}_\mathrm{o}$ w~czasie
-kilkudziesięciu nanosekund. Na indukcyjności tej pętli powstaje przepięcie:
+Przy przełączaniu prąd w~pętli utworzonej przez kondensator i~gałąź mostka
+zmienia się o~$\hat{I}_\mathrm{o}$ w~czasie kilkudziesięciu nanosekund. Na
+indukcyjności tej pętli powstaje przepięcie, które dodaje się do
+$U_\mathrm{DC}$ na wyłączanym tranzystorze. Na przykład przy zmianie prądu
+o~\SI{10}{\ampere} w~czasie \SI{50}{\nano\second} i~indukcyjności pętli
+\SI{50}{\nano\henry}:
 \begin{equation}
-  \Delta u = L_\sigma \frac{\mathrm{d}i}{\mathrm{d}t},
+  \Delta u_\sigma = L_\sigma \frac{\Delta i}{\Delta t}
+  = \SI{50}{\nano\henry} \cdot \frac{\SI{10}{\ampere}}{\SI{50}{\nano\second}}
+  = \SI{10}{\volt},
   \label{eq:przepiecie}
 \end{equation}
 gdzie:
 \begin{conditions}
-  \Delta u                         & przepięcie, które dodaje się do $U_\mathrm{DC}$ na wyłączanym tranzystorze, \\
-  L_\sigma                         & indukcyjność pętli komutacyjnej, \\
-  \mathrm{d}i/\mathrm{d}t          & szybkość zmian prądu w~pętli.
+  \Delta u_\sigma & przepięcie na indukcyjności pętli komutacyjnej, \\
+  L_\sigma        & indukcyjność pętli komutacyjnej, \\
+  \Delta i        & zmiana prądu w~pętli, \\
+  \Delta t        & czas zmiany prądu.
 \end{conditions}
-Na przykład przy zmianie prądu o~\SI{10}{\ampere} w~czasie
-\SI{50}{\nano\second} i~indukcyjności pętli \SI{50}{\nano\henry}:
-\begin{equation}
-  \Delta u = L_\sigma \frac{\Delta i}{\Delta t}
-  = \SI{50}{\nano\henry} \cdot \frac{\SI{10}{\ampere}}{\SI{50}{\nano\second}}
-  = \SI{10}{\volt},
-  \label{eq:przepiecie-wynik}
-\end{equation}
-gdzie:
-\begin{conditions}
-  \Delta i & zmiana prądu w~pętli, \\
-  \Delta t & czas tej zmiany.
-\end{conditions}
-Kondensator elektrolityczny ma dużą indukcyjność własną i~ze względu na
-wymiary nie może stać tuż przy tranzystorach. Pętlę komutacyjną musi więc
-zamykać kondensator o~możliwie małej indukcyjności własnej, umieszczony
-przy tranzystorach~\cite[s.~203]{mohan2012}. Wymaganie to spełniają
+Kondensatory elektrolityczne ze względu na wymiary nie mogą stać tuż przy
+tranzystorach. Pętlę komutacyjną muszą więc zamykać kondensatory o~małej
+indukcyjności własnej, umieszczone bezpośrednio przy
+tranzystorach~\cite[s.~203]{mohan2012}. Wymaganie to spełniają
 kondensatory foliowe.
 
 \subsubsection*{Pojemność}
 
-Kondensator elektrolityczny jest połączony z~foliowym ścieżkami
-o~pewnej indukcyjności, więc tuż po przełączeniu całą zmianę prądu mostka
-przejmuje kondensator foliowy. Przyjmując kondensator elektrolityczny jako
-idealne źródło napięcia, z~którego ładowany jest kondensator foliowy
-obciążony w~chwili $t = 0$ skokiem prądu $\hat{I}_\mathrm{o}$, otrzymuje
-się równania:
+Kondensatory elektrolityczne są połączone z~foliowymi ścieżkami o~pewnej
+indukcyjności, więc tuż po przełączeniu całą zmianę prądu mostka przejmują
+kondensatory foliowe. Kondensatory elektrolityczne zamodelowano jako idealne
+źródło napięcia $U_\mathrm{DC}$, a~przełączenie jako skok prądu
+$\hat{I}_\mathrm{o}$ w~chwili $t = 0$:
 \begin{equation}
-  L_\mathrm{e}\frac{\mathrm{d}i_\mathrm{e}}{\mathrm{d}t} = U_\mathrm{DC} - u_\mathrm{f},
+  L_\mathrm{el}\frac{\mathrm{d}i_\mathrm{el}}{\mathrm{d}t} = U_\mathrm{DC} - u_\mathrm{fol},
   \qquad
-  C_\mathrm{f}\frac{\mathrm{d}u_\mathrm{f}}{\mathrm{d}t} = i_\mathrm{e} - \hat{I}_\mathrm{o},
+  C_\mathrm{fol}\frac{\mathrm{d}u_\mathrm{fol}}{\mathrm{d}t} = i_\mathrm{el} - \hat{I}_\mathrm{o},
   \label{eq:lc-rownania}
 \end{equation}
 gdzie:
 \begin{conditions}
-  L_\mathrm{e} & indukcyjność połączenia kondensatora elektrolitycznego z~foliowym, \\
-  i_\mathrm{e} & prąd płynący od kondensatora elektrolitycznego, \\
-  C_\mathrm{f} & pojemność kondensatora foliowego, \\
-  u_\mathrm{f} & napięcie kondensatora foliowego.
+  L_\mathrm{el}  & indukcyjność połączenia kondensatorów elektrolitycznych z~foliowymi, \\
+  i_\mathrm{el}  & prąd płynący od kondensatorów elektrolitycznych, \\
+  C_\mathrm{fol} & łączna pojemność kondensatorów foliowych, \\
+  u_\mathrm{fol} & napięcie kondensatorów foliowych.
 \end{conditions}
-Spadek napięcia kondensatora foliowego oznaczono jako:
+Dla spadku napięcia kondensatorów foliowych z~drugiego
+równania~\eqref{eq:lc-rownania} wynika:
 \begin{equation}
-  x = U_\mathrm{DC} - u_\mathrm{f}.
-  \label{eq:lc-x}
-\end{equation}
-Z~drugiego równania~\eqref{eq:lc-rownania} wynika:
-\begin{equation}
-  \frac{\mathrm{d}x}{\mathrm{d}t} = -\frac{\mathrm{d}u_\mathrm{f}}{\mathrm{d}t}
-  = \frac{\hat{I}_\mathrm{o} - i_\mathrm{e}}{C_\mathrm{f}}.
+  \Delta u_\mathrm{fol} = U_\mathrm{DC} - u_\mathrm{fol}
+  \quad\Rightarrow\quad
+  \frac{\mathrm{d}\Delta u_\mathrm{fol}}{\mathrm{d}t}
+  = \frac{\hat{I}_\mathrm{o} - i_\mathrm{el}}{C_\mathrm{fol}},
   \label{eq:lc-dx}
 \end{equation}
-Po zróżniczkowaniu tej zależności i~podstawieniu pierwszego
+gdzie:
+\begin{conditions}
+  \Delta u_\mathrm{fol} & spadek napięcia kondensatorów foliowych.
+\end{conditions}
+Po zróżniczkowaniu~\eqref{eq:lc-dx} i~podstawieniu pierwszego
 równania~\eqref{eq:lc-rownania} otrzymuje się równanie oscylatora
 harmonicznego:
 \begin{equation}
-  \frac{\mathrm{d}^2 x}{\mathrm{d}t^2}
-  = -\frac{1}{C_\mathrm{f}}\frac{\mathrm{d}i_\mathrm{e}}{\mathrm{d}t}
-  = -\frac{x}{L_\mathrm{e} C_\mathrm{f}}
-  = -\omega_0^2\, x,
-  \qquad \omega_0 = \frac{1}{\sqrt{L_\mathrm{e} C_\mathrm{f}}},
+  \frac{\mathrm{d}^2 \Delta u_\mathrm{fol}}{\mathrm{d}t^2}
+  = -\frac{1}{C_\mathrm{fol}}\frac{\mathrm{d}i_\mathrm{el}}{\mathrm{d}t}
+  = -\omega_0^2\, \Delta u_\mathrm{fol},
+  \qquad \omega_0 = \frac{1}{\sqrt{L_\mathrm{el} C_\mathrm{fol}}},
   \label{eq:lc-oscylator}
 \end{equation}
 gdzie:
 \begin{conditions}
-  \omega_0 & pulsacja drgań własnych obwodu $L_\mathrm{e}C_\mathrm{f}$.
+  \omega_0 & pulsacja drgań własnych obwodu $L_\mathrm{el}C_\mathrm{fol}$.
 \end{conditions}
 Warunki początkowe wynikają ze stanu obwodu przed przełączeniem:
 \begin{equation}
-  u_\mathrm{f}(0) = U_\mathrm{DC}, \quad i_\mathrm{e}(0) = 0
+  u_\mathrm{fol}(0) = U_\mathrm{DC}, \quad i_\mathrm{el}(0) = 0
   \quad\Rightarrow\quad
-  x(0) = 0, \quad
-  \left.\frac{\mathrm{d}x}{\mathrm{d}t}\right|_{t=0} = \frac{\hat{I}_\mathrm{o}}{C_\mathrm{f}}.
+  \Delta u_\mathrm{fol}(0) = 0, \quad
+  \left.\frac{\mathrm{d}\Delta u_\mathrm{fol}}{\mathrm{d}t}\right|_{t=0}
+  = \frac{\hat{I}_\mathrm{o}}{C_\mathrm{fol}}.
   \label{eq:lc-warunki}
 \end{equation}
-Rozwiązaniem równania~\eqref{eq:lc-oscylator} spełniającym te warunki jest:
+Rozwiązanie równania~\eqref{eq:lc-oscylator} spełniające te warunki
+i~jego wartość największa wynoszą:
 \begin{equation}
-  x(t) = \frac{\hat{I}_\mathrm{o}}{\omega_0 C_\mathrm{f}} \sin\omega_0 t
-  = \hat{I}_\mathrm{o} \sqrt{\frac{L_\mathrm{e}}{C_\mathrm{f}}} \sin\omega_0 t.
-  \label{eq:lc-rozwiazanie}
-\end{equation}
-Największy spadek napięcia występuje dla wartości sinusa równej jeden:
-\begin{equation}
-  \Delta U_\mathrm{f} = x_\mathrm{max} = \hat{I}_\mathrm{o} \sqrt{\frac{L_\mathrm{e}}{C_\mathrm{f}}},
+  \Delta u_\mathrm{fol}(t) = \hat{I}_\mathrm{o} \sqrt{\frac{L_\mathrm{el}}{C_\mathrm{fol}}} \sin\omega_0 t
+  \quad\Rightarrow\quad
+  \Delta U_\mathrm{fol} = \hat{I}_\mathrm{o} \sqrt{\frac{L_\mathrm{el}}{C_\mathrm{fol}}},
   \label{eq:dUf}
 \end{equation}
 gdzie:
 \begin{conditions}
-  \Delta U_\mathrm{f} & największy spadek napięcia kondensatora foliowego po przełączeniu.
+  \Delta U_\mathrm{fol} & największy spadek napięcia kondensatorów foliowych.
 \end{conditions}
 Z~warunku, aby spadek ten nie przekroczył wartości dopuszczalnej, wynika
 wymagana pojemność:
 \begin{equation}
-  \hat{I}_\mathrm{o} \sqrt{\frac{L_\mathrm{e}}{C_\mathrm{f}}} \leq \Delta U_\mathrm{f,dop}
+  \Delta U_\mathrm{fol} \leq \Delta U_\mathrm{fol,dop}
   \quad\Rightarrow\quad
-  C_\mathrm{f} \geq L_\mathrm{e}\left(\frac{\hat{I}_\mathrm{o}}{\Delta U_\mathrm{f,dop}}\right)^2,
+  C_\mathrm{fol} \geq L_\mathrm{el}\left(\frac{\hat{I}_\mathrm{o}}{\Delta U_\mathrm{fol,dop}}\right)^2,
   \label{eq:Cf-min}
 \end{equation}
 gdzie:
 \begin{conditions}
-  \Delta U_\mathrm{f,dop} & dopuszczalny spadek napięcia kondensatora foliowego.
+  \Delta U_\mathrm{fol,dop} & dopuszczalny spadek napięcia kondensatorów foliowych.
 \end{conditions}
-Przyjęto kryterium, zgodnie z~którym spadek napięcia przy przełączeniu
-nie powinien przekraczać \SI{1}{\volt}, czyli \SI{1}{\percent} napięcia
-$U_\mathrm{DC}$. Dla szacunkowej indukcyjności połączenia
-\SI{50}{\nano\henry} wymagana pojemność wynosi:
+Przyjęto dopuszczalny spadek \SI{1}{\volt}, czyli \SI{1}{\percent} napięcia
+$U_\mathrm{DC}$, oraz szacunkową indukcyjność połączenia
+\SI{50}{\nano\henry}:
 \begin{equation}
-  C_\mathrm{f} \geq L_\mathrm{e}\left(\frac{\hat{I}_\mathrm{o}}{\Delta U_\mathrm{f,dop}}\right)^2
-  = \SI{50}{\nano\henry} \cdot \left(\frac{\SI{10}{\ampere}}{\SI{1}{\volt}}\right)^2
+  C_\mathrm{fol} \geq \SI{50}{\nano\henry} \cdot \left(\frac{\SI{10}{\ampere}}{\SI{1}{\volt}}\right)^2
   = \SI{5}{\micro\farad}.
   \label{eq:Cf-wynik}
 \end{equation}
 
 \subsubsection*{Napięcie znamionowe i~prąd tętnień}
 
-Napięcie znamionowe kondensatora foliowego musi, tak jak elektrolitycznego,
-spełniać warunek~\eqref{eq:UR-wymaganie}. Ponieważ nie wiadomo dokładnie,
-jak składowe o~częstotliwości łączeń rozdzielą się między kondensatory,
-przyjęto z~zapasem, że kondensator foliowy musi przenieść je w~całości:
+Napięcie znamionowe kondensatorów foliowych musi spełniać ten sam
+warunek~\eqref{eq:UR-wymaganie} co kondensatorów elektrolitycznych.
+Ponieważ podział składowych o~częstotliwości łączeń między kondensatory
+zależy od impedancji połączeń, przyjęto z~zapasem, że pojedynczy kondensator
+foliowy musi przenieść je w~całości:
 \begin{equation}
-  I_\mathrm{R,f} \geq I_{\mathrm{C,HF}},
+  I_\mathrm{R,fol} \geq I_{\mathrm{C,HF}},
   \label{eq:wym-prad-f}
 \end{equation}
 gdzie:
 \begin{conditions}
-  I_\mathrm{R,f} & dopuszczalny prąd tętnień jednego kondensatora foliowego.
+  I_\mathrm{R,fol} & dopuszczalny prąd tętnień kondensatora foliowego.
 \end{conditions}
 
 % ---------------------------------------------------------------------
@@ -572,84 +507,64 @@ gdzie:
 Zastosowano trzy połączone równolegle kondensatory Nichicon LGG2C222MELB45
 o~pojemności \SI{2200}{\micro\farad} i~napięciu znamionowym
 \SI{160}{\volt}~\cite{nichicon_lgg}. % SPRAWDZIĆ: typ kondensatora na płytce mocy
-Ich łączna pojemność wynosi:
+Ich łączna pojemność i~tętnienia napięcia~\eqref{eq:dUdc} wynoszą:
 \begin{equation}
   C_\mathrm{DC} = 3 \cdot \SI{2200}{\micro\farad} = \SI{6,6}{\milli\farad},
-  \label{eq:Cdc-wybrane}
-\end{equation}
-czyli ponad czterokrotnie więcej od wymaganej~\eqref{eq:Cmin}. Tętnienia
-napięcia wynoszą:
-\begin{equation}
+  \qquad
   \Delta U_\mathrm{DC}
-  = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 C_\mathrm{DC}}
   = \frac{1 \cdot \SI{10}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{6,6}{\milli\farad}}
-  \approx \SI{2,4}{\volt},
+  \approx \SI{2,4}{\volt}.
   \label{eq:dUdc-wynik}
 \end{equation}
-czyli \SI{2,4}{\percent} napięcia $U_\mathrm{DC}$. Napięcie znamionowe
-spełnia warunek~\eqref{eq:UR-wymaganie}:
-\begin{equation}
-  U_\mathrm{R} = \SI{160}{\volt} > \SI{128}{\volt}.
-  \label{eq:UR-wybrane}
-\end{equation}
-Największa dopuszczalna indukcyjność obciążenia~\eqref{eq:Lmax} wynosi:
-\begin{equation}
-  L_\mathrm{max}
-  = \frac{C_\mathrm{DC}\left(U_\mathrm{R}^2 - U_\mathrm{DC}^2\right)}{\hat{I}_\mathrm{o}^2}
-  = \frac{\SI{6,6}{\milli\farad} \cdot \left(160^2 - 100^2\right)\,\si{\volt\squared}}{\left(\SI{10}{\ampere}\right)^2}
+Pojemność jest ponad czterokrotnie większa od wymaganej~\eqref{eq:Cmin},
+a~tętnienia stanowią \SI{2,4}{\percent} napięcia $U_\mathrm{DC}$. Napięcie
+znamionowe \SI{160}{\volt} spełnia warunek~\eqref{eq:UR-wymaganie}, a~ze
+wzorów~\eqref{eq:Lmax} i~\eqref{eq:energia-zwrot} wynika:
+\begin{align}
+  L_\mathrm{o,max}
+  &= \frac{\SI{6,6}{\milli\farad} \cdot \left(160^2 - 100^2\right)\,\si{\volt\squared}}{\left(\SI{10}{\ampere}\right)^2}
   \approx \SI{1,03}{\henry},
-  \label{eq:Lmax-wynik}
-\end{equation}
-czyli dziesięciokrotnie więcej niż przyjęte \SI{100}{\milli\henry}. Dla
-indukcyjności \SI{100}{\milli\henry} napięcie obwodu prądu stałego po
-zadziałaniu zabezpieczenia wzrasta do:
-\begin{equation}
+  \label{eq:Lmax-wynik} \\
   U_\mathrm{DC,max}
-  = \sqrt{U_\mathrm{DC}^2 + \frac{L \hat{I}_\mathrm{o}^2}{C_\mathrm{DC}}}
-  = \sqrt{\left(\SI{100}{\volt}\right)^2
+  &= \sqrt{\left(\SI{100}{\volt}\right)^2
     + \frac{\SI{100}{\milli\henry} \cdot \left(\SI{10}{\ampere}\right)^2}{\SI{6,6}{\milli\farad}}}
-  \approx \SI{107}{\volt},
+  \approx \SI{107}{\volt}.
   \label{eq:Udcmax-wynik}
-\end{equation}
-co jest znacznie mniej od napięcia przebicia tranzystorów (\SI{200}{\volt}).
-Dopuszczalne prądy tętnień jednego kondensatora wynoszą
-$I_\mathrm{R,LF} = \SI{2,9}{\ampere}$ przy \SI{120}{\hertz}
-i~$I_\mathrm{R,HF} = \SI{4,35}{\ampere}$ przy
-\SI{50}{\kilo\hertz}~\cite{nichicon_lgg}. Warunki~\eqref{eq:wym-prad} dla
-$n = 3$ są spełnione:
+\end{align}
+Dopuszczalna indukcyjność obciążenia jest więc dziesięciokrotnie większa od
+przyjętej, a~napięcie po zadziałaniu zabezpieczenia pozostaje znacznie
+mniejsze od napięcia przebicia tranzystorów. Dopuszczalne prądy tętnień
+jednego kondensatora wynoszą \SI{2,9}{\ampere} przy \SI{120}{\hertz}
+i~\SI{4,35}{\ampere} przy \SI{50}{\kilo\hertz}~\cite{nichicon_lgg}, więc
+warunki~\eqref{eq:wym-prad} dla $N_\mathrm{C} = 3$ są spełnione:
 \begin{equation}
-  \frac{I_{\mathrm{C}2}}{n} = \frac{\SI{3,54}{\ampere}}{3} \approx \SI{1,18}{\ampere} < \SI{2,9}{\ampere},
+  \frac{I_{\mathrm{C}2}}{N_\mathrm{C}} = \frac{\SI{3,54}{\ampere}}{3} \approx \SI{1,18}{\ampere} < \SI{2,9}{\ampere},
   \qquad
-  \frac{I_{\mathrm{C,HF}}}{n} = \frac{\SI{6,12}{\ampere}}{3} \approx \SI{2,04}{\ampere} < \SI{4,35}{\ampere}.
+  \frac{I_{\mathrm{C,HF}}}{N_\mathrm{C}} = \frac{\SI{6,12}{\ampere}}{3} \approx \SI{2,04}{\ampere} < \SI{4,35}{\ampere}.
   \label{eq:Ic-1}
 \end{equation}
 
 \subsubsection*{Kondensatory foliowe}
 
 Zastosowano dwa kondensatory foliowe TDK B32774D4106K000 o~pojemności
-\SI{10}{\micro\farad}, napięciu znamionowym \SI{450}{\volt} i~indukcyjności
-własnej \SI{24}{\nano\henry}~\cite{tdk_b32774}, umieszczone przy
-tranzystorach. % SPRAWDZIĆ: typ i rozmieszczenie kondensatorów foliowych
-Ich łączna pojemność wynosi:
+\SI{10}{\micro\farad}, napięciu znamionowym \SI{450}{\volt}
+i~indukcyjności własnej \SI{24}{\nano\henry}~\cite{tdk_b32774}. % SPRAWDZIĆ: typ i rozmieszczenie kondensatorów foliowych
+Ich łączna pojemność i~spadek napięcia przy przełączeniu~\eqref{eq:dUf}
+wynoszą:
 \begin{equation}
-  C_\mathrm{f} = 2 \cdot \SI{10}{\micro\farad} = \SI{20}{\micro\farad},
-  \label{eq:Cf-wybrane}
-\end{equation}
-a~spadek napięcia przy przełączeniu~\eqref{eq:dUf}:
-\begin{equation}
-  \Delta U_\mathrm{f}
-  = \hat{I}_\mathrm{o}\sqrt{\frac{L_\mathrm{e}}{C_\mathrm{f}}}
+  C_\mathrm{fol} = 2 \cdot \SI{10}{\micro\farad} = \SI{20}{\micro\farad},
+  \qquad
+  \Delta U_\mathrm{fol}
   = \SI{10}{\ampere} \cdot \sqrt{\frac{\SI{50}{\nano\henry}}{\SI{20}{\micro\farad}}}
-  = \SI{0,5}{\volt} < \SI{1}{\volt},
+  = \SI{0,5}{\volt} < \SI{1}{\volt}.
   \label{eq:dUf-wynik}
 \end{equation}
-więc przyjęte kryterium jest spełnione z~zapasem. Dopuszczalny prąd jednego
-kondensatora~\cite{tdk_b32774} spełnia warunek~\eqref{eq:wym-prad-f}:
+Dopuszczalny prąd jednego kondensatora~\cite{tdk_b32774} spełnia
+warunek~\eqref{eq:wym-prad-f}:
 \begin{equation}
-  I_\mathrm{R,f} = \SI{8}{\ampere} > I_{\mathrm{C,HF}} \approx \SI{6,12}{\ampere}.
+  I_\mathrm{R,fol} = \SI{8}{\ampere} > I_{\mathrm{C,HF}} \approx \SI{6,12}{\ampere}.
   \label{eq:Irf-wynik}
 \end{equation}
-
 Wymagania i~parametry wybranych kondensatorów zestawiono
 w~tabeli~\ref{tab:kondensatory-dc}.
 

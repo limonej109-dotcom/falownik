@@ -128,6 +128,13 @@ szkielety z nagłówkami podrozdziałów.
 
 Nazewnictwo (ustalone z autorem 2026-11-30): zawsze „obwód prądu stałego”, nie „magistrala DC”
 ani „obwód pośredniczący”.
+
+Oznaczenia z podrozdziału 4.3 (2026-12-02, dobrane tak, by nie kolidowały z innymi rozdziałami):
+`i_\mathrm{DC}`, `I_\mathrm{DC}`, `i_{\mathrm{DC}2}` (prąd pobierany przez mostek, nie `i_d`,
+bo `I_\mathrm{D}` zostaje dla prądu drenu w 4.4), `C_\mathrm{fol}`/`u_\mathrm{fol}` (kondensatory
+foliowe, bo `\mathrm{f}` = filtr, np. `L_\mathrm{f}`), `L_\mathrm{o}` (indukcyjność obciążenia),
+`N_\mathrm{C}` (liczba kondensatorów, bo `n` = rząd harmonicznej w rozdz. 2), `U_\mathrm{R}` (napięcie
+znamionowe kondensatora), `L_\sigma` (indukcyjność pętli komutacyjnej).
 | `u_\mathrm{o}`, `i_\mathrm{o}` | napięcie i prąd wyjściowy falownika |
 | `u_\mathrm{aN}`, `u_\mathrm{bN}` | napięcia gałęzi a i b względem bieguna N |
 | `s_\mathrm{a}`, `s_\mathrm{b}` | funkcje przełączające gałęzi |
