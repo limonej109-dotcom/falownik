@@ -209,26 +209,38 @@ przenoszą kondensatory:
   = \hat{I}_{\mathrm{DC}2} \cos\left(2\omega_1 t - \varphi\right).
   \label{eq:ic-bierne}
 \end{equation}
-Napięcie kondensatorów otrzymuje się, całkując ich prąd:
+Napięcie i~prąd kondensatorów wiąże zależność:
+\begin{equation}
+  i_\mathrm{C} = C_\mathrm{DC}\,\frac{\mathrm{d}u_\mathrm{DC}}{\mathrm{d}t},
+  \label{eq:ic-cdu}
+\end{equation}
+gdzie:
+\begin{conditions}
+  u_\mathrm{DC}(t) & wartość chwilowa napięcia obwodu prądu stałego, \\
+  C_\mathrm{DC}    & łączna pojemność kondensatorów elektrolitycznych.
+\end{conditions}
+Po scałkowaniu~\eqref{eq:ic-cdu} z~prądem~\eqref{eq:ic-bierne} otrzymuje się:
 \begin{equation}
   \begin{split}
   u_\mathrm{DC}(t)
   &= U_\mathrm{DC} + \frac{1}{C_\mathrm{DC}} \int i_\mathrm{C}\, \mathrm{d}t
    = U_\mathrm{DC} + \frac{\hat{I}_{\mathrm{DC}2}}{C_\mathrm{DC}}
     \int \cos\left(2\omega_1 t - \varphi\right) \mathrm{d}t \\
-  &= U_\mathrm{DC}
+  &= U_\mathrm{DC} + \frac{\hat{I}_{\mathrm{DC}2}}{C_\mathrm{DC}} \cdot
+    \frac{\sin\left(2\omega_1 t - \varphi\right)}{2\omega_1}
+   = U_\mathrm{DC}
   + \hat{U}_{\mathrm{DC}2} \sin\left(2\omega_1 t - \varphi\right),
-  \qquad
-  \hat{U}_{\mathrm{DC}2} = \frac{\hat{I}_{\mathrm{DC}2}}{2\omega_1 C_\mathrm{DC}},
   \end{split}
   \label{eq:udc-t}
 \end{equation}
 gdzie:
-\begin{conditions}
-  u_\mathrm{DC}(t)       & wartość chwilowa napięcia obwodu prądu stałego, \\
-  C_\mathrm{DC}          & łączna pojemność kondensatorów elektrolitycznych, \\
-  \hat{U}_{\mathrm{DC}2} & amplituda tętnień napięcia.
-\end{conditions}
+\begin{equation}
+  \hat{U}_{\mathrm{DC}2} = \frac{\hat{I}_{\mathrm{DC}2}}{2\omega_1 C_\mathrm{DC}}
+  \label{eq:Udc2}
+\end{equation}
+to amplituda tętnień napięcia. Stałą całkowania przyjęto równą
+$U_\mathrm{DC}$, ponieważ wartość średnią napięcia kondensatorów ustala
+zasilacz, a~całka z~prądu~\eqref{eq:ic-bierne} ma wartość średnią równą zeru.
 Amplituda tętnień jest iloczynem amplitudy prądu i~reaktancji kondensatora
 przy częstotliwości $2f_1$~\cite[s.~119]{mohan2012}. Wartość międzyszczytowa
 tętnień jest dwa razy większa. Po podstawieniu~\eqref{eq:Id2}:
@@ -253,11 +265,13 @@ zgodnie z~którym tętnienia międzyszczytowe nie mogą przekraczać
 Po podstawieniu~\eqref{eq:dUdc} do~\eqref{eq:kryterium-tetnien}
 i~przekształceniu względem $C_\mathrm{DC}$ otrzymuje się wymaganą pojemność:
 \begin{equation}
-  \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 C_\mathrm{DC}} \leq 0{,}1\,U_\mathrm{DC}
-  \quad\Rightarrow\quad
-  C_\mathrm{DC} \geq \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 \cdot 0{,}1\,U_\mathrm{DC}}
+  \begin{split}
+  &\frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 C_\mathrm{DC}} \leq 0{,}1\,U_\mathrm{DC}
+  \quad\Rightarrow \\
+  &C_\mathrm{DC} \geq \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 \cdot 0{,}1\,U_\mathrm{DC}}
   = \frac{1 \cdot \SI{10}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{10}{\volt}}
   \approx \SI{1,59}{\milli\farad}.
+  \end{split}
   \label{eq:Cmin}
 \end{equation}
 
