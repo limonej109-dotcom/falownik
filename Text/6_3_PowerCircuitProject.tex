@@ -211,7 +211,17 @@ przenoszą kondensatory:
   = \hat{I}_{\mathrm{DC}2} \cos\left(2\omega_1 t - \varphi\right).
   \label{eq:ic-bierne}
 \end{equation}
-Napięcie kondensatorów otrzymuje się, całkując ich prąd~\eqref{eq:ic-bierne}:
+Prąd i~napięcie kondensatorów wiąże zależność:
+\begin{equation}
+  i_\mathrm{C} = C_\mathrm{DC}\,\frac{\mathrm{d}u_\mathrm{DC}}{\mathrm{d}t},
+  \label{eq:ic-cdu}
+\end{equation}
+gdzie:
+\begin{conditions}
+  u_\mathrm{DC}(t) & wartość chwilowa napięcia obwodu prądu stałego, \\
+  C_\mathrm{DC}    & łączna pojemność kondensatorów elektrolitycznych.
+\end{conditions}
+Po scałkowaniu~\eqref{eq:ic-cdu} z~prądem~\eqref{eq:ic-bierne} otrzymuje się:
 \begin{equation}
   u_\mathrm{DC}(t)
   = U_\mathrm{DC} + \frac{1}{C_\mathrm{DC}} \int i_\mathrm{C}\, \mathrm{d}t
@@ -220,8 +230,6 @@ Napięcie kondensatorów otrzymuje się, całkując ich prąd~\eqref{eq:ic-biern
 \end{equation}
 gdzie:
 \begin{conditions}
-  u_\mathrm{DC}(t)       & wartość chwilowa napięcia obwodu prądu stałego, \\
-  C_\mathrm{DC}          & łączna pojemność kondensatorów elektrolitycznych, \\
   \hat{U}_{\mathrm{DC}2} & amplituda tętnień napięcia, określona wzorem~\eqref{eq:Udc2}.
 \end{conditions}
 Stałą całkowania jest $U_\mathrm{DC}$, ponieważ wartość średnią napięcia
