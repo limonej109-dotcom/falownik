@@ -240,16 +240,19 @@ gdzie:
 \end{conditions}
 Stałą całkowania jest $U_\mathrm{DC}$, ponieważ wartość średnią napięcia
 ustala zasilacz. Amplituda tętnień jest iloczynem amplitudy prądu
-i~reaktancji kondensatora przy częstotliwości $2f_1$~\cite[s.~119]{mohan2012}:
+i~reaktancji kondensatora przy częstotliwości $2f_1$~\cite[s.~119]{mohan2012}.
+Po podstawieniu amplitudy prądu~\eqref{eq:Id2} otrzymuje się:
 \begin{equation}
-  \hat{U}_{\mathrm{DC}2} = \frac{\hat{I}_{\mathrm{DC}2}}{2\omega_1 C_\mathrm{DC}}.
+  \hat{U}_{\mathrm{DC}2} = \frac{\hat{I}_{\mathrm{DC}2}}{2\omega_1 C_\mathrm{DC}}
+  = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2} \cdot \frac{1}{2\omega_1 C_\mathrm{DC}}
+  = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{4\omega_1 C_\mathrm{DC}}.
   \label{eq:Udc2}
 \end{equation}
-Wartość międzyszczytowa tętnień jest dwa razy większa od amplitudy. Po podstawieniu~\eqref{eq:Id2}:
+Wartość międzyszczytowa tętnień jest dwa razy większa od amplitudy:
 \begin{equation}
   \Delta U_\mathrm{DC}
   = 2\hat{U}_{\mathrm{DC}2}
-  = \frac{\hat{I}_{\mathrm{DC}2}}{\omega_1 C_\mathrm{DC}}
+  = 2 \cdot \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{4\omega_1 C_\mathrm{DC}}
   = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 C_\mathrm{DC}},
   \label{eq:dUdc}
 \end{equation}
