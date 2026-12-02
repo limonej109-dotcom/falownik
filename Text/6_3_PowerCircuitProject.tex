@@ -236,14 +236,24 @@ Po scałkowaniu~\eqref{eq:ic-cdu} z~prądem~\eqref{eq:ic-bierne} otrzymuje się:
 \end{equation}
 gdzie:
 \begin{conditions}
-  \hat{U}_{\mathrm{DC}2} & amplituda tętnień napięcia, określona wzorem~\eqref{eq:Udc2}.
+  \hat{U}_{\mathrm{DC}2} & amplituda tętnień napięcia, określona wzorem~\eqref{eq:Udc2-porownanie}.
 \end{conditions}
 Stałą całkowania jest $U_\mathrm{DC}$, ponieważ wartość średnią napięcia
-ustala zasilacz. Amplituda tętnień jest iloczynem amplitudy prądu
-i~reaktancji kondensatora przy częstotliwości $2f_1$~\cite[s.~119]{mohan2012}.
-Po podstawieniu amplitudy prądu~\eqref{eq:Id2} otrzymuje się:
+ustala zasilacz. Amplitudą tętnień $\hat{U}_{\mathrm{DC}2}$ jest współczynnik
+stojący przed funkcją sinus w~drugim wierszu wzoru~\eqref{eq:udc-t}.
+Porównanie obu postaci tego wiersza daje:
 \begin{equation}
-  \hat{U}_{\mathrm{DC}2} = \frac{\hat{I}_{\mathrm{DC}2}}{2\omega_1 C_\mathrm{DC}}
+  \frac{\hat{I}_{\mathrm{DC}2}}{2\omega_1 C_\mathrm{DC}} \sin\left(2\omega_1 t - \varphi\right)
+  = \hat{U}_{\mathrm{DC}2} \sin\left(2\omega_1 t - \varphi\right)
+  \quad\Rightarrow\quad
+  \hat{U}_{\mathrm{DC}2} = \frac{\hat{I}_{\mathrm{DC}2}}{2\omega_1 C_\mathrm{DC}}.
+  \label{eq:Udc2-porownanie}
+\end{equation}
+Amplituda tętnień jest więc iloczynem amplitudy prądu i~reaktancji
+kondensatora przy częstotliwości $2f_1$~\cite[s.~119]{mohan2012}. Po
+podstawieniu amplitudy prądu~\eqref{eq:Id2} otrzymuje się:
+\begin{equation}
+  \hat{U}_{\mathrm{DC}2}
   = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2} \cdot \frac{1}{2\omega_1 C_\mathrm{DC}}
   = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{4\omega_1 C_\mathrm{DC}}.
   \label{eq:Udc2}
