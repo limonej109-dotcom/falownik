@@ -363,13 +363,9 @@ gdzie:
 Przy przełączaniu prąd w~pętli utworzonej przez kondensator i~gałąź mostka
 zmienia się o~$\hat{I}_\mathrm{o}$ w~czasie kilkudziesięciu nanosekund. Na
 indukcyjności tej pętli powstaje przepięcie, które dodaje się do
-$U_\mathrm{DC}$ na wyłączanym tranzystorze. Na przykład przy zmianie prądu
-o~\SI{10}{\ampere} w~czasie \SI{50}{\nano\second} i~indukcyjności pętli
-\SI{50}{\nano\henry}:
+$U_\mathrm{DC}$ na wyłączanym tranzystorze:
 \begin{equation}
-  \Delta u_\sigma = L_\sigma \frac{\Delta i}{\Delta t}
-  = \SI{50}{\nano\henry} \cdot \frac{\SI{10}{\ampere}}{\SI{50}{\nano\second}}
-  = \SI{10}{\volt},
+  \Delta u_\sigma = L_\sigma \frac{\Delta i}{\Delta t},
   \label{eq:przepiecie}
 \end{equation}
 gdzie:
@@ -384,6 +380,35 @@ wymiary nie można ich umieścić tuż przy tranzystorach, co dodatkowo wydłuż
 pętlę komutacyjną i~zwiększa $L_\sigma$. Pętlę komutacyjną zamykają więc
 kondensatory foliowe o~małej indukcyjności własnej, umieszczone bezpośrednio
 przy tranzystorach~\cite[s.~203]{mohan2012}.
+
+Indukcyjność pętli oszacowano jako sumę indukcyjności wyprowadzeń obu
+tranzystorów gałęzi, dwóch równolegle połączonych kondensatorów foliowych
+i~ścieżek płytki:
+\begin{equation}
+  L_\sigma \approx 2\left(L_\mathrm{D} + L_\mathrm{S}\right)
+    + \frac{L_\mathrm{ESL}}{2} + L_\mathrm{PCB}
+  = 2\,(5 + 13)\,\si{\nano\henry} + \frac{\SI{24}{\nano\henry}}{2}
+    + \SI{5}{\nano\henry}
+  \approx \SI{53}{\nano\henry},
+  \label{eq:Lsigma}
+\end{equation}
+gdzie:
+\begin{conditions}
+  L_\mathrm{D}, L_\mathrm{S} & indukcyjność wyprowadzenia drenu i~źródła
+                               tranzystora~\cite{irfp260m}, \\
+  L_\mathrm{ESL}             & indukcyjność własna kondensatora
+                               foliowego~\cite{tdk_b32774}, \\
+  L_\mathrm{PCB}             & indukcyjność ścieżek płytki (przyjęto
+                               \SI{5}{\nano\henry}).
+\end{conditions}
+Przy zmianie prądu o~$\hat{I}_\mathrm{o} = \SI{10}{\ampere}$ w~czasie opadania
+prądu tranzystora $t_\mathrm{f} = \SI{48}{\nano\second}$~\cite{irfp260m}
+przepięcie wynosi:
+\begin{equation}
+  \Delta u_\sigma = \SI{53}{\nano\henry} \cdot
+    \frac{\SI{10}{\ampere}}{\SI{48}{\nano\second}} \approx \SI{11}{\volt}.
+  \label{eq:przepiecie-wynik}
+\end{equation}
 
 \subsubsection*{Pojemność}
 
