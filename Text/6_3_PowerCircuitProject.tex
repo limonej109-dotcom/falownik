@@ -67,10 +67,12 @@ obu rodzajów kondensatorów wyznaczono osobno, a~dobrane elementy
 przedstawiono w~podrozdziale~\ref{subsec:wybrane-kondensatory}. Obliczenia
 przeprowadzono dla granicznego punktu pracy stanowiska:
 \begin{equation}
-  U_\mathrm{DC} = \SI{100}{\volt}, \qquad
-  \hat{I}_\mathrm{o} = \SI{10}{\ampere}, \qquad
-  f_1 = \SI{50}{\hertz}, \qquad
-  m_\mathrm{a} = 1,
+  \begin{aligned}
+    U_\mathrm{DC} &= \SI{100}{\volt}, \\
+    \hat{I}_\mathrm{o} &= \SI{10}{\ampere}, \\
+    f_1 &= \SI{50}{\hertz}, \\
+    m_\mathrm{a} &= 1,
+  \end{aligned}
   \label{eq:punkt-pracy}
 \end{equation}
 gdzie:
@@ -110,9 +112,11 @@ gdzie:
 \end{conditions}
 Napięcie i~prąd wyjściowy są sinusoidalne:
 \begin{equation}
-  \bar{u}_\mathrm{o} = \hat{U}_{\mathrm{o}(1)} \sin\omega_1 t, \qquad
-  i_\mathrm{o} = \hat{I}_\mathrm{o} \sin\left(\omega_1 t - \varphi\right), \qquad
-  \omega_1 = 2\pi f_1,
+  \begin{aligned}
+    \bar{u}_\mathrm{o} &= \hat{U}_{\mathrm{o}(1)} \sin\omega_1 t, \\
+    i_\mathrm{o} &= \hat{I}_\mathrm{o} \sin\left(\omega_1 t - \varphi\right), \\
+    \omega_1 &= 2\pi f_1,
+  \end{aligned}
   \label{eq:uo-io}
 \end{equation}
 gdzie:
@@ -125,8 +129,11 @@ gdzie:
 Po podstawieniu~\eqref{eq:uo-io} do~\eqref{eq:bilans-mocy} iloczyn sinusów
 rozpisano z~tożsamości
 \begin{equation}
-  \sin\alpha \sin\beta = \frac{1}{2}\left[\cos(\alpha - \beta) - \cos(\alpha + \beta)\right],
-  \qquad \alpha = \omega_1 t, \quad \beta = \omega_1 t - \varphi,
+  \begin{aligned}
+    \sin\alpha \sin\beta &= \frac{1}{2}\left[\cos(\alpha - \beta) - \cos(\alpha + \beta)\right], \\
+    \alpha &= \omega_1 t, \\
+    \beta &= \omega_1 t - \varphi,
+  \end{aligned}
   \label{eq:tozsamosc}
 \end{equation}
 co daje~\cite[s.~202]{mohan2012}:
@@ -148,10 +155,11 @@ gdzie:
 Składowa $i_{\mathrm{DC}2}$ wynika z~pulsacji mocy chwilowej odbiornika
 jednofazowego. Jej amplituda wynosi:
 \begin{equation}
-  \hat{I}_{\mathrm{DC}2} = \frac{\hat{U}_{\mathrm{o}(1)} \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
-  = \frac{S}{U_\mathrm{DC}},
-  \qquad
-  S = \frac{\hat{U}_{\mathrm{o}(1)}\hat{I}_\mathrm{o}}{2} = U_\mathrm{o} I_\mathrm{o},
+  \begin{aligned}
+    \hat{I}_{\mathrm{DC}2} &= \frac{\hat{U}_{\mathrm{o}(1)} \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
+    = \frac{S}{U_\mathrm{DC}}, \\
+    S &= \frac{\hat{U}_{\mathrm{o}(1)}\hat{I}_\mathrm{o}}{2} = U_\mathrm{o} I_\mathrm{o},
+  \end{aligned}
   \label{eq:Id2-ogolny}
 \end{equation}
 gdzie:
@@ -188,8 +196,10 @@ $2f_1$. Tętnienia te muszą być małe, aby napięcie $U_\mathrm{DC}$ można by
 uznać za stałe, jak w~analizie z~rozdziału~\ref{chap: Falowniki jednofazowe - podstawy teoretyczne}.
 Prąd kondensatorów jest różnicą prądu zasilacza i~prądu mostka:
 \begin{equation}
-  i_\mathrm{C} = i_\mathrm{z} - \bar{i}_\mathrm{DC},
-  \qquad i_\mathrm{z} \geq 0,
+  \begin{aligned}
+    i_\mathrm{C} &= i_\mathrm{z} - \bar{i}_\mathrm{DC}, \\
+    i_\mathrm{z} &\geq 0,
+  \end{aligned}
   \label{eq:wezel}
 \end{equation}
 gdzie:
@@ -209,41 +219,27 @@ przenoszą kondensatory:
   = \hat{I}_{\mathrm{DC}2} \cos\left(2\omega_1 t - \varphi\right).
   \label{eq:ic-bierne}
 \end{equation}
-Napięcie i~prąd kondensatorów wiąże zależność:
+Napięcie kondensatorów otrzymuje się, całkując ich prąd~\eqref{eq:ic-bierne}:
 \begin{equation}
-  i_\mathrm{C} = C_\mathrm{DC}\,\frac{\mathrm{d}u_\mathrm{DC}}{\mathrm{d}t},
-  \label{eq:ic-cdu}
-\end{equation}
-gdzie:
-\begin{conditions}
-  u_\mathrm{DC}(t) & wartość chwilowa napięcia obwodu prądu stałego, \\
-  C_\mathrm{DC}    & łączna pojemność kondensatorów elektrolitycznych.
-\end{conditions}
-Po scałkowaniu~\eqref{eq:ic-cdu} z~prądem~\eqref{eq:ic-bierne} otrzymuje się:
-\begin{equation}
-  \begin{split}
   u_\mathrm{DC}(t)
-  &= U_\mathrm{DC} + \frac{1}{C_\mathrm{DC}} \int i_\mathrm{C}\, \mathrm{d}t
-   = U_\mathrm{DC} + \frac{\hat{I}_{\mathrm{DC}2}}{C_\mathrm{DC}}
-    \int \cos\left(2\omega_1 t - \varphi\right) \mathrm{d}t \\
-  &= U_\mathrm{DC} + \frac{\hat{I}_{\mathrm{DC}2}}{C_\mathrm{DC}} \cdot
-    \frac{\sin\left(2\omega_1 t - \varphi\right)}{2\omega_1}
-   = U_\mathrm{DC}
-  + \hat{U}_{\mathrm{DC}2} \sin\left(2\omega_1 t - \varphi\right),
-  \end{split}
+  = U_\mathrm{DC} + \frac{1}{C_\mathrm{DC}} \int i_\mathrm{C}\, \mathrm{d}t
+  = U_\mathrm{DC} + \hat{U}_{\mathrm{DC}2} \sin\left(2\omega_1 t - \varphi\right),
   \label{eq:udc-t}
 \end{equation}
 gdzie:
+\begin{conditions}
+  u_\mathrm{DC}(t)       & wartość chwilowa napięcia obwodu prądu stałego, \\
+  C_\mathrm{DC}          & łączna pojemność kondensatorów elektrolitycznych, \\
+  \hat{U}_{\mathrm{DC}2} & amplituda tętnień napięcia, określona wzorem~\eqref{eq:Udc2}.
+\end{conditions}
+Stałą całkowania jest $U_\mathrm{DC}$, ponieważ wartość średnią napięcia
+ustala zasilacz. Amplituda tętnień jest iloczynem amplitudy prądu
+i~reaktancji kondensatora przy częstotliwości $2f_1$~\cite[s.~119]{mohan2012}:
 \begin{equation}
-  \hat{U}_{\mathrm{DC}2} = \frac{\hat{I}_{\mathrm{DC}2}}{2\omega_1 C_\mathrm{DC}}
+  \hat{U}_{\mathrm{DC}2} = \frac{\hat{I}_{\mathrm{DC}2}}{2\omega_1 C_\mathrm{DC}}.
   \label{eq:Udc2}
 \end{equation}
-to amplituda tętnień napięcia. Stałą całkowania przyjęto równą
-$U_\mathrm{DC}$, ponieważ wartość średnią napięcia kondensatorów ustala
-zasilacz, a~całka z~prądu~\eqref{eq:ic-bierne} ma wartość średnią równą zeru.
-Amplituda tętnień jest iloczynem amplitudy prądu i~reaktancji kondensatora
-przy częstotliwości $2f_1$~\cite[s.~119]{mohan2012}. Wartość międzyszczytowa
-tętnień jest dwa razy większa. Po podstawieniu~\eqref{eq:Id2}:
+Wartość międzyszczytowa tętnień jest dwa razy większa od amplitudy. Po podstawieniu~\eqref{eq:Id2}:
 \begin{equation}
   \Delta U_\mathrm{DC}
   = 2\hat{U}_{\mathrm{DC}2}
@@ -365,8 +361,10 @@ gdzie:
 Dla $N_\mathrm{C}$ kondensatorów połączonych równolegle muszą być
 spełnione warunki:
 \begin{equation}
-  N_\mathrm{C}\, I_\mathrm{R,LF} \geq I_{\mathrm{C}2}, \qquad
-  N_\mathrm{C}\, I_\mathrm{R,HF} \geq I_{\mathrm{C,HF}},
+  \begin{aligned}
+    N_\mathrm{C}\, I_\mathrm{R,LF} &\geq I_{\mathrm{C}2}, \\
+    N_\mathrm{C}\, I_\mathrm{R,HF} &\geq I_{\mathrm{C,HF}},
+  \end{aligned}
   \label{eq:wym-prad}
 \end{equation}
 gdzie:
@@ -415,9 +413,10 @@ kondensatory foliowe. Kondensatory elektrolityczne zamodelowano jako idealne
 źródło napięcia $U_\mathrm{DC}$, a~przełączenie jako skok prądu
 $\hat{I}_\mathrm{o}$ w~chwili $t = 0$:
 \begin{equation}
-  L_\mathrm{el}\frac{\mathrm{d}i_\mathrm{el}}{\mathrm{d}t} = U_\mathrm{DC} - u_\mathrm{fol},
-  \qquad
-  C_\mathrm{fol}\frac{\mathrm{d}u_\mathrm{fol}}{\mathrm{d}t} = i_\mathrm{el} - \hat{I}_\mathrm{o},
+  \begin{aligned}
+    L_\mathrm{el}\frac{\mathrm{d}i_\mathrm{el}}{\mathrm{d}t} &= U_\mathrm{DC} - u_\mathrm{fol}, \\
+    C_\mathrm{fol}\frac{\mathrm{d}u_\mathrm{fol}}{\mathrm{d}t} &= i_\mathrm{el} - \hat{I}_\mathrm{o},
+  \end{aligned}
   \label{eq:lc-rownania}
 \end{equation}
 gdzie:
@@ -444,10 +443,12 @@ Po zróżniczkowaniu~\eqref{eq:lc-dx} i~podstawieniu pierwszego
 równania~\eqref{eq:lc-rownania} otrzymuje się równanie oscylatora
 harmonicznego:
 \begin{equation}
-  \frac{\mathrm{d}^2 \Delta u_\mathrm{fol}}{\mathrm{d}t^2}
-  = -\frac{1}{C_\mathrm{fol}}\frac{\mathrm{d}i_\mathrm{el}}{\mathrm{d}t}
-  = -\omega_0^2\, \Delta u_\mathrm{fol},
-  \qquad \omega_0 = \frac{1}{\sqrt{L_\mathrm{el} C_\mathrm{fol}}},
+  \begin{aligned}
+    \frac{\mathrm{d}^2 \Delta u_\mathrm{fol}}{\mathrm{d}t^2}
+    &= -\frac{1}{C_\mathrm{fol}}\frac{\mathrm{d}i_\mathrm{el}}{\mathrm{d}t}
+    = -\omega_0^2\, \Delta u_\mathrm{fol}, \\
+    \omega_0 &= \frac{1}{\sqrt{L_\mathrm{el} C_\mathrm{fol}}},
+  \end{aligned}
   \label{eq:lc-oscylator}
 \end{equation}
 gdzie:
@@ -456,11 +457,13 @@ gdzie:
 \end{conditions}
 Warunki początkowe wynikają ze stanu obwodu przed przełączeniem:
 \begin{equation}
-  u_\mathrm{fol}(0) = U_\mathrm{DC}, \quad i_\mathrm{el}(0) = 0
-  \quad\Rightarrow\quad
-  \Delta u_\mathrm{fol}(0) = 0, \quad
-  \left.\frac{\mathrm{d}\Delta u_\mathrm{fol}}{\mathrm{d}t}\right|_{t=0}
-  = \frac{\hat{I}_\mathrm{o}}{C_\mathrm{fol}}.
+  \begin{aligned}
+    u_\mathrm{fol}(0) &= U_\mathrm{DC}
+    &&\Rightarrow\quad \Delta u_\mathrm{fol}(0) = 0, \\
+    i_\mathrm{el}(0) &= 0
+    &&\Rightarrow\quad \left.\frac{\mathrm{d}\Delta u_\mathrm{fol}}{\mathrm{d}t}\right|_{t=0}
+    = \frac{\hat{I}_\mathrm{o}}{C_\mathrm{fol}}.
+  \end{aligned}
   \label{eq:lc-warunki}
 \end{equation}
 Rozwiązanie równania~\eqref{eq:lc-oscylator} spełniające te warunki
@@ -523,11 +526,12 @@ o~pojemności \SI{2200}{\micro\farad} i~napięciu znamionowym
 \SI{160}{\volt}~\cite{nichicon_lgg}. % SPRAWDZIĆ: typ kondensatora na płytce mocy
 Ich łączna pojemność i~tętnienia napięcia~\eqref{eq:dUdc} wynoszą:
 \begin{equation}
-  C_\mathrm{DC} = 3 \cdot \SI{2200}{\micro\farad} = \SI{6,6}{\milli\farad},
-  \qquad
-  \Delta U_\mathrm{DC}
-  = \frac{1 \cdot \SI{10}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{6,6}{\milli\farad}}
-  \approx \SI{2,4}{\volt}.
+  \begin{aligned}
+    C_\mathrm{DC} &= 3 \cdot \SI{2200}{\micro\farad} = \SI{6,6}{\milli\farad}, \\
+    \Delta U_\mathrm{DC}
+    &= \frac{1 \cdot \SI{10}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{6,6}{\milli\farad}}
+    \approx \SI{2,4}{\volt}.
+  \end{aligned}
   \label{eq:dUdc-wynik}
 \end{equation}
 Pojemność jest ponad czterokrotnie większa od wymaganej~\eqref{eq:Cmin},
@@ -552,9 +556,10 @@ jednego kondensatora wynoszą \SI{2,9}{\ampere} przy \SI{120}{\hertz}
 i~\SI{4,35}{\ampere} przy \SI{50}{\kilo\hertz}~\cite{nichicon_lgg}, więc
 warunki~\eqref{eq:wym-prad} dla $N_\mathrm{C} = 3$ są spełnione:
 \begin{equation}
-  \frac{I_{\mathrm{C}2}}{N_\mathrm{C}} = \frac{\SI{3,54}{\ampere}}{3} \approx \SI{1,18}{\ampere} < \SI{2,9}{\ampere},
-  \qquad
-  \frac{I_{\mathrm{C,HF}}}{N_\mathrm{C}} = \frac{\SI{6,12}{\ampere}}{3} \approx \SI{2,04}{\ampere} < \SI{4,35}{\ampere}.
+  \begin{aligned}
+    \frac{I_{\mathrm{C}2}}{N_\mathrm{C}} &= \frac{\SI{3,54}{\ampere}}{3} \approx \SI{1,18}{\ampere} < \SI{2,9}{\ampere}, \\
+    \frac{I_{\mathrm{C,HF}}}{N_\mathrm{C}} &= \frac{\SI{6,12}{\ampere}}{3} \approx \SI{2,04}{\ampere} < \SI{4,35}{\ampere}.
+  \end{aligned}
   \label{eq:Ic-1}
 \end{equation}
 
@@ -566,11 +571,12 @@ i~indukcyjności własnej \SI{24}{\nano\henry}~\cite{tdk_b32774}. % SPRAWDZIĆ: 
 Ich łączna pojemność i~spadek napięcia przy przełączeniu~\eqref{eq:dUf}
 wynoszą:
 \begin{equation}
-  C_\mathrm{fol} = 2 \cdot \SI{10}{\micro\farad} = \SI{20}{\micro\farad},
-  \qquad
-  \Delta U_\mathrm{fol}
-  = \SI{10}{\ampere} \cdot \sqrt{\frac{\SI{50}{\nano\henry}}{\SI{20}{\micro\farad}}}
-  = \SI{0,5}{\volt} < \SI{1}{\volt}.
+  \begin{aligned}
+    C_\mathrm{fol} &= 2 \cdot \SI{10}{\micro\farad} = \SI{20}{\micro\farad}, \\
+    \Delta U_\mathrm{fol}
+    &= \SI{10}{\ampere} \cdot \sqrt{\frac{\SI{50}{\nano\henry}}{\SI{20}{\micro\farad}}}
+    = \SI{0,5}{\volt} < \SI{1}{\volt}.
+  \end{aligned}
   \label{eq:dUf-wynik}
 \end{equation}
 Dopuszczalny prąd jednego kondensatora~\cite{tdk_b32774} spełnia
