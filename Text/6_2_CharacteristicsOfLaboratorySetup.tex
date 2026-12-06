@@ -83,8 +83,9 @@ przy napięciu do \SI{100}{\volt}. Zabezpieczenie nadnapięciowe działa przy
 $U_\mathrm{OV} = \SI{120}{\volt}$. % SPRAWDZIĆ: próg zabezpieczenia nadnapięciowego
 Maksymalny prąd pobierany z~DC-link wynosi
 $I_\mathrm{DC,max} = \SI{10}{\ampere}$ i~na tę wartość ustawiono próg
-zabezpieczenia nadprądowego. Ten sam próg ogranicza amplitudę prądu
-wyjściowego do $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$.
+zabezpieczenia nadprądowego. Zabezpieczenie działa na prąd DC-link, a~nie
+na prąd wyjściowy. Do obliczeń przyjęto amplitudę prądu wyjściowego
+$\hat{I}_\mathrm{o} = \SI{10}{\ampere}$.
 
 \subsubsection*{Strona AC}
 
@@ -132,7 +133,7 @@ regulowany w~zakresie $t_\mathrm{d} = \SIrange{0,5}{2}{\micro\second}$
     Próg zabezpieczenia nadnapięciowego    & $U_\mathrm{OV}$        & \SI{120}{\volt} \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Strona AC}} \\
-    Amplituda prądu wyjściowego            & $\hat{I}_\mathrm{o}$   & $\leq \SI{10}{\ampere}$ \\
+    Amplituda prądu wyjściowego (obliczeniowa) & $\hat{I}_\mathrm{o}$ & \SI{10}{\ampere} \\
     Wartość skuteczna napięcia wyjściowego ($m_\mathrm{a} = 1$)
                                            & $U_{\mathrm{o}(1)}$   & \SI{33,9}{\volt} / \SI{70,7}{\volt} \\
     Moc średnia (obciążenie R)             & $P$                    & \SI{240}{\watt} / \SI{500}{\watt} \\
