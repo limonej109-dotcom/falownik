@@ -82,26 +82,27 @@ $U_\mathrm{DC,n} = \SI{48}{\volt}$, a~poza zajęciami stanowisko może pracować
 przy napięciu do \SI{100}{\volt}. Zabezpieczenie nadnapięciowe działa przy
 $U_\mathrm{OV} = \SI{120}{\volt}$. % SPRAWDZIĆ: próg zabezpieczenia nadnapięciowego
 Maksymalny prąd pobierany z~DC-link wynosi
-$I_\mathrm{DC,max} = \SI{10}{\ampere}$ i~na tę wartość ustawiono próg
-zabezpieczenia nadprądowego. Zabezpieczenie działa na prąd DC-link, a~nie
-na prąd wyjściowy. Do obliczeń przyjęto amplitudę prądu wyjściowego
-$\hat{I}_\mathrm{o} = \SI{10}{\ampere}$.
+$I_\mathrm{DC,max} = \SI{10}{\ampere}$. Na tę wartość ustawiono próg
+zabezpieczenia nadprądowego, które mierzy prąd w~ujemnej szynie DC-link.
+Wynikają z~tego maksymalna moc chwilowa pobierana z~DC-link oraz, przy
+obciążeniu rezystancyjnym i~$m_\mathrm{a} = 1$, moc średnia i~średni prąd
+zasilacza, równe połowie wartości szczytowych (w~nawiasach przy
+\SI{100}{\volt}):
+\begin{equation}
+  \begin{aligned}
+    p_\mathrm{max} &= U_\mathrm{DC}\, I_\mathrm{DC,max} = \SI{480}{\watt}\ (\SI{1000}{\watt}), \\
+    P &= \frac{p_\mathrm{max}}{2} = \SI{240}{\watt}\ (\SI{500}{\watt}), \\
+    I_\mathrm{DC} &= \frac{I_\mathrm{DC,max}}{2} = \SI{5}{\ampere}.
+  \end{aligned}
+  \label{eq:pmax}
+\end{equation}
 
 \subsubsection*{Strona AC}
 
-Dla $m_\mathrm{a} = 1$ i~obciążenia rezystancyjnego wartość skuteczna
-napięcia wyjściowego, moc średnia i~szczytowa moc chwilowa wynoszą przy
-napięciu znamionowym (w~nawiasach przy \SI{100}{\volt}):
-\begin{equation}
-  \begin{aligned}
-    U_{\mathrm{o}(1)} &= \frac{U_\mathrm{DC}}{\sqrt{2}} \approx \SI{33,9}{\volt}\ (\SI{70,7}{\volt}), \\
-    P &= \frac{U_\mathrm{DC}\hat{I}_\mathrm{o}}{2} = \SI{240}{\watt}\ (\SI{500}{\watt}), \\
-    p_\mathrm{max} &= U_\mathrm{DC}\hat{I}_\mathrm{o} = \SI{480}{\watt}\ (\SI{1000}{\watt}).
-  \end{aligned}
-  \label{eq:Uo-max}
-\end{equation}
-Średni prąd pobierany z~zasilacza wynosi wtedy
-$I_\mathrm{DC} = \hat{I}_\mathrm{o}/2 = \SI{5}{\ampere}$.
+Dla $m_\mathrm{a} = 1$ amplituda składowej podstawowej napięcia wyjściowego
+jest równa $U_\mathrm{DC}$~\eqref{eq:uo1}, a~jej wartość skuteczna wynosi
+$U_{\mathrm{o}(1)} = U_\mathrm{DC}/\sqrt{2} \approx \SI{33,9}{\volt}$
+(\SI{70,7}{\volt} przy \SI{100}{\volt}).
 
 \subsubsection*{Parametry sterowania}
 
@@ -115,7 +116,7 @@ regulowany w~zakresie $t_\mathrm{d} = \SIrange{0,5}{2}{\micro\second}$
 (wymaganie F4). % SPRAWDZIĆ: zakres t_d
 
 
-\begin{table}[H]
+\begin{table}[!htb]
   \centering
   \caption{Parametry elektryczne projektowanego stanowiska}
   \label{tab:parametry-elektryczne}
@@ -130,14 +131,13 @@ regulowany w~zakresie $t_\mathrm{d} = \SIrange{0,5}{2}{\micro\second}$
     Maksymalny prąd DC-link (próg nadprądowy)
                                            & $I_\mathrm{DC,max}$    & \SI{10}{\ampere} \\
     Średni prąd zasilacza (obciążenie R)   & $I_\mathrm{DC}$        & $\leq \SI{5}{\ampere}$ \\
+    Szczytowa moc chwilowa                 & $p_\mathrm{max}$       & \SI{480}{\watt} / \SI{1000}{\watt} \\
+    Moc średnia (obciążenie R)             & $P$                    & \SI{240}{\watt} / \SI{500}{\watt} \\
     Próg zabezpieczenia nadnapięciowego    & $U_\mathrm{OV}$        & \SI{120}{\volt} \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Strona AC}} \\
-    Amplituda prądu wyjściowego (obliczeniowa) & $\hat{I}_\mathrm{o}$ & \SI{10}{\ampere} \\
     Wartość skuteczna napięcia wyjściowego ($m_\mathrm{a} = 1$)
                                            & $U_{\mathrm{o}(1)}$   & \SI{33,9}{\volt} / \SI{70,7}{\volt} \\
-    Moc średnia (obciążenie R)             & $P$                    & \SI{240}{\watt} / \SI{500}{\watt} \\
-    Szczytowa moc chwilowa (obciążenie R)  & $p_\mathrm{max}$       & \SI{480}{\watt} / \SI{1000}{\watt} \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Sterowanie}} \\
     Metody modulacji                       & ---                    & SPWM bipolarna i~unipolarna \\
@@ -166,7 +166,7 @@ znamionowym $U_\mathrm{DC,n} = \SI{48}{\volt}$ wszystkie napięcia
 stanowiska mieszczą się więc w~zakresie napięcia bardzo niskiego. Poza
 zajęciami stanowisko może jednak pracować przy napięciu DC-link do
 \SI{100}{\volt}, a~wtedy wartość skuteczna składowej podstawowej napięcia
-wyjściowego dochodzi do \SI{70,7}{\volt}~\eqref{eq:Uo-max} i~granica
+wyjściowego dochodzi do \SI{70,7}{\volt} i~granica
 \SI{50}{\volt} napięcia przemiennego zostaje przekroczona. Obwód
 mocy należy więc traktować jako niebezpieczny przy dotyku. Przyjęto następujące wymagania
 dotyczące bezpieczeństwa.
@@ -179,7 +179,7 @@ dotyczące bezpieczeństwa.
     zwarciu w~mostku. % SPRAWDZIĆ: bezpiecznik wejściowy (wartość i typ)
 
   \item \textbf{Zabezpieczenie nadprądowe.} Po przekroczeniu przez prąd
-    w~szynie DC-link wartości \SI{10}{\ampere} wszystkie tranzystory mają zostać wyłączone sprzętowo,
+    w~ujemnej szynie DC-link wartości \SI{10}{\ampere} wszystkie tranzystory mają zostać wyłączone sprzętowo,
     niezależnie od programu mikrokontrolera. Stan zadziałania ma być
     zapamiętywany przez zatrzask, a~ponowne załączenie ma wymagać
     świadomego skasowania tego stanu.
@@ -304,8 +304,8 @@ części sterującej.
 Na płytce obwodu mocy znajduje się mostek H z~tranzystorami $Q_1$--$Q_4$,
 montowanymi w~podstawkach (wymaganie F9). Bezpośrednio przy tranzystorach
 umieszczono baterię kondensatorów foliowych, która zamyka pętlę komutacyjną
-(podrozdział~\ref{sec: Dobór kondensatorów DC-link}). W~szynie DC-link,
-między kondensatorami a~mostkiem, znajduje się bocznik. Spadek napięcia na
+(podrozdział~\ref{sec: Dobór kondensatorów DC-link}). W~ujemnej szynie
+DC-link znajduje się bocznik o~rezystancji \SI{5}{\milli\ohm}. Spadek napięcia na
 nim jest wzmacniany przez wzmacniacz pomiarowy, a~zabezpieczenie nadprądowe
 porównuje go z~progiem odpowiadającym prądowi
 $I_\mathrm{DC,max} = \SI{10}{\ampere}$ i~po jego przekroczeniu wystawia
