@@ -147,26 +147,34 @@ doboru elementów obwodu mocy w~rozdziale~\ref{chap: Dobór elementów obwodu mo
 
 DC-link jest zasilany z~zasilacza laboratoryjnego o~regulowanym napięciu
 (wymaganie F1). Napięcie znamionowe DC-link, przy którym prowadzone są
-ćwiczenia, wynosi $U_\mathrm{DC,n} = \SI{48}{\volt}$ i~dla niego
-przeprowadzono obliczenia w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
-Gdy napięcie DC-link przekroczy $U_\mathrm{OV} = \SI{100}{\volt}$, na
-przykład przy błędnej nastawie zasilacza, zabezpieczenie nadnapięciowe
-blokuje tranzystory. Napięcia znamionowe elementów obwodu mocy dobrano
-z~zapasem względem tego progu. Największa amplituda prądu wyjściowego jest
-równa progowi zabezpieczenia nadprądowego
-$\hat{I}_\mathrm{o} = \SI{10}{\ampere}$.
+ćwiczenia, wynosi $U_\mathrm{DC,n} = \SI{48}{\volt}$. Poza zajęciami
+stanowisko może pracować przy napięciu DC-link do \SI{100}{\volt}.
+Zabezpieczenie nadnapięciowe blokuje tranzystory, gdy napięcie DC-link
+przekroczy $U_\mathrm{OV} = \SI{120}{\volt}$, na przykład przy błędnej
+nastawie zasilacza. % SPRAWDZIĆ: próg zabezpieczenia nadnapięciowego
+Największa amplituda prądu wyjściowego jest równa progowi zabezpieczenia
+nadprądowego $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$.
+
+Pojemności DC-link dobrano w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}
+dla napięcia znamionowego, ponieważ tętnienia napięcia nie zależą od
+$U_\mathrm{DC}$, więc w~stosunku do napięcia są największe przy najniższym
+napięciu pracy. Napięcia znamionowe elementów obwodu mocy dobrano
+względem progu $U_\mathrm{OV}$.
 
 \subsubsection*{Strona AC}
 
 W~zakresie liniowym modulacji amplituda składowej podstawowej napięcia
-wyjściowego wynika z~zależności~\eqref{eq:uo1}. Dla $m_\mathrm{a} = 1$
-i~napięcia znamionowego DC-link jej amplituda i~wartość skuteczna wynoszą:
+wyjściowego wynika z~zależności~\eqref{eq:uo1}, a~jej wartość skuteczna
+jest $\sqrt{2}$ razy mniejsza. Dla $m_\mathrm{a} = 1$ przy napięciu
+znamionowym i~przy napięciu \SI{100}{\volt} wynoszą one:
 \begin{equation}
   \begin{aligned}
-    \hat{U}_{\mathrm{o}(1)} &= m_\mathrm{a} U_\mathrm{DC,n}
-      = 1 \cdot \SI{48}{\volt} = \SI{48}{\volt}, \\
-    U_{\mathrm{o}(1)} &= \frac{\hat{U}_{\mathrm{o}(1)}}{\sqrt{2}}
-      = \frac{\SI{48}{\volt}}{\sqrt{2}} \approx \SI{33,9}{\volt},
+    U_\mathrm{DC} &= \SI{48}{\volt}: &
+    \hat{U}_{\mathrm{o}(1)} &= m_\mathrm{a} U_\mathrm{DC} = \SI{48}{\volt}, &
+    U_{\mathrm{o}(1)} &= \frac{\hat{U}_{\mathrm{o}(1)}}{\sqrt{2}} \approx \SI{33,9}{\volt}, \\
+    U_\mathrm{DC} &= \SI{100}{\volt}: &
+    \hat{U}_{\mathrm{o}(1)} &= m_\mathrm{a} U_\mathrm{DC} = \SI{100}{\volt}, &
+    U_{\mathrm{o}(1)} &= \frac{\hat{U}_{\mathrm{o}(1)}}{\sqrt{2}} \approx \SI{70,7}{\volt},
   \end{aligned}
   \label{eq:Uo-max}
 \end{equation}
@@ -176,30 +184,36 @@ gdzie:
                       wyjściowego.
 \end{conditions}
 W~zakresie nadmodulacji amplituda ta rośnie do
-$\frac{4}{\pi}U_\mathrm{DC,n} \approx \SI{61}{\volt}$. Największa moc
-pozorna odbiornika w~zakresie liniowym wynosi:
+$\frac{4}{\pi}U_\mathrm{DC}$, czyli do około \SI{61}{\volt} przy
+\SI{48}{\volt} i~\SI{127}{\volt} przy \SI{100}{\volt}. Moc pozorna
+odbiornika w~zakresie liniowym wynosi:
 \begin{equation}
-  S_\mathrm{max} = U_{\mathrm{o}(1)}\, I_\mathrm{o}
-  = \frac{m_\mathrm{a} U_\mathrm{DC,n}}{\sqrt{2}} \cdot \frac{\hat{I}_\mathrm{o}}{\sqrt{2}}
-  = \frac{1 \cdot \SI{48}{\volt} \cdot \SI{10}{\ampere}}{2}
-  = \SI{240}{VA},
+  \begin{aligned}
+    S &= U_{\mathrm{o}(1)}\, I_\mathrm{o}
+      = \frac{m_\mathrm{a} U_\mathrm{DC}}{\sqrt{2}} \cdot \frac{\hat{I}_\mathrm{o}}{\sqrt{2}}
+      = \frac{m_\mathrm{a} U_\mathrm{DC} \hat{I}_\mathrm{o}}{2}, \\
+    S_\mathrm{n} &= \frac{1 \cdot \SI{48}{\volt} \cdot \SI{10}{\ampere}}{2} = \SI{240}{VA}, \\
+    S_\mathrm{max} &= \frac{1 \cdot \SI{100}{\volt} \cdot \SI{10}{\ampere}}{2} = \SI{500}{VA},
+  \end{aligned}
   \label{eq:Smax}
 \end{equation}
 gdzie:
 \begin{conditions}
-  S_\mathrm{max} & największa moc pozorna odbiornika, \\
-  I_\mathrm{o}   & wartość skuteczna prądu wyjściowego.
+  S                            & moc pozorna odbiornika, \\
+  S_\mathrm{n},\ S_\mathrm{max} & moc pozorna przy napięciu znamionowym
+                                  i~przy napięciu \SI{100}{\volt}, \\
+  I_\mathrm{o}                 & wartość skuteczna prądu wyjściowego.
 \end{conditions}
 Przy obciążeniu rezystancyjnym cała ta moc jest pobierana z~zasilacza.
 Średni prąd zasilacza jest wtedy równy składowej stałej
-$I_\mathrm{DC}$~\eqref{eq:id-sr} prądu mostka:
+$I_\mathrm{DC}$~\eqref{eq:id-sr} prądu mostka i~nie zależy od napięcia:
 \begin{equation}
   I_\mathrm{DC} = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2}\cos\varphi
   = \frac{1 \cdot \SI{10}{\ampere}}{2} \cdot 1 = \SI{5}{\ampere},
   \label{eq:Iz-max}
 \end{equation}
 więc zasilacz laboratoryjny musi dostarczać co najmniej \SI{5}{\ampere}
-przy napięciu \SI{48}{\volt}.
+przy napięciu do \SI{100}{\volt}.
 
 \subsubsection*{Parametry sterowania}
 
@@ -244,16 +258,17 @@ stanowi \SI{20}{\percent} okresu łączeń.
     \textbf{Parametr} & \textbf{Oznaczenie} & \textbf{Wartość} \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Strona DC}} \\
-    Napięcie znamionowe DC-link            & $U_\mathrm{DC,n}$      & \SI{48}{\volt} \\
+    Napięcie znamionowe DC-link (zajęcia)  & $U_\mathrm{DC,n}$      & \SI{48}{\volt} \\
+    Zakres napięcia DC-link                & $U_\mathrm{DC}$        & \SIrange{0}{100}{\volt} \\
     Średni prąd zasilacza (obciążenie R)   & $I_\mathrm{DC}$        & $\leq \SI{5}{\ampere}$ \\
-    Próg zabezpieczenia nadnapięciowego    & $U_\mathrm{OV}$        & \SI{100}{\volt} \\
+    Próg zabezpieczenia nadnapięciowego    & $U_\mathrm{OV}$        & \SI{120}{\volt} \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Strona AC}} \\
     Amplituda prądu wyjściowego (próg zabezpieczenia nadprądowego)
                                            & $\hat{I}_\mathrm{o}$   & $\leq \SI{10}{\ampere}$ \\
     Amplituda składowej podstawowej napięcia wyjściowego
-                                           & $\hat{U}_{\mathrm{o}(1)}$ & $\leq \SI{48}{\volt}$ (\SI{61}{\volt} przy nadmodulacji) \\
-    Moc pozorna odbiornika                 & $S$                    & $\leq \SI{240}{VA}$ \\
+                                           & $\hat{U}_{\mathrm{o}(1)}$ & \SI{48}{\volt} / \SI{100}{\volt} (przy \SI{48}{\volt} / \SI{100}{\volt} DC-link) \\
+    Moc pozorna odbiornika                 & $S$                    & \SI{240}{VA} / \SI{500}{VA} \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Sterowanie}} \\
     Metody modulacji                       & ---                    & SPWM bipolarna i~unipolarna \\
@@ -279,10 +294,11 @@ stałego bez tętnień~\cite{pn61140}. Napięcie wyjściowe falownika
 przyjmuje wartości $+U_\mathrm{DC}$, $0$ i~$-U_\mathrm{DC}$, więc jego
 wartość skuteczna nie przekracza $U_\mathrm{DC}$. Przy napięciu
 znamionowym $U_\mathrm{DC,n} = \SI{48}{\volt}$ wszystkie napięcia
-stanowiska mieszczą się więc w~zakresie napięcia bardzo niskiego. Napięcie
-DC-link może jednak wzrosnąć aż do progu zabezpieczenia nadnapięciowego
-\SI{100}{\volt}, na przykład przy błędnej nastawie zasilacza, a~wtedy
-granica \SI{50}{\volt} napięcia przemiennego zostaje przekroczona. Obwód
+stanowiska mieszczą się więc w~zakresie napięcia bardzo niskiego. Poza
+zajęciami stanowisko może jednak pracować przy napięciu DC-link do
+\SI{100}{\volt}, a~wtedy wartość skuteczna składowej podstawowej napięcia
+wyjściowego dochodzi do \SI{70,7}{\volt}~\eqref{eq:Uo-max} i~granica
+\SI{50}{\volt} napięcia przemiennego zostaje przekroczona. Obwód
 mocy należy więc traktować jako niebezpieczny przy dotyku. Przyjęto następujące wymagania
 dotyczące bezpieczeństwa.
 
@@ -293,12 +309,6 @@ dotyczące bezpieczeństwa.
     zasilaczem a~DC-link ma być bezpiecznik, który przerwie obwód przy
     zwarciu w~mostku. % SPRAWDZIĆ: bezpiecznik wejściowy (wartość i typ)
 
-  \item \textbf{Ochrona przed dotykiem.} Części czynne obwodu mocy mają być
-    osłonięte, a~zasilacz i~obciążenie dołączane przewodami z~osłoniętymi
-    wtykami bezpiecznymi. % SPRAWDZIĆ: osłona płytki mocy i typ zacisków
-    Zmiany połączeń wolno wykonywać tylko po wyłączeniu zasilacza
-    i~rozładowaniu kondensatorów DC-link.
-
   \item \textbf{Zabezpieczenie nadprądowe.} Po przekroczeniu prądu
     \SI{10}{\ampere} wszystkie tranzystory mają zostać wyłączone sprzętowo,
     niezależnie od programu mikrokontrolera. Stan zadziałania ma być
@@ -306,7 +316,7 @@ dotyczące bezpieczeństwa.
     świadomego skasowania tego stanu.
 
   \item \textbf{Zabezpieczenie nadnapięciowe.} Tranzystory mają zostać
-    wyłączone, gdy napięcie DC-link przekroczy \SI{100}{\volt}, na przykład
+    wyłączone, gdy napięcie DC-link przekroczy \SI{120}{\volt}, na przykład
     przy błędnej nastawie zasilacza lub wskutek energii zwracanej
     z~obciążenia indukcyjnego.
 

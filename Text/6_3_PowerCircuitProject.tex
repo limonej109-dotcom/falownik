@@ -271,6 +271,9 @@ i~przekształceniu względem $C_\mathrm{DC}$ otrzymuje się wymaganą pojemnoś�
   \approx \SI{3,32}{\milli\farad}.
   \label{eq:Cmin}
 \end{equation}
+Tętnienia nie zależą od napięcia, więc przy wyższym napięciu pracy,
+dochodzącym do \SI{100}{\volt}, stanowią mniejszą jego część. Napięcie
+znamionowe jest zatem przypadkiem najbardziej niekorzystnym.
 Amplituda $\hat{I}_{\mathrm{DC}2}$~\eqref{eq:Id2} wynika wyłącznie z~pulsacji
 mocy odbiornika i~nie zależy od metody modulacji. Wymagana
 pojemność~\eqref{eq:Cmin} jest więc taka sama dla modulacji bipolarnej
@@ -279,9 +282,9 @@ o~częstotliwości łączeń, które decydują o~nagrzewaniu kondensatorów.
 
 \subsubsection*{Napięcie znamionowe}
 
-Napięcie DC-link może wzrosnąć powyżej napięcia znamionowego, na przykład
-przy błędnej nastawie zasilacza, aż do progu zabezpieczenia nadnapięciowego
-$U_\mathrm{OV} = \SI{100}{\volt}$. Największe napięcie występuje, gdy przy
+Stanowisko może pracować przy napięciu DC-link do \SI{100}{\volt},
+a~napięcie to może wzrosnąć, na przykład przy błędnej nastawie zasilacza,
+aż do progu zabezpieczenia nadnapięciowego $U_\mathrm{OV} = \SI{120}{\volt}$. Największe napięcie występuje, gdy przy
 takim napięciu zadziała zabezpieczenie nadprądowe. Wszystkie tranzystory
 zostają wtedy wyłączone, a~energia zgromadzona w~indukcyjności obciążenia
 przepływa przez diody zwrotne do kondensatorów. Z~bilansu energii, przy
@@ -318,11 +321,11 @@ Dla najmniejszej dopuszczalnej pojemności~\eqref{eq:Cmin} wzór~\eqref{eq:energ
 daje:
 \begin{equation}
   U_\mathrm{DC,max}
-  = \sqrt{\left(\SI{100}{\volt}\right)^2
+  = \sqrt{\left(\SI{120}{\volt}\right)^2
     + \frac{\SI{100}{\milli\henry} \cdot \left(\SI{10}{\ampere}\right)^2}{\SI{3,32}{\milli\farad}}}
-  \approx \SI{114}{\volt}
+  \approx \SI{132}{\volt}
   \quad\Rightarrow\quad
-  U_\mathrm{R} \geq \SI{114}{\volt}.
+  U_\mathrm{R} \geq \SI{132}{\volt}.
   \label{eq:UR-wymaganie}
 \end{equation}
 Napięcie $U_\mathrm{DC,max}$ musi być ponadto wyraźnie mniejsze od napięcia
@@ -677,9 +680,9 @@ zabezpieczenia~\eqref{eq:energia-zwrot} obliczono ze wzorów:
     &= \frac{1 \cdot \SI{10}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{4,5}{\milli\farad}}
     \approx \SI{3,5}{\volt}, \\
     U_\mathrm{DC,max}
-    &= \sqrt{\left(\SI{100}{\volt}\right)^2
+    &= \sqrt{\left(\SI{120}{\volt}\right)^2
       + \frac{\SI{100}{\milli\henry} \cdot \left(\SI{10}{\ampere}\right)^2}{\SI{4,5}{\milli\farad}}}
-    \approx \SI{111}{\volt},
+    \approx \SI{129}{\volt},
   \end{aligned}
   \label{eq:K1-wynik}
 \end{equation}
@@ -698,11 +701,11 @@ wzoru~\eqref{eq:Lmax} największa dopuszczalna indukcyjność obciążenia
 wynosi:
 \begin{equation}
   L_\mathrm{o,max}
-  = \frac{\SI{4,5}{\milli\farad} \cdot \left(160^2 - 100^2\right)\,\si{\volt\squared}}{\left(\SI{10}{\ampere}\right)^2}
-  \approx \SI{0,70}{\henry},
+  = \frac{\SI{4,5}{\milli\farad} \cdot \left(160^2 - 120^2\right)\,\si{\volt\squared}}{\left(\SI{10}{\ampere}\right)^2}
+  \approx \SI{0,50}{\henry},
   \label{eq:Lmax-wynik}
 \end{equation}
-czyli siedmiokrotnie więcej od przyjętej indukcyjności \SI{100}{\milli\henry}.
+czyli pięciokrotnie więcej od przyjętej indukcyjności \SI{100}{\milli\henry}.
 
 W~konfiguracji K2 pozostaje tylko kondensator $C_1$
 ($C_\mathrm{DC} = \SI{1,5}{\milli\farad}$), więc warunek~\eqref{eq:Cmin}
@@ -746,13 +749,13 @@ zabezpieczenia bardziej podnosi napięcie. Nawet przy prądzie
 \SI{10}{\ampere} pozostaje ono jednak mniejsze od napięcia znamionowego:
 \begin{equation}
   U_\mathrm{DC,max}
-  = \sqrt{\left(\SI{100}{\volt}\right)^2
+  = \sqrt{\left(\SI{120}{\volt}\right)^2
     + \frac{\SI{100}{\milli\henry} \cdot \left(\SI{10}{\ampere}\right)^2}{\SI{1,5}{\milli\farad}}}
-  \approx \SI{129}{\volt} < \SI{160}{\volt}.
+  \approx \SI{145}{\volt} < \SI{160}{\volt}.
   \label{eq:K2-wynik}
 \end{equation}
 Po dodaniu przepięcia~\eqref{eq:przepiecie-wynik} napięcie na wyłączanym
-tranzystorze wynosi około \SI{143}{\volt}, czyli pozostaje mniejsze od jego
+tranzystorze wynosi około \SI{159}{\volt}, czyli pozostaje mniejsze od jego
 napięcia przebicia \SI{200}{\volt}. Konfiguracje baterii zestawiono w~tabeli~\ref{tab:konfiguracje-dc}.
 
 \begin{table}[H]
@@ -765,8 +768,8 @@ napięcia przebicia \SI{200}{\volt}. Konfiguracje baterii zestawiono w~tabeli~\r
     \textbf{Konf.} & \textbf{Przeznaczenie} & \textbf{Kondensatory}
       & $C_\mathrm{DC}$ & $\hat{I}_\mathrm{o,dop}$ & $\Delta U_\mathrm{DC}$ & $U_\mathrm{DC,max}$ \\
     \midrule
-    K1 & normalna praca              & $C_1$, $C_2$, $C_3$ & \SI{4,5}{\milli\farad} & \SI{10}{\ampere}   & \SI{3,5}{\volt} & \SI{111}{\volt} \\
-    K2 & pokaz zbyt małej pojemności & $C_1$               & \SI{1,5}{\milli\farad} & \SI{4,52}{\ampere} & \SI{4,8}{\volt} & \SI{129}{\volt} \\
+    K1 & normalna praca              & $C_1$, $C_2$, $C_3$ & \SI{4,5}{\milli\farad} & \SI{10}{\ampere}   & \SI{3,5}{\volt} & \SI{129}{\volt} \\
+    K2 & pokaz zbyt małej pojemności & $C_1$               & \SI{1,5}{\milli\farad} & \SI{4,52}{\ampere} & \SI{4,8}{\volt} & \SI{145}{\volt} \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize $\hat{I}_\mathrm{o,dop}$ -- dopuszczalna amplituda prądu wyjściowego;
@@ -817,7 +820,7 @@ w~tabeli~\ref{tab:kondensatory-dc}.
       & $\geq \SI{3,32}{\milli\farad}$, wzór~\eqref{eq:Cmin}
       & $3 \times \SI{1500}{\micro\farad} = \SI{4,5}{\milli\farad}$ \\
     Napięcie znamionowe
-      & $\geq \SI{114}{\volt}$, wzór~\eqref{eq:UR-wymaganie}
+      & $\geq \SI{132}{\volt}$, wzór~\eqref{eq:UR-wymaganie}
       & \SI{160}{\volt} \\
     Prąd tętnień
       & $N_\mathrm{C} \geq 2{,}21$, wzór~\eqref{eq:Nc-wynik}; uzyskano $k_\mathrm{C} \approx 0{,}74$
@@ -831,7 +834,7 @@ w~tabeli~\ref{tab:kondensatory-dc}.
       & możliwie mała
       & \SI{24}{\nano\henry} \\
     Napięcie znamionowe
-      & $\geq \SI{114}{\volt}$, wzór~\eqref{eq:UR-wymaganie}
+      & $\geq \SI{132}{\volt}$, wzór~\eqref{eq:UR-wymaganie}
       & \SI{450}{\volt} \\
     Prąd tętnień
       & $\geq \SI{6,12}{\ampere}$ (modulacja bipolarna), wzór~\eqref{eq:wym-prad-f}

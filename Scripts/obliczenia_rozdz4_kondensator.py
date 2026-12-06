@@ -20,7 +20,7 @@ import math
 import numpy as np
 
 U_DC = 48.0       # V, napięcie znamionowe DC-link
-U_OV = 100.0      # V, próg zabezpieczenia nadnapięciowego
+U_OV = 120.0      # V, próg zabezpieczenia nadnapięciowego (praca do 100 V)
 I_O = 10.0        # A, amplituda prądu wyjściowego (próg zabezpieczenia)
 F1 = 50.0         # Hz
 MA = 1.0
