@@ -20,7 +20,7 @@ Falownikiem (inwerterem) nazywa się przekształtnik energoelektroniczny,
 który przetwarza energię prądu stałego na energię prądu przemiennego
 o~regulowanej amplitudzie i~częstotliwości napięcia
 wyjściowego~\cite[s.~200]{mohan2003}, \cite[s.~3]{instrukcja}. Ze względu na charakter źródła 
-zasilającego obwód prądu stałego wyróżnia się dwie podstawowe grupy
+zasilającego DC-link wyróżnia się dwie podstawowe grupy
 falowników:
 \begin{itemize}
   \item falowniki napięcia (ang.~\textit{Voltage Source Inverter}, VSI),
@@ -34,7 +34,7 @@ W~dalszej części pracy rozpatrywane są wyłącznie falowniki napięcia, ze wz
 są to rozwiązanie dominujące w~praktyce, szczególnie w~zakresie małych i~średnich
 mocy~\cite[s.~201]{mohan2003}. Najważniejsze elementy które wchodzą w skład falownika napięcia to:
 
-Kondensatory obwodu prądu stałego $C_\mathrm{DC}$ (ang. DC-link)
+Kondensatory DC-link $C_\mathrm{DC}$
 utrzymują w~przybliżeniu stałą wartość napięcia $U_\mathrm{DC}$ w~czasie
 pojedynczego okresu przełączania łączników. Pełnią one funkcję lokalnego
 magazynu energii zapewniając drogę o~małej impedancji dla prądu impulsowego 
@@ -45,7 +45,7 @@ powierzchni, co ogranicza wpływ indukcyjności pasożytniczych i~związane
 z~nimi przepięcia podczas przełączeń~\cite[s.~203]{mohan2012}. Dzięki stabilnemu napięciu
 $U_\mathrm{DC}$ napięcie wyjściowe falownika jest odwzorowywane zgodnie
 z~zadanym wzorcem modulacji, a~jego zniekształcenia wynikające z~tętnień
-napięcia obwodu prądu stałego pozostają niewielkie~\cite[s.~191, 202--203]{mohan2012}.\\ Łączniki falownika są elementami w~pełni sterowalnymi
+napięcia DC-link pozostają niewielkie~\cite[s.~191, 202--203]{mohan2012}.\\ Łączniki falownika są elementami w~pełni sterowalnymi
 (tranzystory MOSFET lub IGBT), które przewodzą prąd w~jednym kierunku
 i~blokują napięcie jednej polaryzacji. Ponieważ prąd obciążenia o~charakterze 
 indukcyjnym  podczas przerwy przewodzenia łącznika może płynąć w~kierunku przeciwnym do kierunku przewodzenia
@@ -60,7 +60,7 @@ napięciowo~\cite[s.~202--203]{mohan2003}, \cite[s.~190]{mohan2012},
 \subsubsection*{Gałąź łącznikowa}
 
 Gałąź łącznikowa (półmostek) składa się z~dwóch szeregowo połączonych
-łączników dołączonych do biegunów obwodu prądu stałego
+łączników dołączonych do biegunów DC-link
 (rys.~\ref{fig:mostek-h}). Łączniki są sterowane komplementarnie, więc
 w~stanie ustalonym przewodzi zawsze dokładnie jeden z~nich. Stan gałęzi opisuje
 funkcja przełączająca $s_\mathrm{a} \in \{0, 1\}$, równa~$1$ przy załączonym
@@ -75,7 +75,7 @@ gdzie:
 \begin{conditions}
   u_\mathrm{aN}(t) & napięcie węzła wyjściowego gałęzi~a względem bieguna ujemnego, \\
   s_\mathrm{a}(t)  & funkcja przełączająca gałęzi, \\
-  U_\mathrm{DC}    & napięcie obwodu prądu stałego.
+  U_\mathrm{DC}    & napięcie DC-link.
 \end{conditions}
 
 Napięcie to nie zależy od kierunku prądu obciążenia. Nawet gdy prąd przejmuje
@@ -103,9 +103,8 @@ W~przedziałach czasu, w~których znaki napięcia $u_\mathrm{o}$ i~prądu
 $i_\mathrm{o}$ są przeciwne, moc chwilowa jest ujemna i~energia zgromadzona
 w~indukcyjności obciążenia zwracana jest przez diody zwrotne
 (rys.~\ref{fig:polmostek-stany}b i~\ref{fig:polmostek-stany}d oraz
-rys.~\ref{fig:mostek-stany}c i~\ref{fig:mostek-stany}d) do obwodu
-prądu stałego. Jeżeli źródło zasilające nie przyjmuje energii, zwrócona energia doładowuje kondensator
-$C_\mathrm{DC}$, co powoduje wzrost napięcia obwodu prądu stałego. Zjawisko
+rys.~\ref{fig:mostek-stany}c i~\ref{fig:mostek-stany}d) do DC-link. Jeżeli źródło zasilające nie przyjmuje energii, zwrócona energia doładowuje kondensator
+$C_\mathrm{DC}$, co powoduje wzrost napięcia DC-link. Zjawisko
 to należy uwzględnić przy doborze pojemności i~napięcia znamionowego
 kondensatorów oraz przy projektowaniu zabezpieczeń
 nadnapięciowych~\cite[s.~200--203]{mohan2003}.
@@ -115,7 +114,7 @@ nadnapięciowych~\cite[s.~200--203]{mohan2003}.
 Rzeczywiste łączniki wymagają skończonego czasu na załączenie i~wyłączenie.
 Gdyby sygnały sterujące łącznikami jednej gałęzi były idealnie komplementarne,
 przy każdej komutacji występowałby krótki przedział, w~którym przewodzą oba
-tranzystory. Powoduje to zwarcie obwodu prądu stałego przez gałąź
+tranzystory. Powoduje to zwarcie DC-link przez gałąź
 (ang.~\textit{shoot-through}) i~przepływ prądu ograniczonego jedynie
 rezystancjami pasożytniczymi, co prowadzi do wzrostu strat lub uszkodzenia
 łączników. Aby temu zapobiec, każde zbocze narastające sygnału sterującego
@@ -161,7 +160,7 @@ właściwości.
 
 Falownik półmostkowy (rys.~\ref{fig:polmostek}) składa się z~jednej gałęzi
 łącznikowej oraz pojemnościowego dzielnika napięcia $C_1$, $C_2$,
-tworzącego sztuczny punkt środkowy~0 obwodu prądu stałego. Obciążenie
+tworzącego sztuczny punkt środkowy~0 DC-link. Obciążenie
 dołączone jest między węzeł wyjściowy gałęzi a~punkt środkowy, dlatego
 napięcie wyjściowe przyjmuje dwie wartości~\cite[s.~4]{instrukcja}:
 \begin{equation}
@@ -210,7 +209,7 @@ wynosi~\cite[s.~6--7]{instrukcja}:
   \label{eq:polmostek-harm}
 \end{equation}
 Zaletą układu jest mała liczba łączników. Wadą jest natomiast wykorzystanie
-jedynie połowy napięcia obwodu prądu stałego oraz to, że cały prąd
+jedynie połowy napięcia DC-link oraz to, że cały prąd
 obciążenia płynie przez kondensatory dzielnika. Wymaga to stosowania
 kondensatorów o~dużej pojemności i~dopuszczalnym prądzie tętnień, a~przy
 obciążeniu zawierającym składową stałą prowadzi do niesymetrii napięć
@@ -245,7 +244,7 @@ obciążenia w~poszczególnych stanach pokazano na rys.~\ref{fig:mostek-stany}.
 
 W~stanach aktywnych przewodzą łączniki leżące na przekątnej mostka:
 tranzystory $Q_1$ i~$Q_4$ albo $Q_2$ i~$Q_3$ (rys.~\ref{fig:mostek-stany}a
-i~\ref{fig:mostek-stany}b), a~energia płynie z~obwodu prądu stałego do
+i~\ref{fig:mostek-stany}b), a~energia płynie z~DC-link do
 obciążenia. Po wyłączeniu tranzystorów indukcyjność obciążenia podtrzymuje
 prąd, który zamyka się przez diody zwrotne leżące na drugiej przekątnej
 (rys.~\ref{fig:mostek-stany}c i~\ref{fig:mostek-stany}d). Napięcie wyjściowe
@@ -254,8 +253,7 @@ $C_\mathrm{DC}$.
 
 Stan zerowy uzyskuje się przez załączenie obu łączników górnych albo obu
 dolnych. Prąd obciążenia krąży wtedy przez jeden tranzystor i~jedną diodę
-(rys.~\ref{fig:mostek-stany}e i~\ref{fig:mostek-stany}f), bez udziału obwodu
-prądu stałego. Stan ten jest wykorzystywany w~modulacji unipolarnej opisanej
+(rys.~\ref{fig:mostek-stany}e i~\ref{fig:mostek-stany}f), bez udziału DC-link. Stan ten jest wykorzystywany w~modulacji unipolarnej opisanej
 w~podrozdziale~\ref{sec: Metody modulacji PWM}.
 
 \begin{figure}[p]

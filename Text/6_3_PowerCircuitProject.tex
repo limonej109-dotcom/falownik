@@ -7,10 +7,10 @@
 \section{Dobór sterowników bramkowych}
 \label{sec: Dobór sterowników bramkowych}
 
-\section{Dobór kondensatorów obwodu prądu stałego}
-\label{sec: Dobór kondensatorów obwodu prądu stałego}
+\section{Dobór kondensatorów DC-link}
+\label{sec: Dobór kondensatorów DC-link}
 
-Kondensatory obwodu prądu stałego utrzymują stałe napięcie $U_\mathrm{DC}$
+Kondensatory DC-link utrzymują stałe napięcie $U_\mathrm{DC}$
 i~ograniczają jego zapady podczas przełączeń tranzystorów. Zastosowano dwa
 rodzaje kondensatorów.
 
@@ -32,7 +32,7 @@ można odłączać na płytce. Przewidziano dwie konfiguracje baterii:
   \item K1, w~której pracują wszystkie kondensatory, dobrana obliczeniowo
     i~przeznaczona do normalnej pracy stanowiska,
   \item K2, w~której pracuje jeden kondensator, służąca do pokazania skutków
-    zbyt małej pojemności obwodu prądu stałego.
+    zbyt małej pojemności DC-link.
 \end{itemize}
 Konfiguracji K2 nie dobierano obliczeniowo. Wyznaczono dla niej jedynie
 dopuszczalny prąd obciążenia, przy którym pojedynczy kondensator nie jest
@@ -48,14 +48,14 @@ Obliczenia przeprowadzono dla granicznego punktu pracy stanowiska:
 \end{equation}
 gdzie:
 \begin{conditions}
-  U_\mathrm{DC}      & napięcie obwodu prądu stałego, \\
+  U_\mathrm{DC}      & napięcie DC-link, \\
   \hat{I}_\mathrm{o} & amplituda prądu wyjściowego (próg zabezpieczenia nadprądowego), \\
   f_1                & częstotliwość składowej podstawowej napięcia wyjściowego, \\
   m_\mathrm{a}       & współczynnik modulacji amplitudowej.
 \end{conditions}
 
 % ---------------------------------------------------------------------
-\subsection{Prąd pobierany przez mostek z~obwodu prądu stałego}
+\subsection{Prąd pobierany przez mostek z~DC-link}
 \label{subsec:prad-obwodu-dc}
 
 Wartość chwilowa prądu pobieranego przez mostek wynosi~\cite[s.~197]{mohan2012}:
@@ -65,12 +65,12 @@ Wartość chwilowa prądu pobieranego przez mostek wynosi~\cite[s.~197]{mohan201
 \end{equation}
 gdzie:
 \begin{conditions}
-  i_\mathrm{DC}               & prąd pobierany przez mostek z~obwodu prądu stałego, \\
+  i_\mathrm{DC}               & prąd pobierany przez mostek z~DC-link, \\
   s_\mathrm{a},\ s_\mathrm{b} & funkcje przełączające gałęzi a~i~b, \\
   i_\mathrm{o}                & prąd wyjściowy falownika.
 \end{conditions}
 Po uśrednieniu w~okresie łączeń, przy założeniu bezstratnego mostka, moc
-pobierana z~obwodu prądu stałego jest równa mocy oddawanej do
+pobierana z~DC-link jest równa mocy oddawanej do
 obciążenia~\cite[s.~202]{mohan2012}:
 \begin{equation}
   U_\mathrm{DC}\, \bar{i}_\mathrm{DC} = \bar{u}_\mathrm{o}\, i_\mathrm{o},
@@ -192,7 +192,7 @@ Prąd i~napięcie kondensatorów wiąże zależność:
 \end{equation}
 gdzie:
 \begin{conditions}
-  u_\mathrm{DC}(t) & wartość chwilowa napięcia obwodu prądu stałego, \\
+  u_\mathrm{DC}(t) & wartość chwilowa napięcia DC-link, \\
   C_\mathrm{DC}    & łączna pojemność kondensatorów elektrolitycznych.
 \end{conditions}
 Po scałkowaniu~\eqref{eq:ic-cdu} z~prądem~\eqref{eq:ic-bierne} otrzymuje się:
@@ -217,7 +217,7 @@ wynosi:
 \end{equation}
 gdzie:
 \begin{conditions}
-  \hat{U}_{\mathrm{DC}2} & amplituda tętnień napięcia obwodu prądu stałego.
+  \hat{U}_{\mathrm{DC}2} & amplituda tętnień napięcia DC-link.
 \end{conditions}
 Amplituda tętnień jest iloczynem amplitudy prądu i~reaktancji kondensatora
 przy częstotliwości $2f_1$~\cite[s.~119]{mohan2012}. Po podstawieniu
@@ -251,7 +251,7 @@ gdzie:
 \end{conditions}
 Tętnienia nie zależą od napięcia $U_\mathrm{DC}$. Przyjęto kryterium,
 zgodnie z~którym tętnienia międzyszczytowe nie mogą przekraczać
-\SI{10}{\percent} napięcia obwodu prądu stałego:
+\SI{10}{\percent} napięcia DC-link:
 \begin{equation}
   \Delta U_\mathrm{DC} \leq 0{,}1\,U_\mathrm{DC}.
   \label{eq:kryterium-tetnien}
@@ -274,7 +274,7 @@ o~częstotliwości łączeń, które decydują o~nagrzewaniu kondensatorów.
 
 \subsubsection*{Napięcie znamionowe}
 
-Największe napięcie obwodu prądu stałego występuje po zadziałaniu
+Największe napięcie DC-link występuje po zadziałaniu
 zabezpieczenia nadprądowego. Wszystkie tranzystory zostają wtedy wyłączone,
 a~energia zgromadzona w~indukcyjności obciążenia przepływa przez diody
 zwrotne do kondensatorów. Z~bilansu energii, przy pominięciu strat w~diodach
@@ -288,7 +288,7 @@ i~rezystancji obciążenia, wynika:
 \end{equation}
 gdzie:
 \begin{conditions}
-  U_\mathrm{DC,max} & największe napięcie obwodu prądu stałego, \\
+  U_\mathrm{DC,max} & największe napięcie DC-link, \\
   L_\mathrm{o}      & indukcyjność obciążenia.
 \end{conditions}
 Napięcie to nie może przekroczyć napięcia znamionowego kondensatorów, co
@@ -330,7 +330,7 @@ dlatego jego wartość skuteczna nie może przekraczać dopuszczalnego prądu
 tętnień. Prąd tętnień obliczono dla wariantu bardziej niekorzystnego, czyli
 dla modulacji bipolarnej. W~modulacji unipolarnej w~stanach zerowych prąd
 obciążenia zamyka się przez tranzystory i~diody mostka, z~pominięciem
-obwodu prądu stałego, więc prąd kondensatorów jest mniejszy. Największy prąd
+DC-link, więc prąd kondensatorów jest mniejszy. Największy prąd
 kondensatorów występuje przy obciążeniu czysto biernym, gdy
 $I_\mathrm{DC} = 0$ i~cały prąd mostka płynie przez kondensatory.
 
@@ -723,7 +723,7 @@ wynoszą:
   \label{eq:dUdc-K2}
 \end{equation}
 Tętnienia nie zależą od napięcia $U_\mathrm{DC}$, więc skutki zbyt małej
-pojemności najlepiej widać przy obniżonym napięciu obwodu prądu stałego.
+pojemności najlepiej widać przy obniżonym napięciu DC-link.
 Przy tym samym prądzie są one trzykrotnie większe niż w~konfiguracji K1.
 
 Napięcie znamionowe kondensatorów jest w~obu konfiguracjach takie samo, ale
@@ -791,7 +791,7 @@ w~tabeli~\ref{tab:kondensatory-dc}.
 
 \begin{table}[H]
   \centering
-  \caption{Zestawienie wymagań i~parametrów kondensatorów obwodu prądu stałego}
+  \caption{Zestawienie wymagań i~parametrów kondensatorów DC-link}
   \label{tab:kondensatory-dc}
   \small
   \begin{tabular}{@{}L{42mm} L{50mm} L{53mm}@{}}

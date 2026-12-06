@@ -39,14 +39,13 @@ funkcjonalne.
   \item \textbf{Przekształcanie energii prądu stałego na energię prądu
     przemiennego.} Stanowisko ma pracować jako falownik napięcia w~układzie
     pełnego mostka (dwie gałęzie łącznikowe, tranzystory $Q_1$--$Q_4$).
-    Obwód prądu stałego należy zasilać z~zewnętrznego zasilacza
+    DC-link należy zasilać z~zewnętrznego zasilacza
     laboratoryjnego o~regulowanym napięciu, a~nie bezpośrednio z~sieci
     elektroenergetycznej. Pozwala to rozpoczynać pracę od niskiego napięcia
     $U_\mathrm{DC}$ i~zwiększać je stopniowo oraz ograniczać prąd pobierany
     przez układ nastawą zasilacza. Ponieważ zasilacz laboratoryjny zwykle
     nie może przyjmować energii, energię zwracaną z~obciążenia
-    o~charakterze indukcyjnym musi przejmować kondensator obwodu
-    prądu stałego $C_\mathrm{DC}$.
+    o~charakterze indukcyjnym musi przejmować kondensator DC-link $C_\mathrm{DC}$.
 
   \item \textbf{Niezależne sterowanie każdym z~czterech tranzystorów.}
     Każdy tranzystor mostka ma mieć własny, galwanicznie odizolowany kanał
@@ -96,7 +95,7 @@ funkcjonalne.
     łatwy dostęp do punktów pomiarowych, umożliwiających rejestrację
     oscyloskopem co najmniej: napięć gałęzi $u_\mathrm{aN}$
     i~$u_\mathrm{bN}$, napięcia wyjściowego $u_\mathrm{o}$, prądu
-    wyjściowego $i_\mathrm{o}$, napięcia obwodu prądu stałego
+    wyjściowego $i_\mathrm{o}$, napięcia DC-link
     $U_\mathrm{DC}$ oraz sygnałów sterujących tranzystorami. Prąd
     wyjściowy ma być mierzony w~układzie wbudowanym, dającym sygnał
     napięciowy proporcjonalny do prądu, co pozwala obserwować go bez
@@ -113,8 +112,7 @@ funkcjonalne.
     sterującego, oraz informować układ sterujący o~zadziałaniu
     zabezpieczenia. Tranzystory nie mogą być załączane, gdy napięcie
     zasilania sterowników bramkowych jest zbyt niskie. Po wyłączeniu
-    stanowiska musi być możliwe szybkie rozładowanie kondensatora obwodu
-    prądu stałego przez rezystory rozładowcze, załączane przyciskiem,
+    stanowiska musi być możliwe szybkie rozładowanie kondensatora DC-link przez rezystory rozładowcze, załączane przyciskiem,
     a~stan pracy układu (obecność napięcia, zadziałanie zabezpieczeń) ma
     być sygnalizowany optycznie. Szczegółowe wymagania
     przedstawiono w~podrozdziale~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}.
@@ -142,7 +140,7 @@ w~tabeli~\ref{tab:wymagania-funkcjonalne}.
     F1  & Przekształcanie DC/AC w~układzie mostka~H, zasilanie z~zasilacza
           laboratoryjnego
         & podrozdz.~\ref{sec: Architektura projektowanego stanowiska},
-          \ref{sec: Dobór kondensatorów obwodu prądu stałego} \\
+          \ref{sec: Dobór kondensatorów DC-link} \\
     F2  & Niezależne, izolowane sterowanie każdego z~tranzystorów $Q_1$--$Q_4$
         & podrozdz.~\ref{sec: Dobór sterowników bramkowych} \\
     F3  & Sterowanie przebiegiem prostokątnym, pojedynczym impulsem oraz

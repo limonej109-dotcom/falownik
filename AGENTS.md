@@ -90,7 +90,7 @@ szkielety z nagłówkami podrozdziałów.
   ```latex
   gdzie:
   \begin{conditions}
-    U_\mathrm{DC} & napięcie obwodu prądu stałego, \\
+    U_\mathrm{DC} & napięcie DC-link, \\
     f_\mathrm{s}  & częstotliwość łączeń.
   \end{conditions}
   ```
@@ -123,11 +123,12 @@ szkielety z nagłówkami podrozdziałów.
 
 | Symbol | Znaczenie |
 |--------|-----------|
-| `U_\mathrm{DC}` | napięcie obwodu prądu stałego (DC) |
-| `C_\mathrm{DC}` | pojemność obwodu prądu stałego |
+| `U_\mathrm{DC}` | napięcie DC-link |
+| `C_\mathrm{DC}` | pojemność DC-link |
 
-Nazewnictwo (ustalone z autorem 2026-11-30): zawsze „obwód prądu stałego”, nie „magistrala DC”
-ani „obwód pośredniczący”.
+Nazewnictwo (zmienione przez autora 2026-12-06): zawsze „DC-link” (nieodmienne: „kondensatory
+DC-link”, „napięcie DC-link”, „z~DC-link”), nie „obwód prądu stałego”, „magistrala DC” ani
+„obwód pośredniczący”. Objaśnienie w wykazie akronimów.
 
 Oznaczenia z podrozdziału 4.3 (2026-12-02, dobrane tak, by nie kolidowały z innymi rozdziałami):
 `i_\mathrm{DC}`, `I_\mathrm{DC}`, `i_{\mathrm{DC}2}` (prąd pobierany przez mostek, nie `i_d`,
