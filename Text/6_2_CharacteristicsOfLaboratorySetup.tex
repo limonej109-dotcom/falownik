@@ -269,6 +269,68 @@ stanowi \SI{20}{\percent} okresu łączeń.
 \section{Wymagania dotyczące bezpieczeństwa użytkowania}
 \label{sec: Wymagania dotyczące bezpieczeństwa użytkowania}
 
+Stanowisko jest przeznaczone dla studentów, którzy dopiero poznają pracę
+falownika, dlatego musi być bezpieczne także przy błędnej konfiguracji
+sterowania lub połączeń. Według normy PN-EN 61140 granica napięcia bardzo
+niskiego (ELV, ang.~\textit{Extra-Low Voltage}) wynosi \SI{50}{\volt}
+wartości skutecznej napięcia przemiennego oraz \SI{120}{\volt} napięcia
+stałego bez tętnień~\cite{pn61140}. Napięcie DC-link w~normalnej pracy nie
+przekracza \SI{100}{\volt}, ale wartość skuteczna składowej podstawowej
+napięcia wyjściowego dochodzi do \SI{70,7}{\volt}~\eqref{eq:Uo-max}, a~jego
+impulsy mają amplitudę równą $U_\mathrm{DC}$. Obwód mocy należy więc
+traktować jako niebezpieczny przy dotyku. Przyjęto następujące wymagania
+dotyczące bezpieczeństwa.
+
+\begin{enumerate}[label=\textbf{B\arabic*.}, leftmargin=*, itemsep=4pt]
+
+  \item \textbf{Ograniczenie energii zasilania.} DC-link ma być zasilany
+    z~zasilacza laboratoryjnego z~regulowanym ograniczeniem prądu. Między
+    zasilaczem a~DC-link ma być bezpiecznik, który przerwie obwód przy
+    zwarciu w~mostku. % SPRAWDZIĆ: bezpiecznik wejściowy (wartość i typ)
+
+  \item \textbf{Ochrona przed dotykiem.} Części czynne obwodu mocy mają być
+    osłonięte, a~zasilacz i~obciążenie dołączane przewodami z~osłoniętymi
+    wtykami bezpiecznymi. % SPRAWDZIĆ: osłona płytki mocy i typ zacisków
+    Zmiany połączeń wolno wykonywać tylko po wyłączeniu zasilacza
+    i~rozładowaniu kondensatorów DC-link.
+
+  \item \textbf{Zabezpieczenie nadprądowe.} Po przekroczeniu prądu
+    \SI{10}{\ampere} wszystkie tranzystory mają zostać wyłączone sprzętowo,
+    niezależnie od programu mikrokontrolera. Stan zadziałania ma być
+    zapamiętywany przez zatrzask, a~ponowne załączenie ma wymagać
+    świadomego skasowania tego stanu.
+
+  \item \textbf{Zabezpieczenie nadnapięciowe.} Tranzystory mają zostać
+    wyłączone, gdy napięcie DC-link przekroczy \SI{120}{\volt}, na przykład
+    wskutek energii zwracanej z~obciążenia indukcyjnego.
+
+  \item \textbf{Blokada przy zbyt niskim napięciu sterowników.} Tranzystory
+    nie mogą być załączane, gdy napięcie zasilania sterowników bramkowych
+    jest zbyt niskie. Niedostateczne napięcie bramki powoduje pracę
+    tranzystora w~zakresie liniowym i~jego przegrzanie.
+
+  \item \textbf{Rozładowanie kondensatorów DC-link.} Po wyłączeniu zasilacza
+    kondensatory DC-link mają być rozładowywane przyciskiem przez
+    rezystory rozładowcze. Dotyczy to również kondensatorów odłączanych
+    przy zmianie konfiguracji baterii
+    (podrozdział~\ref{sec: Dobór kondensatorów DC-link}).
+    % SPRAWDZIĆ: rozładowanie odłączanych kondensatorów C2, C3
+
+  \item \textbf{Sygnalizacja stanu.} Obecność napięcia na kondensatorach
+    DC-link oraz zadziałanie zabezpieczeń mają być sygnalizowane optycznie.
+    Sygnalizacja napięcia ma działać bez zasilania części sterującej, tak
+    aby ostrzegała także po wyłączeniu stanowiska.
+    % SPRAWDZIĆ: czy dioda D3 jest zasilana bezpośrednio z DC-link
+
+  \item \textbf{Bezpieczne pomiary.} Mikrokontroler i~przetworniki ADC są
+    galwanicznie odizolowane od obwodu mocy (wymaganie F5), natomiast
+    pomiary przyrządami zewnętrznymi nie są. Napięcia w~mostku należy
+    mierzyć sondami różnicowymi lub oscyloskopem o~izolowanych kanałach.
+    Dołączenie uziemionego przewodu masy zwykłej sondy do węzła gałęzi
+    powoduje zwarcie przez przewód ochronny oscyloskopu.
+
+\end{enumerate}
+
 \section{Wymagania dydaktyczne}
 \label{sec: Wymagania dydaktyczne}
 
