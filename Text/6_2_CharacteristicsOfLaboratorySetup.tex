@@ -70,133 +70,11 @@ i~\ref{sec: Wymagania dydaktyczne}.
 \section{Parametry elektryczne projektowanego układu}
 \label{sec: Parametry elektryczne projektowanego układu}
 
-Parametry elektryczne stanowiska dobrano tak, aby można było obserwować
-zjawiska omówione w~rozdziale~\ref{chap: Falowniki jednofazowe - podstawy teoretyczne}
-przy napięciach i~prądach bezpiecznych w~warunkach laboratoryjnych.
-Zestawiono je w~tabeli~\ref{tab:parametry-elektryczne}, a~najważniejsze
-z~nich omówiono poniżej. Wartości graniczne stanowią punkt wyjścia do
-doboru elementów obwodu mocy w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
+Parametry elektryczne stanowiska zestawiono
+w~tabeli~\ref{tab:parametry-elektryczne}. Są one punktem wyjścia do doboru
+elementów w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
 
-\subsubsection*{Strona DC}
-
-DC-link jest zasilany z~zasilacza laboratoryjnego o~regulowanym napięciu
-(wymaganie F1). Napięcie znamionowe DC-link, przy którym prowadzone są
-ćwiczenia, wynosi $U_\mathrm{DC,n} = \SI{48}{\volt}$. Poza zajęciami
-stanowisko może pracować przy napięciu DC-link do \SI{100}{\volt}.
-Zabezpieczenie nadnapięciowe blokuje tranzystory, gdy napięcie DC-link
-przekroczy $U_\mathrm{OV} = \SI{120}{\volt}$, na przykład przy błędnej
-nastawie zasilacza. % SPRAWDZIĆ: próg zabezpieczenia nadnapięciowego
-Maksymalny prąd, jaki falownik może pobierać z~DC-link, wynosi
-$I_\mathrm{DC,max} = \SI{10}{\ampere}$. Na tę wartość ustawiono próg
-zabezpieczenia nadprądowego, które mierzy prąd w~szynie DC-link
-i~po jego przekroczeniu blokuje tranzystory. W~stanach aktywnych mostka prąd
-DC-link jest co do modułu równy prądowi wyjściowemu, dlatego ten sam próg
-ogranicza amplitudę prądu wyjściowego do $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$.
-
-Pojemności DC-link dobrano w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}
-dla napięcia znamionowego, ponieważ tętnienia napięcia nie zależą od
-$U_\mathrm{DC}$, więc w~stosunku do napięcia są największe przy najniższym
-napięciu pracy. Napięcia znamionowe elementów obwodu mocy dobrano
-względem progu $U_\mathrm{OV}$.
-
-\subsubsection*{Strona AC}
-
-W~zakresie liniowym modulacji amplituda składowej podstawowej napięcia
-wyjściowego wynika z~zależności~\eqref{eq:uo1}, a~jej wartość skuteczna
-jest $\sqrt{2}$ razy mniejsza. Dla $m_\mathrm{a} = 1$ przy napięciu
-znamionowym i~przy napięciu \SI{100}{\volt} wynoszą one:
-\begin{equation}
-  \begin{aligned}
-    U_\mathrm{DC} &= \SI{48}{\volt}: &
-    \hat{U}_{\mathrm{o}(1)} &= m_\mathrm{a} U_\mathrm{DC} = \SI{48}{\volt}, &
-    U_{\mathrm{o}(1)} &= \frac{\hat{U}_{\mathrm{o}(1)}}{\sqrt{2}} \approx \SI{33,9}{\volt}, \\
-    U_\mathrm{DC} &= \SI{100}{\volt}: &
-    \hat{U}_{\mathrm{o}(1)} &= m_\mathrm{a} U_\mathrm{DC} = \SI{100}{\volt}, &
-    U_{\mathrm{o}(1)} &= \frac{\hat{U}_{\mathrm{o}(1)}}{\sqrt{2}} \approx \SI{70,7}{\volt},
-  \end{aligned}
-  \label{eq:Uo-max}
-\end{equation}
-gdzie:
-\begin{conditions}
-  U_{\mathrm{o}(1)} & wartość skuteczna składowej podstawowej napięcia
-                      wyjściowego.
-\end{conditions}
-W~zakresie nadmodulacji amplituda ta rośnie do
-$\frac{4}{\pi}U_\mathrm{DC}$, czyli do około \SI{61}{\volt} przy
-\SI{48}{\volt} i~\SI{127}{\volt} przy \SI{100}{\volt}. Moc pozorna
-odbiornika w~zakresie liniowym wynosi:
-\begin{equation}
-  \begin{aligned}
-    S &= U_{\mathrm{o}(1)}\, I_\mathrm{o}
-      = \frac{m_\mathrm{a} U_\mathrm{DC}}{\sqrt{2}} \cdot \frac{\hat{I}_\mathrm{o}}{\sqrt{2}}
-      = \frac{m_\mathrm{a} U_\mathrm{DC} \hat{I}_\mathrm{o}}{2}, \\
-    S_\mathrm{n} &= \frac{1 \cdot \SI{48}{\volt} \cdot \SI{10}{\ampere}}{2} = \SI{240}{VA}, \\
-    S_\mathrm{max} &= \frac{1 \cdot \SI{100}{\volt} \cdot \SI{10}{\ampere}}{2} = \SI{500}{VA},
-  \end{aligned}
-  \label{eq:Smax}
-\end{equation}
-gdzie:
-\begin{conditions}
-  S                            & moc pozorna odbiornika, \\
-  S_\mathrm{n},\ S_\mathrm{max} & moc pozorna przy napięciu znamionowym
-                                  i~przy napięciu \SI{100}{\volt}, \\
-  I_\mathrm{o}                 & wartość skuteczna prądu wyjściowego.
-\end{conditions}
-Przy obciążeniu rezystancyjnym moc pozorna jest równa mocy czynnej
-pobieranej z~zasilacza, czyli \SI{240}{\watt} przy napięciu znamionowym
-i~\SI{500}{\watt} przy \SI{100}{\volt}. Jest to wartość średnia. Moc
-chwilowa pulsuje z~częstotliwością $2f_1$ i~w~szczycie sinusoidy osiąga
-dwukrotność mocy średniej:
-\begin{equation}
-  p_\mathrm{max} = \hat{U}_{\mathrm{o}(1)}\, \hat{I}_\mathrm{o}
-  = \SI{48}{\volt} \cdot \SI{10}{\ampere} = \SI{480}{\watt}
-  \quad (\SI{1000}{\watt} \text{ przy } \SI{100}{\volt}).
-  \label{eq:pmax}
-\end{equation}
-Średni prąd zasilacza jest wtedy równy składowej stałej
-$I_\mathrm{DC}$~\eqref{eq:id-sr} prądu mostka i~nie zależy od napięcia:
-\begin{equation}
-  I_\mathrm{DC} = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2}\cos\varphi
-  = \frac{1 \cdot \SI{10}{\ampere}}{2} \cdot 1 = \SI{5}{\ampere},
-  \label{eq:Iz-max}
-\end{equation}
-więc zasilacz laboratoryjny musi dostarczać co najmniej \SI{5}{\ampere}
-przy napięciu do \SI{100}{\volt}.
-
-\subsubsection*{Parametry sterowania}
-
-Częstotliwość podstawowa napięcia wyjściowego jest stała i~wynosi
-$f_1 = \SI{50}{\hertz}$. Dla tej częstotliwości dobrano kondensatory
-w~podrozdziale~\ref{sec: Dobór kondensatorów DC-link}. Częstotliwość
-łączeń $f_\mathrm{s}$ jest regulowana w~zakresie od \SI{10}{\kilo\hertz}
-do \SI{100}{\kilo\hertz}. Współczynnik modulacji
-częstotliwościowej~\eqref{eq:mf} zmienia się więc w~granicach:
-\begin{equation}
-  \begin{aligned}
-    m_\mathrm{f,min} &= \frac{f_\mathrm{s,min}}{f_1}
-      = \frac{\SI{10}{\kilo\hertz}}{\SI{50}{\hertz}} = 200, \\
-    m_\mathrm{f,max} &= \frac{f_\mathrm{s,max}}{f_1}
-      = \frac{\SI{100}{\kilo\hertz}}{\SI{50}{\hertz}} = 2000,
-  \end{aligned}
-  \label{eq:mf-zakres}
-\end{equation}
-gdzie:
-\begin{conditions}
-  m_\mathrm{f,min},\ m_\mathrm{f,max} & najmniejsza i~największa wartość
-    współczynnika $m_\mathrm{f}$, \\
-  f_\mathrm{s,min},\ f_\mathrm{s,max} & granice zakresu częstotliwości łączeń.
-\end{conditions}
-Ponieważ $m_\mathrm{f} \geq 200 > 21$, częstotliwość łączeń nie musi być
-całkowitą wielokrotnością $f_1$, a~wynikające z~tego subharmoniczne są
-pomijalnie małe (podrozdział~\ref{sec: Metody modulacji PWM}).
-
-Czas martwy $t_\mathrm{d}$ jest regulowany w~zakresie od
-\SI{0,5}{\micro\second} do \SI{2}{\micro\second}. % SPRAWDZIĆ: zakres t_d
-Dolna granica zapobiega jednoczesnemu przewodzeniu tranzystorów gałęzi
-(wymaganie F4). Górna granica przy największej częstotliwości łączeń
-stanowi \SI{20}{\percent} okresu łączeń.
-
-\begin{table}[htb]
+\begin{table}[!htb]
   \centering
   \caption{Parametry elektryczne projektowanego stanowiska}
   \label{tab:parametry-elektryczne}
@@ -208,17 +86,16 @@ stanowi \SI{20}{\percent} okresu łączeń.
     \multicolumn{3}{@{}l}{\textit{Strona DC}} \\
     Napięcie znamionowe DC-link (zajęcia)  & $U_\mathrm{DC,n}$      & \SI{48}{\volt} \\
     Zakres napięcia DC-link                & $U_\mathrm{DC}$        & \SIrange{0}{100}{\volt} \\
-    Maksymalny prąd DC-link (próg zabezpieczenia nadprądowego)
+    Maksymalny prąd DC-link (próg nadprądowy)
                                            & $I_\mathrm{DC,max}$    & \SI{10}{\ampere} \\
     Średni prąd zasilacza (obciążenie R)   & $I_\mathrm{DC}$        & $\leq \SI{5}{\ampere}$ \\
     Próg zabezpieczenia nadnapięciowego    & $U_\mathrm{OV}$        & \SI{120}{\volt} \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Strona AC}} \\
-    Amplituda prądu wyjściowego (wynika z~$I_\mathrm{DC,max}$)
-                                           & $\hat{I}_\mathrm{o}$   & $\leq \SI{10}{\ampere}$ \\
-    Amplituda składowej podstawowej napięcia wyjściowego
-                                           & $\hat{U}_{\mathrm{o}(1)}$ & \SI{48}{\volt} / \SI{100}{\volt} (przy \SI{48}{\volt} / \SI{100}{\volt} DC-link) \\
-    Moc pozorna odbiornika                 & $S$                    & \SI{240}{VA} / \SI{500}{VA} \\
+    Amplituda prądu wyjściowego            & $\hat{I}_\mathrm{o}$   & $\leq \SI{10}{\ampere}$ \\
+    Wartość skuteczna napięcia wyjściowego ($m_\mathrm{a} = 1$)
+                                           & $U_{\mathrm{o}(1)}$   & \SI{33,9}{\volt} / \SI{70,7}{\volt} \\
+    Moc średnia (obciążenie R)             & $P$                    & \SI{240}{\watt} / \SI{500}{\watt} \\
     Szczytowa moc chwilowa (obciążenie R)  & $p_\mathrm{max}$       & \SI{480}{\watt} / \SI{1000}{\watt} \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Sterowanie}} \\
@@ -232,6 +109,46 @@ stanowi \SI{20}{\percent} okresu łączeń.
   \end{tabular}
   \zrodlo{opracowanie własne}
 \end{table}
+
+\subsubsection*{Strona DC}
+
+DC-link jest zasilany z~zasilacza laboratoryjnego o~regulowanym napięciu
+(wymaganie F1). Ćwiczenia prowadzi się przy napięciu znamionowym
+$U_\mathrm{DC,n} = \SI{48}{\volt}$, a~poza zajęciami stanowisko może pracować
+przy napięciu do \SI{100}{\volt}. Zabezpieczenie nadnapięciowe działa przy
+$U_\mathrm{OV} = \SI{120}{\volt}$. % SPRAWDZIĆ: próg zabezpieczenia nadnapięciowego
+Maksymalny prąd pobierany z~DC-link wynosi
+$I_\mathrm{DC,max} = \SI{10}{\ampere}$ i~na tę wartość ustawiono próg
+zabezpieczenia nadprądowego. Ten sam próg ogranicza amplitudę prądu
+wyjściowego do $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$.
+
+\subsubsection*{Strona AC}
+
+Dla $m_\mathrm{a} = 1$ i~obciążenia rezystancyjnego wartość skuteczna
+napięcia wyjściowego, moc średnia i~szczytowa moc chwilowa wynoszą przy
+napięciu znamionowym (w~nawiasach przy \SI{100}{\volt}):
+\begin{equation}
+  \begin{aligned}
+    U_{\mathrm{o}(1)} &= \frac{U_\mathrm{DC}}{\sqrt{2}} \approx \SI{33,9}{\volt}\ (\SI{70,7}{\volt}), \\
+    P &= \frac{U_\mathrm{DC}\hat{I}_\mathrm{o}}{2} = \SI{240}{\watt}\ (\SI{500}{\watt}), \\
+    p_\mathrm{max} &= U_\mathrm{DC}\hat{I}_\mathrm{o} = \SI{480}{\watt}\ (\SI{1000}{\watt}).
+  \end{aligned}
+  \label{eq:Uo-max}
+\end{equation}
+Średni prąd pobierany z~zasilacza wynosi wtedy
+$I_\mathrm{DC} = \hat{I}_\mathrm{o}/2 = \SI{5}{\ampere}$.
+
+\subsubsection*{Parametry sterowania}
+
+Częstotliwość podstawowa jest stała i~wynosi $f_1 = \SI{50}{\hertz}$,
+a~częstotliwość łączeń jest regulowana w~zakresie
+$f_\mathrm{s} = \SIrange{10}{100}{\kilo\hertz}$. Współczynnik modulacji
+częstotliwościowej~\eqref{eq:mf} wynosi więc od 200 do 2000. Ponieważ
+$m_\mathrm{f} > 21$, częstotliwość łączeń nie musi być wielokrotnością
+$f_1$ (podrozdział~\ref{sec: Metody modulacji PWM}). Czas martwy jest
+regulowany w~zakresie $t_\mathrm{d} = \SIrange{0,5}{2}{\micro\second}$
+(wymaganie F4). % SPRAWDZIĆ: zakres t_d
+
 
 \section{Wymagania dotyczące bezpieczeństwa użytkowania}
 \label{sec: Wymagania dotyczące bezpieczeństwa użytkowania}
