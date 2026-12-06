@@ -76,9 +76,10 @@ funkcjonalne.
     w~funkcji obciążenia.
 
   \item \textbf{Zabezpieczenia i~sygnalizacja stanu.} Stanowisko ma
-    sprzętowo blokować tranzystory po przekroczeniu dopuszczalnego prądu
-    i~przy zbyt niskim napięciu zasilania sterowników bramkowych oraz
-    informować o~tym układ sterujący. Kondensator DC-link ma być
+    sprzętowo blokować tranzystory po przekroczeniu dopuszczalnego prądu,
+    przy zbyt wysokim napięciu DC-link oraz przy zbyt niskim napięciu
+    zasilania sterowników bramkowych, a~także informować o~tym układ
+    sterujący. Kondensator DC-link ma być
     rozładowywany przyciskiem przez rezystory, a~obecność napięcia
     i~zadziałanie zabezpieczeń sygnalizowane optycznie (szczegóły
     w~podrozdziale~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}).
@@ -120,7 +121,7 @@ w~tabeli~\ref{tab:wymagania-funkcjonalne}.
         & podrozdz.~\ref{sec: Przebiegi napięć i prądów} \\
     F7  & Pomiar sprawności przekształtnika
         & podrozdz.~\ref{sec: Badanie sprawności przekształtnika} \\
-    F8  & Zabezpieczenie nadprądowe i~podnapięciowe, rozładowanie
+    F8  & Zabezpieczenie nadprądowe, nadnapięciowe i~podnapięciowe, rozładowanie
           $C_\mathrm{DC}$, sygnalizacja stanu
         & podrozdz.~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania},
           \ref{sec: Ocena działania zabezpieczeń} \\
