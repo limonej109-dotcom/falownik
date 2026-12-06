@@ -86,8 +86,11 @@ stanowisko może pracować przy napięciu DC-link do \SI{100}{\volt}.
 Zabezpieczenie nadnapięciowe blokuje tranzystory, gdy napięcie DC-link
 przekroczy $U_\mathrm{OV} = \SI{120}{\volt}$, na przykład przy błędnej
 nastawie zasilacza. % SPRAWDZIĆ: próg zabezpieczenia nadnapięciowego
-Największa amplituda prądu wyjściowego jest równa progowi zabezpieczenia
-nadprądowego $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$.
+Zabezpieczenie nadprądowe mierzy prąd w~szynie DC-link i~blokuje
+tranzystory, gdy jego wartość chwilowa przekroczy
+$I_\mathrm{OC} = \SI{10}{\ampere}$. W~stanach aktywnych mostka prąd
+DC-link jest co do modułu równy prądowi wyjściowemu, dlatego ten sam próg
+ogranicza amplitudę prądu wyjściowego do $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$.
 
 Pojemności DC-link dobrano w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}
 dla napięcia znamionowego, ponieważ tętnienia napięcia nie zależą od
@@ -194,11 +197,13 @@ stanowi \SI{20}{\percent} okresu łączeń.
     \multicolumn{3}{@{}l}{\textit{Strona DC}} \\
     Napięcie znamionowe DC-link (zajęcia)  & $U_\mathrm{DC,n}$      & \SI{48}{\volt} \\
     Zakres napięcia DC-link                & $U_\mathrm{DC}$        & \SIrange{0}{100}{\volt} \\
+    Prąd chwilowy DC-link (próg zabezpieczenia nadprądowego)
+                                           & $I_\mathrm{OC}$        & \SI{10}{\ampere} \\
     Średni prąd zasilacza (obciążenie R)   & $I_\mathrm{DC}$        & $\leq \SI{5}{\ampere}$ \\
     Próg zabezpieczenia nadnapięciowego    & $U_\mathrm{OV}$        & \SI{120}{\volt} \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Strona AC}} \\
-    Amplituda prądu wyjściowego (próg zabezpieczenia nadprądowego)
+    Amplituda prądu wyjściowego (wynika z~$I_\mathrm{OC}$)
                                            & $\hat{I}_\mathrm{o}$   & $\leq \SI{10}{\ampere}$ \\
     Amplituda składowej podstawowej napięcia wyjściowego
                                            & $\hat{U}_{\mathrm{o}(1)}$ & \SI{48}{\volt} / \SI{100}{\volt} (przy \SI{48}{\volt} / \SI{100}{\volt} DC-link) \\
@@ -243,8 +248,8 @@ dotyczące bezpieczeństwa.
     zasilaczem a~DC-link ma być bezpiecznik, który przerwie obwód przy
     zwarciu w~mostku. % SPRAWDZIĆ: bezpiecznik wejściowy (wartość i typ)
 
-  \item \textbf{Zabezpieczenie nadprądowe.} Po przekroczeniu prądu
-    \SI{10}{\ampere} wszystkie tranzystory mają zostać wyłączone sprzętowo,
+  \item \textbf{Zabezpieczenie nadprądowe.} Po przekroczeniu przez prąd
+    w~szynie DC-link wartości \SI{10}{\ampere} wszystkie tranzystory mają zostać wyłączone sprzętowo,
     niezależnie od programu mikrokontrolera. Stan zadziałania ma być
     zapamiętywany przez zatrzask, a~ponowne załączenie ma wymagać
     świadomego skasowania tego stanu.
@@ -324,7 +329,13 @@ w~podrozdziale~\ref{sec: Możliwe ćwiczenia laboratoryjne}.
 \section{Architektura projektowanego stanowiska}
 \label{sec: Architektura projektowanego stanowiska}
 
-Schemat blokowy projektowanego stanowiska przedstawiono na
+Stanowisko ma budowę modułową. Składa się z~czterech płytek: modułu
+wejściowego E\textsubscript{IN}, płytki obwodu mocy, płytki sterowników
+bramkowych i~płytki LLC, oraz z~mikrokontrolera, który generuje sygnały
+sterujące. Płytki połączono złączami XT, przez które płynie prąd toru mocy,
+oraz złączami GPIO, przez które przesyłane są sygnały. Podział na płytki
+pozwala uruchamiać i~sprawdzać każdy moduł osobno, a~w~razie uszkodzenia
+wymienić tylko jeden z~nich. Schemat blokowy stanowiska przedstawiono na
 rys.~\ref{fig:architektura-stanowiska}, a~szczegółowy schemat blokowy,
 obejmujący zabezpieczenia i~izolację galwaniczną torów sterowania, na
 rys.~\ref{fig:architektura-szczegolowa}.
@@ -344,3 +355,54 @@ rys.~\ref{fig:architektura-szczegolowa}.
   \label{fig:architektura-szczegolowa}
   \zrodlo{opracowanie własne}
 \end{figure}
+
+\subsubsection*{Moduł wejściowy}
+
+Moduł wejściowy E\textsubscript{IN} łączy zasilacz laboratoryjny z~płytką
+obwodu mocy. Na jego wejściu znajduje się bezpiecznik, który przerywa
+obwód przy zwarciu w~mostku (wymaganie B1). Za nim umieszczono baterię
+kondensatorów elektrolitycznych DC-link, której część można odłączać
+(podrozdział~\ref{sec: Dobór kondensatorów DC-link}). Rezystor pomiarowy
+z~dzielnikiem rezystancyjnym dostarcza sygnału proporcjonalnego do
+napięcia DC-link. Na jego podstawie zabezpieczenie nadnapięciowe po
+przekroczeniu progu $U_\mathrm{OV}$ rozwiera wyłącznik nadnapięciowy,
+który odłącza płytkę obwodu mocy od DC-link, i~przekazuje sygnał OV do
+części sterującej.
+
+\subsubsection*{Płytka obwodu mocy}
+
+Na płytce obwodu mocy znajduje się mostek H z~tranzystorami $Q_1$--$Q_4$,
+montowanymi w~podstawkach (wymaganie F9). Bezpośrednio przy tranzystorach
+umieszczono baterię kondensatorów foliowych, która zamyka pętlę komutacyjną
+(podrozdział~\ref{sec: Dobór kondensatorów DC-link}). W~szynie DC-link,
+między kondensatorami a~mostkiem, znajduje się bocznik. Spadek napięcia na
+nim jest wzmacniany przez wzmacniacz pomiarowy, a~zabezpieczenie nadprądowe
+porównuje go z~progiem odpowiadającym prądowi
+$I_\mathrm{OC} = \SI{10}{\ampere}$ i~po jego przekroczeniu wystawia
+sygnał OC.
+
+\subsubsection*{Płytka LLC}
+
+Płytka LLC zawiera wyłącznie filtry wyjściowe LC. Do jej wyjścia dołącza się
+obciążenie (wymaganie F6).
+
+\subsubsection*{Sterowanie i~izolacja galwaniczna}
+
+Każdy tranzystor mostka ma własny kanał sterowania bramkowego (wymaganie
+F2). Kanały są zasilane z~zasilacza pomocniczego \SI{15}{\volt} przez
+osobne izolowane przetwornice, a~masa każdego kanału jest połączona ze
+źródłem sterowanego tranzystora. Sygnały sterujące docierają do kanału przez
+własny izolator cyfrowy. Na wejście IN+ sterownika podawany jest sygnał PWM
+z~mikrokontrolera, a~na wejście IN$-$ sygnał FAULT.
+
+Sygnały OC i~OV przechodzą przez izolator cyfrowy na stronę
+mikrokontrolera. Trafiają do mikrokontrolera, który rejestruje zadziałanie
+zabezpieczenia, oraz do bramki OR, która wytwarza sygnał FAULT. Sygnał ten
+blokuje przez wejścia IN$-$ wszystkie sterowniki bramkowe, niezależnie od
+programu mikrokontrolera (wymaganie B2).
+
+Bariera izolacji galwanicznej oddziela mikrokontroler od obwodu mocy
+(wymaganie F5). Przechodzą przez nią wyłącznie sygnały logiczne, czyli PWM
+i~FAULT w~stronę sterowników oraz OC i~OV w~stronę mikrokontrolera. Dobór
+elementów obwodu mocy i~sterowników bramkowych opisano
+w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
