@@ -59,11 +59,11 @@ funkcjonalne.
     falownika, czyli nie może być mniejszy od wartości zapobiegającej
     jednoczesnemu przewodzeniu obu tranzystorów gałęzi.
 
-  \item \textbf{Oddzielenie części sterującej od obwodu mocy.} Sygnały
-    sterujące mają być doprowadzane jako sygnały logiczne z~zewnętrznego
-    mikrokontrolera lub generatora. Wejścia sterujące oraz obwody pomiarowe
-    i~zabezpieczające mają być galwanicznie odizolowane od obwodu mocy, aby
-    chronić układ sterujący i~przyrządy użytkownika.
+  \item \textbf{Separacja galwaniczna mikrokontrolera.} Sygnały
+    sterujące mają być doprowadzane z~mikrokontrolera jako sygnały
+    logiczne. Mikrokontroler i~przetworniki ADC mają być galwanicznie
+    odizolowane od obwodu mocy. Separacja nie obejmuje pomiarów
+    wykonywanych przez użytkownika przyrządami zewnętrznymi.
 
   \item \textbf{Zasilanie różnych odbiorników.} Do wyjścia falownika ma
     być możliwe dołączenie obciążenia R, RL oraz filtru wyjściowego LC.
@@ -119,7 +119,7 @@ w~tabeli~\ref{tab:wymagania-funkcjonalne}.
           \ref{sec: Przebiegi napięć i prądów} \\
     F4  & Regulacja $f_1$, $m_\mathrm{a}$, $f_\mathrm{s}$ i~$t_\mathrm{d}$
         & podrozdz.~\ref{sec: Możliwe ćwiczenia laboratoryjne} \\
-    F5  & Izolacja galwaniczna części sterującej od obwodu mocy
+    F5  & Separacja galwaniczna mikrokontrolera i~przetworników ADC od obwodu mocy
         & podrozdz.~\ref{sec: Architektura projektowanego stanowiska},
           \ref{sec: Projekt obwodu drukowanego} \\
     F6  & Obciążenie R, RL oraz filtr wyjściowy LC
