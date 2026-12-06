@@ -387,8 +387,10 @@ sygnał OC.
 Płytka LLC zawiera wyłącznie filtry wyjściowe LC. Do jej wyjścia dołącza się
 obciążenie (wymaganie F6).
 
-\subsubsection*{Sterowanie i~izolacja galwaniczna}
+\subsubsection*{Płytka sterowników bramkowych i~izolacja galwaniczna}
 
+Sterowniki bramkowe umieszczono na osobnej płytce, która odbiera sygnały PWM
+z~mikrokontrolera i~przekazuje sygnały bramkowe do płytki obwodu mocy.
 Każdy tranzystor mostka ma własny kanał sterowania bramkowego (wymaganie
 F2). Kanały są zasilane z~zasilacza pomocniczego \SI{15}{\volt} przez
 osobne izolowane przetwornice, a~masa każdego kanału jest połączona ze
