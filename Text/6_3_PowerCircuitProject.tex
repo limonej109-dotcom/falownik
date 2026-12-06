@@ -15,7 +15,7 @@ i~ograniczają jego zapady podczas przełączeń tranzystorów. Zastosowano dwa
 rodzaje kondensatorów.
 
 Kondensatory elektrolityczne mają dużą pojemność i~ograniczają tętnienia
-napięcia o~podwójnej częstotliwości wyjściowej.
+napięcia o~częstotliwości równej podwójnej częstotliwości wyjściowej.
 
 Kondensatory foliowe mają małą indukcyjność własną i~przejmują szybkie zmiany
 prądu przy przełączeniach.
@@ -23,7 +23,10 @@ prądu przy przełączeniach.
 Stanowisko ma pracować z~modulacją bipolarną i~unipolarną
 (podrozdział~\ref{sec: Metody modulacji PWM}). Kondensatory obu rodzajów
 dobrano dla przypadku najbardziej niekorzystnego, którym, jak wykazano
-w~dalszej części podrozdziału, jest modulacja bipolarna. Kondensatory
+w~dalszej części podrozdziału, jest modulacja bipolarna. Daje ona większy
+prąd tętnień kondensatorów i~większe skoki prądu przy przełączeniach,
+natomiast wymagana pojemność kondensatorów elektrolitycznych nie zależy od
+metody modulacji. Kondensatory
 elektrolityczne tworzą baterię jednakowych kondensatorów, której część
 można odłączać na płytce. Przewidziano dwie konfiguracje baterii:
 \begin{itemize}
@@ -96,7 +99,7 @@ gdzie:
 Iloczyn funkcji sinus przekształcono za pomocą tożsamości:
 \begin{equation}
   \sin\alpha \sin\beta = \frac{1}{2}\left[\cos(\alpha - \beta) - \cos(\alpha + \beta)\right],
-  \qquad \alpha = \omega_1 t, \quad \beta = \omega_1 t - \varphi,
+  \qquad \alpha = \omega_1 t, \quad \beta = \omega_1 t - \varphi.
   \label{eq:tozsamosc}
 \end{equation}
 Po podstawieniu~\eqref{eq:uo-io} do~\eqref{eq:bilans-mocy}
@@ -135,7 +138,7 @@ gdzie:
 \end{conditions}
 Moc pozorna nie zależy od kąta $\varphi$, więc amplituda
 $\hat{I}_{\mathrm{DC}2}$ jest taka sama przy obciążeniu rezystancyjnym
-i~biernym. Po podstawieniu zależności~\eqref{eq:uo1},  $U_\mathrm{DC}$
+i~biernym. Po podstawieniu zależności~\eqref{eq:uo1} napięcie $U_\mathrm{DC}$
 się skraca:
 \begin{equation}
   \hat{I}_{\mathrm{DC}2}
@@ -207,7 +210,8 @@ Po scałkowaniu~\eqref{eq:ic-cdu} z~prądem~\eqref{eq:ic-bierne} otrzymuje się:
   \label{eq:udc-t}
 \end{equation}
 Stałą całkowania jest $U_\mathrm{DC}$, ponieważ wartość średnią napięcia
-ustala zasilacz. Tętnienia mają częstotliwość $2f_1$.
+ustala zasilacz. Tętnienia mają częstotliwość $2f_1$, a~ich amplituda
+wynosi:
 \begin{equation}
   \hat{U}_{\mathrm{DC}2} = \frac{\hat{I}_{\mathrm{DC}2}}{2\omega_1 C_\mathrm{DC}},
   \label{eq:Udc2-def}
@@ -510,13 +514,17 @@ przy tranzystorach~\cite[s.~203]{mohan2012}.
 
 Indukcyjność pętli oszacowano jako sumę indukcyjności wyprowadzeń obu
 tranzystorów gałęzi, dwóch równolegle połączonych kondensatorów foliowych
-i~ścieżek płytki:
+i~ścieżek płytki. W~modulacji bipolarnej obie gałęzie przełączają się
+jednocześnie, więc przez kondensatory foliowe płynie zmiana prądu obu
+gałęzi, równa $2\hat{I}_\mathrm{o}$. Spadek napięcia na indukcyjności
+kondensatorów jest wtedy dwukrotnie większy, co uwzględniono, licząc ją
+podwójnie:
 \begin{equation}
   L_\sigma \approx 2\left(L_\mathrm{D} + L_\mathrm{S}\right)
-    + \frac{L_\mathrm{ESL}}{2} + L_\mathrm{PCB}
-  = 2\,(5 + 13)\,\si{\nano\henry} + \frac{\SI{24}{\nano\henry}}{2}
+    + 2 \cdot \frac{L_\mathrm{ESL}}{2} + L_\mathrm{PCB}
+  = 2\,(5 + 13)\,\si{\nano\henry} + \SI{24}{\nano\henry}
     + \SI{5}{\nano\henry}
-  \approx \SI{53}{\nano\henry},
+  \approx \SI{65}{\nano\henry},
   \label{eq:Lsigma}
 \end{equation}
 gdzie:
@@ -528,12 +536,12 @@ gdzie:
   L_\mathrm{PCB}             & indukcyjność ścieżek płytki (przyjęto
                                \SI{5}{\nano\henry}).
 \end{conditions}
-Przy zmianie prądu o~$\hat{I}_\mathrm{o} = \SI{10}{\ampere}$ w~czasie opadania
-prądu tranzystora $t_\mathrm{f} = \SI{48}{\nano\second}$~\cite{irfp260m}
+Przy zmianie prądu tranzystora o~$\hat{I}_\mathrm{o} = \SI{10}{\ampere}$
+w~czasie opadania prądu $t_\mathrm{f} = \SI{48}{\nano\second}$~\cite{irfp260m}
 przepięcie wynosi:
 \begin{equation}
-  \Delta u_\sigma = \SI{53}{\nano\henry} \cdot
-    \frac{\SI{10}{\ampere}}{\SI{48}{\nano\second}} \approx \SI{11}{\volt}.
+  \Delta u_\sigma = \SI{65}{\nano\henry} \cdot
+    \frac{\SI{10}{\ampere}}{\SI{48}{\nano\second}} \approx \SI{14}{\volt}.
   \label{eq:przepiecie-wynik}
 \end{equation}
 
@@ -541,13 +549,25 @@ przepięcie wynosi:
 
 Kondensatory elektrolityczne są połączone z~foliowymi ścieżkami o~pewnej
 indukcyjności, więc tuż po przełączeniu całą zmianę prądu mostka przejmują
-kondensatory foliowe. Kondensatory elektrolityczne zamodelowano jako idealne
-źródło napięcia $U_\mathrm{DC}$, a~przełączenie jako skok prądu
-$\hat{I}_\mathrm{o}$ w~chwili $t = 0$:
+kondensatory foliowe. Największy skok prądu mostka występuje w~modulacji
+bipolarnej, w~której ze wzoru~\eqref{eq:id} różnica
+$s_\mathrm{a} - s_\mathrm{b}$ zmienia się z~$1$ na $-1$:
+\begin{equation}
+  \Delta I_\mathrm{DC} = 2\hat{I}_\mathrm{o} = 2 \cdot \SI{10}{\ampere} = \SI{20}{\ampere},
+  \label{eq:skok-pradu}
+\end{equation}
+gdzie:
+\begin{conditions}
+  \Delta I_\mathrm{DC} & największy skok prądu mostka przy przełączeniu.
+\end{conditions}
+W~modulacji unipolarnej różnica ta zmienia się między $\pm 1$ i~$0$, więc
+skok jest dwukrotnie mniejszy. Kondensatory elektrolityczne zamodelowano jako
+idealne źródło napięcia $U_\mathrm{DC}$, a~przełączenie jako skok prądu
+$\Delta I_\mathrm{DC}$ w~chwili $t = 0$:
 \begin{equation}
   \begin{aligned}
     L_\mathrm{el}\frac{\mathrm{d}i_\mathrm{el}}{\mathrm{d}t} &= U_\mathrm{DC} - u_\mathrm{fol}, \\
-    C_\mathrm{fol}\frac{\mathrm{d}u_\mathrm{fol}}{\mathrm{d}t} &= i_\mathrm{el} - \hat{I}_\mathrm{o},
+    C_\mathrm{fol}\frac{\mathrm{d}u_\mathrm{fol}}{\mathrm{d}t} &= i_\mathrm{el} - \Delta I_\mathrm{DC},
   \end{aligned}
   \label{eq:lc-rownania}
 \end{equation}
@@ -564,7 +584,7 @@ równania~\eqref{eq:lc-rownania} wynika:
   \Delta u_\mathrm{fol} = U_\mathrm{DC} - u_\mathrm{fol}
   \quad\Rightarrow\quad
   \frac{\mathrm{d}\Delta u_\mathrm{fol}}{\mathrm{d}t}
-  = \frac{\hat{I}_\mathrm{o} - i_\mathrm{el}}{C_\mathrm{fol}},
+  = \frac{\Delta I_\mathrm{DC} - i_\mathrm{el}}{C_\mathrm{fol}},
   \label{eq:lc-dx}
 \end{equation}
 gdzie:
@@ -594,16 +614,16 @@ Warunki początkowe wynikają ze stanu obwodu przed przełączeniem:
     &&\Rightarrow\quad \Delta u_\mathrm{fol}(0) = 0, \\
     i_\mathrm{el}(0) &= 0
     &&\Rightarrow\quad \left.\frac{\mathrm{d}\Delta u_\mathrm{fol}}{\mathrm{d}t}\right|_{t=0}
-    = \frac{\hat{I}_\mathrm{o}}{C_\mathrm{fol}}.
+    = \frac{\Delta I_\mathrm{DC}}{C_\mathrm{fol}}.
   \end{aligned}
   \label{eq:lc-warunki}
 \end{equation}
 Rozwiązanie równania~\eqref{eq:lc-oscylator} spełniające te warunki
 i~jego wartość największa wynoszą:
 \begin{equation}
-  \Delta u_\mathrm{fol}(t) = \hat{I}_\mathrm{o} \sqrt{\frac{L_\mathrm{el}}{C_\mathrm{fol}}} \sin\omega_0 t
+  \Delta u_\mathrm{fol}(t) = \Delta I_\mathrm{DC} \sqrt{\frac{L_\mathrm{el}}{C_\mathrm{fol}}} \sin\omega_0 t
   \quad\Rightarrow\quad
-  \Delta U_\mathrm{fol} = \hat{I}_\mathrm{o} \sqrt{\frac{L_\mathrm{el}}{C_\mathrm{fol}}},
+  \Delta U_\mathrm{fol} = \Delta I_\mathrm{DC} \sqrt{\frac{L_\mathrm{el}}{C_\mathrm{fol}}},
   \label{eq:dUf}
 \end{equation}
 gdzie:
@@ -615,7 +635,7 @@ wymagana pojemność:
 \begin{equation}
   \Delta U_\mathrm{fol} \leq \Delta U_\mathrm{fol,dop}
   \quad\Rightarrow\quad
-  C_\mathrm{fol} \geq L_\mathrm{el}\left(\frac{\hat{I}_\mathrm{o}}{\Delta U_\mathrm{fol,dop}}\right)^2,
+  C_\mathrm{fol} \geq L_\mathrm{el}\left(\frac{\Delta I_\mathrm{DC}}{\Delta U_\mathrm{fol,dop}}\right)^2,
   \label{eq:Cf-min}
 \end{equation}
 gdzie:
@@ -626,8 +646,8 @@ Przyjęto dopuszczalny spadek \SI{1}{\volt}, czyli \SI{1}{\percent} napięcia
 $U_\mathrm{DC}$, oraz szacunkową indukcyjność połączenia
 \SI{50}{\nano\henry}:
 \begin{equation}
-  C_\mathrm{fol} \geq \SI{50}{\nano\henry} \cdot \left(\frac{\SI{10}{\ampere}}{\SI{1}{\volt}}\right)^2
-  = \SI{5}{\micro\farad}.
+  C_\mathrm{fol} \geq \SI{50}{\nano\henry} \cdot \left(\frac{\SI{20}{\ampere}}{\SI{1}{\volt}}\right)^2
+  = \SI{20}{\micro\farad}.
   \label{eq:Cf-wynik}
 \end{equation}
 
@@ -743,8 +763,8 @@ Pojemność baterii spełnia warunek~\eqref{eq:Cmin} także przy ujemnej
 odchyłce \SI{-20}{\percent}, przy której
 $C_\mathrm{DC} = 0{,}8 \cdot \SI{3,6}{\milli\farad} \approx \SI{2,88}{\milli\farad}$.
 Tętnienia stanowią \SI{4,4}{\percent} napięcia $U_\mathrm{DC}$. Napięcie
-$U_\mathrm{DC,max}$ jest mniejsze od napięcia znamionowego \SI{160}{\volt},
-więc warunek~\eqref{eq:UR-wymaganie} jest spełniony, a~ze
+znamionowe \SI{160}{\volt} spełnia warunek~\eqref{eq:UR-wymaganie}
+i~jest wyraźnie większe od napięcia $U_\mathrm{DC,max}$. Ze
 wzoru~\eqref{eq:Lmax} największa dopuszczalna indukcyjność obciążenia
 wynosi:
 \begin{equation}
@@ -802,7 +822,9 @@ zabezpieczenia bardziej podnosi napięcie. Nawet przy prądzie
   \approx \SI{135}{\volt} < \SI{160}{\volt}.
   \label{eq:K2-wynik}
 \end{equation}
-Konfiguracje baterii zestawiono w~tabeli~\ref{tab:konfiguracje-dc}.
+Po dodaniu przepięcia~\eqref{eq:przepiecie-wynik} napięcie na wyłączanym
+tranzystorze wynosi około \SI{149}{\volt}, czyli pozostaje mniejsze od jego
+napięcia przebicia \SI{200}{\volt}. Konfiguracje baterii zestawiono w~tabeli~\ref{tab:konfiguracje-dc}.
 
 \begin{table}[H]
   \centering
@@ -834,11 +856,15 @@ wynoszą:
   \begin{aligned}
     C_\mathrm{fol} &= 2 \cdot \SI{10}{\micro\farad} = \SI{20}{\micro\farad}, \\
     \Delta U_\mathrm{fol}
-    &= \SI{10}{\ampere} \cdot \sqrt{\frac{\SI{50}{\nano\henry}}{\SI{20}{\micro\farad}}}
-    = \SI{0,5}{\volt} < \SI{1}{\volt}.
+    &= \SI{20}{\ampere} \cdot \sqrt{\frac{\SI{50}{\nano\henry}}{\SI{20}{\micro\farad}}}
+    = \SI{1}{\volt}.
   \end{aligned}
   \label{eq:dUf-wynik}
 \end{equation}
+Pojemność jest równa wymaganej~\eqref{eq:Cf-wynik}, więc warunek
+dopuszczalnego spadku napięcia jest spełniony bez zapasu. Indukcyjność
+$L_\mathrm{el}$ jest jednak tylko szacunkowa, a~w~modulacji unipolarnej
+skok prądu i~spadek napięcia są dwukrotnie mniejsze.
 Dopuszczalny prąd jednego kondensatora~\cite{tdk_b32774} spełnia
 warunek~\eqref{eq:wym-prad-f}:
 \begin{equation}
@@ -870,7 +896,7 @@ w~tabeli~\ref{tab:kondensatory-dc}.
     \midrule
     \multicolumn{3}{@{}l}{\textit{Kondensatory foliowe TDK B32774D4106K000 (2 szt.)}} \\
     Pojemność
-      & $\geq \SI{5}{\micro\farad}$, wzór~\eqref{eq:Cf-wynik}
+      & $\geq \SI{20}{\micro\farad}$, wzór~\eqref{eq:Cf-wynik}
       & $2 \times \SI{10}{\micro\farad}$ \\
     Indukcyjność własna
       & możliwie mała

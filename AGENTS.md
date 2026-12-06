@@ -158,7 +158,9 @@ z autorem, czy nadal są aktualne.
 - **Zasilanie obwodu DC:** z zasilacza laboratoryjnego (nie z prostownika
   sieciowego). Maksymalnie **100 V / 10 A**, częstotliwość wyjściowa **50 Hz**.
 - **Kondensatory DC:** 2 × 10 µF foliowe (autor 2026-11-30; w pracy nie podawać powodu
-  liczby foliowych), dobrane dla najgorszego przypadku (modulacja bipolarna).
+  liczby foliowych), dobrane dla najgorszego przypadku (modulacja bipolarna):
+  skok prądu mostka 2·Î_o = 20 A → C_fol ≥ 20 µF (spełnione bez zapasu, ΔU_fol = 1 V);
+  L_σ ≈ 65 nH (ESL foliowych liczona podwójnie), przepięcie ≈ 14 V.
   Elektrolity (ustalone z autorem 2026-12-06): dobór dla najgorszego przypadku
   (bipolarna), bez osobnego wariantu unipolarnego. W tekście 4.3 przyjęto
   3 × Nichicon LGG2C122MELB30 (1200 µF/160 V, φ30, raster 10 mm, ten sam footprint co
