@@ -284,5 +284,47 @@ dotyczące bezpieczeństwa.
 \section{Wymagania dydaktyczne}
 \label{sec: Wymagania dydaktyczne}
 
+Stanowisko ma uzupełniać zajęcia symulacyjne z~falowników
+jednofazowych~\cite{instrukcja}. Student powinien móc porównać przebiegi
+uzyskane w~symulacji z~przebiegami zmierzonymi w~rzeczywistym układzie
+i~wyjaśnić różnice między nimi. Przyjęto następujące wymagania
+dydaktyczne.
+
+\begin{enumerate}[label=\textbf{D\arabic*.}, leftmargin=*, itemsep=4pt]
+
+  \item \textbf{Porównanie metod modulacji.} Przy tych samych
+    parametrach sterowania ma być możliwe porównanie modulacji bipolarnej
+    i~unipolarnej: poziomów napięcia wyjściowego, położenia harmonicznych
+    w~widmie (rys.~\ref{fig:widma}) i~tętnień prądu obciążenia.
+
+  \item \textbf{Wpływ parametrów sterowania.} Student ma zaobserwować,
+    jak współczynnik $m_\mathrm{a}$ zmienia amplitudę składowej
+    podstawowej i~jak w~zakresie nadmodulacji pojawiają się harmoniczne
+    niskich rzędów. Zmiana $f_\mathrm{s}$ ma pokazywać zależność tętnień
+    prądu od częstotliwości łączeń, a~zmiana $t_\mathrm{d}$
+    zniekształcenia napięcia wywołane czasem martwym.
+
+  \item \textbf{Rola kondensatorów DC-link.} Przełączanie baterii
+    kondensatorów elektrolitycznych (konfiguracje K1 i~K2, podrozdział~\ref{sec: Dobór kondensatorów DC-link})
+    ma pokazywać wpływ pojemności na tętnienia napięcia DC-link
+    o~częstotliwości $2f_1$ oraz pracę z~obciążeniem indukcyjnym, przy
+    której energia wraca do kondensatorów.
+
+  \item \textbf{Czytelna budowa.} Elementy obwodu mocy mają być widoczne
+    i~opisane tak samo jak na schematach w~pracy, na przykład tranzystory
+    $Q_1$--$Q_4$ zgodnie z~tabelą~\ref{tab:stany-mostka}. Pozwala to
+    powiązać schemat z~rzeczywistym układem.
+
+  \item \textbf{Praca przy napięciu bezpiecznym.} Ćwiczenia mają być
+    prowadzone przy napięciu znamionowym $U_\mathrm{DC,n} = \SI{48}{\volt}$,
+    przy którym wszystkie napięcia stanowiska mieszczą się w~zakresie
+    napięcia bardzo niskiego
+    (podrozdział~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}).
+
+\end{enumerate}
+
+Proponowane ćwiczenia laboratoryjne, wynikające z~tych wymagań, opisano
+w~podrozdziale~\ref{sec: Możliwe ćwiczenia laboratoryjne}.
+
 \section{Architektura projektowanego stanowiska}
 \label{sec: Architektura projektowanego stanowiska}
