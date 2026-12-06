@@ -86,9 +86,10 @@ stanowisko może pracować przy napięciu DC-link do \SI{100}{\volt}.
 Zabezpieczenie nadnapięciowe blokuje tranzystory, gdy napięcie DC-link
 przekroczy $U_\mathrm{OV} = \SI{120}{\volt}$, na przykład przy błędnej
 nastawie zasilacza. % SPRAWDZIĆ: próg zabezpieczenia nadnapięciowego
-Zabezpieczenie nadprądowe mierzy prąd w~szynie DC-link i~blokuje
-tranzystory, gdy jego wartość chwilowa przekroczy
-$I_\mathrm{OC} = \SI{10}{\ampere}$. W~stanach aktywnych mostka prąd
+Maksymalny prąd, jaki falownik może pobierać z~DC-link, wynosi
+$I_\mathrm{DC,max} = \SI{10}{\ampere}$. Na tę wartość ustawiono próg
+zabezpieczenia nadprądowego, które mierzy prąd w~szynie DC-link
+i~po jego przekroczeniu blokuje tranzystory. W~stanach aktywnych mostka prąd
 DC-link jest co do modułu równy prądowi wyjściowemu, dlatego ten sam próg
 ogranicza amplitudę prądu wyjściowego do $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$.
 
@@ -197,13 +198,13 @@ stanowi \SI{20}{\percent} okresu łączeń.
     \multicolumn{3}{@{}l}{\textit{Strona DC}} \\
     Napięcie znamionowe DC-link (zajęcia)  & $U_\mathrm{DC,n}$      & \SI{48}{\volt} \\
     Zakres napięcia DC-link                & $U_\mathrm{DC}$        & \SIrange{0}{100}{\volt} \\
-    Prąd chwilowy DC-link (próg zabezpieczenia nadprądowego)
-                                           & $I_\mathrm{OC}$        & \SI{10}{\ampere} \\
+    Maksymalny prąd DC-link (próg zabezpieczenia nadprądowego)
+                                           & $I_\mathrm{DC,max}$    & \SI{10}{\ampere} \\
     Średni prąd zasilacza (obciążenie R)   & $I_\mathrm{DC}$        & $\leq \SI{5}{\ampere}$ \\
     Próg zabezpieczenia nadnapięciowego    & $U_\mathrm{OV}$        & \SI{120}{\volt} \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Strona AC}} \\
-    Amplituda prądu wyjściowego (wynika z~$I_\mathrm{OC}$)
+    Amplituda prądu wyjściowego (wynika z~$I_\mathrm{DC,max}$)
                                            & $\hat{I}_\mathrm{o}$   & $\leq \SI{10}{\ampere}$ \\
     Amplituda składowej podstawowej napięcia wyjściowego
                                            & $\hat{U}_{\mathrm{o}(1)}$ & \SI{48}{\volt} / \SI{100}{\volt} (przy \SI{48}{\volt} / \SI{100}{\volt} DC-link) \\
@@ -378,7 +379,7 @@ umieszczono baterię kondensatorów foliowych, która zamyka pętlę komutacyjn�
 między kondensatorami a~mostkiem, znajduje się bocznik. Spadek napięcia na
 nim jest wzmacniany przez wzmacniacz pomiarowy, a~zabezpieczenie nadprądowe
 porównuje go z~progiem odpowiadającym prądowi
-$I_\mathrm{OC} = \SI{10}{\ampere}$ i~po jego przekroczeniu wystawia
+$I_\mathrm{DC,max} = \SI{10}{\ampere}$ i~po jego przekroczeniu wystawia
 sygnał OC.
 
 \subsubsection*{Płytka LLC}
