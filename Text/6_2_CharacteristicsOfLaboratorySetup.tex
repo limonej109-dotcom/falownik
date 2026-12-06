@@ -43,15 +43,14 @@ funkcjonalne.
     Każdy tranzystor ma mieć własny, galwanicznie odizolowany kanał
     sterowania bramkowego z~osobnym źródłem zasilania. W~odróżnieniu od
     zasilania typu \textit{bootstrap} nie ogranicza to współczynnika
-    wypełnienia, więc możliwe jest sterowanie przebiegiem prostokątnym
-    i~praca statyczna, np.~przy sprawdzaniu tranzystorów.
+    wypełnienia, więc możliwa jest również praca statyczna, np.~przy
+    sprawdzaniu tranzystorów.
 
-  \item \textbf{Realizacja różnych metod sterowania.} Stanowisko ma
-    umożliwiać sterowanie metodami opisanymi
-    w~podrozdziale~\ref{sec: Metody modulacji PWM}: przebiegiem
-    prostokątnym, modulacją szerokości pojedynczego impulsu oraz bipolarną
-    i~unipolarną modulacją SPWM. Zmiana metody ma wymagać jedynie zmiany
-    sygnałów sterujących, bez zmian w~obwodzie mocy.
+  \item \textbf{Realizacja dwóch metod sterowania.} Stanowisko ma
+    umożliwiać sterowanie bipolarną i~unipolarną modulacją SPWM, opisanymi
+    w~podrozdziale~\ref{sec: Metody modulacji PWM}. Zmiana metody ma
+    wymagać jedynie zmiany sygnałów sterujących, bez zmian w~obwodzie
+    mocy.
 
   \item \textbf{Regulacja parametrów sterowania.} Użytkownik ma mieć
     możliwość zmiany $f_1$, $m_\mathrm{a}$ (również w~zakresie
@@ -114,8 +113,7 @@ w~tabeli~\ref{tab:wymagania-funkcjonalne}.
           \ref{sec: Dobór kondensatorów DC-link} \\
     F2  & Niezależne, izolowane sterowanie każdego z~tranzystorów $Q_1$--$Q_4$
         & podrozdz.~\ref{sec: Dobór sterowników bramkowych} \\
-    F3  & Sterowanie przebiegiem prostokątnym, pojedynczym impulsem oraz
-          SPWM bipolarną i~unipolarną
+    F3  & Sterowanie bipolarną i~unipolarną modulacją SPWM
         & podrozdz.~\ref{sec: Analiza przebiegów napięć i prądów},
           \ref{sec: Przebiegi napięć i prądów} \\
     F4  & Regulacja $f_1$, $m_\mathrm{a}$, $f_\mathrm{s}$ i~$t_\mathrm{d}$
