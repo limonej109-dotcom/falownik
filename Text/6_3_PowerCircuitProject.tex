@@ -22,11 +22,10 @@ prądu przy przełączeniach.
 
 Stanowisko ma pracować z~modulacją bipolarną i~unipolarną
 (podrozdział~\ref{sec: Metody modulacji PWM}). Kondensatory obu rodzajów
-dobrano dla przypadku najbardziej niekorzystnego, którym, jak wykazano
-w~dalszej części podrozdziału, jest modulacja bipolarna. Daje ona większy
-prąd tętnień kondensatorów i~większe skoki prądu przy przełączeniach,
-natomiast wymagana pojemność kondensatorów elektrolitycznych nie zależy od
-metody modulacji. Kondensatory
+dobrano dla przypadku bardziej niekorzystnego, którym jest modulacja
+bipolarna. Daje ona większy prąd tętnień kondensatorów i~większe skoki
+prądu przy przełączeniach, natomiast wymagana pojemność kondensatorów
+elektrolitycznych nie zależy od metody modulacji. Kondensatory
 elektrolityczne tworzą baterię jednakowych kondensatorów, której część
 można odłączać na płytce. Przewidziano dwie konfiguracje baterii:
 \begin{itemize}
@@ -328,9 +327,12 @@ się do niego przepięcie na indukcyjności pętli komutacyjnej
 Prąd przemienny wydziela ciepło w~rezystancji szeregowej kondensatora
 (ESR, ang.~\textit{Equivalent Series Resistance}) i~skraca jego trwałość,
 dlatego jego wartość skuteczna nie może przekraczać dopuszczalnego prądu
-tętnień. Największy prąd kondensatorów występuje przy obciążeniu czysto
-biernym, gdy $I_\mathrm{DC} = 0$ i~cały prąd mostka płynie przez
-kondensatory. Prąd ten wyznaczono osobno dla obu metod modulacji.
+tętnień. Prąd tętnień obliczono dla wariantu bardziej niekorzystnego, czyli
+dla modulacji bipolarnej. W~modulacji unipolarnej w~stanach zerowych prąd
+obciążenia zamyka się przez tranzystory i~diody mostka, z~pominięciem
+obwodu prądu stałego, więc prąd kondensatorów jest mniejszy. Największy prąd
+kondensatorów występuje przy obciążeniu czysto biernym, gdy
+$I_\mathrm{DC} = 0$ i~cały prąd mostka płynie przez kondensatory.
 
 W~modulacji bipolarnej gałęzie są zawsze w~przeciwnych stanach, więc ze
 wzoru~\eqref{eq:id} wartość skuteczna prądu mostka jest równa wartości
@@ -338,118 +340,31 @@ skutecznej prądu wyjściowego:
 \begin{equation}
   \left|s_\mathrm{a} - s_\mathrm{b}\right| = 1
   \quad\Rightarrow\quad
-  I_\mathrm{C}^\mathrm{bip} = I_\mathrm{DC,rms}^\mathrm{bip} = I_\mathrm{o}
+  I_\mathrm{C} = I_\mathrm{DC,rms} = I_\mathrm{o}
   = \frac{\hat{I}_\mathrm{o}}{\sqrt{2}}
   = \frac{\SI{10}{\ampere}}{\sqrt{2}} \approx \SI{7,07}{\ampere},
   \label{eq:Ic}
 \end{equation}
 gdzie:
 \begin{conditions}
-  I_\mathrm{C}^\mathrm{bip}      & wartość skuteczna prądu kondensatorów
-                                   przy modulacji bipolarnej, \\
-  I_\mathrm{DC,rms}^\mathrm{bip} & wartość skuteczna prądu $i_\mathrm{DC}$
-                                   przy modulacji bipolarnej.
+  I_\mathrm{C}      & wartość skuteczna prądu kondensatorów, \\
+  I_\mathrm{DC,rms} & wartość skuteczna prądu $i_\mathrm{DC}$.
 \end{conditions}
-
-W~modulacji unipolarnej gałęzie porównują ten sam sygnał nośny
-z~sygnałami $U_\mathrm{ref}$ i~$-U_\mathrm{ref}$
-(podrozdział~\ref{subsec:unipolarna}). Ich współczynniki wypełnienia
-zmieniają się więc w~przeciwnych kierunkach:
-\begin{equation}
-  \begin{aligned}
-    D_\mathrm{a} &= \frac{1 + m_\mathrm{a}\sin\omega_1 t}{2}, \\
-    D_\mathrm{b} &= \frac{1 - m_\mathrm{a}\sin\omega_1 t}{2},
-  \end{aligned}
-  \label{eq:Da-Db}
-\end{equation}
-gdzie:
-\begin{conditions}
-  D_\mathrm{a},\ D_\mathrm{b} & współczynniki wypełnienia gałęzi a~i~b.
-\end{conditions}
-Ponieważ obie gałęzie porównują ten sam sygnał nośny, krótszy impuls jednej
-gałęzi zawiera się w~dłuższym impulsie drugiej. Gałęzie są więc
-w~przeciwnych stanach tylko przez część okresu łączeń równą różnicy
-współczynników wypełnienia, a~w~pozostałej części mostek jest w~stanie
-zerowym i~$i_\mathrm{DC} = 0$. Przy prądzie $i_\mathrm{o}$ stałym w~okresie
-łączeń wartość średnia kwadratu prądu mostka w~tym okresie wynosi:
-\begin{equation}
-  \overline{i_\mathrm{DC}^2}
-  = \left|D_\mathrm{a} - D_\mathrm{b}\right| i_\mathrm{o}^2
-  = m_\mathrm{a}\left|\sin\omega_1 t\right| \hat{I}_\mathrm{o}^2
-    \sin^2\left(\omega_1 t - \varphi\right),
-  \label{eq:id2-uni}
-\end{equation}
-gdzie:
-\begin{conditions}
-  \overline{i_\mathrm{DC}^2} & kwadrat prądu $i_\mathrm{DC}$ uśredniony
-                               w~okresie łączeń.
-\end{conditions}
-Wyrażenie~\eqref{eq:id2-uni} ma okres $T_1/2$, więc wystarczy je uśrednić
-w~przedziale $\omega_1 t \in [0, \pi]$, w~którym
-$\left|\sin\omega_1 t\right| = \sin\omega_1 t$. Po podstawieniu
-$\sin^2\beta = \frac{1}{2}\left(1 - \cos 2\beta\right)$ i~scałkowaniu
-otrzymuje się kwadrat wartości skutecznej prądu mostka:
-\begin{equation}
-  \left(I_\mathrm{DC,rms}^\mathrm{uni}\right)^2
-  = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}^2}{\pi}
-    \int_0^\pi \sin\theta \sin^2\left(\theta - \varphi\right) \mathrm{d}\theta
-  = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}^2}{\pi}
-    \left(1 + \frac{\cos 2\varphi}{3}\right),
-  \label{eq:Idrms-uni}
-\end{equation}
-gdzie:
-\begin{conditions}
-  I_\mathrm{DC,rms}^\mathrm{uni} & wartość skuteczna prądu $i_\mathrm{DC}$
-                                   przy modulacji unipolarnej, \\
-  T_1                            & okres składowej podstawowej, \\
-  \theta                         & zmienna całkowania, $\theta = \omega_1 t$.
-\end{conditions}
-Po odjęciu składowej stałej $I_\mathrm{DC}$~\eqref{eq:id-sr} wartość
-skuteczna prądu kondensatorów również jest największa przy
-$\varphi = \SI{90}{\degree}$. Wtedy $I_\mathrm{DC} = 0$,
-$\cos 2\varphi = -1$, a~wzór~\eqref{eq:Idrms-uni} daje:
-\begin{equation}
-  I_\mathrm{C}^\mathrm{uni} = I_\mathrm{DC,rms}^\mathrm{uni}
-  = \sqrt{\frac{2 m_\mathrm{a}\hat{I}_\mathrm{o}^2}{3\pi}}
-  = \sqrt{\frac{2 \cdot 1 \cdot \left(\SI{10}{\ampere}\right)^2}{3\pi}}
-  \approx \SI{4,61}{\ampere},
-  \label{eq:Ic-uni}
-\end{equation}
-gdzie:
-\begin{conditions}
-  I_\mathrm{C}^\mathrm{uni} & wartość skuteczna prądu kondensatorów
-                              przy modulacji unipolarnej.
-\end{conditions}
-W~modulacji unipolarnej prąd kondensatorów jest więc o~około
-\SI{35}{\percent} mniejszy, ponieważ w~stanach zerowych prąd obciążenia
-zamyka się przez tranzystory i~diody mostka, z~pominięciem obwodu prądu
-stałego.
-
-Prąd kondensatorów rozłożono na składową o~częstotliwości $2f_1$,
-wynikającą ze wzoru~\eqref{eq:Id2} i~jednakową dla obu metod modulacji,
-oraz składowe o~częstotliwości łączeń. Indeksy górne ,,bip'' i~,,uni''
-oznaczają modulację bipolarną i~unipolarną:
+Prąd ten rozłożono na składową o~częstotliwości $2f_1$, wynikającą
+ze wzoru~\eqref{eq:Id2}, i~składowe o~częstotliwości łączeń:
 \begin{align}
   I_{\mathrm{C}2} &= \frac{\hat{I}_{\mathrm{DC}2}}{\sqrt{2}}
   = \frac{\SI{5}{\ampere}}{\sqrt{2}} \approx \SI{3,54}{\ampere},
   \label{eq:Ic-skladowe} \\
-  I_{\mathrm{C,HF}}^\mathrm{bip} &= \sqrt{\left(I_\mathrm{C}^\mathrm{bip}\right)^2 - I_{\mathrm{C}2}^2}
+  I_{\mathrm{C,HF}} &= \sqrt{I_\mathrm{C}^2 - I_{\mathrm{C}2}^2}
   = \sqrt{7{,}07^2 - 3{,}54^2}\ \si{\ampere} \approx \SI{6,12}{\ampere},
-  \label{eq:Ic-hf} \\
-  I_{\mathrm{C,HF}}^\mathrm{uni} &= \sqrt{\left(I_\mathrm{C}^\mathrm{uni}\right)^2 - I_{\mathrm{C}2}^2}
-  = \sqrt{4{,}61^2 - 3{,}54^2}\ \si{\ampere} \approx \SI{2,95}{\ampere},
-  \label{eq:Ic-hf-uni}
+  \label{eq:Ic-hf}
 \end{align}
 gdzie:
 \begin{conditions}
-  I_{\mathrm{C}2}                & wartość skuteczna składowej $2f_1$, \\
-  I_{\mathrm{C,HF}}^\mathrm{bip},\ I_{\mathrm{C,HF}}^\mathrm{uni}
-    & wartość skuteczna składowych o~częstotliwości łączeń.
+  I_{\mathrm{C}2}   & wartość skuteczna składowej $2f_1$, \\
+  I_{\mathrm{C,HF}} & wartość skuteczna składowych o~częstotliwości łączeń.
 \end{conditions}
-Modulacja unipolarna ponad dwukrotnie zmniejsza składowe o~częstotliwości
-łączeń, a~składowa $2f_1$ jest w~obu metodach jednakowa. Przypadkiem
-najbardziej niekorzystnym jest więc modulacja bipolarna i~dla niej dobrano
-kondensatory.
 
 Przy równoległym połączeniu $N_\mathrm{C}$ jednakowych kondensatorów
 przyjęto, że prąd dzieli się między nie po równo. Obie składowe płyną przez
@@ -460,7 +375,7 @@ obciążenie kondensatora oceniono współczynnikiem:
 \begin{equation}
   k_\mathrm{C} = \frac{1}{N_\mathrm{C}}
     \sqrt{\left(\frac{I_{\mathrm{C}2}}{I_\mathrm{R,LF}}\right)^2
-    + \left(\frac{I_{\mathrm{C,HF}}^\mathrm{bip}}{I_\mathrm{R,HF}}\right)^2} \leq 1,
+    + \left(\frac{I_{\mathrm{C,HF}}}{I_\mathrm{R,HF}}\right)^2} \leq 1,
   \label{eq:wym-prad}
 \end{equation}
 gdzie:
@@ -478,7 +393,7 @@ danego typu:
 \begin{equation}
   N_\mathrm{C} \geq
     \sqrt{\left(\frac{I_{\mathrm{C}2}}{I_\mathrm{R,LF}}\right)^2
-    + \left(\frac{I_{\mathrm{C,HF}}^\mathrm{bip}}{I_\mathrm{R,HF}}\right)^2}.
+    + \left(\frac{I_{\mathrm{C,HF}}}{I_\mathrm{R,HF}}\right)^2}.
   \label{eq:Nc-min}
 \end{equation}
 Sprawdzono, że dla $m_\mathrm{a} < 1$ prawa strona
@@ -658,9 +573,9 @@ warunek~\eqref{eq:UR-wymaganie} co kondensatorów elektrolitycznych.
 Ponieważ podział składowych o~częstotliwości łączeń między kondensatory
 zależy od impedancji połączeń, przyjęto z~zapasem, że pojedynczy kondensator
 foliowy musi przenieść je w~całości. Wymaganie wyznaczono dla modulacji
-bipolarnej, przy której składowe te są największe~\eqref{eq:Ic-hf}:
+bipolarnej~\eqref{eq:Ic-hf}:
 \begin{equation}
-  I_\mathrm{R,fol} \geq I_{\mathrm{C,HF}}^\mathrm{bip},
+  I_\mathrm{R,fol} \geq I_{\mathrm{C,HF}},
   \label{eq:wym-prad-f}
 \end{equation}
 gdzie:
@@ -868,7 +783,7 @@ skok prądu i~spadek napięcia są dwukrotnie mniejsze.
 Dopuszczalny prąd jednego kondensatora~\cite{tdk_b32774} spełnia
 warunek~\eqref{eq:wym-prad-f}:
 \begin{equation}
-  I_\mathrm{R,fol} = \SI{8}{\ampere} > I_{\mathrm{C,HF}}^\mathrm{bip} \approx \SI{6,12}{\ampere}.
+  I_\mathrm{R,fol} = \SI{8}{\ampere} > I_{\mathrm{C,HF}} \approx \SI{6,12}{\ampere}.
   \label{eq:Irf-wynik}
 \end{equation}
 Wymagania i~parametry wybranych kondensatorów zestawiono
