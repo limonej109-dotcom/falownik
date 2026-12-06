@@ -13,88 +13,20 @@ w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
 \section{Wymagania funkcjonalne}
 \label{sec: Wymagania funkcjonalne}
 
-Projektowane stanowisko ma umożliwić praktyczne zapoznanie się z~pracą
-jednofazowego falownika napięcia w~układzie mostka~H oraz doświadczalną
-weryfikację zjawisk omówionych w~rozdziale~\ref{chap: Falowniki jednofazowe - podstawy teoretyczne}.. Stanowisko powinno pozwalać na
-odtworzenie tych samych przebiegów w~rzeczywistym układzie, a~także na
+Stanowisko ma umożliwić praktyczne zapoznanie się z~pracą jednofazowego
+falownika napięcia w~układzie mostka~H, odtworzenie w~rzeczywistym
+układzie przebiegów omówionych
+w~rozdziale~\ref{chap: Falowniki jednofazowe - podstawy teoretyczne} oraz
 obserwację zjawisk pomijanych w~modelach idealnych, takich jak procesy
-łączeniowe tranzystorów, wpływ czasu martwego, straty mocy czy zakłócenia
-związane z~szybkimi zmianami napięcia.
-
-W~wymaganiach funkcjonalnych określono, \emph{jakie funkcje} ma realizować
-stanowisko, bez wskazywania konkretnych wartości liczbowych. Parametry
-elektryczne zestawiono w~podrozdziale~\ref{sec: Parametry elektryczne projektowanego układu},
-a~szczegółowe wymagania dotyczące bezpieczeństwa i~dydaktyki --
+łączeniowe tranzystorów, wpływ czasu martwego czy straty mocy. Wymagania
+funkcjonalne zestawiono w~tabeli~\ref{tab:wymagania-funkcjonalne} wraz ze
+wskazaniem miejsc pracy, w~których opisano ich realizację. Wartości
+liczbowe podano w~podrozdziale~\ref{sec: Parametry elektryczne projektowanego układu},
+a~szczegółowe wymagania dotyczące bezpieczeństwa i~dydaktyki
 w~podrozdziałach~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}
-i~\ref{sec: Wymagania dydaktyczne}. Przyjęto następujące wymagania
-funkcjonalne.
+i~\ref{sec: Wymagania dydaktyczne}.
 
-\begin{enumerate}[label=\textbf{F\arabic*.}, leftmargin=*, itemsep=4pt]
-
-  \item \textbf{Przekształcanie energii prądu stałego na energię prądu
-    przemiennego.} Stanowisko ma pracować jako falownik napięcia w~układzie
-    pełnego mostka (tranzystory $Q_1$--$Q_4$). DC-link ma być zasilany
-    z~regulowanego zasilacza laboratoryjnego, a~nie z~sieci, co pozwala
-    stopniowo zwiększać napięcie $U_\mathrm{DC}$ i~ograniczać prąd. Energię
-    zwracaną z~obciążenia indukcyjnego przejmuje kondensator $C_\mathrm{DC}$,
-    ponieważ zasilacz zwykle nie może jej przyjąć.
-
-  \item \textbf{Niezależne sterowanie każdym z~czterech tranzystorów.}
-    Każdy tranzystor ma mieć własny, galwanicznie odizolowany kanał
-    sterowania bramkowego z~osobnym źródłem zasilania. W~odróżnieniu od
-    zasilania typu \textit{bootstrap} nie ogranicza to współczynnika
-    wypełnienia, więc możliwa jest również praca statyczna, np.~przy
-    sprawdzaniu tranzystorów.
-
-  \item \textbf{Realizacja dwóch metod sterowania.} Stanowisko ma
-    umożliwiać sterowanie bipolarną i~unipolarną modulacją SPWM, opisanymi
-    w~podrozdziale~\ref{sec: Metody modulacji PWM}. Zmiana metody ma
-    wymagać jedynie zmiany sygnałów sterujących, bez zmian w~obwodzie
-    mocy.
-
-  \item \textbf{Regulacja parametrów sterowania.} Użytkownik ma mieć
-    możliwość zmiany $m_\mathrm{a}$ (również w~zakresie nadmodulacji),
-    $f_\mathrm{s}$ oraz czasu martwego $t_\mathrm{d}$.
-    Czas martwy ma być regulowany tylko w~zakresie bezpiecznym dla
-    falownika, czyli nie może być mniejszy od wartości zapobiegającej
-    jednoczesnemu przewodzeniu obu tranzystorów gałęzi.
-
-  \item \textbf{Separacja galwaniczna mikrokontrolera.} Sygnały
-    sterujące mają być doprowadzane z~mikrokontrolera jako sygnały
-    logiczne. Mikrokontroler i~przetworniki ADC mają być galwanicznie
-    odizolowane od obwodu mocy. Separacja nie obejmuje pomiarów
-    wykonywanych przez użytkownika przyrządami zewnętrznymi.
-
-  \item \textbf{Zasilanie różnych odbiorników.} Do wyjścia falownika ma
-    być możliwe dołączenie obciążenia R, RL oraz filtru wyjściowego LC.
-    Pozwala to porównać przebiegi przed filtrem i~za nim oraz zbadać wpływ
-    indukcyjności dławika filtru $L_\mathrm{f}$ na tętnienia prądu.
-
-  \item \textbf{Możliwość pomiaru sprawności.} Zaciski wejściowe
-    i~wyjściowe mają umożliwiać dołączenie przyrządów do pomiaru mocy
-    pobieranej i~oddawanej, a~tym samym wyznaczenie sprawności
-    w~funkcji obciążenia.
-
-  \item \textbf{Zabezpieczenia i~sygnalizacja stanu.} Stanowisko ma
-    sprzętowo blokować tranzystory po przekroczeniu dopuszczalnego prądu,
-    przy zbyt wysokim napięciu DC-link oraz przy zbyt niskim napięciu
-    zasilania sterowników bramkowych, a~także informować o~tym układ
-    sterujący. Kondensator DC-link ma być
-    rozładowywany przyciskiem przez rezystory, a~obecność napięcia
-    i~zadziałanie zabezpieczeń sygnalizowane optycznie (szczegóły
-    w~podrozdziale~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}).
-
-  \item \textbf{Łatwa wymiana łączników.} Tranzystory mają być wymieniane
-    bez lutowania, co ułatwia wymianę uszkodzonego elementu i~porównywanie
-    tranzystorów różnych typów.
-
-\end{enumerate}
-
-Zestawienie wymagań funkcjonalnych wraz ze wskazaniem miejsc pracy,
-w~których opisano sposób ich realizacji i~weryfikacji, przedstawiono
-w~tabeli~\ref{tab:wymagania-funkcjonalne}.
-
-\begin{table}[htb]
+\begin{table}[H]
   \centering
   \caption{Zestawienie wymagań funkcjonalnych projektowanego stanowiska}
   \label{tab:wymagania-funkcjonalne}
@@ -103,23 +35,26 @@ w~tabeli~\ref{tab:wymagania-funkcjonalne}.
     \toprule
     \textbf{Nr} & \textbf{Wymaganie} & \textbf{Realizacja / weryfikacja} \\
     \midrule
-    F1  & Przekształcanie DC/AC w~układzie mostka~H, zasilanie z~zasilacza
-          laboratoryjnego
+    F1  & Przekształcanie DC/AC w~układzie mostka~H, zasilanie DC-link
+          z~regulowanego zasilacza laboratoryjnego
         & podrozdz.~\ref{sec: Architektura projektowanego stanowiska},
           \ref{sec: Dobór kondensatorów DC-link} \\
-    F2  & Niezależne, izolowane sterowanie każdego z~tranzystorów $Q_1$--$Q_4$
+    F2  & Niezależne, galwanicznie izolowane sterowanie każdego
+          z~tranzystorów $Q_1$--$Q_4$
         & podrozdz.~\ref{sec: Dobór sterowników bramkowych} \\
-    F3  & Sterowanie bipolarną i~unipolarną modulacją SPWM
+    F3  & Sterowanie bipolarną i~unipolarną modulacją SPWM bez zmian
+          w~obwodzie mocy
         & podrozdz.~\ref{sec: Analiza przebiegów napięć i prądów},
           \ref{sec: Przebiegi napięć i prądów} \\
     F4  & Regulacja $m_\mathrm{a}$, $f_\mathrm{s}$ i~$t_\mathrm{d}$
+          (czas martwy tylko w~zakresie bezpiecznym)
         & podrozdz.~\ref{sec: Możliwe ćwiczenia laboratoryjne} \\
     F5  & Separacja galwaniczna mikrokontrolera i~przetworników ADC od obwodu mocy
         & podrozdz.~\ref{sec: Architektura projektowanego stanowiska},
           \ref{sec: Projekt obwodu drukowanego} \\
-    F6  & Obciążenie R, RL oraz filtr wyjściowy LC
+    F6  & Zasilanie obciążenia R, RL oraz filtru wyjściowego LC
         & podrozdz.~\ref{sec: Przebiegi napięć i prądów} \\
-    F7  & Pomiar sprawności przekształtnika
+    F7  & Możliwość pomiaru sprawności przekształtnika
         & podrozdz.~\ref{sec: Badanie sprawności przekształtnika} \\
     F8  & Zabezpieczenie nadprądowe, nadnapięciowe i~podnapięciowe, rozładowanie
           $C_\mathrm{DC}$, sygnalizacja stanu
@@ -131,7 +66,6 @@ w~tabeli~\ref{tab:wymagania-funkcjonalne}.
   \end{tabular}
   \zrodlo{opracowanie własne}
 \end{table}
-
 
 \section{Parametry elektryczne projektowanego układu}
 \label{sec: Parametry elektryczne projektowanego układu}
