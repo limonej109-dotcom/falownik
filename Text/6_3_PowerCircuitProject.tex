@@ -557,9 +557,15 @@ gdzie:
 \begin{conditions}
   \Delta U_\mathrm{fol,dop} & dopuszczalny spadek napięcia kondensatorów foliowych.
 \end{conditions}
-Przyjęto dopuszczalny spadek \SI{1}{\volt}, czyli \SI{1}{\percent} napięcia
-$U_\mathrm{DC}$, oraz szacunkową indukcyjność połączenia
-\SI{50}{\nano\henry}:
+Indukcyjność $L_\mathrm{el}$ jest inną wielkością niż indukcyjność pętli
+komutacyjnej $L_\sigma$~\eqref{eq:Lsigma}. Pętla komutacyjna zamyka się przez
+kondensatory foliowe i~tranzystory, natomiast $L_\mathrm{el}$ obejmuje
+indukcyjność własną kondensatorów elektrolitycznych i~ścieżek łączących je
+z~kondensatorami foliowymi. Karta katalogowa kondensatorów elektrolitycznych
+nie podaje ich indukcyjności własnej~\cite{nichicon_lgg}, dlatego przyjęto
+szacunkowo $L_\mathrm{el} = \SI{50}{\nano\henry}$. Przyjęto również
+dopuszczalny spadek \SI{1}{\volt}, czyli \SI{1}{\percent} napięcia
+$U_\mathrm{DC}$:
 \begin{equation}
   C_\mathrm{fol} \geq \SI{50}{\nano\henry} \cdot \left(\frac{\SI{20}{\ampere}}{\SI{1}{\volt}}\right)^2
   = \SI{20}{\micro\farad}.
