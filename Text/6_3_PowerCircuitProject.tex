@@ -32,8 +32,9 @@ można odłączać na płytce. Przewidziano dwie konfiguracje baterii:
   \item K2, w~której pracuje jeden kondensator, służąca do pokazania skutków
     zbyt małej pojemności obwodu prądu stałego.
 \end{itemize}
-Konfiguracji K2 nie dobierano obliczeniowo, sprawdzono jedynie, czy nie
-grozi przekroczeniem napięcia znamionowego kondensatorów.
+Konfiguracji K2 nie dobierano obliczeniowo. Wyznaczono dla niej jedynie
+dopuszczalny prąd obciążenia, przy którym pojedynczy kondensator nie jest
+przeciążony prądem tętnień.
 
 Obliczenia przeprowadzono dla granicznego punktu pracy stanowiska:
 \begin{equation}
@@ -756,9 +757,44 @@ czyli ponad pięciokrotnie więcej od przyjętej indukcyjności \SI{100}{\milli\
 
 W~konfiguracji K2 pozostaje tylko kondensator $C_1$
 ($C_\mathrm{DC} = \SI{1,2}{\milli\farad}$), więc warunek~\eqref{eq:Cmin}
-celowo nie jest spełniony, a~tętnienia napięcia są około trzykrotnie
-większe niż w~konfiguracji K1. Tej konfiguracji nie dobierano
-obliczeniowo, sprawdzono jedynie napięcie po zadziałaniu zabezpieczenia:
+celowo nie jest spełniony. Ograniczeniem tej konfiguracji jest prąd
+tętnień. Obie składowe prądu kondensatorów są proporcjonalne do
+$\hat{I}_\mathrm{o}$, więc współczynnik obciążenia~\eqref{eq:wym-prad}
+również. Dla $N_\mathrm{C} = 1$ przy prądzie
+$\hat{I}_\mathrm{o} = \SI{10}{\ampere}$ wynosi on $2{,}40$
+według~\eqref{eq:Nc-wynik}, a~straty mocy w~rezystancji szeregowej
+przekroczyłyby dopuszczalne około $2{,}40^2 \approx 5{,}8$ raza. Z~warunku
+$k_\mathrm{C} \leq 1$ wynika dopuszczalna amplituda prądu wyjściowego:
+\begin{equation}
+  \hat{I}_\mathrm{o,K2}
+  = \frac{\hat{I}_\mathrm{o}}{k_\mathrm{C}\big|_{N_\mathrm{C}=1}}
+  = \frac{\SI{10}{\ampere}}{2{,}40}
+  \approx \SI{4,16}{\ampere},
+  \label{eq:Io-K2}
+\end{equation}
+gdzie:
+\begin{conditions}
+  \hat{I}_\mathrm{o,K2} & dopuszczalna amplituda prądu wyjściowego
+                          w~konfiguracji K2.
+\end{conditions}
+Zabezpieczenie nadprądowe o~progu \SI{10}{\ampere} nie chroni przed tym
+przeciążeniem, dlatego w~konfiguracji K2 prąd należy ograniczyć doborem
+obciążenia. Przy prądzie~\eqref{eq:Io-K2} tętnienia napięcia~\eqref{eq:dUdc}
+wynoszą:
+\begin{equation}
+  \Delta U_\mathrm{DC}
+  = \frac{1 \cdot \SI{4,16}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{1,2}{\milli\farad}}
+  \approx \SI{5,5}{\volt}.
+  \label{eq:dUdc-K2}
+\end{equation}
+Tętnienia nie zależą od napięcia $U_\mathrm{DC}$, więc skutki zbyt małej
+pojemności najlepiej widać przy obniżonym napięciu obwodu prądu stałego.
+Przy tym samym prądzie są one trzykrotnie większe niż w~konfiguracji K1.
+
+Napięcie znamionowe kondensatorów jest w~obu konfiguracjach takie samo, ale
+przy mniejszej pojemności energia zwracana z~obciążenia po zadziałaniu
+zabezpieczenia bardziej podnosi napięcie. Nawet przy prądzie
+\SI{10}{\ampere} pozostaje ono jednak mniejsze od napięcia znamionowego:
 \begin{equation}
   U_\mathrm{DC,max}
   = \sqrt{\left(\SI{100}{\volt}\right)^2
@@ -766,10 +802,7 @@ obliczeniowo, sprawdzono jedynie napięcie po zadziałaniu zabezpieczenia:
   \approx \SI{135}{\volt} < \SI{160}{\volt}.
   \label{eq:K2-wynik}
 \end{equation}
-Jeden kondensator nie spełnia jednak warunku~\eqref{eq:wym-prad} przy prądzie
-$\hat{I}_\mathrm{o} = \SI{10}{\ampere}$, dlatego konfigurację K2 należy
-stosować przy zmniejszonym prądzie obciążenia. Konfiguracje baterii
-zestawiono w~tabeli~\ref{tab:konfiguracje-dc}.
+Konfiguracje baterii zestawiono w~tabeli~\ref{tab:konfiguracje-dc}.
 
 \begin{table}[H]
   \centering
@@ -779,12 +812,14 @@ zestawiono w~tabeli~\ref{tab:konfiguracje-dc}.
   \begin{tabular}{@{}l l l c c c c@{}}
     \toprule
     \textbf{Konf.} & \textbf{Przeznaczenie} & \textbf{Kondensatory}
-      & $C_\mathrm{DC}$ & $\Delta U_\mathrm{DC}$ & $U_\mathrm{DC,max}$ & $k_\mathrm{C}$ \\
+      & $C_\mathrm{DC}$ & $\hat{I}_\mathrm{o,dop}$ & $\Delta U_\mathrm{DC}$ & $U_\mathrm{DC,max}$ \\
     \midrule
-    K1 & normalna praca          & $C_1$, $C_2$, $C_3$ & \SI{3,6}{\milli\farad} & \SI{4,4}{\volt}  & \SI{113}{\volt} & $0{,}80$ \\
-    K2 & pokaz zbyt małej pojemności & $C_1$           & \SI{1,2}{\milli\farad} & \SI{13,3}{\volt} & \SI{135}{\volt} & $> 1$ \\
+    K1 & normalna praca              & $C_1$, $C_2$, $C_3$ & \SI{3,6}{\milli\farad} & \SI{10}{\ampere}   & \SI{4,4}{\volt} & \SI{113}{\volt} \\
+    K2 & pokaz zbyt małej pojemności & $C_1$               & \SI{1,2}{\milli\farad} & \SI{4,16}{\ampere} & \SI{5,5}{\volt} & \SI{135}{\volt} \\
     \bottomrule
   \end{tabular}
+  \par\smallskip\footnotesize $\hat{I}_\mathrm{o,dop}$ -- dopuszczalna amplituda prądu wyjściowego;
+  $\Delta U_\mathrm{DC}$ przy $\hat{I}_\mathrm{o,dop}$; $U_\mathrm{DC,max}$ po zadziałaniu zabezpieczenia przy \SI{10}{\ampere}
   \zrodlo{opracowanie własne}
 \end{table}
 

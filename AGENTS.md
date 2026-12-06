@@ -163,8 +163,8 @@ z autorem, czy nadal są aktualne.
   (bipolarna), bez osobnego wariantu unipolarnego. W tekście 4.3 przyjęto
   3 × Nichicon LGG2C122MELB30 (1200 µF/160 V, φ30, raster 10 mm, ten sam footprint co
   2200 µF LGG2C222MELB45); C1 na stałe, C2 i C3 odłączane. Konfiguracje: K1 normalna praca
-  (3 szt., 3,6 mF, k_C = 0,80), K2 pokaz zbyt małej pojemności (1 szt., 1,2 mF, nie
-  liczona, tylko przy zmniejszonym prądzie). Liczbę sztuk ustala prąd tętnień, nie pojemność.
+  (3 szt., 3,6 mF, k_C = 0,80), K2 pokaz zbyt małej pojemności (1 szt., 1,2 mF; ograniczenie:
+  prąd tętnień, Î_o ≤ 4,16 A, zabezpieczenie 10 A tego nie pilnuje). Liczbę sztuk ustala prąd tętnień, nie pojemność.
   Rozładowanie przyciskiem SW1 przez rezystory R37–R41 (5 × 120 Ω), dioda D3 sygnalizuje
   napięcie (potwierdzone przez autora 2026-11-16, zgodne ze schematem).
 - **Tranzystory:** IRFP260MPbF (TO-247AC, 200 V, 50 A, R_DS(on) ≤ 40 mΩ,
