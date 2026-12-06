@@ -5,10 +5,11 @@ i unipolarnej SPWM, rozkłada go na składową stałą, składową 2 f_1
 i składową wielkiej częstotliwości (pozostałą) oraz porównuje wynik
 z wzorami analitycznymi użytymi w tekście.
 
+Kondensatory dobrano dla najgorszego przypadku (modulacja bipolarna).
 Baterię kondensatorów elektrolitycznych można przełączać na płytce:
-  K1 - modulacja bipolarna   (3 kondensatory),
-  K2 - modulacja unipolarna  (2 kondensatory),
-  K3 - zbyt mała pojemność   (1 kondensator, nie dobierana obliczeniowo).
+  K1 - normalna praca        (3 kondensatory),
+  K2 - zbyt mała pojemność   (1 kondensator, nie dobierana obliczeniowo).
+Wyniki dla modulacji unipolarnej liczone tylko dla porównania.
 
 Założenia: prąd wyjściowy sinusoidalny bez tętnień, łączniki idealne,
 U_DC stałe w okresie łączeń, cały prąd przemienny mostka płynie przez
@@ -41,7 +42,7 @@ w1 = 2 * np.pi * F1
 # --- pojemność i napięcie (nie zależą od metody modulacji) -------------
 C_min = MA * I_O / (2 * w1 * 0.1 * U_DC)
 print(f"C_min (dU_pp <= 10% U_DC) = {C_min * 1e3:.2f} mF")
-for n in (3, 2, 1):
+for n in (3, 1):
     C = n * C1
     dU = MA * I_O / (2 * w1 * C)
     Udcmax = math.sqrt(U_DC ** 2 + L_O * I_O ** 2 / C)

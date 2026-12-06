@@ -159,12 +159,13 @@ z autorem, czy nadal są aktualne.
   sieciowego). Maksymalnie **100 V / 10 A**, częstotliwość wyjściowa **50 Hz**.
 - **Kondensatory DC:** 2 × 10 µF foliowe (autor 2026-11-30; w pracy nie podawać powodu
   liczby foliowych), dobrane dla najgorszego przypadku (modulacja bipolarna).
-  Elektrolity przełączane na płytce (koncepcja autora 2026-12-06): w tekście 4.3 przyjęto
-  propozycję 3 × Nichicon LGG2C122MELB30 (1200 µF/160 V, φ30, raster 10 mm); C1 na stałe,
-  C2 i C3 odłączane. Konfiguracje: K1 bipolarna (3 szt., 3,6 mF), K2 unipolarna
-  (2 szt., 2,4 mF), K3 zbyt mała pojemność (1 szt., 1,2 mF, nie liczona, tylko przy
-  zmniejszonym prądzie). Wcześniej na płytce 3 × 2200 µF – do potwierdzenia przez autora. Rozładowanie
-  przyciskiem SW1 przez rezystory R37–R41 (5 × 120 Ω), dioda D3 sygnalizuje
+  Elektrolity (ustalone z autorem 2026-12-06): dobór dla najgorszego przypadku
+  (bipolarna), bez osobnego wariantu unipolarnego. W tekście 4.3 przyjęto
+  3 × Nichicon LGG2C122MELB30 (1200 µF/160 V, φ30, raster 10 mm, ten sam footprint co
+  2200 µF LGG2C222MELB45); C1 na stałe, C2 i C3 odłączane. Konfiguracje: K1 normalna praca
+  (3 szt., 3,6 mF, k_C = 0,80), K2 pokaz zbyt małej pojemności (1 szt., 1,2 mF, nie
+  liczona, tylko przy zmniejszonym prądzie). Liczbę sztuk ustala prąd tętnień, nie pojemność.
+  Rozładowanie przyciskiem SW1 przez rezystory R37–R41 (5 × 120 Ω), dioda D3 sygnalizuje
   napięcie (potwierdzone przez autora 2026-11-16, zgodne ze schematem).
 - **Tranzystory:** IRFP260MPbF (TO-247AC, 200 V, 50 A, R_DS(on) ≤ 40 mΩ,
   Q_g ≤ 234 nC), montowane w podstawce z zaciskami na płytce mocy
