@@ -38,17 +38,22 @@ Konfiguracji K2 nie dobierano obliczeniowo. Wyznaczono dla niej jedynie
 dopuszczalny prąd obciążenia, przy którym pojedynczy kondensator nie jest
 przeciążony prądem tętnień.
 
-Obliczenia przeprowadzono dla granicznego punktu pracy stanowiska:
+Obliczenia przeprowadzono dla granicznego punktu pracy stanowiska przy
+napięciu znamionowym DC-link
+(podrozdział~\ref{sec: Parametry elektryczne projektowanego układu}):
 \begin{equation}
-  U_\mathrm{DC} = \SI{100}{\volt}, \qquad
-  \hat{I}_\mathrm{o} = \SI{10}{\ampere}, \qquad
-  f_1 = \SI{50}{\hertz}, \qquad
-  m_\mathrm{a} = 1,
+  \begin{aligned}
+    U_\mathrm{DC} &= U_\mathrm{DC,n} = \SI{48}{\volt}, \\
+    \hat{I}_\mathrm{o} &= \SI{10}{\ampere}, \\
+    f_1 &= \SI{50}{\hertz}, \\
+    m_\mathrm{a} &= 1,
+  \end{aligned}
   \label{eq:punkt-pracy}
 \end{equation}
 gdzie:
 \begin{conditions}
   U_\mathrm{DC}      & napięcie DC-link, \\
+  U_\mathrm{DC,n}    & napięcie znamionowe DC-link, \\
   \hat{I}_\mathrm{o} & amplituda prądu wyjściowego (próg zabezpieczenia nadprądowego), \\
   f_1                & częstotliwość składowej podstawowej napięcia wyjściowego, \\
   m_\mathrm{a}       & współczynnik modulacji amplitudowej.
@@ -262,8 +267,8 @@ i~przekształceniu względem $C_\mathrm{DC}$ otrzymuje się wymaganą pojemnoś�
   \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 C_\mathrm{DC}} \leq 0{,}1\,U_\mathrm{DC}
   \;\Rightarrow\;
   C_\mathrm{DC} \geq \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 \cdot 0{,}1\,U_\mathrm{DC}}
-  = \frac{1 \cdot \SI{10}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{10}{\volt}}
-  \approx \SI{1,59}{\milli\farad}.
+  = \frac{1 \cdot \SI{10}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{4,8}{\volt}}
+  \approx \SI{3,32}{\milli\farad}.
   \label{eq:Cmin}
 \end{equation}
 Amplituda $\hat{I}_{\mathrm{DC}2}$~\eqref{eq:Id2} wynika wyłącznie z~pulsacji
@@ -274,21 +279,24 @@ o~częstotliwości łączeń, które decydują o~nagrzewaniu kondensatorów.
 
 \subsubsection*{Napięcie znamionowe}
 
-Największe napięcie DC-link występuje po zadziałaniu
-zabezpieczenia nadprądowego. Wszystkie tranzystory zostają wtedy wyłączone,
-a~energia zgromadzona w~indukcyjności obciążenia przepływa przez diody
-zwrotne do kondensatorów. Z~bilansu energii, przy pominięciu strat w~diodach
-i~rezystancji obciążenia, wynika:
+Napięcie DC-link może wzrosnąć powyżej napięcia znamionowego, na przykład
+przy błędnej nastawie zasilacza, aż do progu zabezpieczenia nadnapięciowego
+$U_\mathrm{OV} = \SI{100}{\volt}$. Największe napięcie występuje, gdy przy
+takim napięciu zadziała zabezpieczenie nadprądowe. Wszystkie tranzystory
+zostają wtedy wyłączone, a~energia zgromadzona w~indukcyjności obciążenia
+przepływa przez diody zwrotne do kondensatorów. Z~bilansu energii, przy
+pominięciu strat w~diodach i~rezystancji obciążenia, wynika:
 \begin{equation}
   \frac{1}{2} C_\mathrm{DC} U_\mathrm{DC,max}^2
-  = \frac{1}{2} C_\mathrm{DC} U_\mathrm{DC}^2 + \frac{1}{2} L_\mathrm{o} \hat{I}_\mathrm{o}^2
+  = \frac{1}{2} C_\mathrm{DC} U_\mathrm{OV}^2 + \frac{1}{2} L_\mathrm{o} \hat{I}_\mathrm{o}^2
   \quad\Rightarrow\quad
-  U_\mathrm{DC,max} = \sqrt{U_\mathrm{DC}^2 + \frac{L_\mathrm{o} \hat{I}_\mathrm{o}^2}{C_\mathrm{DC}}},
+  U_\mathrm{DC,max} = \sqrt{U_\mathrm{OV}^2 + \frac{L_\mathrm{o} \hat{I}_\mathrm{o}^2}{C_\mathrm{DC}}},
   \label{eq:energia-zwrot}
 \end{equation}
 gdzie:
 \begin{conditions}
   U_\mathrm{DC,max} & największe napięcie DC-link, \\
+  U_\mathrm{OV}     & próg zabezpieczenia nadnapięciowego, \\
   L_\mathrm{o}      & indukcyjność obciążenia.
 \end{conditions}
 Napięcie to nie może przekroczyć napięcia znamionowego kondensatorów, co
@@ -296,7 +304,7 @@ wyznacza największą dopuszczalną indukcyjność obciążenia:
 \begin{equation}
   U_\mathrm{DC,max} \leq U_\mathrm{R}
   \quad\Rightarrow\quad
-  L_\mathrm{o,max} = \frac{C_\mathrm{DC}\left(U_\mathrm{R}^2 - U_\mathrm{DC}^2\right)}{\hat{I}_\mathrm{o}^2},
+  L_\mathrm{o,max} = \frac{C_\mathrm{DC}\left(U_\mathrm{R}^2 - U_\mathrm{OV}^2\right)}{\hat{I}_\mathrm{o}^2},
   \label{eq:Lmax}
 \end{equation}
 gdzie:
@@ -311,10 +319,10 @@ daje:
 \begin{equation}
   U_\mathrm{DC,max}
   = \sqrt{\left(\SI{100}{\volt}\right)^2
-    + \frac{\SI{100}{\milli\henry} \cdot \left(\SI{10}{\ampere}\right)^2}{\SI{1,59}{\milli\farad}}}
-  \approx \SI{128}{\volt}
+    + \frac{\SI{100}{\milli\henry} \cdot \left(\SI{10}{\ampere}\right)^2}{\SI{3,32}{\milli\farad}}}
+  \approx \SI{114}{\volt}
   \quad\Rightarrow\quad
-  U_\mathrm{R} \geq \SI{128}{\volt}.
+  U_\mathrm{R} \geq \SI{114}{\volt}.
   \label{eq:UR-wymaganie}
 \end{equation}
 Napięcie $U_\mathrm{DC,max}$ musi być ponadto wyraźnie mniejsze od napięcia
@@ -564,8 +572,8 @@ indukcyjność własną kondensatorów elektrolitycznych i~ścieżek łączącyc
 z~kondensatorami foliowymi. Karta katalogowa kondensatorów elektrolitycznych
 nie podaje ich indukcyjności własnej~\cite{nichicon_lgg}, dlatego przyjęto
 szacunkowo $L_\mathrm{el} = \SI{50}{\nano\henry}$. Przyjęto również
-dopuszczalny spadek \SI{1}{\volt}, czyli \SI{1}{\percent} napięcia
-$U_\mathrm{DC}$:
+dopuszczalny spadek \SI{1}{\volt}, czyli około \SI{2}{\percent} napięcia
+znamionowego $U_\mathrm{DC,n}$:
 \begin{equation}
   C_\mathrm{fol} \geq \SI{50}{\nano\henry} \cdot \left(\frac{\SI{20}{\ampere}}{\SI{1}{\volt}}\right)^2
   = \SI{20}{\micro\farad}.
@@ -596,16 +604,16 @@ gdzie:
 \subsubsection*{Kondensatory elektrolityczne}
 
 Zastosowano baterię trzech jednakowych kondensatorów Nichicon
-LGG2C122MELB30 o~pojemności \SI{1200}{\micro\farad} i~napięciu znamionowym
+LGG2C152MELB35 o~pojemności \SI{1500}{\micro\farad} i~napięciu znamionowym
 \SI{160}{\volt}~\cite{nichicon_lgg}. % SPRAWDZIĆ: typ kondensatorów i sposób przełączania na płytce mocy
 Kondensator $C_1$ jest dołączony na stałe, a~kondensatory $C_2$ i~$C_3$
 można odłączać na płytce. Pojemność kondensatora dobrano tak, aby bateria
-spełniała wszystkie wymagania, a~pojedynczy kondensator miał pojemność
-mniejszą od wymaganej~\eqref{eq:Cmin} także przy dodatniej odchyłce
-\SI{20}{\percent}, czyli co najwyżej
-$1{,}2 \cdot \SI{1200}{\micro\farad} = \SI{1,44}{\milli\farad}$.
+spełniała warunek~\eqref{eq:Cmin} także przy ujemnej odchyłce pojemności
+\SI{-20}{\percent}, a~pojedynczy kondensator nie spełniał go nawet przy
+dodatniej odchyłce \SI{20}{\percent}, czyli przy pojemności
+$1{,}2 \cdot \SI{1500}{\micro\farad} = \SI{1,8}{\milli\farad}$.
 
-Dopuszczalny prąd tętnień kondensatora wynosi \SI{2,3}{\ampere} przy
+Dopuszczalny prąd tętnień kondensatora wynosi \SI{2,5}{\ampere} przy
 \SI{120}{\hertz} i~temperaturze \SI{105}{\celsius}. Dla innych
 częstotliwości mnoży się go przez współczynnik częstotliwościowy, równy
 $0{,}85$ przy \SI{60}{\hertz}, $1{,}00$ przy \SI{120}{\hertz}, $1{,}45$
@@ -631,9 +639,9 @@ Dopuszczalne prądy tętnień jednego kondensatora wynoszą więc:
 \begin{equation}
   \begin{aligned}
     I_\mathrm{R,LF} &= k_\mathrm{f}(\SI{100}{\hertz})\, I_\mathrm{R,120}
-      = 0{,}95 \cdot \SI{2,3}{\ampere} \approx \SI{2,19}{\ampere}, \\
+      = 0{,}95 \cdot \SI{2,5}{\ampere} \approx \SI{2,38}{\ampere}, \\
     I_\mathrm{R,HF} &= k_\mathrm{f}(\SI{50}{\kilo\hertz})\, I_\mathrm{R,120}
-      = 1{,}50 \cdot \SI{2,3}{\ampere} \approx \SI{3,45}{\ampere},
+      = 1{,}50 \cdot \SI{2,5}{\ampere} = \SI{3,75}{\ampere},
   \end{aligned}
   \label{eq:IR-wynik}
 \end{equation}
@@ -645,19 +653,18 @@ Najmniejsza liczba kondensatorów wynikająca z~nierówności~\eqref{eq:Nc-min}
 wynosi:
 \begin{equation}
   N_\mathrm{C} \geq
-    \sqrt{\left(\frac{\SI{3,54}{\ampere}}{\SI{2,19}{\ampere}}\right)^2
-    + \left(\frac{\SI{6,12}{\ampere}}{\SI{3,45}{\ampere}}\right)^2}
-    \approx 2{,}40
+    \sqrt{\left(\frac{\SI{3,54}{\ampere}}{\SI{2,38}{\ampere}}\right)^2
+    + \left(\frac{\SI{6,12}{\ampere}}{\SI{3,75}{\ampere}}\right)^2}
+    \approx 2{,}21
     \quad\Rightarrow\quad N_\mathrm{C} = 3.
   \label{eq:Nc-wynik}
 \end{equation}
 Współczynnik obciążenia~\eqref{eq:wym-prad} wynosi więc
-$k_\mathrm{C} = 2{,}40/3 \approx 0{,}80$. Dwa kondensatory byłyby
-przeciążone ($k_\mathrm{C} \approx 1{,}20$), mimo że ich łączna pojemność
-\SI{2,4}{\milli\farad} spełnia warunek~\eqref{eq:Cmin}. O~liczbie
-kondensatorów decyduje więc prąd tętnień, a~nie pojemność. Przy
+$k_\mathrm{C} = 2{,}21/3 \approx 0{,}74$. Dwa kondensatory byłyby
+przeciążone ($k_\mathrm{C} \approx 1{,}10$) i~nie spełniałyby
+warunku~\eqref{eq:Cmin}. Przy
 częstotliwości łączeń \SI{10}{\kilo\hertz} współczynnik częstotliwościowy
-wynosi $1{,}45$, a~współczynnik obciążenia rośnie do $0{,}82$, więc
+wynosi $1{,}45$, a~współczynnik obciążenia rośnie do $0{,}75$, więc
 warunek~\eqref{eq:wym-prad} nadal jest spełniony.
 
 Łączną pojemność baterii w~konfiguracji K1, tętnienia
@@ -665,14 +672,14 @@ napięcia~\eqref{eq:dUdc} i~największe napięcie po zadziałaniu
 zabezpieczenia~\eqref{eq:energia-zwrot} obliczono ze wzorów:
 \begin{equation}
   \begin{aligned}
-    C_\mathrm{DC} &= N_\mathrm{C}\, C_1 = 3 \cdot \SI{1200}{\micro\farad} = \SI{3,6}{\milli\farad}, \\
+    C_\mathrm{DC} &= N_\mathrm{C}\, C_1 = 3 \cdot \SI{1500}{\micro\farad} = \SI{4,5}{\milli\farad}, \\
     \Delta U_\mathrm{DC}
-    &= \frac{1 \cdot \SI{10}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{3,6}{\milli\farad}}
-    \approx \SI{4,4}{\volt}, \\
+    &= \frac{1 \cdot \SI{10}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{4,5}{\milli\farad}}
+    \approx \SI{3,5}{\volt}, \\
     U_\mathrm{DC,max}
     &= \sqrt{\left(\SI{100}{\volt}\right)^2
-      + \frac{\SI{100}{\milli\henry} \cdot \left(\SI{10}{\ampere}\right)^2}{\SI{3,6}{\milli\farad}}}
-    \approx \SI{113}{\volt},
+      + \frac{\SI{100}{\milli\henry} \cdot \left(\SI{10}{\ampere}\right)^2}{\SI{4,5}{\milli\farad}}}
+    \approx \SI{111}{\volt},
   \end{aligned}
   \label{eq:K1-wynik}
 \end{equation}
@@ -682,35 +689,36 @@ gdzie:
 \end{conditions}
 Pojemność baterii spełnia warunek~\eqref{eq:Cmin} także przy ujemnej
 odchyłce \SI{-20}{\percent}, przy której
-$C_\mathrm{DC} = 0{,}8 \cdot \SI{3,6}{\milli\farad} \approx \SI{2,88}{\milli\farad}$.
-Tętnienia stanowią \SI{4,4}{\percent} napięcia $U_\mathrm{DC}$. Napięcie
+$C_\mathrm{DC} = 0{,}8 \cdot \SI{4,5}{\milli\farad} = \SI{3,6}{\milli\farad}$.
+Tętnienia stanowią \SI{7,4}{\percent} napięcia znamionowego
+$U_\mathrm{DC,n}$. Napięcie
 znamionowe \SI{160}{\volt} spełnia warunek~\eqref{eq:UR-wymaganie}
 i~jest wyraźnie większe od napięcia $U_\mathrm{DC,max}$. Ze
 wzoru~\eqref{eq:Lmax} największa dopuszczalna indukcyjność obciążenia
 wynosi:
 \begin{equation}
   L_\mathrm{o,max}
-  = \frac{\SI{3,6}{\milli\farad} \cdot \left(160^2 - 100^2\right)\,\si{\volt\squared}}{\left(\SI{10}{\ampere}\right)^2}
-  \approx \SI{0,56}{\henry},
+  = \frac{\SI{4,5}{\milli\farad} \cdot \left(160^2 - 100^2\right)\,\si{\volt\squared}}{\left(\SI{10}{\ampere}\right)^2}
+  \approx \SI{0,70}{\henry},
   \label{eq:Lmax-wynik}
 \end{equation}
-czyli ponad pięciokrotnie więcej od przyjętej indukcyjności \SI{100}{\milli\henry}.
+czyli siedmiokrotnie więcej od przyjętej indukcyjności \SI{100}{\milli\henry}.
 
 W~konfiguracji K2 pozostaje tylko kondensator $C_1$
-($C_\mathrm{DC} = \SI{1,2}{\milli\farad}$), więc warunek~\eqref{eq:Cmin}
+($C_\mathrm{DC} = \SI{1,5}{\milli\farad}$), więc warunek~\eqref{eq:Cmin}
 celowo nie jest spełniony. Ograniczeniem tej konfiguracji jest prąd
 tętnień. Obie składowe prądu kondensatorów są proporcjonalne do
 $\hat{I}_\mathrm{o}$, więc współczynnik obciążenia~\eqref{eq:wym-prad}
 również. Dla $N_\mathrm{C} = 1$ przy prądzie
-$\hat{I}_\mathrm{o} = \SI{10}{\ampere}$ wynosi on $2{,}40$
+$\hat{I}_\mathrm{o} = \SI{10}{\ampere}$ wynosi on $2{,}21$
 według~\eqref{eq:Nc-wynik}, a~straty mocy w~rezystancji szeregowej
-przekroczyłyby dopuszczalne około $2{,}40^2 \approx 5{,}8$ raza. Z~warunku
+przekroczyłyby dopuszczalne około $2{,}21^2 \approx 4{,}9$ raza. Z~warunku
 $k_\mathrm{C} \leq 1$ wynika dopuszczalna amplituda prądu wyjściowego:
 \begin{equation}
   \hat{I}_\mathrm{o,K2}
   = \frac{\hat{I}_\mathrm{o}}{k_\mathrm{C}\big|_{N_\mathrm{C}=1}}
-  = \frac{\SI{10}{\ampere}}{2{,}40}
-  \approx \SI{4,16}{\ampere},
+  = \frac{\SI{10}{\ampere}}{2{,}21}
+  \approx \SI{4,52}{\ampere},
   \label{eq:Io-K2}
 \end{equation}
 gdzie:
@@ -724,8 +732,8 @@ obciążenia. Przy prądzie~\eqref{eq:Io-K2} tętnienia napięcia~\eqref{eq:dUdc
 wynoszą:
 \begin{equation}
   \Delta U_\mathrm{DC}
-  = \frac{1 \cdot \SI{4,16}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{1,2}{\milli\farad}}
-  \approx \SI{5,5}{\volt}.
+  = \frac{1 \cdot \SI{4,52}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{1,5}{\milli\farad}}
+  \approx \SI{4,8}{\volt}.
   \label{eq:dUdc-K2}
 \end{equation}
 Tętnienia nie zależą od napięcia $U_\mathrm{DC}$, więc skutki zbyt małej
@@ -739,12 +747,12 @@ zabezpieczenia bardziej podnosi napięcie. Nawet przy prądzie
 \begin{equation}
   U_\mathrm{DC,max}
   = \sqrt{\left(\SI{100}{\volt}\right)^2
-    + \frac{\SI{100}{\milli\henry} \cdot \left(\SI{10}{\ampere}\right)^2}{\SI{1,2}{\milli\farad}}}
-  \approx \SI{135}{\volt} < \SI{160}{\volt}.
+    + \frac{\SI{100}{\milli\henry} \cdot \left(\SI{10}{\ampere}\right)^2}{\SI{1,5}{\milli\farad}}}
+  \approx \SI{129}{\volt} < \SI{160}{\volt}.
   \label{eq:K2-wynik}
 \end{equation}
 Po dodaniu przepięcia~\eqref{eq:przepiecie-wynik} napięcie na wyłączanym
-tranzystorze wynosi około \SI{149}{\volt}, czyli pozostaje mniejsze od jego
+tranzystorze wynosi około \SI{143}{\volt}, czyli pozostaje mniejsze od jego
 napięcia przebicia \SI{200}{\volt}. Konfiguracje baterii zestawiono w~tabeli~\ref{tab:konfiguracje-dc}.
 
 \begin{table}[H]
@@ -757,8 +765,8 @@ napięcia przebicia \SI{200}{\volt}. Konfiguracje baterii zestawiono w~tabeli~\r
     \textbf{Konf.} & \textbf{Przeznaczenie} & \textbf{Kondensatory}
       & $C_\mathrm{DC}$ & $\hat{I}_\mathrm{o,dop}$ & $\Delta U_\mathrm{DC}$ & $U_\mathrm{DC,max}$ \\
     \midrule
-    K1 & normalna praca              & $C_1$, $C_2$, $C_3$ & \SI{3,6}{\milli\farad} & \SI{10}{\ampere}   & \SI{4,4}{\volt} & \SI{113}{\volt} \\
-    K2 & pokaz zbyt małej pojemności & $C_1$               & \SI{1,2}{\milli\farad} & \SI{4,16}{\ampere} & \SI{5,5}{\volt} & \SI{135}{\volt} \\
+    K1 & normalna praca              & $C_1$, $C_2$, $C_3$ & \SI{4,5}{\milli\farad} & \SI{10}{\ampere}   & \SI{3,5}{\volt} & \SI{111}{\volt} \\
+    K2 & pokaz zbyt małej pojemności & $C_1$               & \SI{1,5}{\milli\farad} & \SI{4,52}{\ampere} & \SI{4,8}{\volt} & \SI{129}{\volt} \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize $\hat{I}_\mathrm{o,dop}$ -- dopuszczalna amplituda prądu wyjściowego;
@@ -804,16 +812,16 @@ w~tabeli~\ref{tab:kondensatory-dc}.
     \toprule
     \textbf{Kryterium} & \textbf{Wymaganie} & \textbf{Wartość katalogowa} \\
     \midrule
-    \multicolumn{3}{@{}l}{\textit{Kondensatory elektrolityczne Nichicon LGG2C122MELB30 (3 szt.)}} \\
+    \multicolumn{3}{@{}l}{\textit{Kondensatory elektrolityczne Nichicon LGG2C152MELB35 (3 szt.)}} \\
     Pojemność
-      & $\geq \SI{1,59}{\milli\farad}$, wzór~\eqref{eq:Cmin}
-      & $3 \times \SI{1200}{\micro\farad} = \SI{3,6}{\milli\farad}$ \\
+      & $\geq \SI{3,32}{\milli\farad}$, wzór~\eqref{eq:Cmin}
+      & $3 \times \SI{1500}{\micro\farad} = \SI{4,5}{\milli\farad}$ \\
     Napięcie znamionowe
-      & $\geq \SI{128}{\volt}$, wzór~\eqref{eq:UR-wymaganie}
+      & $\geq \SI{114}{\volt}$, wzór~\eqref{eq:UR-wymaganie}
       & \SI{160}{\volt} \\
     Prąd tętnień
-      & $N_\mathrm{C} \geq 2{,}40$, wzór~\eqref{eq:Nc-wynik}; uzyskano $k_\mathrm{C} \approx 0{,}80$
-      & \SI{2,19}{\ampere} (\SI{100}{\hertz}), \SI{3,45}{\ampere} (\SI{50}{\kilo\hertz}) \\
+      & $N_\mathrm{C} \geq 2{,}21$, wzór~\eqref{eq:Nc-wynik}; uzyskano $k_\mathrm{C} \approx 0{,}74$
+      & \SI{2,38}{\ampere} (\SI{100}{\hertz}), \SI{3,75}{\ampere} (\SI{50}{\kilo\hertz}) \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Kondensatory foliowe TDK B32774D4106K000 (2 szt.)}} \\
     Pojemność
@@ -823,7 +831,7 @@ w~tabeli~\ref{tab:kondensatory-dc}.
       & możliwie mała
       & \SI{24}{\nano\henry} \\
     Napięcie znamionowe
-      & $\geq \SI{128}{\volt}$, wzór~\eqref{eq:UR-wymaganie}
+      & $\geq \SI{114}{\volt}$, wzór~\eqref{eq:UR-wymaganie}
       & \SI{450}{\volt} \\
     Prąd tętnień
       & $\geq \SI{6,12}{\ampere}$ (modulacja bipolarna), wzór~\eqref{eq:wym-prad-f}

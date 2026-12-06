@@ -147,27 +147,26 @@ doboru elementów obwodu mocy w~rozdziale~\ref{chap: Dobór elementów obwodu mo
 
 DC-link jest zasilany z~zasilacza laboratoryjnego o~regulowanym napięciu
 (wymaganie F1). Napięcie znamionowe DC-link, przy którym prowadzone są
-ćwiczenia, wynosi $U_\mathrm{DC,n} = \SI{48}{\volt}$. Największe napięcie
-DC-link wynosi $U_\mathrm{DC} = \SI{100}{\volt}$ i~dla niego dobrano
-elementy obwodu mocy. Największa amplituda prądu
-wyjściowego jest równa progowi zabezpieczenia nadprądowego
-$\hat{I}_\mathrm{o} = \SI{10}{\ampere}$. Zabezpieczenie nadnapięciowe
-blokuje tranzystory, gdy napięcie DC-link przekroczy
-\SI{120}{\volt}. % SPRAWDZIĆ: próg zabezpieczenia nadnapięciowego
-Próg ten leży powyżej największego napięcia roboczego z~uwzględnieniem
-tętnień i~poniżej napięcia znamionowego kondensatorów DC-link.
+ćwiczenia, wynosi $U_\mathrm{DC,n} = \SI{48}{\volt}$ i~dla niego
+przeprowadzono obliczenia w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
+Gdy napięcie DC-link przekroczy $U_\mathrm{OV} = \SI{100}{\volt}$, na
+przykład przy błędnej nastawie zasilacza, zabezpieczenie nadnapięciowe
+blokuje tranzystory. Napięcia znamionowe elementów obwodu mocy dobrano
+z~zapasem względem tego progu. Największa amplituda prądu wyjściowego jest
+równa progowi zabezpieczenia nadprądowego
+$\hat{I}_\mathrm{o} = \SI{10}{\ampere}$.
 
 \subsubsection*{Strona AC}
 
 W~zakresie liniowym modulacji amplituda składowej podstawowej napięcia
 wyjściowego wynika z~zależności~\eqref{eq:uo1}. Dla $m_\mathrm{a} = 1$
-i~największego napięcia DC-link jej amplituda i~wartość skuteczna wynoszą:
+i~napięcia znamionowego DC-link jej amplituda i~wartość skuteczna wynoszą:
 \begin{equation}
   \begin{aligned}
-    \hat{U}_{\mathrm{o}(1)} &= m_\mathrm{a} U_\mathrm{DC}
-      = 1 \cdot \SI{100}{\volt} = \SI{100}{\volt}, \\
+    \hat{U}_{\mathrm{o}(1)} &= m_\mathrm{a} U_\mathrm{DC,n}
+      = 1 \cdot \SI{48}{\volt} = \SI{48}{\volt}, \\
     U_{\mathrm{o}(1)} &= \frac{\hat{U}_{\mathrm{o}(1)}}{\sqrt{2}}
-      = \frac{\SI{100}{\volt}}{\sqrt{2}} \approx \SI{70,7}{\volt},
+      = \frac{\SI{48}{\volt}}{\sqrt{2}} \approx \SI{33,9}{\volt},
   \end{aligned}
   \label{eq:Uo-max}
 \end{equation}
@@ -177,13 +176,13 @@ gdzie:
                       wyjściowego.
 \end{conditions}
 W~zakresie nadmodulacji amplituda ta rośnie do
-$\frac{4}{\pi}U_\mathrm{DC} \approx \SI{127}{\volt}$. Największa moc
+$\frac{4}{\pi}U_\mathrm{DC,n} \approx \SI{61}{\volt}$. Największa moc
 pozorna odbiornika w~zakresie liniowym wynosi:
 \begin{equation}
   S_\mathrm{max} = U_{\mathrm{o}(1)}\, I_\mathrm{o}
-  = \frac{m_\mathrm{a} U_\mathrm{DC}}{\sqrt{2}} \cdot \frac{\hat{I}_\mathrm{o}}{\sqrt{2}}
-  = \frac{1 \cdot \SI{100}{\volt} \cdot \SI{10}{\ampere}}{2}
-  = \SI{500}{VA},
+  = \frac{m_\mathrm{a} U_\mathrm{DC,n}}{\sqrt{2}} \cdot \frac{\hat{I}_\mathrm{o}}{\sqrt{2}}
+  = \frac{1 \cdot \SI{48}{\volt} \cdot \SI{10}{\ampere}}{2}
+  = \SI{240}{VA},
   \label{eq:Smax}
 \end{equation}
 gdzie:
@@ -200,7 +199,7 @@ $I_\mathrm{DC}$~\eqref{eq:id-sr} prądu mostka:
   \label{eq:Iz-max}
 \end{equation}
 więc zasilacz laboratoryjny musi dostarczać co najmniej \SI{5}{\ampere}
-przy napięciu \SI{100}{\volt}.
+przy napięciu \SI{48}{\volt}.
 
 \subsubsection*{Parametry sterowania}
 
@@ -246,16 +245,15 @@ stanowi \SI{20}{\percent} okresu łączeń.
     \midrule
     \multicolumn{3}{@{}l}{\textit{Strona DC}} \\
     Napięcie znamionowe DC-link            & $U_\mathrm{DC,n}$      & \SI{48}{\volt} \\
-    Napięcie DC-link                       & $U_\mathrm{DC}$        & \SIrange{0}{100}{\volt} \\
     Średni prąd zasilacza (obciążenie R)   & $I_\mathrm{DC}$        & $\leq \SI{5}{\ampere}$ \\
-    Próg zabezpieczenia nadnapięciowego    & ---                    & \SI{120}{\volt} \\
+    Próg zabezpieczenia nadnapięciowego    & $U_\mathrm{OV}$        & \SI{100}{\volt} \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Strona AC}} \\
     Amplituda prądu wyjściowego (próg zabezpieczenia nadprądowego)
                                            & $\hat{I}_\mathrm{o}$   & $\leq \SI{10}{\ampere}$ \\
     Amplituda składowej podstawowej napięcia wyjściowego
-                                           & $\hat{U}_{\mathrm{o}(1)}$ & $\leq \SI{100}{\volt}$ (\SI{127}{\volt} przy nadmodulacji) \\
-    Moc pozorna odbiornika                 & $S$                    & $\leq \SI{500}{VA}$ \\
+                                           & $\hat{U}_{\mathrm{o}(1)}$ & $\leq \SI{48}{\volt}$ (\SI{61}{\volt} przy nadmodulacji) \\
+    Moc pozorna odbiornika                 & $S$                    & $\leq \SI{240}{VA}$ \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Sterowanie}} \\
     Metody modulacji                       & ---                    & SPWM bipolarna i~unipolarna \\
@@ -281,11 +279,11 @@ stałego bez tętnień~\cite{pn61140}. Napięcie wyjściowe falownika
 przyjmuje wartości $+U_\mathrm{DC}$, $0$ i~$-U_\mathrm{DC}$, więc jego
 wartość skuteczna nie przekracza $U_\mathrm{DC}$. Przy napięciu
 znamionowym $U_\mathrm{DC,n} = \SI{48}{\volt}$ wszystkie napięcia
-stanowiska mieszczą się więc w~zakresie napięcia bardzo niskiego. Przy
-największym napięciu DC-link \SI{100}{\volt} wartość skuteczna składowej
-podstawowej napięcia wyjściowego dochodzi jednak do
-\SI{70,7}{\volt}~\eqref{eq:Uo-max}. Obwód mocy należy więc traktować jako
-niebezpieczny przy dotyku. Przyjęto następujące wymagania
+stanowiska mieszczą się więc w~zakresie napięcia bardzo niskiego. Napięcie
+DC-link może jednak wzrosnąć aż do progu zabezpieczenia nadnapięciowego
+\SI{100}{\volt}, na przykład przy błędnej nastawie zasilacza, a~wtedy
+granica \SI{50}{\volt} napięcia przemiennego zostaje przekroczona. Obwód
+mocy należy więc traktować jako niebezpieczny przy dotyku. Przyjęto następujące wymagania
 dotyczące bezpieczeństwa.
 
 \begin{enumerate}[label=\textbf{B\arabic*.}, leftmargin=*, itemsep=4pt]
@@ -308,8 +306,9 @@ dotyczące bezpieczeństwa.
     świadomego skasowania tego stanu.
 
   \item \textbf{Zabezpieczenie nadnapięciowe.} Tranzystory mają zostać
-    wyłączone, gdy napięcie DC-link przekroczy \SI{120}{\volt}, na przykład
-    wskutek energii zwracanej z~obciążenia indukcyjnego.
+    wyłączone, gdy napięcie DC-link przekroczy \SI{100}{\volt}, na przykład
+    przy błędnej nastawie zasilacza lub wskutek energii zwracanej
+    z~obciążenia indukcyjnego.
 
   \item \textbf{Blokada przy zbyt niskim napięciu sterowników.} Tranzystory
     nie mogą być załączane, gdy napięcie zasilania sterowników bramkowych

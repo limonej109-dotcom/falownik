@@ -19,17 +19,18 @@ import math
 
 import numpy as np
 
-U_DC = 100.0      # V
+U_DC = 48.0       # V, napięcie znamionowe DC-link
+U_OV = 100.0      # V, próg zabezpieczenia nadnapięciowego
 I_O = 10.0        # A, amplituda prądu wyjściowego (próg zabezpieczenia)
 F1 = 50.0         # Hz
 MA = 1.0
 MF = 400          # f_s = 20 kHz (wynik praktycznie nie zależy od f_s)
 L_O = 0.1         # H, największa indukcyjność obciążenia (założenie)
 
-# Nichicon LGG2C122MELB30: 1200 uF, 160 V, 30 x 30 mm (karta katalogowa GG)
-C1 = 1200e-6      # F
+# Nichicon LGG2C152MELB35: 1500 uF, 160 V, 30 x 35 mm (karta katalogowa GG)
+C1 = 1500e-6      # F
 U_R = 160.0       # V
-I_R120 = 2.3      # A rms przy 120 Hz, 105 st. C
+I_R120 = 2.5      # A rms przy 120 Hz, 105 st. C
 # współczynniki częstotliwościowe (160-250 V): 60 Hz 0,85; 120 Hz 1,00;
 # 10 kHz 1,45; 50 kHz i więcej 1,50
 K_100 = 0.85 + (100 - 60) / (120 - 60) * (1.00 - 0.85)   # interpolacja: 0,95
@@ -42,13 +43,14 @@ w1 = 2 * np.pi * F1
 # --- pojemność i napięcie (nie zależą od metody modulacji) -------------
 C_min = MA * I_O / (2 * w1 * 0.1 * U_DC)
 print(f"C_min (dU_pp <= 10% U_DC) = {C_min * 1e3:.2f} mF")
+print(f"U_R >= {math.sqrt(U_OV**2 + L_O*I_O**2/C_min):.1f} V")
 for n in (3, 1):
     C = n * C1
     dU = MA * I_O / (2 * w1 * C)
-    Udcmax = math.sqrt(U_DC ** 2 + L_O * I_O ** 2 / C)
-    Lmax = C * (U_R ** 2 - U_DC ** 2) / I_O ** 2
+    Udcmax = math.sqrt(U_OV ** 2 + L_O * I_O ** 2 / C)
+    Lmax = C * (U_R ** 2 - U_OV ** 2) / I_O ** 2
     print(f"N={n}: C={C * 1e3:.1f} mF (-20%: {0.8 * C * 1e3:.2f} mF)  "
-          f"dU_pp={dU:5.2f} V  U_DC,max={Udcmax:5.1f} V  L_o,max={Lmax:.2f} H")
+          f"dU_pp={dU:5.2f} V ({dU/U_DC*100:.1f}%)  U_DC,max={Udcmax:5.1f} V  L_o,max={Lmax:.2f} H")
 
 # --- analitycznie: składowe prądu kondensatorów przy phi = 90 st. -------
 I_C2 = MA * I_O / 2 / math.sqrt(2)
@@ -66,7 +68,8 @@ for nazwa, IC, HF in (("bipolarna", I_C_bip, HF_bip),
     print(f"{nazwa:10s}: I_C={IC:.2f} A  I_C,HF={HF:.2f} A  "
           f"N_C >= {k1:.2f} -> N_C = {n_min}, k_C = {k1 / n_min:.2f} "
           f"(dla N_C-1: {k1 / max(n_min - 1, 1):.2f}; "
-          f"przy 10 kHz: k_C = {k1_10 / n_min:.2f})")
+          f"przy 10 kHz: k_C = {k1_10 / n_min:.2f}); I_o,K2 = {I_O / k1:.2f} A, "
+          f"dU_K2 = {MA * I_O / k1 / (2 * w1 * C1):.2f} V")
 
 # --- numerycznie: sprawdzenie wzorów ------------------------------------
 N = MF * 2000

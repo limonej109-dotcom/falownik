@@ -157,18 +157,19 @@ z autorem, czy nadal są aktualne.
 
 - **Topologia:** jednofazowy mostek H na tranzystorach MOSFET, 4 w pełni
   izolowane kanały sterowania bramkowego.
-- **Zasilanie obwodu DC:** z zasilacza laboratoryjnego (nie z prostownika
-  sieciowego). Maksymalnie **100 V / 10 A**, częstotliwość wyjściowa **50 Hz**.
+- **Zasilanie DC-link:** z zasilacza laboratoryjnego (nie z prostownika
+  sieciowego). Napięcie znamionowe **48 V**, zabezpieczenie nadnapięciowe **100 V**,
+  prąd **10 A** (próg OC), częstotliwość wyjściowa **50 Hz** (stała), f_s 10–100 kHz.
 - **Kondensatory DC:** 2 × 10 µF foliowe (autor 2026-11-30; w pracy nie podawać powodu
   liczby foliowych), dobrane dla najgorszego przypadku (modulacja bipolarna):
   skok prądu mostka 2·Î_o = 20 A → C_fol ≥ 20 µF (spełnione bez zapasu, ΔU_fol = 1 V);
   L_σ ≈ 65 nH (ESL foliowych liczona podwójnie), przepięcie ≈ 14 V.
   Elektrolity (ustalone z autorem 2026-12-06): dobór dla najgorszego przypadku
-  (bipolarna), bez osobnego wariantu unipolarnego. W tekście 4.3 przyjęto
-  3 × Nichicon LGG2C122MELB30 (1200 µF/160 V, φ30, raster 10 mm, ten sam footprint co
-  2200 µF LGG2C222MELB45); C1 na stałe, C2 i C3 odłączane. Konfiguracje: K1 normalna praca
-  (3 szt., 3,6 mF, k_C = 0,80), K2 pokaz zbyt małej pojemności (1 szt., 1,2 mF; ograniczenie:
-  prąd tętnień, Î_o ≤ 4,16 A, zabezpieczenie 10 A tego nie pilnuje). Liczbę sztuk ustala prąd tętnień, nie pojemność.
+  (bipolarna) przy napięciu znamionowym U_DC,n = 48 V (kryterium tętnień 10 % z 48 V →
+  C_min = 3,32 mF); napięcia znamionowe względem progu OV U_OV = 100 V (U_R ≥ 114 V).
+  W tekście 4.3: 3 × Nichicon LGG2C152MELB35 (1500 µF/160 V, φ30×35, raster 10 mm);
+  C1 na stałe, C2 i C3 odłączane. K1 normalna praca (3 szt., 4,5 mF, k_C = 0,74; spełnia
+  C_min także przy −20 %), K2 pokaz zbyt małej pojemności (1 szt., 1,5 mF; Î_o ≤ 4,52 A).
   Rozładowanie przyciskiem SW1 przez rezystory R37–R41 (5 × 120 Ω), dioda D3 sygnalizuje
   napięcie (potwierdzone przez autora 2026-11-16, zgodne ze schematem).
 - **Tranzystory:** IRFP260MPbF (TO-247AC, 200 V, 50 A, R_DS(on) ≤ 40 mΩ,
