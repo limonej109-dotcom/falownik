@@ -74,42 +74,6 @@ Parametry elektryczne stanowiska zestawiono
 w~tabeli~\ref{tab:parametry-elektryczne}. Są one punktem wyjścia do doboru
 elementów w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
 
-\begin{table}[!htb]
-  \centering
-  \caption{Parametry elektryczne projektowanego stanowiska}
-  \label{tab:parametry-elektryczne}
-  \small
-  \begin{tabular}{@{}L{78mm} C{25mm} L{40mm}@{}}
-    \toprule
-    \textbf{Parametr} & \textbf{Oznaczenie} & \textbf{Wartość} \\
-    \midrule
-    \multicolumn{3}{@{}l}{\textit{Strona DC}} \\
-    Napięcie znamionowe DC-link (zajęcia)  & $U_\mathrm{DC,n}$      & \SI{48}{\volt} \\
-    Zakres napięcia DC-link                & $U_\mathrm{DC}$        & \SIrange{0}{100}{\volt} \\
-    Maksymalny prąd DC-link (próg nadprądowy)
-                                           & $I_\mathrm{DC,max}$    & \SI{10}{\ampere} \\
-    Średni prąd zasilacza (obciążenie R)   & $I_\mathrm{DC}$        & $\leq \SI{5}{\ampere}$ \\
-    Próg zabezpieczenia nadnapięciowego    & $U_\mathrm{OV}$        & \SI{120}{\volt} \\
-    \midrule
-    \multicolumn{3}{@{}l}{\textit{Strona AC}} \\
-    Amplituda prądu wyjściowego            & $\hat{I}_\mathrm{o}$   & $\leq \SI{10}{\ampere}$ \\
-    Wartość skuteczna napięcia wyjściowego ($m_\mathrm{a} = 1$)
-                                           & $U_{\mathrm{o}(1)}$   & \SI{33,9}{\volt} / \SI{70,7}{\volt} \\
-    Moc średnia (obciążenie R)             & $P$                    & \SI{240}{\watt} / \SI{500}{\watt} \\
-    Szczytowa moc chwilowa (obciążenie R)  & $p_\mathrm{max}$       & \SI{480}{\watt} / \SI{1000}{\watt} \\
-    \midrule
-    \multicolumn{3}{@{}l}{\textit{Sterowanie}} \\
-    Metody modulacji                       & ---                    & SPWM bipolarna i~unipolarna \\
-    Częstotliwość podstawowa               & $f_1$                  & \SI{50}{\hertz} \\
-    Częstotliwość łączeń                   & $f_\mathrm{s}$         & \SIrange{10}{100}{\kilo\hertz} \\
-    Współczynnik modulacji amplitudowej    & $m_\mathrm{a}$         & $0$--$1$ (zakres liniowy), $> 1$ (nadmodulacja) \\
-    Współczynnik modulacji częstotliwościowej & $m_\mathrm{f}$      & \numrange{200}{2000} \\
-    Czas martwy                            & $t_\mathrm{d}$         & \SIrange{0,5}{2}{\micro\second} \\
-    \bottomrule
-  \end{tabular}
-  \zrodlo{opracowanie własne}
-\end{table}
-
 \subsubsection*{Strona DC}
 
 DC-link jest zasilany z~zasilacza laboratoryjnego o~regulowanym napięciu
@@ -149,6 +113,42 @@ $f_1$ (podrozdział~\ref{sec: Metody modulacji PWM}). Czas martwy jest
 regulowany w~zakresie $t_\mathrm{d} = \SIrange{0,5}{2}{\micro\second}$
 (wymaganie F4). % SPRAWDZIĆ: zakres t_d
 
+
+\begin{table}[H]
+  \centering
+  \caption{Parametry elektryczne projektowanego stanowiska}
+  \label{tab:parametry-elektryczne}
+  \small
+  \begin{tabular}{@{}L{78mm} C{25mm} L{40mm}@{}}
+    \toprule
+    \textbf{Parametr} & \textbf{Oznaczenie} & \textbf{Wartość} \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{Strona DC}} \\
+    Napięcie znamionowe DC-link (zajęcia)  & $U_\mathrm{DC,n}$      & \SI{48}{\volt} \\
+    Zakres napięcia DC-link                & $U_\mathrm{DC}$        & \SIrange{0}{100}{\volt} \\
+    Maksymalny prąd DC-link (próg nadprądowy)
+                                           & $I_\mathrm{DC,max}$    & \SI{10}{\ampere} \\
+    Średni prąd zasilacza (obciążenie R)   & $I_\mathrm{DC}$        & $\leq \SI{5}{\ampere}$ \\
+    Próg zabezpieczenia nadnapięciowego    & $U_\mathrm{OV}$        & \SI{120}{\volt} \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{Strona AC}} \\
+    Amplituda prądu wyjściowego            & $\hat{I}_\mathrm{o}$   & $\leq \SI{10}{\ampere}$ \\
+    Wartość skuteczna napięcia wyjściowego ($m_\mathrm{a} = 1$)
+                                           & $U_{\mathrm{o}(1)}$   & \SI{33,9}{\volt} / \SI{70,7}{\volt} \\
+    Moc średnia (obciążenie R)             & $P$                    & \SI{240}{\watt} / \SI{500}{\watt} \\
+    Szczytowa moc chwilowa (obciążenie R)  & $p_\mathrm{max}$       & \SI{480}{\watt} / \SI{1000}{\watt} \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{Sterowanie}} \\
+    Metody modulacji                       & ---                    & SPWM bipolarna i~unipolarna \\
+    Częstotliwość podstawowa               & $f_1$                  & \SI{50}{\hertz} \\
+    Częstotliwość łączeń                   & $f_\mathrm{s}$         & \SIrange{10}{100}{\kilo\hertz} \\
+    Współczynnik modulacji amplitudowej    & $m_\mathrm{a}$         & $0$--$1$ (zakres liniowy), $> 1$ (nadmodulacja) \\
+    Współczynnik modulacji częstotliwościowej & $m_\mathrm{f}$      & \numrange{200}{2000} \\
+    Czas martwy                            & $t_\mathrm{d}$         & \SIrange{0,5}{2}{\micro\second} \\
+    \bottomrule
+  \end{tabular}
+  \zrodlo{opracowanie własne}
+\end{table}
 
 \section{Wymagania dotyczące bezpieczeństwa użytkowania}
 \label{sec: Wymagania dotyczące bezpieczeństwa użytkowania}
@@ -260,7 +260,7 @@ w~podrozdziale~\ref{sec: Możliwe ćwiczenia laboratoryjne}.
 
 Stanowisko ma budowę modułową. Składa się z~czterech płytek: modułu
 wejściowego E\textsubscript{IN}, płytki obwodu mocy, płytki sterowników
-bramkowych i~płytki LLC, oraz z~mikrokontrolera, który generuje sygnały
+bramkowych i~płytki filtrów wyjściowych LLC, oraz z~mikrokontrolera, który generuje sygnały
 sterujące. Płytki połączono złączami XT, przez które płynie prąd toru mocy,
 oraz złączami GPIO, przez które przesyłane są sygnały. Podział na płytki
 pozwala uruchamiać i~sprawdzać każdy moduł osobno, a~w~razie uszkodzenia
