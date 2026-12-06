@@ -142,7 +142,17 @@ gdzie:
                                   i~przy napięciu \SI{100}{\volt}, \\
   I_\mathrm{o}                 & wartość skuteczna prądu wyjściowego.
 \end{conditions}
-Przy obciążeniu rezystancyjnym cała ta moc jest pobierana z~zasilacza.
+Przy obciążeniu rezystancyjnym moc pozorna jest równa mocy czynnej
+pobieranej z~zasilacza, czyli \SI{240}{\watt} przy napięciu znamionowym
+i~\SI{500}{\watt} przy \SI{100}{\volt}. Jest to wartość średnia. Moc
+chwilowa pulsuje z~częstotliwością $2f_1$ i~w~szczycie sinusoidy osiąga
+dwukrotność mocy średniej:
+\begin{equation}
+  p_\mathrm{max} = \hat{U}_{\mathrm{o}(1)}\, \hat{I}_\mathrm{o}
+  = \SI{48}{\volt} \cdot \SI{10}{\ampere} = \SI{480}{\watt}
+  \quad (\SI{1000}{\watt} \text{ przy } \SI{100}{\volt}).
+  \label{eq:pmax}
+\end{equation}
 Średni prąd zasilacza jest wtedy równy składowej stałej
 $I_\mathrm{DC}$~\eqref{eq:id-sr} prądu mostka i~nie zależy od napięcia:
 \begin{equation}
@@ -209,6 +219,7 @@ stanowi \SI{20}{\percent} okresu łączeń.
     Amplituda składowej podstawowej napięcia wyjściowego
                                            & $\hat{U}_{\mathrm{o}(1)}$ & \SI{48}{\volt} / \SI{100}{\volt} (przy \SI{48}{\volt} / \SI{100}{\volt} DC-link) \\
     Moc pozorna odbiornika                 & $S$                    & \SI{240}{VA} / \SI{500}{VA} \\
+    Szczytowa moc chwilowa (obciążenie R)  & $p_\mathrm{max}$       & \SI{480}{\watt} / \SI{1000}{\watt} \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Sterowanie}} \\
     Metody modulacji                       & ---                    & SPWM bipolarna i~unipolarna \\
