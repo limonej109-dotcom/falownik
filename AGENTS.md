@@ -125,6 +125,7 @@ szkielety z nagłówkami podrozdziałów.
 |--------|-----------|
 | `U_\mathrm{DC}` | napięcie DC-link |
 | `C_\mathrm{DC}` | pojemność DC-link |
+| `U_\mathrm{DC,n}` | napięcie znamionowe DC-link (48 V; maksymalne U_DC = 100 V) |
 
 Nazewnictwo (zmienione przez autora 2026-12-06): zawsze „DC-link” (nieodmienne: „kondensatory
 DC-link”, „napięcie DC-link”, „z~DC-link”), nie „obwód prądu stałego”, „magistrala DC” ani

@@ -146,8 +146,10 @@ doboru elementów obwodu mocy w~rozdziale~\ref{chap: Dobór elementów obwodu mo
 \subsubsection*{Strona DC}
 
 DC-link jest zasilany z~zasilacza laboratoryjnego o~regulowanym napięciu
-(wymaganie F1). Największe napięcie DC-link wynosi
-$U_\mathrm{DC} = \SI{100}{\volt}$, a~największa amplituda prądu
+(wymaganie F1). Napięcie znamionowe DC-link, przy którym prowadzone są
+ćwiczenia, wynosi $U_\mathrm{DC,n} = \SI{48}{\volt}$. Największe napięcie
+DC-link wynosi $U_\mathrm{DC} = \SI{100}{\volt}$ i~dla niego dobrano
+elementy obwodu mocy. Największa amplituda prądu
 wyjściowego jest równa progowi zabezpieczenia nadprądowego
 $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$. Zabezpieczenie nadnapięciowe
 blokuje tranzystory, gdy napięcie DC-link przekroczy
@@ -243,6 +245,7 @@ stanowi \SI{20}{\percent} okresu łączeń.
     \textbf{Parametr} & \textbf{Oznaczenie} & \textbf{Wartość} \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Strona DC}} \\
+    Napięcie znamionowe DC-link            & $U_\mathrm{DC,n}$      & \SI{48}{\volt} \\
     Napięcie DC-link                       & $U_\mathrm{DC}$        & \SIrange{0}{100}{\volt} \\
     Średni prąd zasilacza (obciążenie R)   & $I_\mathrm{DC}$        & $\leq \SI{5}{\ampere}$ \\
     Próg zabezpieczenia nadnapięciowego    & ---                    & \SI{120}{\volt} \\
@@ -274,11 +277,15 @@ falownika, dlatego musi być bezpieczne także przy błędnej konfiguracji
 sterowania lub połączeń. Według normy PN-EN 61140 granica napięcia bardzo
 niskiego (ELV, ang.~\textit{Extra-Low Voltage}) wynosi \SI{50}{\volt}
 wartości skutecznej napięcia przemiennego oraz \SI{120}{\volt} napięcia
-stałego bez tętnień~\cite{pn61140}. Napięcie DC-link w~normalnej pracy nie
-przekracza \SI{100}{\volt}, ale wartość skuteczna składowej podstawowej
-napięcia wyjściowego dochodzi do \SI{70,7}{\volt}~\eqref{eq:Uo-max}, a~jego
-impulsy mają amplitudę równą $U_\mathrm{DC}$. Obwód mocy należy więc
-traktować jako niebezpieczny przy dotyku. Przyjęto następujące wymagania
+stałego bez tętnień~\cite{pn61140}. Napięcie wyjściowe falownika
+przyjmuje wartości $+U_\mathrm{DC}$, $0$ i~$-U_\mathrm{DC}$, więc jego
+wartość skuteczna nie przekracza $U_\mathrm{DC}$. Przy napięciu
+znamionowym $U_\mathrm{DC,n} = \SI{48}{\volt}$ wszystkie napięcia
+stanowiska mieszczą się więc w~zakresie napięcia bardzo niskiego. Przy
+największym napięciu DC-link \SI{100}{\volt} wartość skuteczna składowej
+podstawowej napięcia wyjściowego dochodzi jednak do
+\SI{70,7}{\volt}~\eqref{eq:Uo-max}. Obwód mocy należy więc traktować jako
+niebezpieczny przy dotyku. Przyjęto następujące wymagania
 dotyczące bezpieczeństwa.
 
 \begin{enumerate}[label=\textbf{B\arabic*.}, leftmargin=*, itemsep=4pt]
