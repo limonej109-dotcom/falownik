@@ -20,6 +20,23 @@ napięcia o~podwójnej częstotliwości wyjściowej.
 Kondensatory foliowe mają małą indukcyjność własną i~przejmują szybkie zmiany
 prądu przy przełączeniach.
 
+Stanowisko ma pracować z~modulacją bipolarną i~unipolarną
+(podrozdział~\ref{sec: Metody modulacji PWM}). Kondensatory foliowe dobrano
+dla przypadku najbardziej niekorzystnego, czyli dla modulacji bipolarnej.
+Kondensatory elektrolityczne tworzą baterię, której część można odłączać na
+płytce. Pozwala to dopasować pojemność obwodu prądu stałego do metody
+modulacji, a~w~celach dydaktycznych także celowo ją zmniejszyć.
+Przewidziano trzy konfiguracje baterii:
+\begin{itemize}
+  \item K1 dla modulacji bipolarnej,
+  \item K2 dla modulacji unipolarnej,
+  \item K3 o~zbyt małej pojemności, służącą do pokazania skutków
+    niedostatecznej pojemności obwodu prądu stałego.
+\end{itemize}
+Konfiguracje K1 i~K2 dobrano obliczeniowo. Konfiguracji K3 nie dobierano
+obliczeniowo, sprawdzono jedynie, czy nie grozi przekroczeniem napięcia
+znamionowego kondensatorów.
+
 Obliczenia przeprowadzono dla granicznego punktu pracy stanowiska:
 \begin{equation}
   U_\mathrm{DC} = \SI{100}{\volt}, \qquad
@@ -247,6 +264,11 @@ i~przekształceniu względem $C_\mathrm{DC}$ otrzymuje się wymaganą pojemnoś�
   \approx \SI{1,59}{\milli\farad}.
   \label{eq:Cmin}
 \end{equation}
+Amplituda $\hat{I}_{\mathrm{DC}2}$~\eqref{eq:Id2} wynika wyłącznie z~pulsacji
+mocy odbiornika i~nie zależy od metody modulacji. Wymagana
+pojemność~\eqref{eq:Cmin} jest więc taka sama dla modulacji bipolarnej
+i~unipolarnej. Metody modulacji różnią się natomiast składowymi prądu
+o~częstotliwości łączeń, które decydują o~nagrzewaniu kondensatorów.
 
 \subsubsection*{Napięcie znamionowe}
 
@@ -303,38 +325,127 @@ się do niego przepięcie na indukcyjności pętli komutacyjnej
 Prąd przemienny wydziela ciepło w~rezystancji szeregowej kondensatora
 (ESR, ang.~\textit{Equivalent Series Resistance}) i~skraca jego trwałość,
 dlatego jego wartość skuteczna nie może przekraczać dopuszczalnego prądu
-tętnień. Największy prąd występuje przy modulacji bipolarnej i~obciążeniu
-czysto biernym. W~modulacji bipolarnej gałęzie są zawsze w~przeciwnych
-stanach, więc ze wzoru~\eqref{eq:id} wartość skuteczna prądu mostka jest
-równa wartości skutecznej prądu wyjściowego, a~przy $I_\mathrm{DC} = 0$
-cały ten prąd płynie przez kondensatory:
+tętnień. Największy prąd kondensatorów występuje przy obciążeniu czysto
+biernym, gdy $I_\mathrm{DC} = 0$ i~cały prąd mostka płynie przez
+kondensatory. Prąd ten wyznaczono osobno dla obu metod modulacji.
+
+W~modulacji bipolarnej gałęzie są zawsze w~przeciwnych stanach, więc ze
+wzoru~\eqref{eq:id} wartość skuteczna prądu mostka jest równa wartości
+skutecznej prądu wyjściowego:
 \begin{equation}
   \left|s_\mathrm{a} - s_\mathrm{b}\right| = 1
   \quad\Rightarrow\quad
-  I_\mathrm{C} = I_\mathrm{DC,rms} = I_\mathrm{o} = \frac{\hat{I}_\mathrm{o}}{\sqrt{2}}
+  I_\mathrm{C}^\mathrm{bip} = I_\mathrm{DC,rms}^\mathrm{bip} = I_\mathrm{o}
+  = \frac{\hat{I}_\mathrm{o}}{\sqrt{2}}
   = \frac{\SI{10}{\ampere}}{\sqrt{2}} \approx \SI{7,07}{\ampere},
   \label{eq:Ic}
 \end{equation}
 gdzie:
 \begin{conditions}
-  I_\mathrm{C}      & wartość skuteczna prądu kondensatorów, \\
-  I_\mathrm{DC,rms} & wartość skuteczna prądu $i_\mathrm{DC}$.
+  I_\mathrm{C}^\mathrm{bip}      & wartość skuteczna prądu kondensatorów
+                                   przy modulacji bipolarnej, \\
+  I_\mathrm{DC,rms}^\mathrm{bip} & wartość skuteczna prądu $i_\mathrm{DC}$
+                                   przy modulacji bipolarnej.
 \end{conditions}
-Prąd ten rozłożono na składową o~częstotliwości $2f_1$, wynikającą
-ze wzoru~\eqref{eq:Id2}, i~składowe o~częstotliwości łączeń:
+
+W~modulacji unipolarnej gałęzie porównują ten sam sygnał nośny
+z~sygnałami $U_\mathrm{ref}$ i~$-U_\mathrm{ref}$
+(podrozdział~\ref{subsec:unipolarna}). Ich współczynniki wypełnienia
+zmieniają się więc w~przeciwnych kierunkach:
+\begin{equation}
+  \begin{aligned}
+    D_\mathrm{a} &= \frac{1 + m_\mathrm{a}\sin\omega_1 t}{2}, \\
+    D_\mathrm{b} &= \frac{1 - m_\mathrm{a}\sin\omega_1 t}{2},
+  \end{aligned}
+  \label{eq:Da-Db}
+\end{equation}
+gdzie:
+\begin{conditions}
+  D_\mathrm{a},\ D_\mathrm{b} & współczynniki wypełnienia gałęzi a~i~b.
+\end{conditions}
+Ponieważ obie gałęzie porównują ten sam sygnał nośny, krótszy impuls jednej
+gałęzi zawiera się w~dłuższym impulsie drugiej. Gałęzie są więc
+w~przeciwnych stanach tylko przez część okresu łączeń równą różnicy
+współczynników wypełnienia, a~w~pozostałej części mostek jest w~stanie
+zerowym i~$i_\mathrm{DC} = 0$. Przy prądzie $i_\mathrm{o}$ stałym w~okresie
+łączeń wartość średnia kwadratu prądu mostka w~tym okresie wynosi:
+\begin{equation}
+  \overline{i_\mathrm{DC}^2}
+  = \left|D_\mathrm{a} - D_\mathrm{b}\right| i_\mathrm{o}^2
+  = m_\mathrm{a}\left|\sin\omega_1 t\right| \hat{I}_\mathrm{o}^2
+    \sin^2\left(\omega_1 t - \varphi\right),
+  \label{eq:id2-uni}
+\end{equation}
+gdzie:
+\begin{conditions}
+  \overline{i_\mathrm{DC}^2} & kwadrat prądu $i_\mathrm{DC}$ uśredniony
+                               w~okresie łączeń.
+\end{conditions}
+Wyrażenie~\eqref{eq:id2-uni} ma okres $T_1/2$, więc wystarczy je uśrednić
+w~przedziale $\omega_1 t \in [0, \pi]$, w~którym
+$\left|\sin\omega_1 t\right| = \sin\omega_1 t$. Po podstawieniu
+$\sin^2\beta = \frac{1}{2}\left(1 - \cos 2\beta\right)$ i~scałkowaniu
+otrzymuje się kwadrat wartości skutecznej prądu mostka:
+\begin{equation}
+  \left(I_\mathrm{DC,rms}^\mathrm{uni}\right)^2
+  = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}^2}{\pi}
+    \int_0^\pi \sin\theta \sin^2\left(\theta - \varphi\right) \mathrm{d}\theta
+  = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}^2}{\pi}
+    \left(1 + \frac{\cos 2\varphi}{3}\right),
+  \label{eq:Idrms-uni}
+\end{equation}
+gdzie:
+\begin{conditions}
+  I_\mathrm{DC,rms}^\mathrm{uni} & wartość skuteczna prądu $i_\mathrm{DC}$
+                                   przy modulacji unipolarnej, \\
+  T_1                            & okres składowej podstawowej, \\
+  \theta                         & zmienna całkowania, $\theta = \omega_1 t$.
+\end{conditions}
+Po odjęciu składowej stałej $I_\mathrm{DC}$~\eqref{eq:id-sr} wartość
+skuteczna prądu kondensatorów również jest największa przy
+$\varphi = \SI{90}{\degree}$. Wtedy $I_\mathrm{DC} = 0$,
+$\cos 2\varphi = -1$, a~wzór~\eqref{eq:Idrms-uni} daje:
+\begin{equation}
+  I_\mathrm{C}^\mathrm{uni} = I_\mathrm{DC,rms}^\mathrm{uni}
+  = \sqrt{\frac{2 m_\mathrm{a}\hat{I}_\mathrm{o}^2}{3\pi}}
+  = \sqrt{\frac{2 \cdot 1 \cdot \left(\SI{10}{\ampere}\right)^2}{3\pi}}
+  \approx \SI{4,61}{\ampere},
+  \label{eq:Ic-uni}
+\end{equation}
+gdzie:
+\begin{conditions}
+  I_\mathrm{C}^\mathrm{uni} & wartość skuteczna prądu kondensatorów
+                              przy modulacji unipolarnej.
+\end{conditions}
+W~modulacji unipolarnej prąd kondensatorów jest więc o~około
+\SI{35}{\percent} mniejszy, ponieważ w~stanach zerowych prąd obciążenia
+zamyka się przez tranzystory i~diody mostka, z~pominięciem obwodu prądu
+stałego.
+
+Prąd kondensatorów rozłożono na składową o~częstotliwości $2f_1$,
+wynikającą ze wzoru~\eqref{eq:Id2} i~jednakową dla obu metod modulacji,
+oraz składowe o~częstotliwości łączeń. Indeksy górne ,,bip'' i~,,uni''
+oznaczają modulację bipolarną i~unipolarną:
 \begin{align}
   I_{\mathrm{C}2} &= \frac{\hat{I}_{\mathrm{DC}2}}{\sqrt{2}}
   = \frac{\SI{5}{\ampere}}{\sqrt{2}} \approx \SI{3,54}{\ampere},
   \label{eq:Ic-skladowe} \\
-  I_{\mathrm{C,HF}} &= \sqrt{I_\mathrm{C}^2 - I_{\mathrm{C}2}^2}
+  I_{\mathrm{C,HF}}^\mathrm{bip} &= \sqrt{\left(I_\mathrm{C}^\mathrm{bip}\right)^2 - I_{\mathrm{C}2}^2}
   = \sqrt{7{,}07^2 - 3{,}54^2}\ \si{\ampere} \approx \SI{6,12}{\ampere},
-  \label{eq:Ic-hf}
+  \label{eq:Ic-hf} \\
+  I_{\mathrm{C,HF}}^\mathrm{uni} &= \sqrt{\left(I_\mathrm{C}^\mathrm{uni}\right)^2 - I_{\mathrm{C}2}^2}
+  = \sqrt{4{,}61^2 - 3{,}54^2}\ \si{\ampere} \approx \SI{2,95}{\ampere},
+  \label{eq:Ic-hf-uni}
 \end{align}
 gdzie:
 \begin{conditions}
-  I_{\mathrm{C}2}   & wartość skuteczna składowej $2f_1$, \\
-  I_{\mathrm{C,HF}} & wartość skuteczna składowych o~częstotliwości łączeń.
+  I_{\mathrm{C}2}                & wartość skuteczna składowej $2f_1$, \\
+  I_{\mathrm{C,HF}}^\mathrm{bip},\ I_{\mathrm{C,HF}}^\mathrm{uni}
+    & wartość skuteczna składowych o~częstotliwości łączeń.
 \end{conditions}
+Modulacja unipolarna ponad dwukrotnie zmniejsza składowe o~częstotliwości
+łączeń.
+
 Przy równoległym połączeniu $N_\mathrm{C}$ jednakowych kondensatorów
 przyjęto, że prąd dzieli się między nie po równo. Obie składowe płyną przez
 kondensator jednocześnie, a~straty mocy wywołane każdą z~nich w~rezystancji
@@ -342,17 +453,35 @@ szeregowej sumują się. Dopuszczalny prąd tętnień podany dla danej
 częstotliwości odpowiada tej samej dopuszczalnej mocy strat, dlatego
 obciążenie kondensatora oceniono współczynnikiem:
 \begin{equation}
-  k_\mathrm{C} = \sqrt{\left(\frac{I_{\mathrm{C}2}}{N_\mathrm{C}\, I_\mathrm{R,LF}}\right)^2
-    + \left(\frac{I_{\mathrm{C,HF}}}{N_\mathrm{C}\, I_\mathrm{R,HF}}\right)^2} \leq 1,
+  k_\mathrm{C} = \frac{1}{N_\mathrm{C}}
+    \sqrt{\left(\frac{I_{\mathrm{C}2}}{I_\mathrm{R,LF}}\right)^2
+    + \left(\frac{I_{\mathrm{C,HF}}}{I_\mathrm{R,HF}}\right)^2} \leq 1,
   \label{eq:wym-prad}
 \end{equation}
 gdzie:
 \begin{conditions}
-  k_\mathrm{C}    & współczynnik obciążenia kondensatora prądem tętnień, \\
-  N_\mathrm{C}    & liczba kondensatorów elektrolitycznych, \\
-  I_\mathrm{R,LF} & dopuszczalny prąd tętnień kondensatora przy \SI{120}{\hertz}, \\
-  I_\mathrm{R,HF} & dopuszczalny prąd tętnień kondensatora przy \SI{50}{\kilo\hertz}.
+  k_\mathrm{C}      & współczynnik obciążenia kondensatora prądem tętnień, \\
+  N_\mathrm{C}      & liczba połączonych równolegle kondensatorów
+                      elektrolitycznych, \\
+  I_{\mathrm{C,HF}} & $I_{\mathrm{C,HF}}^\mathrm{bip}$ albo
+                      $I_{\mathrm{C,HF}}^\mathrm{uni}$, zależnie od metody
+                      modulacji, \\
+  I_\mathrm{R,LF}   & dopuszczalny prąd tętnień kondensatora przy
+                      częstotliwości $2f_1$, \\
+  I_\mathrm{R,HF}   & dopuszczalny prąd tętnień kondensatora przy
+                      częstotliwości łączeń.
 \end{conditions}
+Z~warunku~\eqref{eq:wym-prad} wynika najmniejsza liczba kondensatorów
+danego typu, osobna dla każdej metody modulacji:
+\begin{equation}
+  N_\mathrm{C} \geq
+    \sqrt{\left(\frac{I_{\mathrm{C}2}}{I_\mathrm{R,LF}}\right)^2
+    + \left(\frac{I_{\mathrm{C,HF}}}{I_\mathrm{R,HF}}\right)^2}.
+  \label{eq:Nc-min}
+\end{equation}
+Sprawdzono, że dla $m_\mathrm{a} < 1$ prawa strona
+nierówności~\eqref{eq:Nc-min} jest mniejsza dla obu metod modulacji, więc
+punkt pracy~\eqref{eq:punkt-pracy} jest najbardziej niekorzystny.
 
 % ---------------------------------------------------------------------
 \subsection{Wymagania dla kondensatorów foliowych}
@@ -510,9 +639,10 @@ Napięcie znamionowe kondensatorów foliowych musi spełniać ten sam
 warunek~\eqref{eq:UR-wymaganie} co kondensatorów elektrolitycznych.
 Ponieważ podział składowych o~częstotliwości łączeń między kondensatory
 zależy od impedancji połączeń, przyjęto z~zapasem, że pojedynczy kondensator
-foliowy musi przenieść je w~całości:
+foliowy musi przenieść je w~całości. Wymaganie wyznaczono dla modulacji
+bipolarnej, przy której składowe te są największe~\eqref{eq:Ic-hf}:
 \begin{equation}
-  I_\mathrm{R,fol} \geq I_{\mathrm{C,HF}},
+  I_\mathrm{R,fol} \geq I_{\mathrm{C,HF}}^\mathrm{bip},
   \label{eq:wym-prad-f}
 \end{equation}
 gdzie:
@@ -526,46 +656,168 @@ gdzie:
 
 \subsubsection*{Kondensatory elektrolityczne}
 
-Zastosowano trzy połączone równolegle kondensatory Nichicon LGG2C222MELB45
-o~pojemności \SI{2200}{\micro\farad} i~napięciu znamionowym
-\SI{160}{\volt}~\cite{nichicon_lgg}. % SPRAWDZIĆ: typ kondensatora na płytce mocy
-Ich łączna pojemność i~tętnienia napięcia~\eqref{eq:dUdc} wynoszą:
+Zastosowano baterię trzech jednakowych kondensatorów Nichicon
+LGG2C122MELB30 o~pojemności \SI{1200}{\micro\farad} i~napięciu znamionowym
+\SI{160}{\volt}~\cite{nichicon_lgg}. % SPRAWDZIĆ: typ kondensatorów i sposób przełączania na płytce mocy
+Kondensator $C_1$ jest dołączony na stałe, a~kondensatory $C_2$ i~$C_3$
+można odłączać na płytce.
+
+Dopuszczalny prąd tętnień kondensatora wynosi \SI{2,3}{\ampere} przy
+\SI{120}{\hertz} i~temperaturze \SI{105}{\celsius}. Dla innych
+częstotliwości mnoży się go przez współczynnik częstotliwościowy, równy
+$0{,}85$ przy \SI{60}{\hertz}, $1{,}00$ przy \SI{120}{\hertz}, $1{,}45$
+przy \SI{10}{\kilo\hertz} i~$1{,}50$ od
+\SI{50}{\kilo\hertz}~\cite{nichicon_lgg}. Karta katalogowa nie podaje
+współczynnika dla częstotliwości $2f_1 = \SI{100}{\hertz}$, dlatego
+wyznaczono go przez interpolację liniową:
+\begin{equation}
+  \begin{split}
+  k_\mathrm{f}(\SI{100}{\hertz})
+  &= k_\mathrm{f}(\SI{60}{\hertz})
+    + \frac{\SI{100}{\hertz} - \SI{60}{\hertz}}{\SI{120}{\hertz} - \SI{60}{\hertz}}
+      \left[k_\mathrm{f}(\SI{120}{\hertz}) - k_\mathrm{f}(\SI{60}{\hertz})\right] \\
+  &= 0{,}85 + \frac{40}{60}\left(1{,}00 - 0{,}85\right) = 0{,}95,
+  \end{split}
+  \label{eq:kf-100}
+\end{equation}
+gdzie:
+\begin{conditions}
+  k_\mathrm{f} & współczynnik częstotliwościowy dopuszczalnego prądu tętnień.
+\end{conditions}
+Dopuszczalne prądy tętnień jednego kondensatora wynoszą więc:
 \begin{equation}
   \begin{aligned}
-    C_\mathrm{DC} &= 3 \cdot \SI{2200}{\micro\farad} = \SI{6,6}{\milli\farad}, \\
-    \Delta U_\mathrm{DC}
-    &= \frac{1 \cdot \SI{10}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{6,6}{\milli\farad}}
-    \approx \SI{2,4}{\volt}.
+    I_\mathrm{R,LF} &= k_\mathrm{f}(\SI{100}{\hertz})\, I_\mathrm{R,120}
+      = 0{,}95 \cdot \SI{2,3}{\ampere} \approx \SI{2,19}{\ampere}, \\
+    I_\mathrm{R,HF} &= k_\mathrm{f}(\SI{50}{\kilo\hertz})\, I_\mathrm{R,120}
+      = 1{,}50 \cdot \SI{2,3}{\ampere} \approx \SI{3,45}{\ampere},
   \end{aligned}
-  \label{eq:dUdc-wynik}
+  \label{eq:IR-wynik}
 \end{equation}
-Pojemność jest ponad czterokrotnie większa od wymaganej~\eqref{eq:Cmin},
-a~tętnienia stanowią \SI{2,4}{\percent} napięcia $U_\mathrm{DC}$. Napięcie
-znamionowe \SI{160}{\volt} spełnia warunek~\eqref{eq:UR-wymaganie}, a~ze
-wzorów~\eqref{eq:Lmax} i~\eqref{eq:energia-zwrot} wynika:
-\begin{align}
-  L_\mathrm{o,max}
-  &= \frac{\SI{6,6}{\milli\farad} \cdot \left(160^2 - 100^2\right)\,\si{\volt\squared}}{\left(\SI{10}{\ampere}\right)^2}
-  \approx \SI{1,03}{\henry},
-  \label{eq:Lmax-wynik} \\
-  U_\mathrm{DC,max}
-  &= \sqrt{\left(\SI{100}{\volt}\right)^2
-    + \frac{\SI{100}{\milli\henry} \cdot \left(\SI{10}{\ampere}\right)^2}{\SI{6,6}{\milli\farad}}}
-  \approx \SI{107}{\volt}.
-  \label{eq:Udcmax-wynik}
-\end{align}
-Dopuszczalna indukcyjność obciążenia jest więc dziesięciokrotnie większa od
-przyjętej, a~napięcie po zadziałaniu zabezpieczenia pozostaje znacznie
-mniejsze od napięcia przebicia tranzystorów. Dopuszczalne prądy tętnień
-jednego kondensatora wynoszą \SI{2,9}{\ampere} przy \SI{120}{\hertz}
-i~\SI{4,35}{\ampere} przy \SI{50}{\kilo\hertz}~\cite{nichicon_lgg}, więc
-dla $N_\mathrm{C} = 3$ warunek~\eqref{eq:wym-prad} jest spełniony:
+gdzie:
+\begin{conditions}
+  I_\mathrm{R,120} & dopuszczalny prąd tętnień kondensatora przy \SI{120}{\hertz}.
+\end{conditions}
+Najmniejsza liczba kondensatorów wynikająca z~nierówności~\eqref{eq:Nc-min}
+wynosi dla modulacji bipolarnej i~unipolarnej odpowiednio:
 \begin{equation}
-  k_\mathrm{C} = \sqrt{\left(\frac{\SI{3,54}{\ampere}}{3 \cdot \SI{2,9}{\ampere}}\right)^2
-    + \left(\frac{\SI{6,12}{\ampere}}{3 \cdot \SI{4,35}{\ampere}}\right)^2}
-  \approx 0{,}62 \leq 1.
-  \label{eq:Ic-1}
+  \begin{aligned}
+    N_\mathrm{C}^\mathrm{bip} &\geq
+      \sqrt{\left(\frac{\SI{3,54}{\ampere}}{\SI{2,19}{\ampere}}\right)^2
+      + \left(\frac{\SI{6,12}{\ampere}}{\SI{3,45}{\ampere}}\right)^2}
+      \approx 2{,}40
+      &&\Rightarrow\quad N_\mathrm{C}^\mathrm{bip} = 3, \\
+    N_\mathrm{C}^\mathrm{uni} &\geq
+      \sqrt{\left(\frac{\SI{3,54}{\ampere}}{\SI{2,19}{\ampere}}\right)^2
+      + \left(\frac{\SI{2,95}{\ampere}}{\SI{3,45}{\ampere}}\right)^2}
+      \approx 1{,}83
+      &&\Rightarrow\quad N_\mathrm{C}^\mathrm{uni} = 2,
+  \end{aligned}
+  \label{eq:Nc-wynik}
 \end{equation}
+gdzie:
+\begin{conditions}
+  N_\mathrm{C}^\mathrm{bip},\ N_\mathrm{C}^\mathrm{uni} & liczba kondensatorów
+    przy modulacji bipolarnej i~unipolarnej.
+\end{conditions}
+Współczynniki obciążenia~\eqref{eq:wym-prad} wynoszą więc
+$k_\mathrm{C} = 2{,}40/3 \approx 0{,}80$ w~konfiguracji K1
+i~$k_\mathrm{C} = 1{,}83/2 \approx 0{,}92$ w~konfiguracji K2. Dwa
+kondensatory przy modulacji bipolarnej byłyby przeciążone
+($k_\mathrm{C} \approx 1{,}20$), dlatego konfiguracja K1 wymaga trzeciego
+kondensatora. Przy częstotliwości łączeń \SI{10}{\kilo\hertz}
+współczynnik częstotliwościowy wynosi $1{,}45$, a~współczynniki obciążenia
+rosną do $0{,}82$ i~$0{,}92$, więc warunek~\eqref{eq:wym-prad} nadal jest
+spełniony.
+
+Łączną pojemność baterii, tętnienia napięcia~\eqref{eq:dUdc}
+i~największe napięcie po zadziałaniu zabezpieczenia~\eqref{eq:energia-zwrot}
+obliczono dla każdej konfiguracji:
+\begin{equation}
+  C_\mathrm{DC} = N_\mathrm{C}\, C_1,
+  \label{eq:Cdc-N}
+\end{equation}
+gdzie:
+\begin{conditions}
+  C_1 & pojemność jednego kondensatora elektrolitycznego.
+\end{conditions}
+Dla konfiguracji K1 ($N_\mathrm{C} = 3$) otrzymuje się:
+\begin{equation}
+  \begin{aligned}
+    C_\mathrm{DC} &= 3 \cdot \SI{1200}{\micro\farad} = \SI{3,6}{\milli\farad}, \\
+    \Delta U_\mathrm{DC}
+    &= \frac{1 \cdot \SI{10}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{3,6}{\milli\farad}}
+    \approx \SI{4,4}{\volt}, \\
+    U_\mathrm{DC,max}
+    &= \sqrt{\left(\SI{100}{\volt}\right)^2
+      + \frac{\SI{100}{\milli\henry} \cdot \left(\SI{10}{\ampere}\right)^2}{\SI{3,6}{\milli\farad}}}
+    \approx \SI{113}{\volt}.
+  \end{aligned}
+  \label{eq:K1-wynik}
+\end{equation}
+Dla konfiguracji K2 ($N_\mathrm{C} = 2$) otrzymuje się:
+\begin{equation}
+  \begin{aligned}
+    C_\mathrm{DC} &= 2 \cdot \SI{1200}{\micro\farad} = \SI{2,4}{\milli\farad}, \\
+    \Delta U_\mathrm{DC}
+    &= \frac{1 \cdot \SI{10}{\ampere}}{2 \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{2,4}{\milli\farad}}
+    \approx \SI{6,6}{\volt}, \\
+    U_\mathrm{DC,max}
+    &= \sqrt{\left(\SI{100}{\volt}\right)^2
+      + \frac{\SI{100}{\milli\henry} \cdot \left(\SI{10}{\ampere}\right)^2}{\SI{2,4}{\milli\farad}}}
+    \approx \SI{119}{\volt}.
+  \end{aligned}
+  \label{eq:K2-wynik}
+\end{equation}
+Obie konfiguracje spełniają warunek~\eqref{eq:Cmin}. W~konfiguracji K2
+warunek jest spełniony także przy ujemnej odchyłce pojemności
+\SI{-20}{\percent}~\cite{nichicon_lgg}, przy której
+$C_\mathrm{DC} = 0{,}8 \cdot \SI{2,4}{\milli\farad} \approx \SI{1,92}{\milli\farad}$.
+Napięcie $U_\mathrm{DC,max}$ w~obu konfiguracjach jest mniejsze od napięcia
+znamionowego \SI{160}{\volt}, więc warunek~\eqref{eq:UR-wymaganie} jest
+spełniony. Ze wzoru~\eqref{eq:Lmax} największa dopuszczalna indukcyjność
+obciążenia w~konfiguracji K2 wynosi:
+\begin{equation}
+  L_\mathrm{o,max}
+  = \frac{\SI{2,4}{\milli\farad} \cdot \left(160^2 - 100^2\right)\,\si{\volt\squared}}{\left(\SI{10}{\ampere}\right)^2}
+  \approx \SI{0,37}{\henry},
+  \label{eq:Lmax-wynik}
+\end{equation}
+czyli ponad trzykrotnie więcej od przyjętej indukcyjności \SI{100}{\milli\henry}.
+
+W~konfiguracji K3 pozostaje tylko kondensator $C_1$
+($C_\mathrm{DC} = \SI{1,2}{\milli\farad}$), więc warunek~\eqref{eq:Cmin}
+celowo nie jest spełniony. Tej konfiguracji nie dobierano obliczeniowo,
+sprawdzono jedynie napięcie po zadziałaniu zabezpieczenia:
+\begin{equation}
+  U_\mathrm{DC,max}
+  = \sqrt{\left(\SI{100}{\volt}\right)^2
+    + \frac{\SI{100}{\milli\henry} \cdot \left(\SI{10}{\ampere}\right)^2}{\SI{1,2}{\milli\farad}}}
+  \approx \SI{135}{\volt} < \SI{160}{\volt}.
+  \label{eq:K3-wynik}
+\end{equation}
+Jeden kondensator nie spełnia jednak warunku~\eqref{eq:wym-prad} przy prądzie
+$\hat{I}_\mathrm{o} = \SI{10}{\ampere}$, dlatego konfigurację K3 należy
+stosować przy zmniejszonym prądzie obciążenia. Konfiguracje baterii
+zestawiono w~tabeli~\ref{tab:konfiguracje-dc}.
+
+\begin{table}[H]
+  \centering
+  \caption{Konfiguracje baterii kondensatorów elektrolitycznych}
+  \label{tab:konfiguracje-dc}
+  \small
+  \begin{tabular}{@{}l l l c c c c@{}}
+    \toprule
+    \textbf{Konf.} & \textbf{Modulacja} & \textbf{Kondensatory}
+      & $C_\mathrm{DC}$ & $\Delta U_\mathrm{DC}$ & $U_\mathrm{DC,max}$ & $k_\mathrm{C}$ \\
+    \midrule
+    K1 & bipolarna  & $C_1$, $C_2$, $C_3$ & \SI{3,6}{\milli\farad} & \SI{4,4}{\volt}  & \SI{113}{\volt} & $0{,}80$ \\
+    K2 & unipolarna & $C_1$, $C_2$        & \SI{2,4}{\milli\farad} & \SI{6,6}{\volt}  & \SI{119}{\volt} & $0{,}92$ \\
+    K3 & pokaz zbyt małej pojemności & $C_1$ & \SI{1,2}{\milli\farad} & \SI{13,3}{\volt} & \SI{135}{\volt} & $> 1$ \\
+    \bottomrule
+  \end{tabular}
+  \zrodlo{opracowanie własne}
+\end{table}
 
 \subsubsection*{Kondensatory foliowe}
 
@@ -586,7 +838,7 @@ wynoszą:
 Dopuszczalny prąd jednego kondensatora~\cite{tdk_b32774} spełnia
 warunek~\eqref{eq:wym-prad-f}:
 \begin{equation}
-  I_\mathrm{R,fol} = \SI{8}{\ampere} > I_{\mathrm{C,HF}} \approx \SI{6,12}{\ampere}.
+  I_\mathrm{R,fol} = \SI{8}{\ampere} > I_{\mathrm{C,HF}}^\mathrm{bip} \approx \SI{6,12}{\ampere}.
   \label{eq:Irf-wynik}
 \end{equation}
 Wymagania i~parametry wybranych kondensatorów zestawiono
@@ -601,16 +853,18 @@ w~tabeli~\ref{tab:kondensatory-dc}.
     \toprule
     \textbf{Kryterium} & \textbf{Wymaganie} & \textbf{Wartość katalogowa} \\
     \midrule
-    \multicolumn{3}{@{}l}{\textit{Kondensatory elektrolityczne Nichicon LGG2C222MELB45 (3 szt.)}} \\
+    \multicolumn{3}{@{}l}{\textit{Kondensatory elektrolityczne Nichicon LGG2C122MELB30 (3 szt.)}} \\
     Pojemność
       & $\geq \SI{1,59}{\milli\farad}$, wzór~\eqref{eq:Cmin}
-      & $3 \times \SI{2200}{\micro\farad} = \SI{6,6}{\milli\farad}$ \\
+      & K1: $3 \times \SI{1200}{\micro\farad} = \SI{3,6}{\milli\farad}$,
+        K2: $2 \times \SI{1200}{\micro\farad} = \SI{2,4}{\milli\farad}$ \\
     Napięcie znamionowe
       & $\geq \SI{128}{\volt}$, wzór~\eqref{eq:UR-wymaganie}
       & \SI{160}{\volt} \\
     Prąd tętnień
-      & $k_\mathrm{C} \leq 1$, wzór~\eqref{eq:wym-prad}; uzyskano $k_\mathrm{C} \approx 0{,}62$
-      & \SI{2,9}{\ampere} (\SI{120}{\hertz}), \SI{4,35}{\ampere} (\SI{50}{\kilo\hertz}) \\
+      & $N_\mathrm{C}^\mathrm{bip} \geq 2{,}40$, $N_\mathrm{C}^\mathrm{uni} \geq 1{,}83$,
+        wzór~\eqref{eq:Nc-wynik}
+      & \SI{2,19}{\ampere} (\SI{100}{\hertz}), \SI{3,45}{\ampere} (\SI{50}{\kilo\hertz}) \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Kondensatory foliowe TDK B32774D4106K000 (2 szt.)}} \\
     Pojemność
@@ -623,7 +877,7 @@ w~tabeli~\ref{tab:kondensatory-dc}.
       & $\geq \SI{128}{\volt}$, wzór~\eqref{eq:UR-wymaganie}
       & \SI{450}{\volt} \\
     Prąd tętnień
-      & $\geq \SI{6,12}{\ampere}$, wzór~\eqref{eq:wym-prad-f}
+      & $\geq \SI{6,12}{\ampere}$ (modulacja bipolarna), wzór~\eqref{eq:wym-prad-f}
       & \SI{8}{\ampere} (\SI{10}{\kilo\hertz}) \\
     \bottomrule
   \end{tabular}
