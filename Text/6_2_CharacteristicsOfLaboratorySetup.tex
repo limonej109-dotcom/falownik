@@ -33,89 +33,65 @@ funkcjonalne.
 
   \item \textbf{Przekształcanie energii prądu stałego na energię prądu
     przemiennego.} Stanowisko ma pracować jako falownik napięcia w~układzie
-    pełnego mostka (dwie gałęzie łącznikowe, tranzystory $Q_1$--$Q_4$).
-    DC-link należy zasilać z~zewnętrznego zasilacza
-    laboratoryjnego o~regulowanym napięciu, a~nie bezpośrednio z~sieci
-    elektroenergetycznej. Pozwala to rozpoczynać pracę od niskiego napięcia
-    $U_\mathrm{DC}$ i~zwiększać je stopniowo oraz ograniczać prąd pobierany
-    przez układ nastawą zasilacza. Ponieważ zasilacz laboratoryjny zwykle
-    nie może przyjmować energii, energię zwracaną z~obciążenia
-    o~charakterze indukcyjnym musi przejmować kondensator DC-link $C_\mathrm{DC}$.
+    pełnego mostka (tranzystory $Q_1$--$Q_4$). DC-link ma być zasilany
+    z~regulowanego zasilacza laboratoryjnego, a~nie z~sieci, co pozwala
+    stopniowo zwiększać napięcie $U_\mathrm{DC}$ i~ograniczać prąd. Energię
+    zwracaną z~obciążenia indukcyjnego przejmuje kondensator $C_\mathrm{DC}$,
+    ponieważ zasilacz zwykle nie może jej przyjąć.
 
   \item \textbf{Niezależne sterowanie każdym z~czterech tranzystorów.}
-    Każdy tranzystor mostka ma mieć własny, galwanicznie odizolowany kanał
-    sterowania bramkowego, zasilany z~osobnego izolowanego źródła. Takie
-    rozwiązanie, w~odróżnieniu od zasilania typu \textit{bootstrap}, nie
-    nakłada ograniczeń na współczynnik wypełnienia ani na czas, przez jaki
-    tranzystor górny może pozostawać załączony. Umożliwia to realizację
-    dowolnego schematu łączeń, w~tym sterowania przebiegiem prostokątnym
-    o~częstotliwości $f_1$, w~którym każdy tranzystor przewodzi przez
-    połowę okresu napięcia wyjściowego, a~także pracę statyczną, np.~przy
-    sprawdzaniu poszczególnych tranzystorów.
+    Każdy tranzystor ma mieć własny, galwanicznie odizolowany kanał
+    sterowania bramkowego z~osobnym źródłem zasilania. W~odróżnieniu od
+    zasilania typu \textit{bootstrap} nie ogranicza to współczynnika
+    wypełnienia, więc możliwe jest sterowanie przebiegiem prostokątnym
+    i~praca statyczna, np.~przy sprawdzaniu tranzystorów.
 
   \item \textbf{Realizacja różnych metod sterowania.} Stanowisko ma
-    umożliwiać sterowanie falownikiem co najmniej metodami opisanymi
+    umożliwiać sterowanie metodami opisanymi
     w~podrozdziale~\ref{sec: Metody modulacji PWM}: przebiegiem
-    prostokątnym, modulacją szerokości pojedynczego impulsu (przez
-    przesunięcie fazowe sygnałów sterujących gałęzi) oraz bipolarną
-    i~unipolarną modulacją SPWM. Zmiana metody sterowania nie powinna
-    wymagać zmian w~obwodzie mocy, a~jedynie zmiany sygnałów sterujących.
+    prostokątnym, modulacją szerokości pojedynczego impulsu oraz bipolarną
+    i~unipolarną modulacją SPWM. Zmiana metody ma wymagać jedynie zmiany
+    sygnałów sterujących, bez zmian w~obwodzie mocy.
 
   \item \textbf{Regulacja parametrów sterowania.} Użytkownik ma mieć
-    możliwość zmiany częstotliwości podstawowej $f_1$, współczynnika
-    modulacji amplitudowej $m_\mathrm{a}$, częstotliwości łączeń
-    $f_\mathrm{s}$ oraz czasu martwego $t_\mathrm{d}$. Regulacja
-    $m_\mathrm{a}$ powinna obejmować również zakres nadmodulacji, a~regulacja
-    $t_\mathrm{d}$ -- wartości wyraźnie większe od minimalnych, tak aby
-    można było obserwować zniekształcenia napięcia wyjściowego wywołane
-    czasem martwym.
+    możliwość zmiany $f_1$, $m_\mathrm{a}$ (również w~zakresie
+    nadmodulacji), $f_\mathrm{s}$ oraz czasu martwego $t_\mathrm{d}$.
+    Czas martwy ma być regulowany w~zakresie pozwalającym obserwować
+    wywołane nim zniekształcenia napięcia wyjściowego.
 
   \item \textbf{Oddzielenie części sterującej od obwodu mocy.} Sygnały
-    sterujące tranzystorami mają być doprowadzane do stanowiska jako
-    sygnały logiczne z~zewnętrznego układu sterującego (mikrokontrolera lub
-    generatora sygnałów). Wejścia sterujące oraz obwody pomiarowe
-    i~zabezpieczające po stronie układu sterującego mają być galwanicznie
-    odizolowane od obwodu mocy. Dzięki temu układ sterujący, komputer
-    i~przyrządy pomiarowe użytkownika nie są narażone na potencjały
-    występujące w~mostku.
+    sterujące mają być doprowadzane jako sygnały logiczne z~zewnętrznego
+    mikrokontrolera lub generatora. Wejścia sterujące oraz obwody pomiarowe
+    i~zabezpieczające mają być galwanicznie odizolowane od obwodu mocy, aby
+    chronić układ sterujący i~przyrządy użytkownika.
 
   \item \textbf{Zasilanie różnych odbiorników.} Do wyjścia falownika ma
-    być możliwe dołączenie obciążenia rezystancyjnego,
-    rezystancyjno-indukcyjnego oraz filtru wyjściowego LC. Pozwala to
-    porównać przebiegi prądu wyjściowego $i_\mathrm{o}$ i~napięcia
-    wyjściowego $u_\mathrm{o}$ przed filtrem i~za nim oraz zbadać wpływ
+    być możliwe dołączenie obciążenia R, RL oraz filtru wyjściowego LC.
+    Pozwala to porównać przebiegi przed filtrem i~za nim oraz zbadać wpływ
     indukcyjności $L_\mathrm{f}$ na tętnienia prądu.
 
   \item \textbf{Dostęp do sygnałów pomiarowych.} Stanowisko ma zapewniać
-    łatwy dostęp do punktów pomiarowych, umożliwiających rejestrację
-    oscyloskopem co najmniej: napięć gałęzi $u_\mathrm{aN}$
-    i~$u_\mathrm{bN}$, napięcia wyjściowego $u_\mathrm{o}$, prądu
-    wyjściowego $i_\mathrm{o}$, napięcia DC-link
-    $U_\mathrm{DC}$ oraz sygnałów sterujących tranzystorami. Prąd
-    wyjściowy ma być mierzony w~układzie wbudowanym, dającym sygnał
-    napięciowy proporcjonalny do prądu, co pozwala obserwować go bez
-    sondy prądowej.
+    punkty pomiarowe do obserwacji oscyloskopem napięć $u_\mathrm{aN}$,
+    $u_\mathrm{bN}$, $u_\mathrm{o}$, $U_\mathrm{DC}$, prądu
+    $i_\mathrm{o}$ oraz sygnałów sterujących. Prąd wyjściowy ma być
+    mierzony w~układzie wbudowanym, bez potrzeby użycia sondy prądowej.
 
   \item \textbf{Możliwość pomiaru sprawności.} Zaciski wejściowe
-    i~wyjściowe falownika mają umożliwiać dołączenie przyrządów do pomiaru
-    mocy pobieranej z~zasilacza i~mocy oddawanej do obciążenia, tak aby
-    można było wyznaczyć sprawność przekształtnika w~funkcji obciążenia.
+    i~wyjściowe mają umożliwiać dołączenie przyrządów do pomiaru mocy
+    pobieranej i~oddawanej, a~tym samym wyznaczenie sprawności
+    w~funkcji obciążenia.
 
   \item \textbf{Zabezpieczenia i~sygnalizacja stanu.} Stanowisko ma
-    samoczynnie blokować pracę tranzystorów po przekroczeniu
-    dopuszczalnego prądu, niezależnie od oprogramowania układu
-    sterującego, oraz informować układ sterujący o~zadziałaniu
-    zabezpieczenia. Tranzystory nie mogą być załączane, gdy napięcie
-    zasilania sterowników bramkowych jest zbyt niskie. Po wyłączeniu
-    stanowiska musi być możliwe szybkie rozładowanie kondensatora DC-link przez rezystory rozładowcze, załączane przyciskiem,
-    a~stan pracy układu (obecność napięcia, zadziałanie zabezpieczeń) ma
-    być sygnalizowany optycznie. Szczegółowe wymagania
-    przedstawiono w~podrozdziale~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}.
+    sprzętowo blokować tranzystory po przekroczeniu dopuszczalnego prądu
+    i~przy zbyt niskim napięciu zasilania sterowników bramkowych oraz
+    informować o~tym układ sterujący. Kondensator DC-link ma być
+    rozładowywany przyciskiem przez rezystory, a~obecność napięcia
+    i~zadziałanie zabezpieczeń sygnalizowane optycznie (szczegóły
+    w~podrozdziale~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}).
 
-  \item \textbf{Łatwa wymiana łączników.} Tranzystory mocy mają być
-    montowane w~sposób umożliwiający ich wymianę bez lutowania. Pozwala to
-    szybko wymienić uszkodzony element, a~także porównywać pracę
-    falownika z~tranzystorami różnych typów.
+  \item \textbf{Łatwa wymiana łączników.} Tranzystory mają być wymieniane
+    bez lutowania, co ułatwia wymianę uszkodzonego elementu i~porównywanie
+    tranzystorów różnych typów.
 
 \end{enumerate}
 
