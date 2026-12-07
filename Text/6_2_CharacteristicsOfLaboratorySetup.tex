@@ -77,18 +77,20 @@ elementów w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
 
 \subsubsection*{Strona DC}
 
-DC-link jest zasilany z~zasilacza laboratoryjnego o~regulowanym napięciu
-(wymaganie F1). Ćwiczenia prowadzi się przy napięciu znamionowym
-$U_\mathrm{DC,n} = \SI{48}{\volt}$, a~poza zajęciami stanowisko może pracować
-przy napięciu do \SI{100}{\volt}. Zabezpieczenie nadnapięciowe działa przy
-$U_\mathrm{OV} = \SI{120}{\volt}$. % SPRAWDZIĆ: próg zabezpieczenia nadnapięciowego
-Maksymalny prąd pobierany z~DC-link wynosi
-$I_\mathrm{DC,max} = \SI{10}{\ampere}$. Na tę wartość ustawiono próg
-zabezpieczenia nadprądowego, które mierzy prąd w~ujemnej szynie DC-link.
-Wynikają z~tego maksymalna moc chwilowa pobierana z~DC-link oraz, przy
-obciążeniu rezystancyjnym i~$m_\mathrm{a} = 1$, moc średnia i~średni prąd
-zasilacza, równe połowie wartości szczytowych (w~nawiasach przy
-\SI{100}{\volt}):
+Stanowisko jest zasilane z~zasilacza laboratoryjnego o~regulowanym napięciu
+(wymaganie F1). Na zajęciach pracuje przy napięciu znamionowym
+$U_\mathrm{DC,n} = \SI{48}{\volt}$, a~poza nimi można je zasilić napięciem
+do \SI{100}{\volt}. Powyżej $U_\mathrm{OV} = \SI{120}{\volt}$ zadziała
+zabezpieczenie nadnapięciowe. % SPRAWDZIĆ: próg zabezpieczenia nadnapięciowego
+
+Falownik może pobierać z~DC-link prąd o~wartości chwilowej do
+$I_\mathrm{DC,max} = \SI{10}{\ampere}$. Prąd ten jest mierzony w~ujemnej
+szynie DC-link i~po jego przekroczeniu zadziała zabezpieczenie nadprądowe.
+Iloczyn napięcia DC-link i~tego prądu to największa moc chwilowa, jaką
+falownik może pobrać. Przy obciążeniu rezystancyjnym i~$m_\mathrm{a} = 1$
+moc i~prąd zmieniają się od zera do wartości szczytowej z~częstotliwością
+$2f_1$, więc ich wartości średnie są dwa razy mniejsze. Przy napięciu
+\SI{48}{\volt} (w~nawiasie przy \SI{100}{\volt}) otrzymuje się:
 \begin{equation}
   \begin{aligned}
     p_\mathrm{max} &= U_\mathrm{DC}\, I_\mathrm{DC,max} = \SI{480}{\watt}\ (\SI{1000}{\watt}), \\
