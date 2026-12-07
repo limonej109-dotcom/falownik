@@ -86,8 +86,10 @@ zabezpieczenie nadnapięciowe. % SPRAWDZIĆ: próg zabezpieczenia nadnapięciowe
 Falownik może pobierać z~DC-link prąd o~wartości chwilowej do
 $I_\mathrm{DC,max} = \SI{10}{\ampere}$. Prąd ten jest mierzony w~ujemnej
 szynie DC-link i~po jego przekroczeniu zadziała zabezpieczenie nadprądowe.
-Iloczyn napięcia DC-link i~tego prądu to największa moc chwilowa, jaką
-falownik może pobrać. Przy obciążeniu rezystancyjnym i~$m_\mathrm{a} = 1$
+Iloczyn napięcia DC-link i prądu to największa moc chwilowa, jaką
+falownik może pobrać. 
+
+Przy obciążeniu rezystancyjnym i~$m_\mathrm{a} = 1$
 moc i~prąd zmieniają się od zera do wartości szczytowej z~częstotliwością
 $2f_1$, więc ich wartości średnie są dwa razy mniejsze. Przy napięciu
 \SI{48}{\volt} (w~nawiasie przy \SI{100}{\volt}) otrzymuje się:
@@ -119,7 +121,7 @@ regulowany w~zakresie $t_\mathrm{d} = \SIrange{0,5}{2}{\micro\second}$
 (wymaganie F4). % SPRAWDZIĆ: zakres t_d
 
 
-\begin{table}[!htb]
+\begin{table}[H]
   \centering
   \caption{Parametry elektryczne projektowanego stanowiska}
   \label{tab:parametry-elektryczne}
