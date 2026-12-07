@@ -125,7 +125,7 @@ szkielety z nagłówkami podrozdziałów.
 |--------|-----------|
 | `U_\mathrm{DC}` | napięcie DC-link |
 | `C_\mathrm{DC}` | pojemność DC-link |
-| `U_\mathrm{DC,n}` | napięcie znamionowe DC-link (48 V; praca do 100 V, próg OV 120 V) |
+| `U_\mathrm{DC}` | napięcie DC-link; domyślnie znamionowe 48 V (praca do 100 V, próg OV 120 V). Symbolu U_DC,n NIE używać |
 
 Nazewnictwo (zmienione przez autora 2026-12-06): zawsze „DC-link” (nieodmienne: „kondensatory
 DC-link”, „napięcie DC-link”, „z~DC-link”), nie „obwód prądu stałego”, „magistrala DC” ani
@@ -166,7 +166,7 @@ z autorem, czy nadal są aktualne.
   skok prądu mostka 2·Î_o = 20 A → C_fol ≥ 20 µF (spełnione bez zapasu, ΔU_fol = 1 V);
   L_σ ≈ 65 nH (ESL foliowych liczona podwójnie), przepięcie ≈ 14 V.
   Elektrolity (ustalone z autorem 2026-12-06): dobór dla najgorszego przypadku
-  (bipolarna) przy napięciu znamionowym U_DC,n = 48 V (kryterium tętnień 10 % z 48 V →
+  (bipolarna) przy napięciu znamionowym U_DC = 48 V (kryterium tętnień 10 % z 48 V →
   C_min = 3,32 mF); napięcia znamionowe względem progu OV U_OV = 120 V (U_R ≥ 132 V).
   W tekście 4.3: 3 × Nichicon LGG2C152MELB35 (1500 µF/160 V, φ30×35, raster 10 mm);
   C1 na stałe, C2 i C3 odłączane. K1 normalna praca (3 szt., 4,5 mF, k_C = 0,74; spełnia

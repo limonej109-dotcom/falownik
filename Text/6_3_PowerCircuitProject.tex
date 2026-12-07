@@ -42,19 +42,16 @@ Obliczenia przeprowadzono dla granicznego punktu pracy stanowiska przy
 napięciu znamionowym DC-link
 (podrozdział~\ref{sec: Parametry elektryczne projektowanego układu}):
 \begin{equation}
-  \begin{aligned}
-    U_\mathrm{DC} &= U_\mathrm{DC,n} = \SI{48}{\volt}, \\
-    \hat{I}_\mathrm{o} &= \SI{10}{\ampere}, \\
-    f_1 &= \SI{50}{\hertz}, \\
-    m_\mathrm{a} &= 1,
-  \end{aligned}
+  U_\mathrm{DC} = \SI{48}{\volt}, \quad
+  \hat{I}_\mathrm{o} = \SI{10}{\ampere}, \quad
+  f_1 = \SI{50}{\hertz}, \quad
+  m_\mathrm{a} = 1,
   \label{eq:punkt-pracy}
 \end{equation}
 gdzie:
 \begin{conditions}
-  U_\mathrm{DC}      & napięcie DC-link, \\
-  U_\mathrm{DC,n}    & napięcie znamionowe DC-link, \\
-  \hat{I}_\mathrm{o} & amplituda prądu wyjściowego, przyjęta równa $I_\mathrm{DC,max}$, \\
+  U_\mathrm{DC}      & napięcie znamionowe DC-link, \\
+  \hat{I}_\mathrm{o} & amplituda prądu wyjściowego, \\
   f_1                & częstotliwość składowej podstawowej napięcia wyjściowego, \\
   m_\mathrm{a}       & współczynnik modulacji amplitudowej.
 \end{conditions}
@@ -579,7 +576,7 @@ z~kondensatorami foliowymi. Karta katalogowa kondensatorów elektrolitycznych
 nie podaje ich indukcyjności własnej~\cite{nichicon_lgg}, dlatego przyjęto
 szacunkowo $L_\mathrm{el} = \SI{50}{\nano\henry}$. Przyjęto również
 dopuszczalny spadek \SI{1}{\volt}, czyli około \SI{2}{\percent} napięcia
-znamionowego $U_\mathrm{DC,n}$:
+znamionowego $U_\mathrm{DC}$:
 \begin{equation}
   C_\mathrm{fol} \geq \SI{50}{\nano\henry} \cdot \left(\frac{\SI{20}{\ampere}}{\SI{1}{\volt}}\right)^2
   = \SI{20}{\micro\farad}.
@@ -697,7 +694,7 @@ Pojemność baterii spełnia warunek~\eqref{eq:Cmin} także przy ujemnej
 odchyłce \SI{-20}{\percent}, przy której
 $C_\mathrm{DC} = 0{,}8 \cdot \SI{4,5}{\milli\farad} = \SI{3,6}{\milli\farad}$.
 Tętnienia stanowią \SI{7,4}{\percent} napięcia znamionowego
-$U_\mathrm{DC,n}$. Napięcie
+$U_\mathrm{DC}$. Napięcie
 znamionowe \SI{160}{\volt} spełnia warunek~\eqref{eq:UR-wymaganie}
 i~jest wyraźnie większe od napięcia $U_\mathrm{DC,max}$. Ze
 wzoru~\eqref{eq:Lmax} największa dopuszczalna indukcyjność obciążenia
