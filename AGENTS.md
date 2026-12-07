@@ -211,8 +211,8 @@ z autorem, czy nadal są aktualne.
   przez zworki JP21–JP23).
 - 4.3 (autor 2026-12-07): foliowe 2 × TDK B32774D4106K000 potwierdzone, stoją tuż przy
   tranzystorach. L_o = 100 mH to założenie (L_f i obciążenia jeszcze nieznane); po doborze
-  dławika przeliczyć z L_f + L_o. Otwarte: długość połączenia E_IN z płytką mocy, od której
-  zależy L_el (przyjęto 50 nH; przy ok. 500 nH spadek na foliowych ok. 3,2 V zamiast 1 V).
+  dławika przeliczyć z L_f + L_o. L_el = 50 nH zostaje jako szacunek; autor uznał, że taka
+  dokładność wystarczy (2026-12-07).
 
 - Podrozdział 4.3: współczynnik prądu tętnień dla 100 Hz (0,95) z interpolacji liniowej
   60–120 Hz. Obliczenia: `Scripts/obliczenia_rozdz4_kondensator.py`.
