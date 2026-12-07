@@ -274,7 +274,13 @@ Sygnał z~rezystora pomiarowego trafia do zabezpieczenia nadnapięciowego.
 Gdy napięcie DC-link przekroczy $U_\mathrm{OV}$, zabezpieczenie wystawia
 sygnał OV, który rozwiera wyłącznik nadnapięciowy, blokuje sterowniki
 bramkowe i~informuje mikrokontroler. W~ten sposób cały układ zostaje
-wyłączony (wymaganie B3).
+wyłączony (wymaganie B3). Wyłącznikiem jest tranzystor MOSFET z~kanałem
+typu p, którego dren jest dołączony od strony mostka. Jego dioda
+wewnętrzna jest więc diodą zwrotną, przez którą energia
+zwracana z~obciążenia indukcyjnego trafia do baterii kondensatorów
+elektrolitycznych także po jego rozwarciu. Bez niej energię tę
+przejęłyby same kondensatory foliowe, a~napięcie DC-link wzrosłoby do
+wartości niebezpiecznej dla tranzystorów.
 
 \subsubsection*{Płytka obwodu mocy}
 

@@ -203,11 +203,11 @@ z autorem, czy nadal są aktualne.
 
 ## 6. Otwarte sprawy w tekście
 
-- Podrozdział 4.3 (2026-12-07): wzór na U_DC,max zakłada, że po zadziałaniu zabezpieczeń
-  energia z obciążenia wraca do elektrolitów. W 3.5 wyłącznik nadnapięciowy E_IN leży między
-  baterią elektrolitów a mostkiem, więc po jego rozwarciu energię przejmą tylko foliowe
-  (20 µF; przy 0,1 H i 10 A ok. 700 V). Do potwierdzenia z autorem: droga zwrotna (dioda
-  równoległa do wyłącznika) albo inne rozwiązanie. W tekście komentarz `% SPRAWDZIĆ`.
+- Wyłącznik nadnapięciowy E_IN (2026-12-07, schemat autora): PMOS Q9, S od strony elektrolitów,
+  D od strony mostka. Dioda body Q9 to droga zwrotna energii z obciążenia do elektrolitów
+  (opisane w 3.5 i 4.3). Bez niej foliowe 20 µF przy 0,1 H/10 A -> ok. 700 V.
+- Schemat E_IN (2026-12-07) ma 3 × 2200 µF (C43–C45), wszystkie przez zworki JP21–JP23,
+  a tekst 4.3 podaje 3 × 1500 µF, C1 na stałe. Do uzgodnienia z autorem.
 
 - Podrozdział 4.3 (2026-12-06): potwierdzić z autorem typy kondensatorów na płytce mocy
   (elektrolity: propozycja 3 × Nichicon LGG2C122MELB30 przełączane, foliowe TDK
