@@ -200,6 +200,12 @@ z autorem, czy nadal są aktualne.
 
 ## 6. Otwarte sprawy w tekście
 
+- Podrozdział 4.3 (2026-12-07): wzór na U_DC,max zakłada, że po zadziałaniu zabezpieczeń
+  energia z obciążenia wraca do elektrolitów. W 3.5 wyłącznik nadnapięciowy E_IN leży między
+  baterią elektrolitów a mostkiem, więc po jego rozwarciu energię przejmą tylko foliowe
+  (20 µF; przy 0,1 H i 10 A ok. 700 V). Do potwierdzenia z autorem: droga zwrotna (dioda
+  równoległa do wyłącznika) albo inne rozwiązanie. W tekście komentarz `% SPRAWDZIĆ`.
+
 - Podrozdział 4.3 (2026-12-06): potwierdzić z autorem typy kondensatorów na płytce mocy
   (elektrolity: propozycja 3 × Nichicon LGG2C122MELB30 przełączane, foliowe TDK
   B32774D4106K000, wpisy `nichicon_lgg`, `tdk_b32774` z komentarzem `% SPRAWDZIĆ`),

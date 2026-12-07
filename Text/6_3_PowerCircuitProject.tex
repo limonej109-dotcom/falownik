@@ -88,9 +88,11 @@ gdzie:
 \end{conditions}
 Napięcie i~prąd wyjściowy są sinusoidalne:
 \begin{equation}
-  \bar{u}_\mathrm{o} = \hat{U}_{\mathrm{o}(1)} \sin\omega_1 t, \qquad
-  i_\mathrm{o} = \hat{I}_\mathrm{o} \sin\left(\omega_1 t - \varphi\right), \qquad
-  \omega_1 = 2\pi f_1,
+  \begin{aligned}
+    \bar{u}_\mathrm{o} &= \hat{U}_{\mathrm{o}(1)} \sin\omega_1 t, \\
+    i_\mathrm{o}       &= \hat{I}_\mathrm{o} \sin\left(\omega_1 t - \varphi\right), \\
+    \omega_1           &= 2\pi f_1,
+  \end{aligned}
   \label{eq:uo-io}
 \end{equation}
 gdzie:
@@ -102,8 +104,11 @@ gdzie:
 \end{conditions}
 Iloczyn funkcji sinus przekształcono za pomocą tożsamości:
 \begin{equation}
-  \sin\alpha \sin\beta = \frac{1}{2}\left[\cos(\alpha - \beta) - \cos(\alpha + \beta)\right],
-  \qquad \alpha = \omega_1 t, \quad \beta = \omega_1 t - \varphi.
+  \begin{aligned}
+    \sin\alpha \sin\beta &= \frac{1}{2}\left[\cos(\alpha - \beta) - \cos(\alpha + \beta)\right], \\
+    \alpha &= \omega_1 t, \\
+    \beta  &= \omega_1 t - \varphi.
+  \end{aligned}
   \label{eq:tozsamosc}
 \end{equation}
 Po podstawieniu~\eqref{eq:uo-io} do~\eqref{eq:bilans-mocy}
@@ -125,7 +130,12 @@ gdzie:
   i_{\mathrm{DC}2} & składowa prądu $\bar{i}_\mathrm{DC}$ o~częstotliwości $2f_1$.
 \end{conditions}
 Składowa $i_{\mathrm{DC}2}$ wynika z~pulsacji mocy chwilowej odbiornika
-jednofazowego. Jej amplituda wynosi:
+jednofazowego. Moc chwilowa jest iloczynem napięcia i~prądu
+o~częstotliwości $f_1$. W~każdym okresie napięcia wyjściowego osiąga ona
+dwa maksima i~dwa minima, więc pulsuje z~częstotliwością $2f_1$.
+W~symetrycznym układzie trójfazowym pulsacje mocy poszczególnych faz
+znoszą się i~składowa ta nie występuje. Amplituda składowej
+$i_{\mathrm{DC}2}$ wynosi:
 \begin{equation}
   \begin{aligned}
     \hat{I}_{\mathrm{DC}2} &= \frac{\hat{U}_{\mathrm{o}(1)} \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
@@ -153,8 +163,10 @@ się skraca:
   \label{eq:Id2}
 \end{equation}
 Oprócz składowych~\eqref{eq:id-sr} prąd chwilowy~\eqref{eq:id} zawiera
-składowe o~częstotliwości łączeń i~jej wielokrotnościach, które
-zamykają się przez kondensatory~\cite[s.~203]{mohan2012}.
+składowe w~otoczeniu częstotliwości łączeń i~jej wielokrotności, które
+zamykają się przez kondensatory~\cite[s.~203]{mohan2012}. W~modulacji
+bipolarnej pierwsza grupa tych składowych leży w~otoczeniu $f_\mathrm{s}$,
+a~w~modulacji unipolarnej w~otoczeniu $2f_\mathrm{s}$.
 
 % ---------------------------------------------------------------------
 \subsection{Wymagania dla kondensatorów elektrolitycznych}
@@ -178,11 +190,15 @@ gdzie:
   i_\mathrm{C} & prąd kondensatorów elektrolitycznych, \\
   i_\mathrm{z} & prąd zasilacza.
 \end{conditions}
-Najbardziej niekorzystne jest obciążenie czysto bierne
-($\varphi = \SI{90}{\degree}$). Składowa stała $I_\mathrm{DC}$ jest wtedy
-równa zeru, a~prąd $\bar{i}_\mathrm{DC}$ przez połowę okresu jest ujemny,
-więc zasilacz nie dostarcza prądu i~całą składową $i_{\mathrm{DC}2}$
-przenoszą kondensatory:
+Udział zasilacza w~przenoszeniu składowej $i_{\mathrm{DC}2}$ zależy od
+jego dynamiki i~indukcyjności przewodów, dlatego przyjęto, że zasilacz nie
+przenosi jej wcale. Założenie to jest ściśle spełnione przy obciążeniu
+czysto biernym ($\varphi = \SI{90}{\degree}$), dla którego składowa stała
+$I_\mathrm{DC}$ jest równa zeru. W~stanie ustalonym wartość średnia prądu
+kondensatorów jest równa zeru, więc wartość średnia prądu zasilacza jest
+równa $I_\mathrm{DC} = 0$. Prąd zasilacza nie może być ujemny, więc jest
+równy zeru w~każdej chwili, a~całą składową $i_{\mathrm{DC}2}$ przenoszą
+kondensatory:
 \begin{equation}
   i_\mathrm{z} = 0
   \quad\Rightarrow\quad
@@ -254,7 +270,7 @@ gdzie:
 \begin{conditions}
   \Delta U_\mathrm{DC} & wartość międzyszczytowa tętnień napięcia.
 \end{conditions}
-Tętnienia nie zależą od napięcia $U_\mathrm{DC}$. Przyjęto kryterium,
+Przyjęto kryterium,
 zgodnie z~którym tętnienia międzyszczytowe nie mogą przekraczać
 \SI{10}{\percent} napięcia DC-link:
 \begin{equation}
@@ -271,8 +287,9 @@ i~przekształceniu względem $C_\mathrm{DC}$ otrzymuje się wymaganą pojemnoś�
   \approx \SI{3,32}{\milli\farad}.
   \label{eq:Cmin}
 \end{equation}
-Tętnienia nie zależą od napięcia, więc przy wyższym napięciu pracy,
-dochodzącym do \SI{100}{\volt}, stanowią mniejszą jego część. Napięcie
+Wartość międzyszczytowa tętnień~\eqref{eq:dUdc} nie zależy od napięcia
+$U_\mathrm{DC}$, więc przy wyższym napięciu pracy, dochodzącym do
+\SI{100}{\volt}, stanowi mniejszą jego część. Napięcie
 znamionowe jest zatem przypadkiem najbardziej niekorzystnym.
 Amplituda $\hat{I}_{\mathrm{DC}2}$~\eqref{eq:Id2} wynika wyłącznie z~pulsacji
 mocy odbiornika i~nie zależy od metody modulacji. Wymagana
@@ -287,8 +304,11 @@ a~napięcie to może wzrosnąć, na przykład przy błędnej nastawie zasilacza,
 aż do progu zabezpieczenia nadnapięciowego $U_\mathrm{OV} = \SI{120}{\volt}$. Największe napięcie występuje, gdy przy
 takim napięciu zadziała zabezpieczenie nadprądowe. Wszystkie tranzystory
 zostają wtedy wyłączone, a~energia zgromadzona w~indukcyjności obciążenia
-przepływa przez diody zwrotne do kondensatorów. Z~bilansu energii, przy
-pominięciu strat w~diodach i~rezystancji obciążenia, wynika:
+przepływa przez diody zwrotne do kondensatorów. Przyjęto, że kondensatory
+elektrolityczne pozostają wtedy dołączone do mostka, a~zasilacz nie
+pobiera prądu. % SPRAWDZIĆ: wyłącznik nadnapięciowy E_IN (podrozdz. 3.5) leży między baterią elektrolitów a mostkiem; po jego rozwarciu energię przejmą tylko kondensatory foliowe, potrzebna droga zwrotna (np. dioda równoległa do wyłącznika)
+Z~bilansu energii, przy pominięciu strat w~diodach i~rezystancji
+obciążenia, wynika:
 \begin{equation}
   \frac{1}{2} C_\mathrm{DC} U_\mathrm{DC,max}^2
   = \frac{1}{2} C_\mathrm{DC} U_\mathrm{OV}^2 + \frac{1}{2} L_\mathrm{o} \hat{I}_\mathrm{o}^2
@@ -362,7 +382,7 @@ gdzie:
   I_\mathrm{DC,rms} & wartość skuteczna prądu $i_\mathrm{DC}$.
 \end{conditions}
 Prąd ten rozłożono na składową o~częstotliwości $2f_1$, wynikającą
-ze wzoru~\eqref{eq:Id2}, i~składowe o~częstotliwości łączeń:
+ze wzoru~\eqref{eq:Id2}, i~składowe związane z~łączeniami:
 \begin{align}
   I_{\mathrm{C}2} &= \frac{\hat{I}_{\mathrm{DC}2}}{\sqrt{2}}
   = \frac{\SI{5}{\ampere}}{\sqrt{2}} \approx \SI{3,54}{\ampere},
@@ -374,7 +394,8 @@ ze wzoru~\eqref{eq:Id2}, i~składowe o~częstotliwości łączeń:
 gdzie:
 \begin{conditions}
   I_{\mathrm{C}2}   & wartość skuteczna składowej $2f_1$, \\
-  I_{\mathrm{C,HF}} & wartość skuteczna składowych o~częstotliwości łączeń.
+  I_{\mathrm{C,HF}} & wartość skuteczna składowych w~otoczeniu częstotliwości
+                      łączeń i~jej wielokrotności.
 \end{conditions}
 
 Przy równoległym połączeniu $N_\mathrm{C}$ jednakowych kondensatorów
@@ -500,7 +521,8 @@ $\Delta I_\mathrm{DC}$ w~chwili $t = 0$:
 gdzie:
 \begin{conditions}
   L_\mathrm{el}  & indukcyjność połączenia kondensatorów elektrolitycznych z~foliowymi, \\
-  i_\mathrm{el}  & prąd płynący od kondensatorów elektrolitycznych, \\
+  i_\mathrm{el}  & przyrost prądu płynącego od kondensatorów elektrolitycznych
+                   po przełączeniu, \\
   C_\mathrm{fol} & łączna pojemność kondensatorów foliowych, \\
   u_\mathrm{fol} & napięcie kondensatorów foliowych.
 \end{conditions}
@@ -754,9 +776,10 @@ zabezpieczenia bardziej podnosi napięcie. Nawet przy prądzie
   \approx \SI{145}{\volt} < \SI{160}{\volt}.
   \label{eq:K2-wynik}
 \end{equation}
-Po dodaniu przepięcia~\eqref{eq:przepiecie-wynik} napięcie na wyłączanym
-tranzystorze wynosi około \SI{159}{\volt}, czyli pozostaje mniejsze od jego
-napięcia przebicia \SI{200}{\volt}. Konfiguracje baterii zestawiono w~tabeli~\ref{tab:konfiguracje-dc}.
+Przepięcie~\eqref{eq:przepiecie-wynik} występuje w~chwili wyłączenia,
+zanim napięcie DC-link wzrośnie, więc suma obu napięć jest oszacowaniem
+z~zapasem. Wynosi ona około \SI{159}{\volt}, czyli pozostaje mniejsza od
+napięcia przebicia tranzystorów \SI{200}{\volt}. Konfiguracje baterii zestawiono w~tabeli~\ref{tab:konfiguracje-dc}.
 
 \begin{table}[H]
   \centering
@@ -772,7 +795,7 @@ napięcia przebicia \SI{200}{\volt}. Konfiguracje baterii zestawiono w~tabeli~\r
     K2 & pokaz zbyt małej pojemności & $C_1$               & \SI{1,5}{\milli\farad} & \SI{4,52}{\ampere} & \SI{4,8}{\volt} & \SI{145}{\volt} \\
     \bottomrule
   \end{tabular}
-  \par\smallskip\footnotesize $\hat{I}_\mathrm{o,dop}$ -- dopuszczalna amplituda prądu wyjściowego;
+  \par\smallskip\footnotesize $\hat{I}_\mathrm{o,dop}$: dopuszczalna amplituda prądu wyjściowego;
   $\Delta U_\mathrm{DC}$ przy $\hat{I}_\mathrm{o,dop}$; $U_\mathrm{DC,max}$ po zadziałaniu zabezpieczenia przy \SI{10}{\ampere}
   \zrodlo{opracowanie własne}
 \end{table}
