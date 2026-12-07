@@ -72,56 +72,17 @@ i~\ref{sec: Wymagania dydaktyczne}.
 \label{sec: Parametry elektryczne projektowanego układu}
 
 Parametry elektryczne stanowiska zestawiono
-w~tabeli~\ref{tab:parametry-elektryczne}. Są one punktem wyjścia do doboru
-elementów w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
+w~tabeli~\ref{tab:parametry-elektryczne}. Ćwiczenia prowadzi się przy
+napięciu DC-link \SI{48}{\volt}, a~poza zajęciami stanowisko może pracować
+przy napięciu do \SI{100}{\volt}, dlatego część wartości podano dla obu
+napięć, w~kolejności \SI{48}{\volt}~/~\SI{100}{\volt}. Prąd pobierany z~DC-link jest mierzony w~ujemnej szynie DC-link
+i~ograniczony progiem zabezpieczenia nadprądowego. Moc średnią i~średni prąd
+zasilacza podano dla obciążenia rezystancyjnego i~$m_\mathrm{a} = 1$.
+Parametry te są punktem wyjścia do doboru elementów
+w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
+% SPRAWDZIĆ: próg zabezpieczenia nadnapięciowego (120 V) i zakres t_d (0,5-2 us)
 
-\subsubsection*{Strona DC}
-
-Stanowisko jest zasilane z~zasilacza laboratoryjnego o~regulowanym napięciu
-(wymaganie F1). Na zajęciach pracuje przy napięciu znamionowym
-$U_\mathrm{DC} = \SI{48}{\volt}$, a~poza nimi można je zasilić napięciem
-do \SI{100}{\volt}. Powyżej $U_\mathrm{OV} = \SI{120}{\volt}$ zadziała
-zabezpieczenie nadnapięciowe. % SPRAWDZIĆ: próg zabezpieczenia nadnapięciowego
-
-Falownik może pobierać z~DC-link prąd o~wartości chwilowej do
-$I_\mathrm{DC,max} = \SI{10}{\ampere}$. Prąd ten jest mierzony w~ujemnej
-szynie DC-link i~po jego przekroczeniu zadziała zabezpieczenie nadprądowe.
-Iloczyn napięcia DC-link i prądu to największa moc chwilowa, jaką
-falownik może pobrać. 
-
-Przy obciążeniu rezystancyjnym i~$m_\mathrm{a} = 1$
-moc i~prąd zmieniają się od zera do wartości szczytowej z~częstotliwością
-$2f_1$, więc ich wartości średnie są dwa razy mniejsze. Przy napięciu
-\SI{48}{\volt} (w~nawiasie przy \SI{100}{\volt}) otrzymuje się:
-\begin{equation}
-  \begin{aligned}
-    p_\mathrm{max} &= U_\mathrm{DC}\, I_\mathrm{DC,max} = \SI{480}{\watt}\ (\SI{1000}{\watt}), \\
-    P &= \frac{p_\mathrm{max}}{2} = \SI{240}{\watt}\ (\SI{500}{\watt}), \\
-    I_\mathrm{DC} &= \frac{I_\mathrm{DC,max}}{2} = \SI{5}{\ampere}.
-  \end{aligned}
-  \label{eq:pmax}
-\end{equation}
-
-\subsubsection*{Strona AC}
-
-Dla $m_\mathrm{a} = 1$ amplituda składowej podstawowej napięcia wyjściowego
-jest równa $U_\mathrm{DC}$~\eqref{eq:uo1}, a~jej wartość skuteczna wynosi
-$U_{\mathrm{o}(1)} = U_\mathrm{DC}/\sqrt{2} \approx \SI{33,9}{\volt}$
-(\SI{70,7}{\volt} przy \SI{100}{\volt}).
-
-\subsubsection*{Parametry sterowania}
-
-Częstotliwość podstawowa jest stała i~wynosi $f_1 = \SI{50}{\hertz}$,
-a~częstotliwość łączeń jest regulowana w~zakresie
-$f_\mathrm{s} = \SIrange{10}{100}{\kilo\hertz}$. Współczynnik modulacji
-częstotliwościowej~\eqref{eq:mf} wynosi więc od 200 do 2000. Ponieważ
-$m_\mathrm{f} > 21$, częstotliwość łączeń nie musi być wielokrotnością
-$f_1$ (podrozdział~\ref{sec: Metody modulacji PWM}). Czas martwy jest
-regulowany w~zakresie $t_\mathrm{d} = \SIrange{0,5}{2}{\micro\second}$
-(wymaganie F4). % SPRAWDZIĆ: zakres t_d
-
-
-\begin{table}[H]
+\begin{table}[!htb]
   \centering
   \caption{Parametry elektryczne projektowanego stanowiska}
   \label{tab:parametry-elektryczne}
