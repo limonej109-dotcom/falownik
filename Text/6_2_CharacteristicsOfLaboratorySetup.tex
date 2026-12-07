@@ -260,15 +260,19 @@ rys.~\ref{fig:architektura-szczegolowa}.
 \subsubsection*{Moduł wejściowy}
 
 Moduł wejściowy E\textsubscript{IN} łączy zasilacz laboratoryjny z~płytką
-obwodu mocy. Na jego wejściu znajduje się bezpiecznik, który przerywa
-obwód przy zwarciu w~mostku (wymaganie B1). Za nim umieszczono baterię
-kondensatorów elektrolitycznych DC-link, której część można odłączać
-(podrozdział~\ref{sec: Dobór kondensatorów DC-link}). Rezystor pomiarowy
-z~dzielnikiem rezystancyjnym dostarcza sygnału proporcjonalnego do
-napięcia DC-link. Na jego podstawie zabezpieczenie nadnapięciowe po
-przekroczeniu progu $U_\mathrm{OV}$ rozwiera wyłącznik nadnapięciowy,
-który odłącza płytkę obwodu mocy od DC-link, i~przekazuje sygnał OV do
-części sterującej.
+obwodu mocy. Na jego wejściu znajduje się bezpiecznik, który jest
+ostateczną ochroną przed skutkami zwarcia (wymaganie B1). Zaraz za nim
+umieszczono ochronę przed odwrotną polaryzacją (wymaganie B4), a~dalej
+baterię kondensatorów elektrolitycznych DC-link, której część można
+odłączać (podrozdział~\ref{sec: Dobór kondensatorów DC-link}). Za baterią
+znajduje się rezystor pomiarowy z~dzielnikiem, a~za nim wyłącznik
+nadnapięciowy, przez który DC-link jest dołączony do płytki obwodu mocy.
+
+Sygnał z~rezystora pomiarowego trafia do zabezpieczenia nadnapięciowego.
+Gdy napięcie DC-link przekroczy $U_\mathrm{OV}$, zabezpieczenie wystawia
+sygnał OV, który rozwiera wyłącznik nadnapięciowy, blokuje sterowniki
+bramkowe i~informuje mikrokontroler. W~ten sposób cały układ zostaje
+wyłączony (wymaganie B3).
 
 \subsubsection*{Płytka obwodu mocy}
 
