@@ -56,8 +56,9 @@ i~\ref{sec: Wymagania dydaktyczne}.
         & podrozdz.~\ref{sec: Przebiegi napięć i prądów} \\
     F7  & Możliwość pomiaru sprawności przekształtnika
         & podrozdz.~\ref{sec: Badanie sprawności przekształtnika} \\
-    F8  & Zabezpieczenie nadprądowe, nadnapięciowe i~podnapięciowe, rozładowanie
-          $C_\mathrm{DC}$, sygnalizacja stanu
+    F8  & Zabezpieczenie nadprądowe, nadnapięciowe, podnapięciowe
+          i~przed odwrotną polaryzacją, rozładowanie $C_\mathrm{DC}$,
+          sygnalizacja stanu
         & podrozdz.~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania},
           \ref{sec: Ocena działania zabezpieczeń} \\
     F9  & Wymiana tranzystorów bez lutowania
@@ -188,6 +189,11 @@ dotyczące bezpieczeństwa.
     wyłączone, gdy napięcie DC-link przekroczy \SI{120}{\volt}, na przykład
     przy błędnej nastawie zasilacza lub wskutek energii zwracanej
     z~obciążenia indukcyjnego.
+
+  \item \textbf{Ochrona przed odwrotną polaryzacją.} Odwrotne podłączenie
+    zasilacza nie może uszkodzić stanowiska. Bez tej ochrony kondensatory
+    elektrolityczne zostałyby spolaryzowane zaporowo, a~diody wewnętrzne
+    tranzystorów obu gałęzi zwarłyby zasilacz przez mostek.
 
   \item \textbf{Blokada przy zbyt niskim napięciu sterowników.} Tranzystory
     nie mogą być załączane, gdy napięcie zasilania sterowników bramkowych
