@@ -206,15 +206,14 @@ z autorem, czy nadal są aktualne.
 - Wyłącznik nadnapięciowy E_IN (2026-12-07, schemat autora): PMOS Q9, S od strony elektrolitów,
   D od strony mostka. Dioda body Q9 to droga zwrotna energii z obciążenia do elektrolitów
   (opisane w 3.5 i 4.3). Bez niej foliowe 20 µF przy 0,1 H/10 A -> ok. 700 V.
-- Schemat E_IN (2026-12-07) ma 3 × 2200 µF (C43–C45), wszystkie przez zworki JP21–JP23,
-  a tekst 4.3 podaje 3 × 1500 µF, C1 na stałe. Do uzgodnienia z autorem.
+- Elektrolity (autor 2026-12-07): obowiązuje tekst 4.3 (3 × Nichicon LGG2C152MELB35 1500 µF/160 V,
+  C1 na stałe, C2 i C3 przez zworki). Autor dostosuje schemat E_IN (obecnie 3 × 2200 µF, wszystkie
+  przez zworki JP21–JP23).
+- 4.3: nadal niepotwierdzone przez autora L_o,max = 100 mH oraz foliowe TDK B32774D4106K000
+  (komentarze `% SPRAWDZIĆ` w tekście).
 
-- Podrozdział 4.3 (2026-12-06): potwierdzić z autorem typy kondensatorów na płytce mocy
-  (elektrolity: propozycja 3 × Nichicon LGG2C122MELB30 przełączane, foliowe TDK
-  B32774D4106K000, wpisy `nichicon_lgg`, `tdk_b32774` z komentarzem `% SPRAWDZIĆ`),
-  sposób przełączania (zworki/przełączniki) oraz kryterium tętnień 10 % U_DC.
-  Współczynnik prądu tętnień dla 100 Hz (0,95) z interpolacji liniowej 60–120 Hz.
-  Obliczenia: `Scripts/obliczenia_rozdz4_kondensator.py`.
+- Podrozdział 4.3: współczynnik prądu tętnień dla 100 Hz (0,95) z interpolacji liniowej
+  60–120 Hz. Obliczenia: `Scripts/obliczenia_rozdz4_kondensator.py`.
 - `Config/Bibliography.bib`, wpis `instrukcja`: uzupełnić autorów i rok
   instrukcji „Falowniki jednofazowe – zajęcia symulacyjne” (AGH, KEiASPE).
 - Pozycje `barlik1998`, `rashid2014`, `bose2002`, `kjaer2005`, `murai1987`,
