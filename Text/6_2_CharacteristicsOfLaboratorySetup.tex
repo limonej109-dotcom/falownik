@@ -284,7 +284,7 @@ DC-link znajduje się bocznik o~rezystancji \SI{5}{\milli\ohm}. Spadek napięcia
 nim jest wzmacniany przez wzmacniacz pomiarowy, a~zabezpieczenie nadprądowe
 porównuje go z~progiem odpowiadającym prądowi
 $I_\mathrm{DC,max} = \SI{10}{\ampere}$ i~po jego przekroczeniu wystawia
-sygnał OC.
+sygnał OC, który blokuje sterowniki bramkowe i informuje mikrokontroler.
 
 \subsubsection*{Płytka LLC}
 
@@ -305,7 +305,7 @@ z~mikrokontrolera, a~na wejście IN$-$ sygnał FAULT.
 Sygnały OC i~OV przechodzą przez izolator cyfrowy na stronę
 mikrokontrolera. Trafiają do mikrokontrolera, który rejestruje zadziałanie
 zabezpieczenia, oraz do bramki OR, która wytwarza sygnał FAULT. Sygnał ten
-blokuje przez wejścia IN$-$ wszystkie sterowniki bramkowe, niezależnie od
+blokuje przez wejścia IN wszystkie sterowniki bramkowe, niezależnie od
 programu mikrokontrolera (wymaganie B2).
 
 Bariera izolacji galwanicznej oddziela mikrokontroler od obwodu mocy
