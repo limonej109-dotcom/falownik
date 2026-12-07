@@ -232,8 +232,10 @@ w~podrozdziale~\ref{sec: Możliwe ćwiczenia laboratoryjne}.
 
 Stanowisko ma budowę modułową. Składa się z~czterech płytek: modułu
 wejściowego E\textsubscript{IN}, płytki obwodu mocy, płytki sterowników
-bramkowych,~płytk filtra wyjściowego LLC i  z~mikrokontrolera, który generuje sygnały
-sterujące. Płytki połączono złączami XT, przez które płynie prąd toru mocy,
+bramkowych i~płytki filtrów wyjściowych LLC, oraz z~mikrokontrolera, który
+generuje sygnały sterujące. Płytka sterowników bramkowych jest nakładana od
+góry na płytkę obwodu mocy, nad mostkiem H, a~płytkę mikrokontrolera wpina
+się z~przodu płytki obwodu mocy. Płytki połączono złączami XT, przez które płynie prąd toru mocy,
 oraz złączami GPIO, przez które przesyłane są sygnały. Podział na płytki
 pozwala uruchamiać i~sprawdzać każdy moduł osobno, a~w~razie uszkodzenia
 wymienić tylko jeden z~nich. Schemat blokowy stanowiska przedstawiono na
@@ -293,8 +295,10 @@ obciążenie (wymaganie F6).
 
 \subsubsection*{Płytka sterowników bramkowych i~izolacja galwaniczna}
 
-Sterowniki bramkowe umieszczono na osobnej płytce, która odbiera sygnały PWM
-z~mikrokontrolera i~przekazuje sygnały bramkowe do płytki obwodu mocy.
+Sterowniki bramkowe umieszczono na osobnej płytce, nakładanej na płytkę
+obwodu mocy. Sygnały PWM z~mikrokontrolera trafiają do niej przez płytkę
+obwodu mocy, a~sygnały bramkowe wracają do tranzystorów przez złącze między
+płytkami.
 Każdy tranzystor mostka ma własny kanał sterowania bramkowego (wymaganie
 F2). Kanały są zasilane z~zasilacza pomocniczego \SI{15}{\volt} przez
 osobne izolowane przetwornice, a~masa każdego kanału jest połączona ze
