@@ -94,6 +94,9 @@ szkielety z nagłówkami podrozdziałów.
     f_\mathrm{s}  & częstotliwość łączeń.
   \end{conditions}
   ```
+- W podrozdziale 4.3 wzory (4.1) punkt pracy, (4.4) u_o/i_o/ω_1 i (4.5) tożsamość
+  z α, β zostają **w jednej linii, po przecinku** (decyzja autora 2026-12-07).
+  Nie rozbijać ich na `aligned`.
 - Rysunki: podpis **pod** rysunkiem, tabele: podpis **nad** tabelą. Pod
   każdym rysunkiem i tabelą linia ze źródłem:
   `\zrodlo{opracowanie własne}` albo
