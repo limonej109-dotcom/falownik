@@ -116,6 +116,9 @@ szkielety z nagłówkami podrozdziałów.
   Lokalizacja **nie jest drukowana w PDF** (przełącznik `\pokazstronyfalse`
   w preambule `0_EngineeringThesis.tex`, ustalone z autorem 2026-11-28);
   widać ją tylko w kodzie. `\pokazstronytrue` włącza ją z powrotem.
+- **Zasady autora dla źródeł (2026-12-08):** liczba źródeł nie jest ograniczona; nie
+  używać źródeł trudno dostępnych, których nie da się zweryfikować. Cytowanie stawiać
+  przy zdaniu, które z danego źródła pochodzi (a nie zbiorczo na końcu akapitu).
 - Preferowane źródła autora (są w projekcie): `mohan2003` (Mohan, Undeland,
   Robbins, 3. wyd. – skan bez warstwy tekstowej, strony 200–203 potwierdzone
   zrzutami ekranu autora), `mohan2012` (Mohan, *Power Electronics: A First
