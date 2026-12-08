@@ -31,11 +31,11 @@ diody zwrotnej, dlatego nie są potrzebne osobne diody~\cite[s.~22]{mohan2012}.
 Wyłączony tranzystor blokuje napięcie DC-link powiększone o~przepięcie
 na indukcyjności pętli komutacyjnej. Napięcie DC-link może wzrosnąć do
 progu zabezpieczenia nadnapięciowego $U_\mathrm{OV}$, a~po zadziałaniu
-zabezpieczeń dodatkowo wskutek energii zwracanej z~obciążenia
+zabezpieczeń jeszcze wyżej, wskutek energii zwracanej z~obciążenia
 indukcyjnego (podrozdział~\ref{sec: Dobór kondensatorów DC-link}).
-Napięcie i~prąd znamionowy tranzystorów dobiera się z~zapasem, który
-zapewnia niezawodną pracę~\cite[s.~29]{mohan2012}. Przyjęto współczynnik
-zapasu napięciowego $k_\mathrm{U} = 1{,}5$ względem progu $U_\mathrm{OV}$:
+Napięcie znamionowe tranzystorów dobiera się więc
+z~zapasem~\cite[s.~29]{mohan2012}. Przyjęto współczynnik zapasu
+$k_\mathrm{U} = 1{,}5$ względem progu $U_\mathrm{OV}$:
 \begin{equation}
   U_{(\mathrm{BR})\mathrm{DSS}} \geq k_\mathrm{U}\, U_\mathrm{OV}
   = 1{,}5 \cdot \SI{120}{\volt} = \SI{180}{\volt},
@@ -47,14 +47,12 @@ gdzie:
   k_\mathrm{U}                  & współczynnik zapasu napięciowego, \\
   U_\mathrm{OV}                 & próg zabezpieczenia nadnapięciowego.
 \end{conditions}
-Warunek ten spełniają tranzystory klasy \SI{200}{\volt}. Tranzystory
-klasy \SI{150}{\volt} miałyby zapas tylko \SI{25}{\percent} względem
-progu $U_\mathrm{OV}$, a~wyższa klasa napięciowa oznacza większą rezystancję
-przewodzenia~\cite[s.~23]{mohan2012}.
-Największe napięcie na wyłączanym tranzystorze, wyznaczone
-w~podrozdziale~\ref{sec: Dobór kondensatorów DC-link} dla najbardziej
-niekorzystnego przypadku, wynosi około \SI{159}{\volt}, więc mieści się
-w~klasie \SI{200}{\volt}.
+Warunek ten spełniają tranzystory klasy \SI{200}{\volt}. Klasa
+\SI{150}{\volt} dawałaby zapas tylko \SI{25}{\percent}, a~klasa wyższa niż
+\SI{200}{\volt} zwiększałaby rezystancję przewodzenia~\cite[s.~23]{mohan2012}.
+Największe napięcie na wyłączanym tranzystorze w~najbardziej niekorzystnym
+przypadku, wyznaczone w~podrozdziale~\ref{sec: Dobór kondensatorów DC-link},
+wynosi około \SI{159}{\volt} i~również mieści się w~klasie \SI{200}{\volt}.
 
 \subsubsection*{Prąd}
 
