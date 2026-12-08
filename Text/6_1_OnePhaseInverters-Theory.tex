@@ -24,8 +24,9 @@ Falownik napięcia składa się z~następujących elementów:
 \begin{itemize}
   \item \textbf{Kondensatory DC-link $C_\mathrm{DC}$.} Utrzymują
     w~przybliżeniu stałe napięcie $U_\mathrm{DC}$ w~okresie przełączania.
-    Dostarczają impulsowy prąd płynący do mostka przy przełączeniach
-    i~przejmują energię zwracaną z~obciążenia. Umieszczone tuż przy łącznikach
+    Dostarczają impulsowy prąd płynący do mostka przy
+    przełączeniach~\cite[s.~2, 10]{parler2020} i~przejmują energię zwracaną
+    z~obciążenia. Umieszczone tuż przy łącznikach
     ograniczają wpływ indukcyjności pasożytniczych i~przepięcia przy
     przełączeniach~\cite[s.~203]{mohan2012}.
   \item \textbf{Łączniki z~diodami zwrotnymi.} Łącznikami są w~pełni
@@ -43,7 +44,7 @@ Falownik napięcia składa się z~następujących elementów:
     bramkowe załączają i~wyłączają tranzystory.
   \item \textbf{Filtr wyjściowy LC.} Tłumi harmoniczne napięcia wyjściowego
     związane z~przełączaniem, gdy obciążenie wymaga napięcia zbliżonego do
-    sinusoidalnego~\cite[s.~202--203]{mohan2012}.
+    sinusoidalnego~\cite[s.~202--203]{mohan2012}, \cite[s.~5]{tiduay6}.
 \end{itemize}
 
 \subsubsection*{Gałąź falownika}
@@ -111,11 +112,12 @@ załączany w~chwili wyłączania drugiego, przez krótki czas przewodziłyby ob
 i~kondensator DC-link zostałby zwarty przez gałąź (ang.~\textit{shoot-through}).
 Dlatego tranzystor załącza się z~opóźnieniem $t_\mathrm{d}$ względem
 wyłączenia drugiego tranzystora gałęzi. Opóźnienie to nazywa się czasem
-martwym (ang.~\textit{dead time})~\cite[s.~237--238]{mohan2003}.
+martwym (ang.~\textit{dead time})~\cite[s.~237--238]{mohan2003},
+\cite[s.~881]{murai1987}.
 
 W~czasie martwym prąd obciążenia przewodzi jedna z~diod zwrotnych, więc
 potencjał węzła wyjściowego zależy od kierunku prądu, a~nie od sygnału
-sterującego. Dla falownika mostkowego wartość średnia błędu napięcia
+sterującego~\cite[s.~882]{murai1987}. Dla falownika mostkowego wartość średnia błędu napięcia
 wyjściowego w~okresie przełączania wynosi w~przybliżeniu~\cite[s.~237--238]{mohan2003}:
 \begin{equation}
   \Delta \bar{u}_\mathrm{o} \approx -2\, t_\mathrm{d}\, f_\mathrm{s}\,
@@ -130,10 +132,11 @@ gdzie:
   i_\mathrm{o} & prąd obciążenia.
 \end{conditions}
 Błąd zmienia znak wraz z~prądem obciążenia, więc zmniejsza amplitudę składowej
-podstawowej i~wprowadza harmoniczne niskich rzędów
-(3., 5., 7.)~\cite[s.~238--239]{mohan2003}. Czas martwy powinien być zatem
-możliwie krótki, ale dłuższy od czasu wyłączania tranzystora z~uwzględnieniem
-opóźnień w~torze sterowania bramkowego~\cite[s.~237--238]{mohan2003}.
+podstawowej~\cite[s.~883--884]{murai1987} i~wprowadza harmoniczne niskich rzędów
+(3., 5., 7.)~\cite[s.~238--239]{mohan2003}, \cite[s.~882]{murai1987}. Czas
+martwy powinien być zatem możliwie krótki~\cite[s.~882]{murai1987}, ale
+dłuższy od czasu wyłączania tranzystora z~uwzględnieniem opóźnień w~torze
+sterowania bramkowego~\cite[s.~237--238]{mohan2003}.
 
 % ---------------------------------------------------------------------
 \section{Topologie jednofazowych falowników}
@@ -289,7 +292,7 @@ w~podrozdziale~\ref{sec: Metody modulacji PWM}.
   \smallskip
     $s_\mathrm{a}$, $s_\mathrm{b}$ -- funkcje przełączające gałęzi a~i~b;
     1 -- łącznik załączony, 0 -- łącznik wyłączony
-  \zrodlo{opracowanie własne na podstawie~\cite[s.~194]{mohan2012}}
+  \zrodlo{opracowanie własne na podstawie~\cite[s.~194]{mohan2012}, \cite[s.~5]{tiduay6}}
 \end{table}
 
 Przy sterowaniu przebiegiem prostokątnym amplituda harmonicznej rzędu $n$
@@ -479,7 +482,7 @@ $f_1$~\cite[s.~192]{mohan2012}, \cite[podrozdz.~8-3-1]{mohan2003}.
 Ponieważ $f_\mathrm{s}$ jest wielokrotnie większa od $f_1$, harmoniczne
 leżą daleko od składowej podstawowej i~łatwo je usunąć filtrem
 dolnoprzepustowym, który nie tłumi składowej
-podstawową~\cite[s.~202]{mohan2012}.
+podstawowej~\cite[s.~202]{mohan2012}, \cite[s.~13]{tiduay6}.
 
 Dla $m_\mathrm{a} > 1$ (nadmodulacja) zależność~\eqref{eq:uo1} przestaje
 obowiązywać. Amplituda składowej podstawowej rośnie nieliniowo aż do
@@ -516,7 +519,7 @@ nośnego z~sygnałem $U_\mathrm{ref}$, a~gałąź~b poprzez porównania
 tego samego sygnału nośnego z~sygnałem odwróconym $-U_\mathrm{ref}$
 (rys.~\ref{fig:pwm-unipolarna}). Wykorzystywane są przy tym również stany
 zerowe mostka (tab.~\ref{tab:stany-mostka},
-rys.~\ref{fig:mostek-stany}e i~\ref{fig:mostek-stany}f). W~dodatnim półokresie składowej
+rys.~\ref{fig:mostek-stany}e i~\ref{fig:mostek-stany}f)~\cite[s.~5]{tiduay6}. W~dodatnim półokresie składowej
 podstawowej napięcie wyjściowe przełącza się między wartościami
 $U_\mathrm{DC}$ i~$0$, a~w~ujemnym między $0$ i~$-U_\mathrm{DC}$~\cite[podrozdz.~8-3-2-2]{mohan2003}.
 Amplituda składowej podstawowej w~zakresie liniowym jest taka sama jak
