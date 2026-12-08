@@ -247,7 +247,7 @@ uszkodzenia wymienić tylko jeden z~nich. Schemat blokowy stanowiska
 przedstawiono na rys.~\ref{fig:architektura-stanowiska}, a~szczegółowy
 schemat blokowy, obejmujący zabezpieczenia i~izolację galwaniczną torów
 sterowania, na rys.~\ref{fig:architektura-szczegolowa}. Układy scalone
-zastosowane w~stanowisku zestawiono w~tabeli~\ref{tab:uklady-scalone}.
+i~podzespoły zastosowane w~stanowisku zestawiono w~tabeli~\ref{tab:uklady-scalone}.
 
 \begin{figure}[htbp]
   \centering
@@ -336,15 +336,16 @@ w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
 % komparatora zabezpieczenia nadnapięciowego, stabilizatora LDO i mikrokontrolera/FPGA.
 \begin{table}[H]
   \centering
-  \caption{Układy scalone zastosowane w~stanowisku}
+  \caption{Układy scalone i~podzespoły zastosowane w~stanowisku}
   \label{tab:uklady-scalone}
   \small
   \begin{tabular}{@{}L{35mm} L{105mm}@{}}
     \toprule
-    \textbf{Układ} & \textbf{Funkcja} \\
+    \textbf{Układ / podzespół} & \textbf{Funkcja} \\
     \midrule
     UCC27511A    & sterownik bramkowy tranzystora MOSFET (po jednym na kanał) \\
     SN6507       & sterownik push-pull izolowanej przetwornicy zasilającej kanał \\
+    Würth 750319692 & transformator izolowanej przetwornicy zasilającej kanał (przekładnia 1,4:1, z~odczepem środkowym) \\
     ISO7720      & izolator cyfrowy sygnałów OC i~OV \\
     OPA192       & wzmacniacz operacyjny w~układzie wzmacniacza różnicowego napięcia bocznika \\
     TLV1842      & komparatory zabezpieczenia nadprądowego \\
