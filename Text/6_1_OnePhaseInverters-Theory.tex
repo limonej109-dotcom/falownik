@@ -36,8 +36,8 @@ Falownik napięcia składa się z~następujących elementów:
     tranzystora, więc łącznik przewodzi prąd w~obu
     kierunkach~\cite[s.~190--191]{mohan2012}. W~tranzystorze MOSFET diodą
     zwrotną jest jego wewnętrzna dioda podłożowa (ang.~\textit{body diode}).
-    Prąd w~kierunku przeciwnym może też płynąć przez załączony kanał
-    tranzystora~\cite[s.~22, 57]{mohan2012}.
+    Po upływie czasu martwego prąd w~kierunku przeciwnym może też płynąć
+    przez załączony kanał tranzystora~\cite[s.~22, 57]{mohan2012}.
   \item \textbf{Gałęzie falownika.} Każdą gałąź tworzą dwa łączniki połączone
     szeregowo. Ich działanie opisano poniżej.
   \item \textbf{Układ sterowania.} Modulator wyznacza chwile przełączeń
@@ -51,7 +51,7 @@ Falownik napięcia składa się z~następujących elementów:
 \subsubsection*{Gałąź falownika}
 
 Gałąź falownika składa się z~dwóch łączników połączonych szeregowo między
-biegunem dodatnim i~ujemnym  kondensatora $C_\mathrm{DC}$
+biegunem dodatnim i~ujemnym kondensatora $C_\mathrm{DC}$
 (rys.~\ref{fig:mostek-h}). Łączniki są sterowane komplementarnie: gdy jeden
 jest załączony, drugi jest wyłączony. Stan gałęzi opisuje funkcja przełączająca
 $s_\mathrm{a}$, równa~$1$ przy załączonym łączniku górnym i~$0$ przy
@@ -226,7 +226,7 @@ wyjściowe jest różnicą napięć gałęzi~\cite[s.~194]{mohan2012}:
 gdzie:
 \begin{conditions}
   u_\mathrm{o}                    & napięcie wyjściowe falownika (między węzłami a~i~b), \\
-  u_\mathrm{aN},\ u_\mathrm{bN}   & napięcia węzłów wyjściowych gałęzi a~i~b względem bieguna N, \\
+  u_\mathrm{aN},\ u_\mathrm{bN}   & napięcia węzłów wyjściowych gałęzi a~i~b względem ujemnego bieguna DC-link, \\
   s_\mathrm{a},\ s_\mathrm{b}     & funkcje przełączające gałęzi a~i~b; 
 \end{conditions}
 
@@ -315,11 +315,11 @@ półmostkowy~\cite[podrozdz.~8-3-2]{mohan2003}.
 
 Tranzystor MOSFET w~falowniku załącza się napięciem bramka--źródło
 $u_\mathrm{GS}$. W~falowniku półmostkowym i~mostkowym źródła tranzystorów
-dolnych ($Q_2$, a~w~mostku także $Q_4$) są dołączone do bieguna N, czyli do
+dolnych ($Q_2$, a~w~mostku także $Q_4$) są dołączone do ujemnego bieguna DC-link, czyli do
 stałego potencjału, który może być potencjałem odniesienia układu sterowania. Źródła
 tranzystorów górnych ($Q_1$, a~w~mostku także $Q_3$) są natomiast dołączone
 do węzłów wyjściowych, których potencjał przy każdym przełączeniu zmienia się
-skokowo między potencjałami biegunów N~i~P. Potencjałem odniesienia układu
+skokowo między potencjałami ujemnego i~dodatniego bieguna DC-link. Potencjałem odniesienia układu
 sterowania bramkowego tranzystora górnego musi więc być potencjał jego źródła,
 zmieniający się razem z~węzłem wyjściowym (ang.~\textit{floating gate
 driver})~\cite[s.~29]{mohan2012}. Zasila się go z~układu bootstrap albo
