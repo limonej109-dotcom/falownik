@@ -27,11 +27,11 @@ Wprowadzone 2026-12-08, commit `91af39b`. Uwagi promotora podane w cudzysłowie.
 - 2.2 („Na czym opiera Pan takie twierdzenie?”): podstawowe topologie to półmostek, mostek i układ przeciwsobny (Mohan, podrozdz. 8-3); wyjaśnione, dlaczego pominięto układ przeciwsobny.
 - „Brak wyjaśnień symboli”, „Wyjaśnić”: objaśnienia symboli przy wzorach (2.4)–(2.12); przy (2.6) wyjaśnione wartości s_a − s_b.
 - „Napięcia źródła” zamiast „napięcia DC-link” (wada półmostka).
-- „Źródło?” przy (2.7): dodany Mohan, podrozdz. 8-3-2-3.
-- Stan zerowy („przewodzą kanały dwóch tranzystorów MOSFET – do zweryfikowania”): prąd płynie przez oba załączone tranzystory, w jednym wstecznie; dioda przewodzi tylko w czasie martwym. To samo dopisane przy stanach aktywnych mostka; opis dróg prądu w półmostku pozostawiony w pierwotnej wersji (decyzja autora).
+- „Źródło?” przy (2.7): dodany Mohan, podrozdz. 8-3-2-3, i odwołanie do wzoru (2.5); przy (2.7) objaśnienie symboli „gdzie:”.
+- Stan zerowy („przewodzą kanały dwóch tranzystorów MOSFET – do zweryfikowania”): prąd krąży przez kanały obu załączonych tranzystorów, w jednym wstecznie. Pozostały opis mostka (stany aktywne, drogi prądu) w pierwotnej wersji (decyzja autora); w półmostku również pierwotna wersja.
 - „Zamiast masy lepiej potencjał odniesienia”: poprawione w opisie sterowania tranzystorów górnych.
 - Tabela 2.2 („referencyjnym”): „Sterowniki o pływającym potencjale referencyjnym”.
-- Tabela 2.1: pod tabelą objaśnienie „1 – łącznik załączony, 0 – wyłączony”.
+- Tabela 2.1: pod tabelą, obok objaśnienia s_a, s_b, dopisane „1 – łącznik załączony, 0 – łącznik wyłączony”.
 - 2.3: usunięte „(modulujący)” i „dwustanowy”; „steruje stanem łączników” → „steruje łącznikami”; usunięte zdanie o trapezowym sygnale referencyjnym (jedynym źródłem była instrukcja).
 - „?” przy m_a: wszędzie „współczynnik modulacji amplitudowej”, jak w tabeli 3.2.
 - Obwiedziony „+”: usunięty plus przed U_DC w tekście, w tabeli 2.1 i na rysunkach.

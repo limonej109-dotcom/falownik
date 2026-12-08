@@ -230,10 +230,10 @@ kondensatorach~\cite[podrozdz.~8-3-1]{mohan2003}.
 \subsubsection*{Falownik mostkowy}
 
 Falownik mostkowy, nazywany również mostkiem~H lub falownikiem dwugałęziowym
-(rys.~\ref{fig:mostek-h}), składa się z~dwóch gałęzi: gałęzi~a (łączniki
-$Q_1$, $Q_2$) oraz gałęzi~b (łączniki $Q_3$, $Q_4$). Obciążenie dołączone
-jest między węzły wyjściowe obu gałęzi, a~napięcie wyjściowe jest różnicą
-napięć gałęzi~\cite[s.~194]{mohan2012}:
+(rys.~\ref{fig:mostek-h}), składa się z~dwóch gałęzi:
+gałęzi~a (łączniki $Q_1$, $Q_2$) oraz gałęzi~b (łączniki $Q_3$, $Q_4$).
+Obciążenie dołączone jest między węzły wyjściowe obu gałęzi, a~napięcie
+wyjściowe jest różnicą napięć gałęzi~\cite[s.~194]{mohan2012}:
 \begin{equation}
   u_\mathrm{o} = u_\mathrm{aN} - u_\mathrm{bN}
   = \left(s_\mathrm{a} - s_\mathrm{b}\right) U_\mathrm{DC},
@@ -263,20 +263,18 @@ obciążenia w~poszczególnych stanach pokazano na rys.~\ref{fig:mostek-stany}.
 
 W~stanach aktywnych przewodzą łączniki leżące na przekątnej mostka:
 tranzystory $Q_1$ i~$Q_4$ albo $Q_2$ i~$Q_3$ (rys.~\ref{fig:mostek-stany}a
-i~\ref{fig:mostek-stany}b), a~energia płynie z~DC-link do obciążenia. Po
-wyłączeniu tranzystorów indukcyjność obciążenia podtrzymuje prąd, który
-w~czasie martwym zamyka się przez diody zwrotne leżące na drugiej przekątnej
+i~\ref{fig:mostek-stany}b), a~energia płynie z~DC-link do
+obciążenia. Po wyłączeniu tranzystorów indukcyjność obciążenia podtrzymuje
+prąd, który zamyka się przez diody zwrotne leżące na drugiej przekątnej
 (rys.~\ref{fig:mostek-stany}c i~\ref{fig:mostek-stany}d). Napięcie wyjściowe
 zmienia wtedy znak, a~energia zgromadzona w~obciążeniu wraca do kondensatora
-$C_\mathrm{DC}$. Gdy po czasie martwym zostaną załączone tranzystory drugiej
-przekątnej, prąd przejmują ich kanały, przewodzące wstecznie.
+$C_\mathrm{DC}$.
 
 Stan zerowy uzyskuje się przez załączenie obu łączników górnych albo obu
-dolnych. Prąd obciążenia krąży wtedy przez oba załączone tranzystory, bez
-udziału DC-link (rys.~\ref{fig:mostek-stany}e i~\ref{fig:mostek-stany}f).
-W~jednym z~nich płynie od drenu do źródła, a~w~drugim wstecznie. Dioda
-zwrotna przewodzi tylko w~czasie martwym, przed załączeniem drugiego
-tranzystora. Stan zerowy jest wykorzystywany w~modulacji unipolarnej opisanej
+dolnych. Prąd obciążenia krąży wtedy przez kanały obu załączonych
+tranzystorów, w~jednym z~nich wstecznie, bez udziału DC-link
+(rys.~\ref{fig:mostek-stany}e i~\ref{fig:mostek-stany}f). Stan ten jest
+wykorzystywany w~modulacji unipolarnej opisanej
 w~podrozdziale~\ref{sec: Metody modulacji PWM}.
 
 \begin{figure}[p]
@@ -305,19 +303,24 @@ w~podrozdziale~\ref{sec: Metody modulacji PWM}.
   \end{tabular}
 
   \smallskip
-  {\footnotesize 1 -- łącznik załączony, 0 -- łącznik wyłączony}
+    $s_\mathrm{a}$, $s_\mathrm{b}$ -- funkcje przełączające gałęzi a~i~b;
+    1 -- łącznik załączony, 0 -- łącznik wyłączony
   \zrodlo{opracowanie własne na podstawie~\cite[s.~194]{mohan2012}}
 \end{table}
 
 Przy sterowaniu przebiegiem prostokątnym amplituda harmonicznej rzędu $n$
 jest dwukrotnie większa niż w~falowniku półmostkowym zasilanym tym samym
-napięciem~\cite[podrozdz.~8-3-2-3]{mohan2003}:
+napięciem (wzór~\eqref{eq:polmostek-harm})~\cite[podrozdz.~8-3-2-3]{mohan2003}:
 \begin{equation}
   \hat{U}_{\mathrm{o}(n)} = \frac{4}{n\pi}\, U_\mathrm{DC},
   \qquad n = 1, 3, 5, \ldots,
   \label{eq:mostek-harm}
 \end{equation}
-gdzie oznaczenia są takie same jak we wzorze~\eqref{eq:polmostek-harm}.
+gdzie:
+\begin{conditions}
+  \hat{U}_{\mathrm{o}(n)} & amplituda harmonicznej rzędu $n$ napięcia wyjściowego, \\
+  n                       & rząd harmonicznej.
+\end{conditions}
 Przy tym samym napięciu blokowania łączników, równym $U_\mathrm{DC}$,
 falownik mostkowy dostarcza zatem dwukrotnie większe napięcie wyjściowe,
 a~przy tej samej mocy wyjściowej pobiera dwukrotnie mniejszy prąd niż układ
