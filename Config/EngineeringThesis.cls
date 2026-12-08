@@ -97,11 +97,11 @@
   \vspace*{10mm}
 
   % Thesis title: 
-  {\fontspec{Inter}\fontsize{16pt}{13pt}\selectfont \itshape \@titlepl}\\
+  {\fontspec{Inter}\fontsize{16pt}{20pt}\selectfont \itshape \@titlepl\par}
   \vspace*{3mm}
-  {\fontspec{Inter}\fontsize{16pt}{13pt}\selectfont \itshape \@titleen}
+  {\fontspec{Inter}\fontsize{16pt}{20pt}\selectfont \itshape \@titleen\par}
 
-  \vspace*{37mm}
+  \vfill
 
   \end{center}
 
@@ -110,7 +110,7 @@
   {\fontspec{Inter}\fontsize{10pt}{12pt}\selectfont Autor: \@authorpl}\\
   {\fontspec{Inter}\fontsize{10pt}{12pt}\selectfont Kierunek studiów: \@fieldofstudypl}\\
   {\fontspec{Inter}\fontsize{10pt}{12pt}\selectfont Opiekun pracy: \@supervisorpl}\\
-  \vspace*{22mm}
+  \vspace*{12mm}
 
 
 % Date:
@@ -153,11 +153,11 @@
   \vspace*{10mm}
 
   % Thesis title: 
-  {\fontspec{Inter}\fontsize{16pt}{13pt}\selectfont \itshape \@titleen}\\
+  {\fontspec{Inter}\fontsize{16pt}{20pt}\selectfont \itshape \@titleen\par}
   \vspace*{3mm}
-  {\fontspec{Inter}\fontsize{16pt}{13pt}\selectfont \itshape \@titlepl}
+  {\fontspec{Inter}\fontsize{16pt}{20pt}\selectfont \itshape \@titlepl\par}
 
-  \vspace*{37mm}
+  \vfill
 
   \end{center}
 
@@ -166,7 +166,7 @@
   {\fontspec{Inter}\fontsize{10pt}{12pt}\selectfont Author: \@authoren}\\
   {\fontspec{Inter}\fontsize{10pt}{12pt}\selectfont Field of Study: \@fieldofstudyen}\\
   {\fontspec{Inter}\fontsize{10pt}{12pt}\selectfont Thesis supervisor: \@supervisoren}\\
-  \vspace*{22mm}
+  \vspace*{12mm}
 
 
 % Date:
