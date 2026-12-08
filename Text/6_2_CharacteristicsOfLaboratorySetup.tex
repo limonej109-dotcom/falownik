@@ -187,8 +187,8 @@ dotyczące bezpieczeństwa.
 \section{Wymagania dydaktyczne}
 \label{sec: Wymagania dydaktyczne}
 
-Stanowisko ma uzupełniać zajęcia symulacyjne z~falowników jednofazowych,
-prowadzone w~ramach przedmiotu Napęd elektryczny i~energoelektronika. Student powinien móc porównać przebiegi
+Stanowisko ma uzupełniać zajęcia symulacyjne z~falowników
+jednofazowych. Student powinien móc porównać przebiegi
 uzyskane w~symulacji z~przebiegami zmierzonymi w~rzeczywistym układzie
 i~wyjaśnić różnice między nimi. Przyjęto następujące wymagania
 dydaktyczne.
@@ -240,7 +240,7 @@ w~podrozdziale~\ref{sec: Możliwe ćwiczenia laboratoryjne}.
 Stanowisko ma budowę modułową. Składa się z~czterech płytek: filtru
 wejściowego, płytki obwodu mocy, płytki sterowników bramkowych i~filtru
 wyjściowego LC, oraz z~mikrokontrolera lub układu FPGA, który generuje
-sygnały sterujące. Dalej dla uproszczenia mowa jest o~mikrokontrolerze.
+sygnały sterujące.
 Płytka sterowników bramkowych jest nakładana od góry na płytkę obwodu mocy,
 nad mostkiem~H, a~płytkę mikrokontrolera wpina się z~przodu płytki obwodu
 mocy. Płytki połączono złączami XT, przez które płynie prąd toru mocy, oraz
@@ -270,9 +270,8 @@ zastosowane w~stanowisku zestawiono w~tabeli~\ref{tab:uklady-scalone}.
 
 \subsubsection*{Filtr wejściowy}
 
-Filtr wejściowy łączy zasilacz laboratoryjny z~płytką obwodu mocy. Oprócz
-baterii kondensatorów elektrolitycznych DC-link zawiera on zabezpieczenia
-toru zasilania. Na jego wejściu znajduje się bezpiecznik, który jest
+Filtr wejściowy łączy zasilacz laboratoryjny z~płytką
+obwodu mocy. Na jego wejściu znajduje się bezpiecznik, który jest
 ostateczną ochroną przed skutkami zwarcia (wymaganie B1). Zaraz za nim
 umieszczono ochronę przed odwrotną polaryzacją (wymaganie B4), a~dalej
 baterię kondensatorów elektrolitycznych DC-link, której część można
@@ -299,13 +298,12 @@ Na płytce obwodu mocy znajduje się mostek H z~tranzystorami $Q_1$--$Q_4$,
 montowanymi w~podstawkach (wymaganie F9). Bezpośrednio przy tranzystorach
 umieszczono baterię kondensatorów foliowych, która zamyka pętlę komutacyjną
 (podrozdział~\ref{sec: Dobór kondensatorów DC-link}). W~ujemnej szynie
-DC-link znajduje się bocznik o~rezystancji \SI{5}{\milli\ohm}. Spadek
-napięcia na nim wzmacnia wzmacniacz różnicowy zbudowany na wzmacniaczu operacyjnym OPA192. Dwa komparatory
-TLV1842 porównują to napięcie z~progami odpowiadającymi prądowi
-$\pm I_\mathrm{DC,max} = \pm\SI{10}{\ampere}$. Po przekroczeniu progu
-zatrzask na bramkach NAND SN74LVC2G00 wystawia sygnał OC
-(ang.~\textit{Over-Current}), który blokuje sterowniki bramkowe i~informuje
-mikrokontroler.
+DC-link znajduje się bocznik o~rezystancji \SI{5}{\milli\ohm}. Spadek napięcia na
+nim jest wzmacniany przez wzmacniacz pomiarowy, a~zabezpieczenie nadprądowe
+porównuje go z~progiem odpowiadającym prądowi
+$I_\mathrm{DC,max} = \SI{10}{\ampere}$ i~po jego przekroczeniu wystawia
+sygnał OC (ang.~\textit{Over-Current}), który blokuje sterowniki bramkowe
+i~informuje mikrokontroler.
 
 \subsubsection*{Filtr wyjściowy LC}
 
@@ -319,16 +317,13 @@ obwodu mocy. Sygnały PWM z~mikrokontrolera trafiają do niej przez płytkę
 obwodu mocy, a~sygnały bramkowe wracają do tranzystorów przez złącze między
 płytkami.
 Każdy tranzystor mostka ma własny kanał sterowania bramkowego (wymaganie
-F2). Sterownikami bramkowymi są układy UCC27511A. Kanały są zasilane
-z~zasilacza pomocniczego \SI{15}{\volt} przez osobne izolowane przetwornice.
-Każdą przetwornicę tworzą sterownik push-pull SN6507, transformator
-Würth~750319692 z~odczepem środkowym i~prostownik, a~napięcia bramki
-wytwarza stabilizator liniowy. Potencjałem odniesienia każdego kanału jest
-potencjał źródła sterowanego tranzystora. Sygnały sterujące docierają do kanału przez
+F2). Kanały są zasilane z~zasilacza pomocniczego \SI{15}{\volt} przez
+osobne izolowane przetwornice, a~potencjałem odniesienia każdego kanału
+jest potencjał źródła sterowanego tranzystora. Sygnały sterujące docierają do kanału przez
 własny izolator cyfrowy. Na wejście IN+ sterownika podawany jest sygnał PWM
 z~mikrokontrolera, a~na wejście IN$-$ sygnał FAULT.
 
-Sygnały OC i~OV przechodzą przez izolator cyfrowy ISO7720 na stronę
+Sygnały OC i~OV przechodzą przez izolator cyfrowy na stronę
 mikrokontrolera. Trafiają do mikrokontrolera, który rejestruje zadziałanie
 zabezpieczenia, oraz do bramki OR, która wytwarza sygnał FAULT. Sygnał ten
 blokuje przez wejścia IN wszystkie sterowniki bramkowe, niezależnie od

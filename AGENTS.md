@@ -206,7 +206,10 @@ z autorem, czy nadal są aktualne.
 
 ## 6. Otwarte sprawy w tekście
 
-- Uwagi promotora (PDF „V0_SFo”, wprowadzone 2026-12-08):
+- Uwagi promotora (PDF „V0_SFo”, wprowadzone 2026-12-08). **Zasada autora (2026-12-08):
+  tekst wychodzi z wersji sprzed poprawek (`519a0e1`), zmieniane są tylko miejsca zaznaczone
+  przez promotora i to, o co prosi autor. Nie przeredagowywać niczego ponad to.**
+  Lista zmian: `POPRAWKI_V0_SFo.md`.
   - **Instrukcji laboratoryjnej (`instrukcja`) nie cytujemy** — „instrukcji nie umieszczamy
     w bibliografii”. Wpis został w .bib, ale nie może być cytowany.
   - Terminologia: „gałąź falownika” (nie „gałąź łącznikowa”), „okres/częstotliwość
@@ -216,11 +219,12 @@ z autorem, czy nadal są aktualne.
     z~wykorzystaniem narzędzia AI (Claude, Anthropic) na podstawie~…” (decyzja autora).
   - Płytki stanowiska: „filtr wejściowy” (dawniej moduł E_IN) i „filtr wyjściowy LC”
     (dawniej płytka LLC). Sterowanie: „mikrokontroler lub układ FPGA”.
-  - Każdy wzór ma objaśnienie symboli; każde twierdzenie i rysunek ma źródło.
+  - Objaśnienia symboli dodane przy wzorach wskazanych przez promotora; każdy rysunek ma źródło.
   - Schematy: MOSFET jako `nigfete, solderdot`; źródło przez makro `\zrodloDC`
     (okrąg ze strzałką wewnątrz); kropki tylko w węzłach (nie w narożnikach).
-  - W stanie zerowym i po czasie martwym prąd przewodzi kanał MOSFET wstecznie;
-    diody zwrotne przewodzą tylko w czasie martwym.
+  - Stan zerowy mostka: prąd przez kanały obu załączonych tranzystorów, w jednym wstecznie.
+    Opisy dróg prądu w półmostku i stanów aktywnych mostka zostają w pierwotnej wersji
+    (bez dopisków o czasie martwym) – decyzja autora.
 - Schematy blokowe .drawio eksportowane do PDF headless (viewer drawio + Playwright),
   bez aplikacji draw.io.
 - Do uzupełnienia (tabela 3.3): typy izolatorów cyfrowych PWM, bramki OR, komparatora
