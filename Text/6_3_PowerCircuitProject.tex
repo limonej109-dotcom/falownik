@@ -89,58 +89,20 @@ gdzie:
   \hat{I}_\mathrm{Q} & wartość szczytowa prądu tranzystora, \\
   \hat{I}_\mathrm{o} & amplituda prądu wyjściowego.
 \end{conditions}
-Załączony tranzystor MOSFET przewodzi prąd w~obu kierunkach, a~przy
-prądzie wstecznym spadek napięcia na kanale jest mniejszy niż na diodzie
-wewnętrznej~\cite[s.~57]{mohan2012}. Przy pominięciu czasu martwego górny
-tranzystor gałęzi a~przewodzi więc prąd $i_\mathrm{o}$ przez część okresu
-przełączania równą współczynnikowi wypełnienia gałęzi $D_\mathrm{a}$.
-Z~zależności~\eqref{eq:uaN-sr} i~\eqref{eq:uo1} wynika, że w~obu metodach
-modulacji współczynnik ten wynosi:
+Każdy łącznik mostka przewodzi prąd obciążenia średnio przez połowę okresu
+napięcia wyjściowego, niezależnie od metody modulacji. Wartość skuteczna
+prądu tranzystora wynosi więc:
 \begin{equation}
-  D_\mathrm{a}(t) = \frac{1}{2}\left(1 + m_\mathrm{a} \sin\omega_1 t\right),
-  \label{eq:Da-t}
-\end{equation}
-gdzie:
-\begin{conditions}
-  D_\mathrm{a}(t) & współczynnik wypełnienia gałęzi a~w~okresie przełączania, \\
-  m_\mathrm{a}    & współczynnik modulacji amplitudowej, \\
-  \omega_1        & pulsacja składowej podstawowej napięcia wyjściowego.
-\end{conditions}
-Wartość skuteczną prądu tranzystora wyznaczono, uśredniając kwadrat prądu
-przewodzonego w~kolejnych okresach przełączania w~okresie napięcia
-wyjściowego. Po podstawieniu $i_\mathrm{o} = \hat{I}_\mathrm{o}\sin(\omega_1 t - \varphi)$
-oraz $\theta = \omega_1 t$ otrzymuje się:
-\begin{equation}
-  \begin{split}
-  I_\mathrm{Q,rms}^2
-  &= \frac{1}{2\pi} \int_0^{2\pi} D_\mathrm{a}(\theta)\, i_\mathrm{o}^2(\theta)\, \mathrm{d}\theta
-   = \frac{\hat{I}_\mathrm{o}^2}{4\pi} \int_0^{2\pi}
-     \left(1 + m_\mathrm{a}\sin\theta\right) \sin^2(\theta - \varphi)\, \mathrm{d}\theta \\
-  &= \frac{\hat{I}_\mathrm{o}^2}{4}
-   + \frac{m_\mathrm{a}\hat{I}_\mathrm{o}^2}{4\pi}
-     \underbrace{\int_0^{2\pi} \sin\theta \sin^2(\theta - \varphi)\, \mathrm{d}\theta}_{0}
-   = \frac{\hat{I}_\mathrm{o}^2}{4},
-  \end{split}
-  \label{eq:iq-rms-calka}
+  I_\mathrm{Q,rms} = \frac{I_\mathrm{o}}{\sqrt{2}}
+  = \frac{\hat{I}_\mathrm{o}}{2}
+  = \frac{\SI{10}{\ampere}}{2} = \SI{5}{\ampere},
+  \label{eq:iq-rms}
 \end{equation}
 gdzie:
 \begin{conditions}
   I_\mathrm{Q,rms} & wartość skuteczna prądu tranzystora, \\
-  \varphi          & kąt przesunięcia fazowego prądu względem napięcia, \\
-  \theta           & kąt fazowy składowej podstawowej.
+  I_\mathrm{o}     & wartość skuteczna prądu wyjściowego.
 \end{conditions}
-Druga całka jest równa zeru, ponieważ iloczyn $\sin\theta \sin^2(\theta - \varphi)$
-zawiera tylko składowe o~pulsacjach $\omega_1$ i~$3\omega_1$. Wartość
-skuteczna prądu tranzystora wynosi więc:
-\begin{equation}
-  I_\mathrm{Q,rms} = \frac{\hat{I}_\mathrm{o}}{2}
-  = \frac{\SI{10}{\ampere}}{2} = \SI{5}{\ampere}.
-  \label{eq:iq-rms}
-\end{equation}
-Wynik nie zależy od współczynnika modulacji, kąta $\varphi$ ani metody
-modulacji. Ten sam wynik otrzymuje się dla dolnego tranzystora, który
-przewodzi przez część okresu przełączania równą $1 - D_\mathrm{a}$, oraz
-dla tranzystorów gałęzi b.
 
 \subsubsection*{Wybrany tranzystor}
 
