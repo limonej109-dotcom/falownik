@@ -274,7 +274,16 @@ umieszczono ochronę przed odwrotną polaryzacją (wymaganie B4), a~dalej
 baterię kondensatorów elektrolitycznych DC-link, której część można
 odłączać (podrozdział~\ref{sec: Dobór kondensatorów DC-link}). Za baterią
 znajduje się rezystor pomiarowy z~dzielnikiem, a~za nim wyłącznik
-nadnapięciowy, przez który DC-link jest dołączony do płytki obwodu mocy.
+nadnapięciowy, przez który DC-link jest dołączony do płytki obwodu mocy. Schemat filtru wejściowego
+pokazano na rys.~\ref{fig:schemat-filtr-wejsciowy}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Pictures/3_Characteristics/schemat_filtr_wejsciowy.png}
+  \caption{Schemat ideowy filtru wejściowego}
+  \label{fig:schemat-filtr-wejsciowy}
+  \zrodlo{opracowanie własne w~programie KiCad}
+\end{figure}
 
 Sygnał z~rezystora pomiarowego trafia do zabezpieczenia nadnapięciowego.
 Gdy napięcie DC-link przekroczy próg zabezpieczenia nadnapięciowego
