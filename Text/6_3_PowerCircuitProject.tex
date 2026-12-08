@@ -86,44 +86,41 @@ gdzie:
 \subsubsection*{Wybrany tranzystor}
 
 Zastosowano tranzystory IRFP260MPbF w~obudowie TO-247AC. Ich napięcie
-przebicia wynosi \SI{200}{\volt}, a~rezystancja przewodzenia nie
-przekracza \SI{40}{\milli\ohm} przy napięciu bramka--źródło \SI{10}{\volt}
-i~prądzie drenu \SI{28}{\ampere}~\cite[s.~2]{irfp260m}. Dopuszczalny prąd
-ciągły drenu wynosi \SI{50}{\ampere} przy temperaturze obudowy
-\SI{25}{\celsius} i~\SI{35}{\ampere} przy \SI{100}{\celsius}, a~prąd
-impulsowy \SI{200}{\ampere}~\cite[s.~1]{irfp260m}. Obciążalność prądowa
-jest więc kilkakrotnie większa od wymaganej~\eqref{eq:iq-szczyt}. Zapas
-ten jest korzystny na stanowisku dydaktycznym, ponieważ tranzystory
-wytrzymują krótkotrwałe przeciążenia przy błędach w~połączeniach, zanim
-zadziała zabezpieczenie nadprądowe.
+przebicia wynosi \SI{200}{\volt}, rezystancja przewodzenia nie przekracza
+\SI{40}{\milli\ohm}, a~dopuszczalny prąd ciągły drenu przy temperaturze
+obudowy \SI{100}{\celsius} wynosi \SI{35}{\ampere}~\cite[s.~1--2]{irfp260m}.
+Obciążalność prądowa jest więc kilkakrotnie większa od
+wymaganej~\eqref{eq:iq-szczyt}. Zapas ten jest korzystny na stanowisku
+dydaktycznym, ponieważ tranzystory wytrzymują krótkotrwałe przeciążenia
+przy błędach w~połączeniach, zanim zadziała zabezpieczenie nadprądowe.
+Pozostałe parametry zestawiono w~tabeli~\ref{tab:mosfet}.
 
-Straty przewodzenia jednego tranzystora oszacowano dla rezystancji
-przewodzenia podanej w~temperaturze \SI{25}{\celsius}:
+Rezystancja przewodzenia rośnie wraz z~temperaturą
+złącza~\cite[s.~23]{mohan2012}. Przy temperaturze złącza
+\SI{50}{\celsius} jest około 1,15 razy większa niż
+w~\SI{25}{\celsius}~\cite[s.~3]{irfp260m}, więc straty przewodzenia
+jednego tranzystora wynoszą:
 \begin{equation}
-  P_\mathrm{cond} = I_\mathrm{Q,rms}^2\, R_\mathrm{DS(on)}
-  = \left(\SI{5}{\ampere}\right)^2 \cdot \SI{40}{\milli\ohm} = \SI{1}{\watt},
+  P_\mathrm{cond} = I_\mathrm{Q,rms}^2\, R_\mathrm{DS(on)}(\SI{50}{\celsius})
+  = \left(\SI{5}{\ampere}\right)^2 \cdot 1{,}15 \cdot \SI{40}{\milli\ohm}
+  \approx \SI{1,2}{\watt},
   \label{eq:pcond-szac}
 \end{equation}
 gdzie:
 \begin{conditions}
-  P_\mathrm{cond} & straty przewodzenia jednego tranzystora.
+  P_\mathrm{cond} & straty przewodzenia jednego tranzystora, \\
+  R_\mathrm{DS(on)}(\SI{50}{\celsius}) & rezystancja przewodzenia przy temperaturze złącza \SI{50}{\celsius}.
 \end{conditions}
-Rezystancja przewodzenia rośnie wraz z~temperaturą złącza~\cite[s.~23]{mohan2012},
-dlatego straty przewodzenia i~straty łączeniowe wyznaczono dokładniej
-w~podrozdziale~\ref{sec: Analiza strat mocy}.
+Straty łączeniowe wyznaczono w~podrozdziale~\ref{sec: Analiza strat mocy}.
 
-Dopuszczalne napięcie bramka--źródło wynosi $\pm\SI{20}{\volt}$,
-a~napięcie progowe od \SI{2}{\volt} do \SI{4}{\volt}~\cite[s.~1--2]{irfp260m}.
 Sterowniki bramkowe podają napięcia $\SI{12}{\volt}$ i~$-\SI{5}{\volt}$
 (podrozdział~\ref{sec: Dobór sterowników bramkowych}), które mieszczą się
-w~tym zakresie. Napięcie \SI{12}{\volt} jest większe od napięcia
-\SI{10}{\volt}, dla którego podano rezystancję przewodzenia, więc
-tranzystor jest w~pełni załączony. Napięcie ujemne zwiększa odstęp od
-napięcia progowego i~zmniejsza ryzyko niezamierzonego załączenia
+w~dopuszczalnym zakresie $\pm\SI{20}{\volt}$~\cite[s.~1]{irfp260m}.
+Napięcie \SI{12}{\volt} jest większe od napięcia \SI{10}{\volt}, dla
+którego podano rezystancję przewodzenia, więc tranzystor jest w~pełni
+załączony. Napięcie ujemne zmniejsza ryzyko niezamierzonego załączenia
 tranzystora przez prąd pojemności dren--bramka przy przełączaniu drugiego
-tranzystora gałęzi. Całkowity ładunek bramki nie przekracza
-\SI{234}{\nano\coulomb}~\cite[s.~2]{irfp260m} i~wyznacza obciążenie
-sterowników bramkowych.
+tranzystora gałęzi.
 
 Czas martwy musi być dłuższy od czasu wyłączania tranzystora, aby oba
 tranzystory gałęzi nie przewodziły jednocześnie. Typowe czasy opóźnienia
@@ -146,20 +143,8 @@ Przy większej rezystancji bramki i~z~opóźnieniami sterownika czas
 wyłączania będzie dłuższy, ale blisko pięciokrotny zapas względem
 najmniejszego czasu martwego pokrywa to wydłużenie.
 
-Dioda wewnętrzna przewodzi prąd ciągły do \SI{50}{\ampere} przy spadku
-napięcia nie większym niż \SI{1,3}{\volt}. Jej typowy czas wyłączania
-wynosi \SI{268}{\nano\second}, a~ładunek przejściowy
-\SI{1,9}{\micro\coulomb}~\cite[s.~2]{irfp260m}. Prąd wsteczny diody przy
-wyłączaniu zwiększa straty przy załączaniu drugiego tranzystora gałęzi,
-co uwzględniono w~podrozdziale~\ref{sec: Analiza strat mocy}.
-
-Rezystancja termiczna złącze--obudowa wynosi \SI{0,50}{\kelvin\per\watt},
-a~obudowa--radiator \SI{0,24}{\kelvin\per\watt}~\cite[s.~1]{irfp260m}.
-Wartości te wykorzystano przy doborze radiatora
-(podrozdział~\ref{sec: Dobór radiatora}). Tranzystory zamontowano
-w~podstawkach z~zaciskami, dzięki czemu uszkodzony tranzystor można
-wymienić bez lutowania (wymaganie F9). Wymagania i~parametry tranzystora
-zestawiono w~tabeli~\ref{tab:mosfet}.
+Tranzystory zamontowano w~podstawkach z~zaciskami, dzięki czemu
+uszkodzony tranzystor można wymienić bez lutowania (wymaganie F9).
 
 \begin{table}[htbp]
   \centering
@@ -185,6 +170,12 @@ zestawiono w~tabeli~\ref{tab:mosfet}.
     Napięcie bramka--źródło
       & \SI{12}{\volt} / $-\SI{5}{\volt}$
       & $\pm\SI{20}{\volt}$ \\
+    Ładunek bramki
+      & ---
+      & $\leq \SI{234}{\nano\coulomb}$ \\
+    Rezystancja termiczna złącze--obudowa
+      & ---
+      & \SI{0,50}{\kelvin\per\watt} \\
     Czas wyłączania
       & $< \SI{0,5}{\micro\second}$, wzór~\eqref{eq:czas-wylaczania}
       & \SI{103}{\nano\second} (typowo) \\
