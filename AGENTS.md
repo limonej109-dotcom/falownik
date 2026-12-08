@@ -99,8 +99,10 @@ szkielety z nagłówkami podrozdziałów.
   Nie rozbijać ich na `aligned`.
 - Rysunki: podpis **pod** rysunkiem, tabele: podpis **nad** tabelą. Pod
   każdym rysunkiem i tabelą linia ze źródłem:
-  `\zrodlo{opracowanie własne}` albo
-  `\zrodlo{opracowanie własne na podstawie~\cite{…}}`.
+  pod **rysunkiem** (decyzja autora 2026-12-08): program + AI + źródło wzoru, np.
+  `\zrodlo{opracowanie własne w~programie \LaTeX{} (pakiet circuitikz) z~wykorzystaniem
+  narzędzia AI (Claude, Anthropic), wzorowano na~\cite[…]{…}}`; bez „na podstawie”.
+  Pod **tabelą** nadal `opracowanie własne` albo `opracowanie własne na podstawie~\cite{…}`.
 - Rysunki rysowane w TikZ/circuitikz/pgfplots jako osobne pliki
   w `Pictures/<n>_<Nazwa>/` i wstawiane przez `\input{Pictures/...}`.
 - Indeksy dolne opisowe pismem prostym: `U_\mathrm{DC}`, `f_\mathrm{s}`.
