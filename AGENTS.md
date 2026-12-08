@@ -244,6 +244,11 @@ z autorem, czy nadal są aktualne.
   dławika przeliczyć z L_f + L_o. L_el = 50 nH zostaje jako szacunek; autor uznał, że taka
   dokładność wystarczy (2026-12-07).
 
+- Podrozdział 4.1 (napisany 2026-12-07, dodany do repo 2026-12-08): IRFP260MPbF. Oznaczenia:
+  `U_{(\mathrm{BR})\mathrm{DSS}}`, `U_\mathrm{DSS}`, `k_\mathrm{U}` (= 1,5 względem U_OV -> 180 V),
+  `\hat{I}_\mathrm{Q}` (10 A), `I_\mathrm{Q,rms}` (= Î_o/2 = 5 A), `D_\mathrm{a}(t)`, `P_\mathrm{cond}`
+  (szacunek 1 W przy 25 °C), `t_\mathrm{d(off)}`, `t_\mathrm{f}`, `t_\mathrm{d,min}`.
+  Dane katalogowe (PD-96293): s. 1 wartości graniczne i R_th, s. 2 charakterystyki.
 - Podrozdział 4.3: współczynnik prądu tętnień dla 100 Hz (0,95) z interpolacji liniowej
   60–120 Hz. Obliczenia: `Scripts/obliczenia_rozdz4_kondensator.py`.
 - `Config/Bibliography.bib`, wpis `instrukcja`: uzupełnić autorów i rok

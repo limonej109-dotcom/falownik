@@ -4,6 +4,256 @@
 \section{Dobór tranzystorów MOSFET}
 \label{sec: Dobór tranzystorów MOSFET}
 
+Mostek H stanowiska zawiera cztery jednakowe tranzystory $Q_1$--$Q_4$.
+Wymagania wobec nich wynikają z~parametrów elektrycznych stanowiska
+(podrozdział~\ref{sec: Parametry elektryczne projektowanego układu}).
+Napięcie DC-link wynosi do \SI{100}{\volt}, próg zabezpieczenia
+nadnapięciowego \SI{120}{\volt}, prąd jest ograniczony progiem
+zabezpieczenia nadprądowego \SI{10}{\ampere}, a~częstotliwość przełączania
+wynosi od \SI{10}{\kilo\hertz} do \SI{100}{\kilo\hertz}. Tranzystory mają
+ponadto dawać się wymieniać bez lutowania (wymaganie F9). Przy doborze
+uwzględniono napięcie blokowania, obciążalność prądową, szybkość
+przełączania i~spadek napięcia w~stanie przewodzenia~\cite[s.~21]{mohan2012}.
+
+\subsubsection*{Rodzaj tranzystorów}
+
+Przy napięciach poniżej \SI{200}{\volt} i~częstotliwościach przełączania
+dochodzących do \SI{100}{\kilo\hertz} najkorzystniejsze są tranzystory
+MOSFET~\cite[s.~22]{mohan2012}. W~niskich klasach napięciowych mają one
+małą rezystancję przewodzenia, krótkie czasy przełączania i~bramkę
+o~dużej impedancji, której przeładowanie wymaga niewielkiego
+ładunku~\cite[s.~22]{mohan2012}. Tranzystory IGBT przełączają się wolniej
+i~stosuje się je przy częstotliwościach przełączania do około
+\SI{30}{\kilo\hertz}~\cite[s.~23]{mohan2012}, więc nie pozwoliłyby na
+pracę w~całym wymaganym zakresie $f_\mathrm{s}$. Tranzystor MOSFET ma
+również wewnętrzną diodę antyrównoległą, która w~mostku pełni funkcję
+diody zwrotnej, dlatego nie są potrzebne osobne diody~\cite[s.~22]{mohan2012}.
+
+Rezystancja przewodzenia tranzystora MOSFET szybko rośnie wraz z~jego
+napięciem znamionowym~\cite[s.~23]{mohan2012}:
+\begin{equation}
+  R_\mathrm{DS(on)} \propto U_\mathrm{DSS}^{\,2{,}5 \ldots 2{,}7},
+  \label{eq:rdson-udss}
+\end{equation}
+gdzie:
+\begin{conditions}
+  R_\mathrm{DS(on)} & rezystancja dren--źródło tranzystora w~stanie
+                      przewodzenia, \\
+  U_\mathrm{DSS}    & napięcie znamionowe dren--źródło tranzystora.
+\end{conditions}
+Klasy napięciowej tranzystorów nie należy więc dobierać z~nadmiernym
+zapasem.
+
+\subsubsection*{Napięcie}
+
+Wyłączony tranzystor blokuje napięcie DC-link powiększone o~przepięcie
+na indukcyjności pętli komutacyjnej. Napięcie DC-link może wzrosnąć do
+progu zabezpieczenia nadnapięciowego $U_\mathrm{OV}$, a~po zadziałaniu
+zabezpieczeń dodatkowo wskutek energii zwracanej z~obciążenia
+indukcyjnego (podrozdział~\ref{sec: Dobór kondensatorów DC-link}).
+Napięcie i~prąd znamionowy tranzystorów dobiera się z~zapasem, który
+zapewnia niezawodną pracę~\cite[s.~29]{mohan2012}. Przyjęto współczynnik
+zapasu napięciowego $k_\mathrm{U} = 1{,}5$ względem progu $U_\mathrm{OV}$:
+\begin{equation}
+  U_{(\mathrm{BR})\mathrm{DSS}} \geq k_\mathrm{U}\, U_\mathrm{OV}
+  = 1{,}5 \cdot \SI{120}{\volt} = \SI{180}{\volt},
+  \label{eq:ubr-wym}
+\end{equation}
+gdzie:
+\begin{conditions}
+  U_{(\mathrm{BR})\mathrm{DSS}} & napięcie przebicia dren--źródło tranzystora, \\
+  k_\mathrm{U}                  & współczynnik zapasu napięciowego, \\
+  U_\mathrm{OV}                 & próg zabezpieczenia nadnapięciowego.
+\end{conditions}
+Warunek ten spełniają tranzystory klasy \SI{200}{\volt}. Tranzystory
+klasy \SI{150}{\volt} miałyby zapas tylko \SI{25}{\percent} względem
+progu $U_\mathrm{OV}$. Klasa wyższa niż \SI{200}{\volt} zwiększyłaby
+natomiast rezystancję przewodzenia zgodnie z~zależnością~\eqref{eq:rdson-udss}.
+Największe napięcie na wyłączanym tranzystorze, wyznaczone
+w~podrozdziale~\ref{sec: Dobór kondensatorów DC-link} dla najbardziej
+niekorzystnego przypadku, wynosi około \SI{159}{\volt}, więc mieści się
+w~klasie \SI{200}{\volt}.
+
+\subsubsection*{Prąd}
+
+W~stanach aktywnych mostka prąd tranzystora jest równy prądowi
+wyjściowemu falownika. Zabezpieczenie nadprądowe ogranicza prąd DC-link
+do \SI{10}{\ampere}, więc wartość szczytowa prądu tranzystora wynosi:
+\begin{equation}
+  \hat{I}_\mathrm{Q} = \hat{I}_\mathrm{o} = \SI{10}{\ampere},
+  \label{eq:iq-szczyt}
+\end{equation}
+gdzie:
+\begin{conditions}
+  \hat{I}_\mathrm{Q} & wartość szczytowa prądu tranzystora, \\
+  \hat{I}_\mathrm{o} & amplituda prądu wyjściowego.
+\end{conditions}
+Załączony tranzystor MOSFET przewodzi prąd w~obu kierunkach, a~przy
+prądzie wstecznym spadek napięcia na kanale jest mniejszy niż na diodzie
+wewnętrznej~\cite[s.~57]{mohan2012}. Przy pominięciu czasu martwego górny
+tranzystor gałęzi a~przewodzi więc prąd $i_\mathrm{o}$ przez część okresu
+przełączania równą współczynnikowi wypełnienia gałęzi $D_\mathrm{a}$.
+Z~zależności~\eqref{eq:uaN-sr} i~\eqref{eq:uo1} wynika, że w~obu metodach
+modulacji współczynnik ten wynosi:
+\begin{equation}
+  D_\mathrm{a}(t) = \frac{1}{2}\left(1 + m_\mathrm{a} \sin\omega_1 t\right),
+  \label{eq:Da-t}
+\end{equation}
+gdzie:
+\begin{conditions}
+  D_\mathrm{a}(t) & współczynnik wypełnienia gałęzi a~w~okresie przełączania, \\
+  m_\mathrm{a}    & współczynnik modulacji amplitudowej, \\
+  \omega_1        & pulsacja składowej podstawowej napięcia wyjściowego.
+\end{conditions}
+Wartość skuteczną prądu tranzystora wyznaczono, uśredniając kwadrat prądu
+przewodzonego w~kolejnych okresach przełączania w~okresie napięcia
+wyjściowego. Po podstawieniu $i_\mathrm{o} = \hat{I}_\mathrm{o}\sin(\omega_1 t - \varphi)$
+oraz $\theta = \omega_1 t$ otrzymuje się:
+\begin{equation}
+  \begin{split}
+  I_\mathrm{Q,rms}^2
+  &= \frac{1}{2\pi} \int_0^{2\pi} D_\mathrm{a}(\theta)\, i_\mathrm{o}^2(\theta)\, \mathrm{d}\theta
+   = \frac{\hat{I}_\mathrm{o}^2}{4\pi} \int_0^{2\pi}
+     \left(1 + m_\mathrm{a}\sin\theta\right) \sin^2(\theta - \varphi)\, \mathrm{d}\theta \\
+  &= \frac{\hat{I}_\mathrm{o}^2}{4}
+   + \frac{m_\mathrm{a}\hat{I}_\mathrm{o}^2}{4\pi}
+     \underbrace{\int_0^{2\pi} \sin\theta \sin^2(\theta - \varphi)\, \mathrm{d}\theta}_{0}
+   = \frac{\hat{I}_\mathrm{o}^2}{4},
+  \end{split}
+  \label{eq:iq-rms-calka}
+\end{equation}
+gdzie:
+\begin{conditions}
+  I_\mathrm{Q,rms} & wartość skuteczna prądu tranzystora, \\
+  \varphi          & kąt przesunięcia fazowego prądu względem napięcia, \\
+  \theta           & kąt fazowy składowej podstawowej.
+\end{conditions}
+Druga całka jest równa zeru, ponieważ iloczyn $\sin\theta \sin^2(\theta - \varphi)$
+zawiera tylko składowe o~pulsacjach $\omega_1$ i~$3\omega_1$. Wartość
+skuteczna prądu tranzystora wynosi więc:
+\begin{equation}
+  I_\mathrm{Q,rms} = \frac{\hat{I}_\mathrm{o}}{2}
+  = \frac{\SI{10}{\ampere}}{2} = \SI{5}{\ampere}.
+  \label{eq:iq-rms}
+\end{equation}
+Wynik nie zależy od współczynnika modulacji, kąta $\varphi$ ani metody
+modulacji. Ten sam wynik otrzymuje się dla dolnego tranzystora, który
+przewodzi przez część okresu przełączania równą $1 - D_\mathrm{a}$, oraz
+dla tranzystorów gałęzi b.
+
+\subsubsection*{Wybrany tranzystor}
+
+Zastosowano tranzystory IRFP260MPbF w~obudowie TO-247AC. Ich napięcie
+przebicia wynosi \SI{200}{\volt}, a~rezystancja przewodzenia nie
+przekracza \SI{40}{\milli\ohm} przy napięciu bramka--źródło \SI{10}{\volt}
+i~prądzie drenu \SI{28}{\ampere}~\cite[s.~2]{irfp260m}. Dopuszczalny prąd
+ciągły drenu wynosi \SI{50}{\ampere} przy temperaturze obudowy
+\SI{25}{\celsius} i~\SI{35}{\ampere} przy \SI{100}{\celsius}, a~prąd
+impulsowy \SI{200}{\ampere}~\cite[s.~1]{irfp260m}. Obciążalność prądowa
+jest więc kilkakrotnie większa od wymaganej~\eqref{eq:iq-szczyt}. Zapas
+ten jest korzystny na stanowisku dydaktycznym, ponieważ tranzystory
+wytrzymują krótkotrwałe przeciążenia przy błędach w~połączeniach, zanim
+zadziała zabezpieczenie nadprądowe.
+
+Straty przewodzenia jednego tranzystora oszacowano dla rezystancji
+przewodzenia podanej w~temperaturze \SI{25}{\celsius}:
+\begin{equation}
+  P_\mathrm{cond} = I_\mathrm{Q,rms}^2\, R_\mathrm{DS(on)}
+  = \left(\SI{5}{\ampere}\right)^2 \cdot \SI{40}{\milli\ohm} = \SI{1}{\watt},
+  \label{eq:pcond-szac}
+\end{equation}
+gdzie:
+\begin{conditions}
+  P_\mathrm{cond} & straty przewodzenia jednego tranzystora.
+\end{conditions}
+Rezystancja przewodzenia rośnie wraz z~temperaturą złącza~\cite[s.~23]{mohan2012},
+dlatego straty przewodzenia i~straty łączeniowe wyznaczono dokładniej
+w~podrozdziale~\ref{sec: Analiza strat mocy}.
+
+Dopuszczalne napięcie bramka--źródło wynosi $\pm\SI{20}{\volt}$,
+a~napięcie progowe od \SI{2}{\volt} do \SI{4}{\volt}~\cite[s.~1--2]{irfp260m}.
+Sterowniki bramkowe podają napięcia $\SI{12}{\volt}$ i~$-\SI{5}{\volt}$
+(podrozdział~\ref{sec: Dobór sterowników bramkowych}), które mieszczą się
+w~tym zakresie. Napięcie \SI{12}{\volt} jest większe od napięcia
+\SI{10}{\volt}, dla którego podano rezystancję przewodzenia, więc
+tranzystor jest w~pełni załączony. Napięcie ujemne zwiększa odstęp od
+napięcia progowego i~zmniejsza ryzyko niezamierzonego załączenia
+tranzystora przez prąd pojemności dren--bramka przy przełączaniu drugiego
+tranzystora gałęzi. Całkowity ładunek bramki nie przekracza
+\SI{234}{\nano\coulomb}~\cite[s.~2]{irfp260m} i~wyznacza obciążenie
+sterowników bramkowych.
+
+Czas martwy musi być dłuższy od czasu wyłączania tranzystora, aby oba
+tranzystory gałęzi nie przewodziły jednocześnie. Typowe czasy opóźnienia
+wyłączenia i~opadania prądu wynoszą \SI{55}{\nano\second}
+i~\SI{48}{\nano\second}~\cite[s.~2]{irfp260m}:
+\begin{equation}
+  t_\mathrm{d(off)} + t_\mathrm{f}
+  = \SI{55}{\nano\second} + \SI{48}{\nano\second}
+  = \SI{103}{\nano\second} < t_\mathrm{d,min} = \SI{0,5}{\micro\second},
+  \label{eq:czas-wylaczania}
+\end{equation}
+gdzie:
+\begin{conditions}
+  t_\mathrm{d(off)} & czas opóźnienia wyłączenia tranzystora, \\
+  t_\mathrm{f}      & czas opadania prądu drenu, \\
+  t_\mathrm{d,min}  & najmniejszy czas martwy nastawiany na stanowisku.
+\end{conditions}
+Czasy katalogowe podano dla rezystancji bramki \SI{1,8}{\ohm}~\cite[s.~2]{irfp260m}.
+Przy większej rezystancji bramki i~z~opóźnieniami sterownika czas
+wyłączania będzie dłuższy, ale blisko pięciokrotny zapas względem
+najmniejszego czasu martwego pokrywa to wydłużenie.
+
+Dioda wewnętrzna przewodzi prąd ciągły do \SI{50}{\ampere} przy spadku
+napięcia nie większym niż \SI{1,3}{\volt}. Jej typowy czas wyłączania
+wynosi \SI{268}{\nano\second}, a~ładunek przejściowy
+\SI{1,9}{\micro\coulomb}~\cite[s.~2]{irfp260m}. Prąd wsteczny diody przy
+wyłączaniu zwiększa straty przy załączaniu drugiego tranzystora gałęzi,
+co uwzględniono w~podrozdziale~\ref{sec: Analiza strat mocy}.
+
+Rezystancja termiczna złącze--obudowa wynosi \SI{0,50}{\kelvin\per\watt},
+a~obudowa--radiator \SI{0,24}{\kelvin\per\watt}~\cite[s.~1]{irfp260m}.
+Wartości te wykorzystano przy doborze radiatora
+(podrozdział~\ref{sec: Dobór radiatora}). Tranzystory zamontowano
+w~podstawkach z~zaciskami, dzięki czemu uszkodzony tranzystor można
+wymienić bez lutowania (wymaganie F9). Wymagania i~parametry tranzystora
+zestawiono w~tabeli~\ref{tab:mosfet}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Zestawienie wymagań i~parametrów tranzystora IRFP260MPbF}
+  \label{tab:mosfet}
+  \small
+  \begin{tabular}{@{}L{45mm} L{50mm} L{50mm}@{}}
+    \toprule
+    \textbf{Kryterium} & \textbf{Wymaganie} & \textbf{Wartość katalogowa} \\
+    \midrule
+    Napięcie przebicia
+      & $\geq \SI{180}{\volt}$, wzór~\eqref{eq:ubr-wym}
+      & \SI{200}{\volt} \\
+    Prąd szczytowy
+      & \SI{10}{\ampere}, wzór~\eqref{eq:iq-szczyt}
+      & \SI{35}{\ampere} (\SI{100}{\celsius}), \SI{200}{\ampere} (impulsowo) \\
+    Prąd skuteczny
+      & \SI{5}{\ampere}, wzór~\eqref{eq:iq-rms}
+      & \SI{35}{\ampere} (\SI{100}{\celsius}) \\
+    Rezystancja przewodzenia
+      & możliwie mała
+      & $\leq \SI{40}{\milli\ohm}$ (\SI{10}{\volt}, \SI{28}{\ampere}) \\
+    Napięcie bramka--źródło
+      & \SI{12}{\volt} / $-\SI{5}{\volt}$
+      & $\pm\SI{20}{\volt}$ \\
+    Czas wyłączania
+      & $< \SI{0,5}{\micro\second}$, wzór~\eqref{eq:czas-wylaczania}
+      & \SI{103}{\nano\second} (typowo) \\
+    Montaż
+      & wymiana bez lutowania (F9)
+      & TO-247AC w~podstawce \\
+    \bottomrule
+  \end{tabular}
+  \zrodlo{opracowanie własne na podstawie~\cite{irfp260m}}
+\end{table}
+
 \section{Dobór sterowników bramkowych}
 \label{sec: Dobór sterowników bramkowych}
 
