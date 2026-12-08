@@ -267,9 +267,11 @@ zmienia wtedy znak, a~energia zgromadzona w~obciążeniu wraca do kondensatora
 $C_\mathrm{DC}$.
 
 Stan zerowy uzyskuje się przez załączenie obu łączników górnych albo obu
-dolnych. Prąd obciążenia krąży wtedy przez kanały obu załączonych
-tranzystorów, w~jednym z~nich wstecznie, bez udziału DC-link
-(rys.~\ref{fig:mostek-stany}e i~\ref{fig:mostek-stany}f)~\cite[s.~57]{mohan2012}. Stan ten jest
+dolnych. Prąd obciążenia krąży wtedy przez oba załączone tranzystory, bez
+udziału DC-link (rys.~\ref{fig:mostek-stany}e i~\ref{fig:mostek-stany}f).
+W~jednym z~nich płynie od drenu do źródła, a~w~drugim od źródła do drenu.
+Jest to możliwe, ponieważ kanał załączonego tranzystora MOSFET przewodzi
+prąd w~obu kierunkach~\cite[s.~57, 166--167]{mohan2012}. Stan ten jest
 wykorzystywany w~modulacji unipolarnej opisanej
 w~podrozdziale~\ref{sec: Metody modulacji PWM}.
 
