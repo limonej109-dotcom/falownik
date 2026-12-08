@@ -18,115 +18,103 @@ przetwarza energię prądu stałego na energię prądu przemiennego o~regulowane
 amplitudzie i~częstotliwości napięcia wyjściowego~\cite[s.~200]{mohan2003}.
 Falownik napięcia (ang.~\textit{Voltage Source Inverter}, VSI) jest zasilany
 ze źródła o~charakterze napięciowym, a~po stronie prądu stałego ma kondensator
-o~dużej pojemności.
+o~dużej pojemności~\cite[s.~200]{mohan2003}.
 
-Najważniejsze elementy, które wchodzą w~skład falownika napięcia, to:
+Falownik napięcia składa się z~następujących elementów:
 \begin{itemize}
   \item \textbf{Kondensatory DC-link $C_\mathrm{DC}$.} Utrzymują
-    w~przybliżeniu stałą wartość napięcia $U_\mathrm{DC}$ w~czasie
-    pojedynczego okresu przełączania łączników. Pełnią one funkcję lokalnego
-    magazynu energii, zapewniając drogę o~małej impedancji dla impulsowego
-    prądu płynącego do mostka przy przełączeniach, oraz przejmują energię
-    zwracaną z~obciążenia. Umieszczenie kondensatorów w~bezpośrednim
-    sąsiedztwie łączników pozwala zamknąć składowe prądu o~wysokiej
-    częstotliwości w~obwodzie o~małej powierzchni, co ogranicza wpływ
-    indukcyjności pasożytniczych i~związane z~nimi przepięcia podczas
-    przełączeń~\cite[s.~203]{mohan2012}. Dzięki stabilnemu napięciu
-    $U_\mathrm{DC}$ napięcie wyjściowe falownika jest odwzorowywane zgodnie
-    z~zadanym wzorcem modulacji, a~jego zniekształcenia wynikające z~tętnień
-    napięcia DC-link pozostają niewielkie~\cite[s.~191, 202--203]{mohan2012}.
-  \item \textbf{Łączniki z~diodami zwrotnymi.} Łączniki falownika są
-    elementami w~pełni sterowalnymi (tranzystory MOSFET lub IGBT), które
-    blokują napięcie jednej polaryzacji. Tranzystor IGBT przewodzi prąd tylko
-    w~jednym kierunku, natomiast załączony kanał tranzystora MOSFET przewodzi
-    prąd w~obu kierunkach~\cite[s.~57]{mohan2012}. Ponieważ prąd obciążenia o~charakterze indukcyjnym
-    musi mieć drogę także wtedy, gdy tranzystor jest wyłączony, każdy łącznik
-    bocznikuje się dołączoną równolegle diodą zwrotną, której kierunek
-    przewodzenia jest przeciwny do kierunku przewodzenia tranzystora.
-    W~przypadku tranzystorów MOSFET funkcję tę może pełnić wewnętrzna dioda
-    podłożowa (ang.~\textit{body diode}), co pokazano na przykładzie półmostka
-    na rys.~\ref{fig:polmostek-stany}. Otrzymuje się w~ten sposób łącznik,
-    który przewodzi prąd w~obu kierunkach, a~blokuje napięcie jednej
-    polaryzacji~\cite[s.~202--203]{mohan2003}, \cite[s.~190]{mohan2012}.
+    w~przybliżeniu stałe napięcie $U_\mathrm{DC}$ w~okresie przełączania.
+    Dostarczają impulsowy prąd płynący do mostka przy przełączeniach
+    i~przejmują energię zwracaną z~obciążenia. Umieszczone tuż przy łącznikach
+    ograniczają wpływ indukcyjności pasożytniczych i~przepięcia przy
+    przełączeniach~\cite[s.~203]{mohan2012}.
+  \item \textbf{Łączniki z~diodami zwrotnymi.} Łącznikami są w~pełni
+    sterowalne tranzystory MOSFET lub IGBT, które blokują napięcie jednej
+    polaryzacji~\cite[s.~22]{mohan2012}. Równolegle do każdego tranzystora
+    dołącza się diodę zwrotną, przez którą płynie prąd obciążenia
+    indukcyjnego, gdy tranzystor jest wyłączony. W~tranzystorze MOSFET
+    funkcję tę pełni wewnętrzna dioda podłożowa (ang.~\textit{body diode}),
+    a~załączony kanał przewodzi prąd w~obu kierunkach~\cite[s.~22,
+    57]{mohan2012}. Łącznik przewodzi więc prąd w~obu kierunkach, a~blokuje
+    napięcie jednej polaryzacji~\cite[s.~202--203]{mohan2003}.
   \item \textbf{Gałęzie falownika.} Każdą gałąź tworzą dwa łączniki połączone
     szeregowo. Ich działanie opisano poniżej.
   \item \textbf{Układ sterowania.} Modulator wyznacza chwile przełączeń
     łączników (podrozdział~\ref{sec: Metody modulacji PWM}), a~sterowniki
     bramkowe załączają i~wyłączają tranzystory.
-  \item \textbf{Filtr wyjściowy LC.} Stosuje się go, gdy obciążenie wymaga
-    napięcia zbliżonego do sinusoidalnego. Filtr tłumi harmoniczne napięcia
-    wyjściowego związane z~przełączaniem łączników~\cite[s.~202--203]{mohan2012}.
+  \item \textbf{Filtr wyjściowy LC.} Tłumi harmoniczne napięcia wyjściowego
+    związane z~przełączaniem, gdy obciążenie wymaga napięcia zbliżonego do
+    sinusoidalnego~\cite[s.~202--203]{mohan2012}.
 \end{itemize}
 
 \subsubsection*{Gałąź falownika}
 
-Gałąź falownika składa się z~dwóch szeregowo połączonych łączników
-dołączonych do zacisków kondensatora wejściowego $C_\mathrm{DC}$
-(rys.~\ref{fig:mostek-h}). Łączniki są sterowane komplementarnie, więc
-w~stanie ustalonym przewodzi zawsze dokładnie jeden z~nich. Stan gałęzi
-opisuje funkcja przełączająca $s_\mathrm{a} \in \{0, 1\}$, równa~$1$ przy
-załączonym łączniku górnym i~$0$ przy dolnym~\cite[s.~190--191]{mohan2012}.
-Napięcie węzła wyjściowego względem bieguna ujemnego wynosi:
+Gałąź falownika składa się z~dwóch łączników połączonych szeregowo między
+biegunem dodatnim P i~ujemnym N kondensatora $C_\mathrm{DC}$
+(rys.~\ref{fig:mostek-h}). Łączniki są sterowane komplementarnie: gdy jeden
+jest załączony, drugi jest wyłączony. Stan gałęzi opisuje funkcja przełączająca
+$s_\mathrm{a}$, równa~$1$ przy załączonym łączniku górnym i~$0$ przy
+dolnym~\cite[s.~190--191]{mohan2012}. Napięcie węzła wyjściowego względem
+bieguna N wynosi:
 \begin{equation}
   u_\mathrm{aN}(t) = s_\mathrm{a}(t)\, U_\mathrm{DC},
   \label{eq:uaN}
 \end{equation}
 gdzie:
 \begin{conditions}
-  u_\mathrm{aN}(t) & napięcie węzła wyjściowego gałęzi~a względem bieguna ujemnego, \\
-  s_\mathrm{a}(t)  & funkcja przełączająca gałęzi, \\
+  u_\mathrm{aN}(t) & napięcie węzła wyjściowego gałęzi~a względem bieguna N, \\
+  s_\mathrm{a}(t)  & funkcja przełączająca gałęzi~a, \\
   U_\mathrm{DC}    & napięcie DC-link.
 \end{conditions}
+Napięcie to nie zależy od kierunku prądu obciążenia, ponieważ potencjał węzła
+wyznacza stan łączników, także gdy prąd przewodzi dioda
+zwrotna~\cite[s.~190]{mohan2012}.
 
-Napięcie to nie zależy od kierunku prądu obciążenia. Nawet gdy prąd przejmuje
-dioda zwrotna, potencjał węzła wyznacza stan wysterowania łączników. Tym
-falownik napięcia różni się od przekształtników z~elementami
-niesterowanymi~\cite[s.~190]{mohan2012}.
-
-Przy przełączaniu z~częstotliwością $f_\mathrm{s} = 1/T_\mathrm{s}$
-i~współczynniku wypełnienia $D_\mathrm{a}$ średnie napięcie gałęzi w~okresie
-przełączania wynosi~\cite[s.~191]{mohan2012}:
+Wartość średnia napięcia gałęzi w~okresie przełączania
+$T_\mathrm{s} = 1/f_\mathrm{s}$ jest proporcjonalna do współczynnika
+wypełnienia~\cite[s.~191]{mohan2012}:
 \begin{equation}
   \bar{u}_\mathrm{aN} = D_\mathrm{a}\, U_\mathrm{DC},
-  \qquad D_\mathrm{a} \in [0, 1].
+  \qquad D_\mathrm{a} \in [0, 1],
   \label{eq:uaN-sr}
 \end{equation}
-Częstotliwość przełączania $f_\mathrm{s}$ musi być przy tym znacznie większa
-od częstotliwości składowej podstawowej napięcia wyjściowego $f_1$
-($f_1 \ll f_\mathrm{s}$, zwykle o~dwa--trzy rzędy wielkości). Wówczas
-w~czasie jednego okresu przełączania $D_\mathrm{a}$ można uznać za
-stały~\cite[s.~200]{mohan2012}.
+gdzie:
+\begin{conditions}
+  \bar{u}_\mathrm{aN} & napięcie $u_\mathrm{aN}$ uśrednione w~okresie przełączania, \\
+  D_\mathrm{a}        & współczynnik wypełnienia, czyli część okresu
+                        przełączania, w~której załączony jest łącznik górny.
+\end{conditions}
+Jeżeli częstotliwość przełączania $f_\mathrm{s}$ jest o~dwa--trzy rzędy
+wielkości większa od częstotliwości składowej podstawowej $f_1$, współczynnik
+$D_\mathrm{a}$ można w~okresie przełączania uznać za stały. Zmieniając go
+sinusoidalnie, uzyskuje się sinusoidalną wartość średnią napięcia
+wyjściowego~\cite[s.~200]{mohan2012}.
+
 \subsubsection*{Kierunek przepływu energii}
 
-Falownik napięcia z~obciążeniem o~charakterze indukcyjnym pracuje we
-wszystkich czterech ćwiartkach płaszczyzny $(u_\mathrm{o}, i_\mathrm{o})$.
-W~przedziałach czasu, w~których znaki napięcia $u_\mathrm{o}$ i~prądu
-$i_\mathrm{o}$ są przeciwne, moc chwilowa jest ujemna i~energia zgromadzona
-w~indukcyjności obciążenia zwracana jest przez diody zwrotne
-(rys.~\ref{fig:polmostek-stany}b i~\ref{fig:polmostek-stany}d oraz
-rys.~\ref{fig:mostek-stany}c i~\ref{fig:mostek-stany}d) do DC-link. Jeżeli źródło zasilające nie przyjmuje energii, zwrócona energia doładowuje kondensator
-$C_\mathrm{DC}$, co powoduje wzrost napięcia DC-link. Zjawisko
-to należy uwzględnić przy doborze pojemności i~napięcia znamionowego
-kondensatorów oraz przy projektowaniu zabezpieczeń
+Przy obciążeniu indukcyjnym falownik pracuje we wszystkich czterech
+ćwiartkach płaszczyzny $(u_\mathrm{o}, i_\mathrm{o})$. Gdy znaki napięcia
+$u_\mathrm{o}$ i~prądu $i_\mathrm{o}$ są przeciwne, energia zgromadzona
+w~indukcyjności obciążenia wraca do DC-link
+(rys.~\ref{fig:polmostek-stany}b, \ref{fig:polmostek-stany}d,
+\ref{fig:mostek-stany}c i~\ref{fig:mostek-stany}d). Jeżeli źródło zasilania
+nie przyjmuje energii, napięcie kondensatora $C_\mathrm{DC}$ rośnie. Trzeba to
+uwzględnić przy doborze kondensatorów i~zabezpieczeń
 nadnapięciowych~\cite[s.~200--203]{mohan2003}.
 
 \subsubsection*{Czas martwy}
 
 Tranzystor nie wyłącza się natychmiast. Gdyby jeden tranzystor gałęzi był
-załączany dokładnie w~chwili wyłączania drugiego, przez krótki czas
-przewodziłyby oba. Kondensator DC-link zostałby wtedy zwarty przez gałąź
-(ang.~\textit{shoot-through}), a~prąd zwarcia ograniczałyby tylko rezystancje
-pasożytnicze. Dlatego tranzystor załącza się z~opóźnieniem $t_\mathrm{d}$
-względem wyłączenia drugiego tranzystora gałęzi. Opóźnienie to nazywa się
-czasem martwym (ang.~\textit{dead time}). W~czasie martwym oba tranzystory
-gałęzi są wyłączone~\cite[s.~237--238]{mohan2003}.
+załączany w~chwili wyłączania drugiego, przez krótki czas przewodziłyby oba
+i~kondensator DC-link zostałby zwarty przez gałąź (ang.~\textit{shoot-through}).
+Dlatego tranzystor załącza się z~opóźnieniem $t_\mathrm{d}$ względem
+wyłączenia drugiego tranzystora gałęzi. Opóźnienie to nazywa się czasem
+martwym (ang.~\textit{dead time})~\cite[s.~237--238]{mohan2003}.
 
-W~czasie martwym prąd obciążenia przejmuje jedna z~diod zwrotnych
-(rys.~\ref{fig:polmostek-stany}b i~\ref{fig:polmostek-stany}d), więc
-węzeł wyjściowy przyjmuje potencjał wynikający z~kierunku prądu,
-a~impuls napięcia gałęzi jest o~$t_\mathrm{d}$ krótszy lub dłuższy od
-zadanego. Dla falownika mostkowego wartość średnia błędu napięcia wyjściowego
-w~okresie przełączania wynosi w~przybliżeniu~\cite[s.~237--238]{mohan2003}:
+W~czasie martwym prąd obciążenia przewodzi jedna z~diod zwrotnych, więc
+potencjał węzła wyjściowego zależy od kierunku prądu, a~nie od sygnału
+sterującego. Dla falownika mostkowego wartość średnia błędu napięcia
+wyjściowego w~okresie przełączania wynosi w~przybliżeniu~\cite[s.~237--238]{mohan2003}:
 \begin{equation}
   \Delta \bar{u}_\mathrm{o} \approx -2\, t_\mathrm{d}\, f_\mathrm{s}\,
   U_\mathrm{DC}\, \operatorname{sgn}(i_\mathrm{o}),
@@ -139,14 +127,11 @@ gdzie:
   f_\mathrm{s} & częstotliwość przełączania, \\
   i_\mathrm{o} & prąd obciążenia.
 \end{conditions}
-\noindent 
-Ponieważ błąd zmienia znak wraz z~prądem obciążenia, ma on postać przebiegu
-prostokątnego w~fazie z~prądem. Zmniejsza to amplitudę składowej podstawowej
-napięcia, a~zniekształcenia napięcia w~otoczeniu przejść prądu przez zero
-wprowadzają harmoniczne niskich rzędów (3., 5., 7.)~\cite[s.~238--239]{mohan2003}.
-Czas martwy powinien być zatem możliwie krótki, lecz
-dłuższy od najdłuższego czasu wyłączania tranzystora z~uwzględnieniem
-opóźnień i~rozrzutów w~torze sterowania bramkowego~\cite[s.~237--238]{mohan2003}.
+Błąd zmienia znak wraz z~prądem obciążenia, więc zmniejsza amplitudę składowej
+podstawowej i~wprowadza harmoniczne niskich rzędów
+(3., 5., 7.)~\cite[s.~238--239]{mohan2003}. Czas martwy powinien być zatem
+możliwie krótki, ale dłuższy od czasu wyłączania tranzystora z~uwzględnieniem
+opóźnień w~torze sterowania bramkowego~\cite[s.~237--238]{mohan2003}.
 
 % ---------------------------------------------------------------------
 \section{Topologie jednofazowych falowników}
