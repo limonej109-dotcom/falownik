@@ -30,21 +30,6 @@ pracę w~całym wymaganym zakresie $f_\mathrm{s}$. Tranzystor MOSFET ma
 również wewnętrzną diodę antyrównoległą, która w~mostku pełni funkcję
 diody zwrotnej, dlatego nie są potrzebne osobne diody~\cite[s.~22]{mohan2012}.
 
-Rezystancja przewodzenia tranzystora MOSFET szybko rośnie wraz z~jego
-napięciem znamionowym~\cite[s.~23]{mohan2012}:
-\begin{equation}
-  R_\mathrm{DS(on)} \propto U_\mathrm{DSS}^{\,2{,}5 \ldots 2{,}7},
-  \label{eq:rdson-udss}
-\end{equation}
-gdzie:
-\begin{conditions}
-  R_\mathrm{DS(on)} & rezystancja dren--źródło tranzystora w~stanie
-                      przewodzenia, \\
-  U_\mathrm{DSS}    & napięcie znamionowe dren--źródło tranzystora.
-\end{conditions}
-Klasy napięciowej tranzystorów nie należy więc dobierać z~nadmiernym
-zapasem.
-
 \subsubsection*{Napięcie}
 
 Wyłączony tranzystor blokuje napięcie DC-link powiększone o~przepięcie
@@ -68,8 +53,8 @@ gdzie:
 \end{conditions}
 Warunek ten spełniają tranzystory klasy \SI{200}{\volt}. Tranzystory
 klasy \SI{150}{\volt} miałyby zapas tylko \SI{25}{\percent} względem
-progu $U_\mathrm{OV}$. Klasa wyższa niż \SI{200}{\volt} zwiększyłaby
-natomiast rezystancję przewodzenia zgodnie z~zależnością~\eqref{eq:rdson-udss}.
+progu $U_\mathrm{OV}$, a~wyższa klasa napięciowa oznacza większą rezystancję
+przewodzenia~\cite[s.~23]{mohan2012}.
 Największe napięcie na wyłączanym tranzystorze, wyznaczone
 w~podrozdziale~\ref{sec: Dobór kondensatorów DC-link} dla najbardziej
 niekorzystnego przypadku, wynosi około \SI{159}{\volt}, więc mieści się
