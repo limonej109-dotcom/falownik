@@ -111,40 +111,7 @@ gdzie:
   P_\mathrm{cond} & straty przewodzenia jednego tranzystora, \\
   R_\mathrm{DS(on)}(\SI{50}{\celsius}) & rezystancja przewodzenia przy temperaturze złącza \SI{50}{\celsius}.
 \end{conditions}
-Straty łączeniowe oszacowano przy założeniu liniowych przebiegów napięcia
-i~prądu podczas przełączania~\cite[s.~28--29]{mohan2012}. Tranzystor
-przełącza prąd obciążenia tylko w~tym półokresie napięcia wyjściowego,
-w~którym prąd płynie przez jego kanał, dlatego jako prąd przełączany
-przyjęto wartość średnią prądu tranzystora w~okresie napięcia wyjściowego
-$\hat{I}_\mathrm{o}/\pi$. Czasy narastania i~opadania prądu wynoszą
-typowo \SI{60}{\nano\second} i~\SI{48}{\nano\second}~\cite[s.~2]{irfp260m}.
-Dla napięcia $U_\mathrm{DC} = \SI{48}{\volt}$ i~największej częstotliwości
-przełączania $f_\mathrm{s} = \SI{100}{\kilo\hertz}$ straty łączeniowe
-jednego tranzystora wynoszą:
-\begin{equation}
-  P_\mathrm{sw} = \frac{1}{2}\, U_\mathrm{DC}\, \frac{\hat{I}_\mathrm{o}}{\pi}
-  \left(t_\mathrm{r} + t_\mathrm{f}\right) f_\mathrm{s}
-  = \frac{1}{2} \cdot \SI{48}{\volt} \cdot \frac{\SI{10}{\ampere}}{\pi}
-  \cdot \SI{108}{\nano\second} \cdot \SI{100}{\kilo\hertz}
-  \approx \SI{0,8}{\watt},
-  \label{eq:psw-szac}
-\end{equation}
-gdzie:
-\begin{conditions}
-  P_\mathrm{sw} & straty łączeniowe jednego tranzystora, \\
-  t_\mathrm{r}  & czas narastania prądu drenu, \\
-  t_\mathrm{f}  & czas opadania prądu drenu, \\
-  f_\mathrm{s}  & częstotliwość przełączania.
-\end{conditions}
-Przy \SI{10}{\kilo\hertz} straty łączeniowe są dziesięciokrotnie mniejsze
-i~wynoszą około \SI{0,08}{\watt}, a~przy napięciu \SI{100}{\volt}
-i~\SI{100}{\kilo\hertz} około \SI{1,7}{\watt}. Czasy katalogowe podano dla
-rezystancji bramki \SI{1,8}{\ohm}~\cite[s.~2]{irfp260m}, a~w~obliczeniu
-pominięto prąd wsteczny diody wewnętrznej drugiego tranzystora gałęzi,
-dlatego rzeczywiste straty łączeniowe będą nieco większe.
-Przy \SI{48}{\volt} i~\SI{100}{\kilo\hertz} całkowite straty jednego
-tranzystora wynoszą więc około $\SI{1,2}{\watt} + \SI{0,8}{\watt}
-= \SI{2}{\watt}$.
+Straty łączeniowe wyznaczono w~podrozdziale~\ref{sec: Analiza strat mocy}.
 
 Sterowniki bramkowe podają napięcia $\SI{12}{\volt}$ i~$-\SI{5}{\volt}$
 (podrozdział~\ref{sec: Dobór sterowników bramkowych}), które mieszczą się
