@@ -269,7 +269,6 @@ $C_\mathrm{DC}$.
 Stan zerowy uzyskuje się przez załączenie obu łączników górnych albo obu
 dolnych~\cite[podrozdz.~8-3-2-2]{mohan2003}. Prąd obciążenia krąży wtedy przez oba załączone tranzystory, bez
 udziału DC-link (rys.~\ref{fig:mostek-stany}e i~\ref{fig:mostek-stany}f).
-W~jednym z~nich płynie od drenu do źródła, a~w~drugim od źródła do drenu.
 Jest to możliwe, ponieważ kanał załączonego tranzystora MOSFET przewodzi
 prąd w~obu kierunkach~\cite[s.~57, 166--167]{mohan2012}. Stan ten jest
 wykorzystywany w~modulacji unipolarnej opisanej
@@ -319,6 +318,8 @@ gdzie:
   \hat{U}_{\mathrm{o}(n)} & amplituda harmonicznej rzędu $n$ napięcia wyjściowego, \\
   n                       & rząd harmonicznej.
 \end{conditions}
+
+
 Przy tym samym napięciu blokowania łączników, równym $U_\mathrm{DC}$,
 falownik mostkowy dostarcza dwukrotnie większe napięcie wyjściowe,
 a~przy tej samej mocy wyjściowej pobiera dwukrotnie mniejszy prąd niż układ
@@ -403,6 +404,7 @@ Właściwości modulacji opisują dwa współczynniki:
       \label{eq:ma}
     \end{equation}
     \begin{itemize}
+     \item $m_\mathrm{a}$ -- współczynnik modulacji amplitudowej
       \item $0 \leq m_\mathrm{a} \leq 1$ -- zakres liniowy, amplituda proporcjonalna do $m_\mathrm{a}$,
       \item $m_\mathrm{a} > 1$ -- nadmodulacja, pojawiają się harmoniczne niskich rzędów,
       \item $m_\mathrm{a} \gg 1$ -- praca półokresowa (przebieg prostokątny).
@@ -417,6 +419,7 @@ Właściwości modulacji opisują dwa współczynniki:
       \label{eq:mf}
     \end{equation}
     \begin{itemize}
+    \item $m_\mathrm{f}$ -- współczynnik modulacji częstotliwościowej
       \item $m_\mathrm{f}$ całkowity -- modulacja synchroniczna,
       \item $m_\mathrm{f}$ niecałkowity -- modulacja asynchroniczna,
       \item $m_\mathrm{f} > 21$ -- częstotliwość nośna może być stała.
@@ -445,7 +448,7 @@ martwy~\cite[podrozdz.~8-3-2-1]{mohan2003}.
 Ponieważ gałąź b pracuje komplementarnie do gałęzi a, stan zerowy nie
 występuje, a~mostek przechodzi wyłącznie między stanami aktywnymi
 (tab.~\ref{tab:stany-mostka}). Napięcie wyjściowe przyjmuje więc tylko
-dwie wartości, $U_\mathrm{DC}$ i~$-U_\mathrm{DC}$, i~w~każdym okresie
+dwie wartości, $U_\mathrm{DC}$ i~$-U_\mathrm{DC}$, i~podczas~każdego okresu
 przełączania zmienia znak (rys.~\ref{fig:pwm-bipolarna}
 oraz rys.~\ref{fig:mostek-stany}a--d)~\cite[podrozdz.~8-3-2-1]{mohan2003}.
 Gdy sygnał referencyjny jest dodatni, impulsy $U_\mathrm{DC}$ są dłuższe
