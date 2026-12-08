@@ -120,7 +120,10 @@ szkielety z nagłówkami podrozdziałów.
   Robbins, 3. wyd. – skan bez warstwy tekstowej, strony 200–203 potwierdzone
   zrzutami ekranu autora), `mohan2012` (Mohan, *Power Electronics: A First
   Course*, numeracja stron sprawdzona w tekście) oraz `instrukcja` (strony
-  sprawdzone w tekście). Źródła zewnętrzne tylko z DOI lub linkiem.
+  sprawdzone w tekście), `horowitz2018a`/`horowitz2018b` (Horowitz, Hill,
+  *Sztuka elektroniki* cz. 1 i 2, WKŁ 2018 – autor ma egzemplarz; strony
+  to początki podrozdziałów wg spisu treści). Źródła zewnętrzne tylko z DOI
+  lub linkiem.
 
 ### Oznaczenia używane w pracy (trzymać się ich konsekwentnie)
 
