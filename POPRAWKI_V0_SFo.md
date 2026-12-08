@@ -26,9 +26,9 @@ Wprowadzone 2026-12-08, commit `91af39b`. Uwagi promotora podane w cudzysłowie.
 - Czas martwy („Trochę zawile napisane”): przepisany krótkimi zdaniami; dodane objaśnienie Δū_o przy (2.3).
 - 2.2 („Na czym opiera Pan takie twierdzenie?”): podstawowe topologie to półmostek, mostek i układ przeciwsobny (Mohan, podrozdz. 8-3); wyjaśnione, dlaczego pominięto układ przeciwsobny.
 - „Brak wyjaśnień symboli”, „Wyjaśnić”: objaśnienia symboli przy wzorach (2.4)–(2.12); przy (2.6) wyjaśnione wartości s_a − s_b.
-- „Napięcia źródła” zamiast „napięcia DC-link” (wada półmostka).
+- Wada półmostka: pozostawione „napięcia DC-link” (decyzja autora, zgodnie z terminologią pracy).
 - „Źródło?” przy (2.7): dodany Mohan, podrozdz. 8-3-2-3.
-- Stan zerowy („przewodzą kanały dwóch tranzystorów MOSFET – do zweryfikowania”): prąd płynie przez oba załączone tranzystory, w jednym wstecznie; dioda przewodzi tylko w czasie martwym. To samo dopisane przy półmostku i stanach aktywnych.
+- Stan zerowy („przewodzą kanały dwóch tranzystorów MOSFET – do zweryfikowania”): prąd płynie przez oba załączone tranzystory, w jednym wstecznie; dioda przewodzi tylko w czasie martwym. To samo dopisane przy stanach aktywnych mostka; opis dróg prądu w półmostku pozostawiony w pierwotnej wersji (decyzja autora).
 - „Zamiast masy lepiej potencjał odniesienia”: poprawione w opisie sterowania tranzystorów górnych.
 - Tabela 2.2 („referencyjnym”): „Sterowniki o pływającym potencjale referencyjnym”.
 - Tabela 2.1: pod tabelą objaśnienie „1 – łącznik załączony, 0 – wyłączony”.
