@@ -91,14 +91,17 @@ stały~\cite[s.~200]{mohan2012}.
 
 \subsubsection*{Kierunek przepływu energii}
 
-Przy obciążeniu indukcyjnym falownik pracuje we wszystkich czterech
-ćwiartkach płaszczyzny $(u_\mathrm{o}, i_\mathrm{o})$. Gdy znaki napięcia
-$u_\mathrm{o}$ i~prądu $i_\mathrm{o}$ są przeciwne, energia zgromadzona
-w~indukcyjności obciążenia wraca do DC-link
-(rys.~\ref{fig:polmostek-stany}b, \ref{fig:polmostek-stany}d,
-\ref{fig:mostek-stany}c i~\ref{fig:mostek-stany}d). Jeżeli źródło zasilania
-nie przyjmuje energii, napięcie kondensatora $C_\mathrm{DC}$ rośnie. Trzeba to
-uwzględnić przy doborze kondensatorów i~zabezpieczeń
+Falownik napięcia z~obciążeniem o~charakterze indukcyjnym pracuje we
+wszystkich czterech ćwiartkach płaszczyzny $(u_\mathrm{o}, i_\mathrm{o})$.
+W~przedziałach czasu, w~których znaki napięcia $u_\mathrm{o}$ i~prądu
+$i_\mathrm{o}$ są przeciwne, moc chwilowa jest ujemna i~energia zgromadzona
+w~indukcyjności obciążenia zwracana jest przez diody zwrotne
+(rys.~\ref{fig:polmostek-stany}b i~\ref{fig:polmostek-stany}d oraz
+rys.~\ref{fig:mostek-stany}c i~\ref{fig:mostek-stany}d) do DC-link. Jeżeli
+źródło zasilające nie przyjmuje energii, zwrócona energia doładowuje
+kondensator $C_\mathrm{DC}$, co powoduje wzrost napięcia DC-link. Zjawisko
+to należy uwzględnić przy doborze pojemności i~napięcia znamionowego
+kondensatorów oraz przy projektowaniu zabezpieczeń
 nadnapięciowych~\cite[s.~200--203]{mohan2003}.
 
 \subsubsection*{Czas martwy}
