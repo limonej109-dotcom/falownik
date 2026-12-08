@@ -1,132 +1,137 @@
 \chapter{Falowniki jednofazowe -- podstawy teoretyczne}
 \label{chap: Falowniki jednofazowe - podstawy teoretyczne}
 
-W~rozdziale przedstawiono podstawy teoretyczne niezbędne do zaprojektowania
-jednofazowego falownika napięcia. Omówiono zasadę działania falownika
-napięcia i~jego podstawowego elementu, jakim jest gałąź łącznikowa,
-scharakteryzowano najczęściej stosowane topologie jednofazowe, opisano
-metody modulacji szerokości impulsów (PWM) wykorzystywane do kształtowania
-napięcia wyjściowego oraz wskazano główne obszary zastosowań falowników
-w~energoelektronice. Zagadnienia te stanowią podstawę doboru elementów
-obwodu mocy przedstawionego w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika} oraz badań
-symulacyjnych i~eksperymentalnych opisanych w~rozdziałach~\ref{chap: Symulacje}
-i~\ref{chap: Badania eksperymentalne}.
+W~rozdziale przedstawiono podstawy teoretyczne potrzebne do zaprojektowania
+jednofazowego falownika napięcia: zasadę działania, podstawowe topologie
+jednofazowe, metody modulacji szerokości impulsów (PWM) oraz główne obszary
+zastosowań. Na tych podstawach oparto dobór elementów obwodu mocy
+(rozdział~\ref{chap: Dobór elementów obwodu mocy falownika}) oraz badania
+symulacyjne i~eksperymentalne (rozdziały~\ref{chap: Symulacje}
+i~\ref{chap: Badania eksperymentalne}).
 
 % ---------------------------------------------------------------------
 \section{Zasada działania falowników napięcia}
 \label{sec: Zasada działania falowników napięcia}
 
-Falownikiem (inwerterem) nazywa się przekształtnik energoelektroniczny,
-który przetwarza energię prądu stałego na energię prądu przemiennego
-o~regulowanej amplitudzie i~częstotliwości napięcia
-wyjściowego~\cite[s.~200]{mohan2003}, \cite[s.~3]{instrukcja}. Ze względu na charakter źródła 
-zasilającego DC-link wyróżnia się dwie podstawowe grupy
-falowników:
+Falownikiem nazywa się przekształtnik energoelektroniczny, który przetwarza
+energię prądu stałego na energię prądu przemiennego o~regulowanej amplitudzie
+i~częstotliwości napięcia wyjściowego~\cite[s.~200]{mohan2003}. Falownik
+napięcia (ang.~\textit{Voltage Source Inverter}, VSI) jest zasilany ze źródła
+o~charakterze napięciowym, a~po stronie prądu stałego ma kondensator o~dużej
+pojemności. Falowniki napięcia stosuje się znacznie częściej niż falowniki
+prądu, które spotyka się głównie w~napędach bardzo dużej
+mocy~\cite[s.~200--201]{mohan2003}. Dlatego w~pracy rozpatrywane są wyłącznie
+falowniki napięcia.
+
+W~skład falownika napięcia wchodzą następujące elementy:
 \begin{itemize}
-  \item falowniki napięcia (ang.~\textit{Voltage Source Inverter}, VSI),
-        zasilane ze źródła o~charakterze napięciowym, w~których po stronie
-        prądu stałego stosuje się kondensator o~dużej pojemności,
-  \item falowniki prądu (ang.~\textit{Current Source Inverter}, CSI),
-        zasilane ze źródła o~charakterze prądowym, w~których po stronie
-        prądu stałego stosuje się dławik o~dużej indukcyjności.
+  \item \textbf{Kondensator DC-link $C_\mathrm{DC}$.} Utrzymuje w~przybliżeniu
+    stałe napięcie $U_\mathrm{DC}$ w~czasie okresu przełączania. Dostarcza
+    impulsowy prąd płynący do mostka przy przełączeniach i~przejmuje energię
+    zwracaną z~obciążenia. Umieszczony tuż przy łącznikach zamyka składowe
+    prądu o~wysokiej częstotliwości w~pętli o~małej powierzchni. Ogranicza to
+    wpływ indukcyjności pasożytniczych i~przepięcia przy
+    przełączeniach~\cite[s.~203]{mohan2012}. Im mniejsze są tętnienia napięcia
+    $U_\mathrm{DC}$, tym mniejsze są zniekształcenia napięcia
+    wyjściowego~\cite[s.~191, 202--203]{mohan2012}.
+  \item \textbf{Łączniki z~diodami zwrotnymi.} Łącznikami są w~pełni
+    sterowalne tranzystory MOSFET lub IGBT. Tranzystor blokuje napięcie
+    tylko jednej polaryzacji. Tranzystor IGBT przewodzi prąd tylko w~jednym
+    kierunku, natomiast załączony kanał tranzystora MOSFET przewodzi prąd
+    w~obu kierunkach. Prąd obciążenia indukcyjnego musi mieć drogę także
+    wtedy, gdy tranzystor jest wyłączony. Dlatego równolegle do każdego
+    tranzystora dołącza się diodę zwrotną, której kierunek przewodzenia jest
+    przeciwny do kierunku przewodzenia tranzystora. W~tranzystorze MOSFET
+    funkcję tę może pełnić wewnętrzna dioda podłożowa
+    (ang.~\textit{body diode}). Łącznik przewodzi więc prąd w~obu kierunkach,
+    a~blokuje napięcie tylko jednej
+    polaryzacji~\cite[s.~202--203]{mohan2003}, \cite[s.~190]{mohan2012}.
+  \item \textbf{Gałęzie falownika.} Każdą gałąź tworzą dwa łączniki połączone
+    szeregowo. Ich działanie opisano poniżej.
+  \item \textbf{Układ sterowania.} Modulator wyznacza chwile przełączeń
+    łączników (podrozdział~\ref{sec: Metody modulacji PWM}), a~sterowniki
+    bramkowe załączają i~wyłączają tranzystory.
+  \item \textbf{Filtr wyjściowy LC.} Stosuje się go, gdy obciążenie wymaga
+    napięcia zbliżonego do sinusoidalnego. Filtr tłumi harmoniczne napięcia
+    wyjściowego związane z~przełączaniem łączników~\cite[s.~202--203]{mohan2012}.
 \end{itemize}
-W~dalszej części pracy rozpatrywane są wyłącznie falowniki napięcia, ze względu na to, że
-są to rozwiązanie dominujące w~praktyce, szczególnie w~zakresie małych i~średnich
-mocy~\cite[s.~201]{mohan2003}. Najważniejsze elementy które wchodzą w skład falownika napięcia to:
 
-Kondensatory DC-link $C_\mathrm{DC}$
-utrzymują w~przybliżeniu stałą wartość napięcia $U_\mathrm{DC}$ w~czasie
-pojedynczego okresu przełączania łączników. Pełnią one funkcję lokalnego
-magazynu energii zapewniając drogę o~małej impedancji dla prądu impulsowego 
-pobieranego przez łączniki oraz przejmują energię zwracaną z~obciążenia.
-Umieszczenie kondensatorów w~bezpośrednim sąsiedztwie łączników pozwala
-zamknąć składowe prądu o~wysokiej częstotliwości w~obwodzie o~małej
-powierzchni, co ogranicza wpływ indukcyjności pasożytniczych i~związane
-z~nimi przepięcia podczas przełączeń~\cite[s.~203]{mohan2012}. Dzięki stabilnemu napięciu
-$U_\mathrm{DC}$ napięcie wyjściowe falownika jest odwzorowywane zgodnie
-z~zadanym wzorcem modulacji, a~jego zniekształcenia wynikające z~tętnień
-napięcia DC-link pozostają niewielkie~\cite[s.~191, 202--203]{mohan2012}.\\ Łączniki falownika są elementami w~pełni sterowalnymi
-(tranzystory MOSFET lub IGBT), które przewodzą prąd w~jednym kierunku
-i~blokują napięcie jednej polaryzacji. Ponieważ prąd obciążenia o~charakterze 
-indukcyjnym  podczas przerwy przewodzenia łącznika może płynąć w~kierunku przeciwnym do kierunku przewodzenia
-tranzystora, każdy łącznik bocznikuje się równoległą przeciwnie do przewodzenia łącznika dołączoną diodą
-zwrotną. W~przypadku tranzystorów MOSFET funkcję tę może pełnić wewnętrzna
-dioda podłożowa (ang.~\textit{body diode}), co pokazano na przykładzie
-półmostka na rys.~\ref{fig:polmostek-stany}. Otrzymuje się w~ten sposób
-łącznik dwukierunkowy prądowo i~jednokierunkowy
-napięciowo~\cite[s.~202--203]{mohan2003}, \cite[s.~190]{mohan2012},
-\cite[s.~4--5]{instrukcja}.
+\subsubsection*{Gałąź falownika}
 
-\subsubsection*{Gałąź łącznikowa}
-
-Gałąź łącznikowa (półmostek) składa się z~dwóch szeregowo połączonych
-łączników dołączonych do biegunów DC-link
-(rys.~\ref{fig:mostek-h}). Łączniki są sterowane komplementarnie, więc
-w~stanie ustalonym przewodzi zawsze dokładnie jeden z~nich. Stan gałęzi opisuje
-funkcja przełączająca $s_\mathrm{a} \in \{0, 1\}$, równa~$1$ przy załączonym
-łączniku górnym i~$0$ przy dolnym~\cite[s.~190--191]{mohan2012}. Napięcie węzła wyjściowego względem bieguna
-ujemnego wynosi:
-gdzie:
+Gałąź falownika składa się z~dwóch szeregowo połączonych łączników
+dołączonych do zacisków kondensatora wejściowego $C_\mathrm{DC}$, czyli do
+bieguna dodatniego P i~ujemnego N (rys.~\ref{fig:mostek-h}). Łączniki gałęzi
+są sterowane komplementarnie: gdy jeden jest załączony, drugi jest wyłączony.
+Gdy załączony jest łącznik górny, węzeł wyjściowy gałęzi~a ma potencjał
+bieguna P, a~gdy dolny, potencjał bieguna N. Stan gałęzi opisuje funkcja
+przełączająca $s_\mathrm{a}$, równa~$1$ przy załączonym łączniku górnym
+i~$0$ przy dolnym~\cite[s.~190--191]{mohan2012}. Napięcie węzła wyjściowego
+względem bieguna N wynosi:
 \begin{equation}
   u_\mathrm{aN}(t) = s_\mathrm{a}(t)\, U_\mathrm{DC},
   \label{eq:uaN}
 \end{equation}
 gdzie:
 \begin{conditions}
-  u_\mathrm{aN}(t) & napięcie węzła wyjściowego gałęzi~a względem bieguna ujemnego, \\
-  s_\mathrm{a}(t)  & funkcja przełączająca gałęzi, \\
+  u_\mathrm{aN}(t) & napięcie węzła wyjściowego gałęzi~a względem bieguna N, \\
+  s_\mathrm{a}(t)  & funkcja przełączająca gałęzi~a, $s_\mathrm{a} \in \{0, 1\}$, \\
   U_\mathrm{DC}    & napięcie DC-link.
 \end{conditions}
 
-Napięcie to nie zależy od kierunku prądu obciążenia. Nawet gdy prąd przejmuje
-dioda zwrotna, potencjał węzła wyznacza stan wysterowania łączników. Tym
-falownik napięcia różni się od przekształtników z~elementami
-niesterowanymi~\cite[s.~190]{mohan2012}.
+Napięcie to nie zależy od kierunku prądu obciążenia. Nawet gdy prąd
+przejmuje dioda zwrotna, potencjał węzła wyznacza stan wysterowania
+łączników. Tym falownik napięcia różni się od przekształtników
+z~elementami niesterowanymi~\cite[s.~190]{mohan2012}.
 
-Przy przełączaniu z~częstotliwością $f_\mathrm{s} = 1/T_\mathrm{s}$
-i~współczynniku wypełnienia $D_\mathrm{a}$  średnie napięcie gałęzi w~okresie łączeń wynosi~\cite[s.~191]{mohan2012}:
+Wartość średnia napięcia $u_\mathrm{aN}$ w~okresie przełączania jest
+proporcjonalna do współczynnika wypełnienia~\cite[s.~191]{mohan2012}:
 \begin{equation}
-  \bar{u}_\mathrm{aN} = \frac{1}{T_\mathrm{s}} \int_{0}^{T_\mathrm{s}}
-  u_\mathrm{aN}(t)\, \mathrm{d}t = D_\mathrm{a}\, U_\mathrm{DC},
-  \qquad D_\mathrm{a} \in [0, 1].
+  \bar{u}_\mathrm{aN} = D_\mathrm{a}\, U_\mathrm{DC},
   \label{eq:uaN-sr}
 \end{equation}
-Częstotliwość łączeń $f_\mathrm{s}$ musi być przy tym znacznie większa od
-częstotliwości składowej podstawowej napięcia wyjściowego $f_1$
-($f_1 \ll f_\mathrm{s}$, zwykle o~dwa--trzy rzędy wielkości). Wówczas
-w~czasie jednego okresu łączeń $D_\mathrm{a}$ można uznać za stały~\cite[s.~200]{mohan2012}.
+gdzie:
+\begin{conditions}
+  \bar{u}_\mathrm{aN} & napięcie $u_\mathrm{aN}$ uśrednione w~okresie przełączania, \\
+  D_\mathrm{a}        & współczynnik wypełnienia gałęzi~a, czyli część okresu
+                        przełączania, w~której załączony jest łącznik górny,
+                        $0 \leq D_\mathrm{a} \leq 1$.
+\end{conditions}
+Częstotliwość przełączania $f_\mathrm{s}$ musi być przy tym znacznie większa
+od częstotliwości składowej podstawowej napięcia wyjściowego $f_1$, zwykle
+o~dwa--trzy rzędy wielkości. Wówczas w~czasie jednego okresu przełączania
+$D_\mathrm{a}$ można uznać za stały~\cite[s.~200]{mohan2012}.
+
 \subsubsection*{Kierunek przepływu energii}
 
 Falownik napięcia z~obciążeniem o~charakterze indukcyjnym pracuje we
 wszystkich czterech ćwiartkach płaszczyzny $(u_\mathrm{o}, i_\mathrm{o})$.
 W~przedziałach czasu, w~których znaki napięcia $u_\mathrm{o}$ i~prądu
 $i_\mathrm{o}$ są przeciwne, moc chwilowa jest ujemna i~energia zgromadzona
-w~indukcyjności obciążenia zwracana jest przez diody zwrotne
+w~indukcyjności obciążenia wraca do DC-link
 (rys.~\ref{fig:polmostek-stany}b i~\ref{fig:polmostek-stany}d oraz
-rys.~\ref{fig:mostek-stany}c i~\ref{fig:mostek-stany}d) do DC-link. Jeżeli źródło zasilające nie przyjmuje energii, zwrócona energia doładowuje kondensator
-$C_\mathrm{DC}$, co powoduje wzrost napięcia DC-link. Zjawisko
-to należy uwzględnić przy doborze pojemności i~napięcia znamionowego
-kondensatorów oraz przy projektowaniu zabezpieczeń
-nadnapięciowych~\cite[s.~200--203]{mohan2003}.
+rys.~\ref{fig:mostek-stany}c i~\ref{fig:mostek-stany}d). Jeżeli źródło
+zasilające nie przyjmuje energii, zwrócona energia doładowuje kondensator
+$C_\mathrm{DC}$ i~napięcie DC-link rośnie. Zjawisko to należy uwzględnić przy
+doborze pojemności i~napięcia znamionowego kondensatorów oraz przy
+projektowaniu zabezpieczeń nadnapięciowych~\cite[s.~200--203]{mohan2003}.
 
 \subsubsection*{Czas martwy}
 
-Rzeczywiste łączniki wymagają skończonego czasu na załączenie i~wyłączenie.
-Gdyby sygnały sterujące łącznikami jednej gałęzi były idealnie komplementarne,
-przy każdej komutacji występowałby krótki przedział, w~którym przewodzą oba
-tranzystory. Powoduje to zwarcie DC-link przez gałąź
-(ang.~\textit{shoot-through}) i~przepływ prądu ograniczonego jedynie
-rezystancjami pasożytniczymi, co prowadzi do wzrostu strat lub uszkodzenia
-łączników. Aby temu zapobiec, każde zbocze narastające sygnału sterującego
-opóźnia się o~czas martwy $t_\mathrm{d}$ (ang.~\textit{dead time}),
-w~którym oba łączniki gałęzi są wyłączone~\cite[s.~3, 10]{instrukcja}.
+Tranzystor nie wyłącza się natychmiast. Gdyby jeden tranzystor gałęzi był
+załączany dokładnie w~chwili wyłączania drugiego, przez krótki czas
+przewodziłyby oba. Kondensator DC-link zostałby wtedy zwarty przez gałąź
+(ang.~\textit{shoot-through}), a~prąd zwarcia ograniczałyby tylko rezystancje
+pasożytnicze. Dlatego tranzystor załącza się z~opóźnieniem $t_\mathrm{d}$
+względem wyłączenia drugiego tranzystora gałęzi. Opóźnienie to nazywa się
+czasem martwym (ang.~\textit{dead time}). W~czasie martwym oba tranzystory
+gałęzi są wyłączone~\cite[s.~237--238]{mohan2003}.
 
-W~czasie martwym prąd obciążenia przejmuje jedna z~diod zwrotnych
-(rys.~\ref{fig:polmostek-stany}b i~\ref{fig:polmostek-stany}d), więc
-węzeł wyjściowy przyjmuje potencjał wynikający z~kierunku prądu,
-a~impuls napięcia gałęzi jest o~$t_\mathrm{d}$ krótszy lub dłuższy od
-zadanego. Dla falownika mostkowego wartość średnia błędu napięcia wyjściowego
-w~okresie łączeń wynosi w~przybliżeniu~\cite[s.~237--238]{mohan2003}:
+W~czasie martwym prąd obciążenia przewodzi jedna z~diod zwrotnych
+(rys.~\ref{fig:polmostek-stany}b i~\ref{fig:polmostek-stany}d). Potencjał
+węzła wyjściowego zależy wtedy od kierunku prądu, a~nie od sygnału
+sterującego. Impuls napięcia gałęzi jest przez to o~$t_\mathrm{d}$ krótszy
+lub dłuższy od zadanego. Dla falownika mostkowego wartość średnia błędu
+napięcia wyjściowego w~okresie przełączania wynosi w~przybliżeniu~\cite[s.~237--238]{mohan2003}:
 \begin{equation}
   \Delta \bar{u}_\mathrm{o} \approx -2\, t_\mathrm{d}\, f_\mathrm{s}\,
   U_\mathrm{DC}\, \operatorname{sgn}(i_\mathrm{o}),
@@ -134,62 +139,72 @@ w~okresie łączeń wynosi w~przybliżeniu~\cite[s.~237--238]{mohan2003}:
 \end{equation}
 gdzie:
 \begin{conditions}
+  \Delta \bar{u}_\mathrm{o} & błąd napięcia wyjściowego uśredniony w~okresie przełączania, \\
   t_\mathrm{d} & czas martwy, \\
-  f_\mathrm{s} & częstotliwość łączeń, \\
+  f_\mathrm{s} & częstotliwość przełączania, \\
   i_\mathrm{o} & prąd obciążenia.
 \end{conditions}
-\noindent 
+\noindent
 Ponieważ błąd zmienia znak wraz z~prądem obciążenia, ma on postać przebiegu
 prostokątnego w~fazie z~prądem. Zmniejsza to amplitudę składowej podstawowej
 napięcia, a~zniekształcenia napięcia w~otoczeniu przejść prądu przez zero
 wprowadzają harmoniczne niskich rzędów (3., 5., 7.)~\cite[s.~238--239]{mohan2003}.
-Czas martwy powinien być zatem możliwie krótki, lecz
-dłuższy od najdłuższego czasu wyłączania tranzystora z~uwzględnieniem
-opóźnień i~rozrzutów w~torze sterowania bramkowego~\cite[s.~3, 8]{instrukcja}.
+Czas martwy powinien być zatem możliwie krótki, ale dłuższy od czasu
+wyłączania tranzystora z~uwzględnieniem opóźnień w~torze sterowania
+bramkowego~\cite[s.~237--238]{mohan2003}.
 
 % ---------------------------------------------------------------------
 \section{Topologie jednofazowych falowników}
 \label{sec: Topologie jednofazowych falowników}
 
-Jednofazowe falowniki napięcia buduje się najczęściej w~układzie
-półmostkowym (jednogałęziowym) lub mostkowym (dwugałęziowym). W~dalszej
-części podrozdziału scharakteryzowano obie topologie i~porównano ich
-właściwości.
+Podstawowymi topologiami jednofazowych falowników napięcia są układ
+półmostkowy, mostkowy i~przeciwsobny (ang.~\textit{push-pull})~\cite[podrozdz.~8-3]{mohan2003}.
+Układ przeciwsobny wymaga transformatora z~odczepem środkowym, dlatego
+w~dalszej części podrozdziału scharakteryzowano i~porównano dwie pierwsze
+topologie.
 
 \subsubsection*{Falownik półmostkowy}
 
 Falownik półmostkowy (rys.~\ref{fig:polmostek}) składa się z~jednej gałęzi
-łącznikowej oraz pojemnościowego dzielnika napięcia $C_1$, $C_2$,
-tworzącego sztuczny punkt środkowy~0 DC-link. Obciążenie
-dołączone jest między węzeł wyjściowy gałęzi a~punkt środkowy, dlatego
-napięcie wyjściowe przyjmuje dwie wartości~\cite[s.~4]{instrukcja}:
+oraz pojemnościowego dzielnika napięcia $C_1$, $C_2$, który tworzy sztuczny
+punkt środkowy~0 źródła zasilania. Obciążenie dołączone jest między węzeł
+wyjściowy gałęzi a~punkt środkowy, dlatego napięcie wyjściowe przyjmuje dwie
+wartości~\cite[podrozdz.~8-3-1]{mohan2003}:
 \begin{equation}
   u_\mathrm{o} = \left(s_\mathrm{a} - \tfrac{1}{2}\right) U_\mathrm{DC}
-  \in \left\{ +\tfrac{U_\mathrm{DC}}{2},\; -\tfrac{U_\mathrm{DC}}{2} \right\}.
+  \in \left\{ \tfrac{U_\mathrm{DC}}{2},\; -\tfrac{U_\mathrm{DC}}{2} \right\},
   \label{eq:polmostek}
 \end{equation}
+gdzie:
+\begin{conditions}
+  u_\mathrm{o}  & napięcie wyjściowe falownika (między węzłem~a i~punktem~0), \\
+  s_\mathrm{a}  & funkcja przełączająca gałęzi~a.
+\end{conditions}
 
 \begin{figure}[htbp]
   \centering
   \input{Pictures/2_Theory/rozdz2_polmostek}
   \caption{Schemat jednofazowego falownika półmostkowego}
   \label{fig:polmostek}
-  \zrodlo{opracowanie własne na podstawie~\cite[s.~3--4]{instrukcja},
-    \cite[podrozdz.~8-3-1]{mohan2003}}
+  \zrodlo{opracowanie własne z~wykorzystaniem narzędzia AI (Claude, Anthropic) na podstawie~\cite[podrozdz.~8-3-1]{mohan2003}}
 \end{figure}
 
 Drogi przepływu prądu obciążenia w~poszczególnych stanach pracy półmostka
 pokazano na rys.~\ref{fig:polmostek-stany}. Przy dodatnim prądzie
-obciążenia prąd płynie przez załączony tranzystor $Q_1$, a~po jego
-wyłączeniu indukcyjność obciążenia podtrzymuje prąd, który zamyka się przez
-diodę zwrotną $D_2$ (rys.~\ref{fig:polmostek-stany}a
+obciążenia prąd płynie przez załączony tranzystor $Q_1$. Po jego wyłączeniu
+indukcyjność obciążenia podtrzymuje prąd, który w~czasie martwym zamyka się
+przez diodę zwrotną $D_2$ (rys.~\ref{fig:polmostek-stany}a
 i~\ref{fig:polmostek-stany}b). Przy ujemnym prądzie role się odwracają:
 prąd płynie przez tranzystor $Q_2$, a~po jego wyłączeniu przez diodę $D_1$
-(rys.~\ref{fig:polmostek-stany}c i~\ref{fig:polmostek-stany}d). Napięcie
-wyjściowe zależy więc od tego, który element gałęzi przewodzi, a~nie tylko
-od tego, który tranzystor jest załączony. W~czasie przewodzenia diody
-zwrotnej energia zgromadzona w~indukcyjności obciążenia jest częściowo
-zwracana do kondensatorów dzielnika~\cite[s.~4]{instrukcja}.
+(rys.~\ref{fig:polmostek-stany}c i~\ref{fig:polmostek-stany}d). Po upływie
+czasu martwego załączany jest drugi tranzystor gałęzi. Jego kanał przejmuje
+wtedy prąd diody i~przewodzi go wstecznie, od źródła do drenu. Napięcie
+wyjściowe pozostaje takie samo, a~straty przewodzenia są mniejsze niż
+w~diodzie. Napięcie wyjściowe zależy więc od tego, który element gałęzi
+przewodzi, a~nie tylko od tego, który tranzystor jest załączony. W~czasie,
+gdy prąd i~napięcie wyjściowe mają przeciwne znaki, energia zgromadzona
+w~indukcyjności obciążenia wraca do kondensatorów
+dzielnika~\cite[podrozdz.~8-3-1]{mohan2003}.
 
 \begin{figure}[htbp]
   \centering
@@ -197,63 +212,79 @@ zwracana do kondensatorów dzielnika~\cite[s.~4]{instrukcja}.
   \caption{Stany pracy falownika półmostkowego -- drogi przepływu prądu
     obciążenia (zaznaczone na czerwono)}
   \label{fig:polmostek-stany}
-  \zrodlo{opracowanie własne na podstawie~\cite[s.~3--4]{instrukcja}}
+  \zrodlo{opracowanie własne z~wykorzystaniem narzędzia AI (Claude, Anthropic) na podstawie~\cite[podrozdz.~8-3-1]{mohan2003}}
 \end{figure}
 
 Przy sterowaniu przebiegiem prostokątnym (każdy łącznik przewodzi przez
 połowę okresu) amplituda harmonicznej rzędu $n$ napięcia wyjściowego
-wynosi~\cite[s.~6--7]{instrukcja}:
+wynosi~\cite[podrozdz.~8-3-1]{mohan2003}:
 \begin{equation}
   \hat{U}_{\mathrm{o}(n)} = \frac{4}{n\pi} \cdot \frac{U_\mathrm{DC}}{2},
   \qquad n = 1, 3, 5, \ldots
   \label{eq:polmostek-harm}
 \end{equation}
+gdzie:
+\begin{conditions}
+  \hat{U}_{\mathrm{o}(n)} & amplituda harmonicznej rzędu $n$ napięcia wyjściowego, \\
+  n                       & rząd harmonicznej.
+\end{conditions}
 Zaletą układu jest mała liczba łączników. Wadą jest natomiast wykorzystanie
-jedynie połowy napięcia DC-link oraz to, że cały prąd
-obciążenia płynie przez kondensatory dzielnika. Wymaga to stosowania
-kondensatorów o~dużej pojemności i~dopuszczalnym prądzie tętnień, a~przy
-obciążeniu zawierającym składową stałą prowadzi do niesymetrii napięć
-na kondensatorach~\cite[s.~4, 15]{instrukcja}, \cite[podrozdz.~8-3-1]{mohan2003}.
+jedynie połowy napięcia źródła oraz to, że cały prąd obciążenia płynie przez
+kondensatory dzielnika. Wymaga to stosowania kondensatorów o~dużej
+pojemności i~dopuszczalnym prądzie tętnień, a~przy obciążeniu zawierającym
+składową stałą prowadzi do niesymetrii napięć na
+kondensatorach~\cite[podrozdz.~8-3-1]{mohan2003}.
 
 \subsubsection*{Falownik mostkowy}
 
 Falownik mostkowy, nazywany również mostkiem~H lub falownikiem dwugałęziowym
-(rys.~\ref{fig:mostek-h}), składa się z~dwóch gałęzi łącznikowych:
-gałęzi~a (łączniki $Q_1$, $Q_2$) oraz gałęzi~b (łączniki $Q_3$, $Q_4$).
-Obciążenie dołączone jest między węzły wyjściowe obu gałęzi, a~napięcie
-wyjściowe jest różnicą napięć gałęzi~\cite[s.~194]{mohan2012}:
+(rys.~\ref{fig:mostek-h}), składa się z~dwóch gałęzi: gałęzi~a (łączniki
+$Q_1$, $Q_2$) oraz gałęzi~b (łączniki $Q_3$, $Q_4$). Obciążenie dołączone
+jest między węzły wyjściowe obu gałęzi, a~napięcie wyjściowe jest różnicą
+napięć gałęzi~\cite[s.~194]{mohan2012}:
 \begin{equation}
   u_\mathrm{o} = u_\mathrm{aN} - u_\mathrm{bN}
-  = \left(s_\mathrm{a} - s_\mathrm{b}\right) U_\mathrm{DC}.
+  = \left(s_\mathrm{a} - s_\mathrm{b}\right) U_\mathrm{DC},
   \label{eq:mostek}
 \end{equation}
+gdzie:
+\begin{conditions}
+  u_\mathrm{o}                    & napięcie wyjściowe falownika (między węzłami a~i~b), \\
+  u_\mathrm{aN},\ u_\mathrm{bN}   & napięcia węzłów wyjściowych gałęzi a~i~b względem bieguna N, \\
+  s_\mathrm{a},\ s_\mathrm{b}     & funkcje przełączające gałęzi a~i~b; różnica
+                                    $s_\mathrm{a} - s_\mathrm{b}$ przyjmuje wartości
+                                    $1$, $0$ lub $-1$.
+\end{conditions}
 
 \begin{figure}[htbp]
   \centering
   \input{Pictures/2_Theory/rozdz2_mostek}
   \caption{Schemat jednofazowego falownika mostkowego (mostka H)}
   \label{fig:mostek-h}
-  \zrodlo{opracowanie własne na podstawie~\cite[s.~4--5]{instrukcja},
-    \cite[podrozdz.~8-3-2]{mohan2003}}
+  \zrodlo{opracowanie własne z~wykorzystaniem narzędzia AI (Claude, Anthropic) na podstawie~\cite[podrozdz.~8-3-2]{mohan2003}}
 \end{figure}
 
 Dopuszczalne stany łączników mostka zestawiono w~tabeli~\ref{tab:stany-mostka}.
-Napięcie wyjściowe może przyjmować trzy wartości: $+U_\mathrm{DC}$, $0$
-oraz $-U_\mathrm{DC}$~\cite[s.~5]{instrukcja}. Drogi przepływu prądu
+Napięcie wyjściowe może przyjmować trzy wartości: $U_\mathrm{DC}$, $0$
+oraz $-U_\mathrm{DC}$~\cite[s.~194]{mohan2012}. Drogi przepływu prądu
 obciążenia w~poszczególnych stanach pokazano na rys.~\ref{fig:mostek-stany}.
 
 W~stanach aktywnych przewodzą łączniki leżące na przekątnej mostka:
 tranzystory $Q_1$ i~$Q_4$ albo $Q_2$ i~$Q_3$ (rys.~\ref{fig:mostek-stany}a
-i~\ref{fig:mostek-stany}b), a~energia płynie z~DC-link do
-obciążenia. Po wyłączeniu tranzystorów indukcyjność obciążenia podtrzymuje
-prąd, który zamyka się przez diody zwrotne leżące na drugiej przekątnej
+i~\ref{fig:mostek-stany}b), a~energia płynie z~DC-link do obciążenia. Po
+wyłączeniu tranzystorów indukcyjność obciążenia podtrzymuje prąd, który
+w~czasie martwym zamyka się przez diody zwrotne leżące na drugiej przekątnej
 (rys.~\ref{fig:mostek-stany}c i~\ref{fig:mostek-stany}d). Napięcie wyjściowe
 zmienia wtedy znak, a~energia zgromadzona w~obciążeniu wraca do kondensatora
-$C_\mathrm{DC}$.
+$C_\mathrm{DC}$. Gdy po czasie martwym zostaną załączone tranzystory drugiej
+przekątnej, prąd przejmują ich kanały, przewodzące wstecznie.
 
 Stan zerowy uzyskuje się przez załączenie obu łączników górnych albo obu
-dolnych. Prąd obciążenia krąży wtedy przez jeden tranzystor i~jedną diodę
-(rys.~\ref{fig:mostek-stany}e i~\ref{fig:mostek-stany}f), bez udziału DC-link. Stan ten jest wykorzystywany w~modulacji unipolarnej opisanej
+dolnych. Prąd obciążenia krąży wtedy przez oba załączone tranzystory, bez
+udziału DC-link (rys.~\ref{fig:mostek-stany}e i~\ref{fig:mostek-stany}f).
+W~jednym z~nich płynie od drenu do źródła, a~w~drugim wstecznie. Dioda
+zwrotna przewodzi tylko w~czasie martwym, przed załączeniem drugiego
+tranzystora. Stan zerowy jest wykorzystywany w~modulacji unipolarnej opisanej
 w~podrozdziale~\ref{sec: Metody modulacji PWM}.
 
 \begin{figure}[p]
@@ -262,7 +293,7 @@ w~podrozdziale~\ref{sec: Metody modulacji PWM}.
   \caption{Stany pracy falownika mostkowego -- drogi przepływu prądu
     obciążenia (zaznaczone na czerwono)}
   \label{fig:mostek-stany}
-  \zrodlo{opracowanie własne na podstawie~\cite[s.~5]{instrukcja}}
+  \zrodlo{opracowanie własne z~wykorzystaniem narzędzia AI (Claude, Anthropic) na podstawie~\cite[podrozdz.~8-3-2]{mohan2003}}
 \end{figure}
 
 \begin{table}[htbp]
@@ -274,7 +305,7 @@ w~podrozdziale~\ref{sec: Metody modulacji PWM}.
     $Q_1$ & $Q_2$ & $Q_3$ & $Q_4$ & $s_\mathrm{a}$ & $s_\mathrm{b}$
       & $u_\mathrm{o}$ & Opis stanu \\
     \midrule
-    1 & 0 & 0 & 1 & 1 & 0 & $+U_\mathrm{DC}$ & aktywny dodatni \\
+    1 & 0 & 0 & 1 & 1 & 0 & $U_\mathrm{DC}$ & aktywny dodatni \\
     0 & 1 & 1 & 0 & 0 & 1 & $-U_\mathrm{DC}$ & aktywny ujemny \\
     1 & 0 & 1 & 0 & 1 & 1 & $0$ & zerowy (łączniki górne) \\
     0 & 1 & 0 & 1 & 0 & 0 & $0$ & zerowy (łączniki dolne) \\
@@ -282,43 +313,44 @@ w~podrozdziale~\ref{sec: Metody modulacji PWM}.
   \end{tabular}
 
   \smallskip
-    $s_\mathrm{a}$, $s_\mathrm{b}$ -- funkcje przełączające gałęzi a~i~b
-  \zrodlo{opracowanie własne na podstawie~\cite[s.~5]{instrukcja}}
+  {\footnotesize 1 -- łącznik załączony, 0 -- łącznik wyłączony}
+  \zrodlo{opracowanie własne na podstawie~\cite[s.~194]{mohan2012}}
 \end{table}
 
 Przy sterowaniu przebiegiem prostokątnym amplituda harmonicznej rzędu $n$
 jest dwukrotnie większa niż w~falowniku półmostkowym zasilanym tym samym
-napięciem:
+napięciem~\cite[podrozdz.~8-3-2-3]{mohan2003}:
 \begin{equation}
   \hat{U}_{\mathrm{o}(n)} = \frac{4}{n\pi}\, U_\mathrm{DC},
-  \qquad n = 1, 3, 5, \ldots
+  \qquad n = 1, 3, 5, \ldots,
   \label{eq:mostek-harm}
 \end{equation}
+gdzie oznaczenia są takie same jak we wzorze~\eqref{eq:polmostek-harm}.
 Przy tym samym napięciu blokowania łączników, równym $U_\mathrm{DC}$,
 falownik mostkowy dostarcza zatem dwukrotnie większe napięcie wyjściowe,
 a~przy tej samej mocy wyjściowej pobiera dwukrotnie mniejszy prąd niż układ
-półmostkowy~\cite[s.~5, 7--8]{instrukcja}, \cite[podrozdz.~8-3-2]{mohan2003}.
+półmostkowy~\cite[podrozdz.~8-3-2]{mohan2003}.
 
 \subsubsection*{Sterowanie tranzystorów górnych}
 
 Tranzystor MOSFET w~falowniku załącza się napięciem bramka--źródło
 $u_\mathrm{GS}$. W~falowniku półmostkowym i~mostkowym źródła tranzystorów
 dolnych ($Q_2$, a~w~mostku także $Q_4$) są dołączone do bieguna N, czyli do
-stałego potencjału, który może być wspólny z~masą układu sterowania. Źródła
-tranzystorów górnych ($Q_1$, a~w~mostku także $Q_3$) są natomiast dołączone
-do węzłów wyjściowych, których potencjał przy każdym przełączeniu zmienia się
-skokowo między potencjałami biegunów N~i~P. Masa układu sterowania bramkowego
-tranzystora górnego musi więc być dołączona do jego źródła i~zmieniać
-potencjał razem z~węzłem wyjściowym (ang.~\textit{floating gate
-driver})~\cite[s.~29]{mohan2012}. Zasila się go z~układu bootstrap albo
-z~izolowanej przetwornicy DC/DC~\cite[s.~15]{instrukcja}. Półmostek wymaga
-jednego takiego sterownika, a~mostek~H dwóch. Sposób sterowania
-tranzystorów górnych w~projektowanym stanowisku omówiono
-w~podrozdziale~\ref{sec: Dobór sterowników bramkowych}.
+stałego potencjału. Może on być potencjałem odniesienia układu sterowania.
+Źródła tranzystorów górnych ($Q_1$, a~w~mostku także $Q_3$) są natomiast
+dołączone do węzłów wyjściowych, których potencjał przy każdym przełączeniu
+zmienia się skokowo między potencjałami biegunów N~i~P. Potencjałem
+odniesienia sterownika bramkowego tranzystora górnego musi więc być
+potencjał jego źródła, zmieniający się razem z~węzłem wyjściowym
+(ang.~\textit{floating gate driver})~\cite[s.~29]{mohan2012}. Sterownik taki
+zasila się z~układu bootstrap albo z~izolowanej przetwornicy
+DC/DC~\cite{balogh2018}. Półmostek wymaga jednego takiego sterownika,
+a~mostek~H dwóch. Sposób sterowania tranzystorów górnych w~projektowanym
+stanowisku omówiono w~podrozdziale~\ref{sec: Dobór sterowników bramkowych}.
 
 Porównanie obu topologii zestawiono w~tabeli~\ref{tab:porownanie-topologii}.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Porównanie jednofazowych falowników napięcia: półmostkowego i~mostkowego}
   \label{tab:porownanie-topologii}
@@ -332,10 +364,10 @@ Porównanie obu topologii zestawiono w~tabeli~\ref{tab:porownanie-topologii}.
     $\hat U_{\mathrm{o}(1)}$ (przebieg prostokątny)
       & $\frac{2}{\pi}U_\mathrm{DC}$ & $\frac{4}{\pi}U_\mathrm{DC}$ \\
     Napięcie blokowania łącznika & $U_\mathrm{DC}$ & $U_\mathrm{DC}$ \\
-    Sterowniki o~pływającym potencjale & 1 & 2 \\
+    Sterowniki o~pływającym potencjale referencyjnym & 1 & 2 \\
     \bottomrule
   \end{tabular}
-  \zrodlo{opracowanie własne na podstawie~\cite[s.~4--5, 7--8]{instrukcja}}
+  \zrodlo{opracowanie własne na podstawie~\cite[podrozdz.~8-3-1, 8-3-2]{mohan2003}}
 \end{table}
 
 % ---------------------------------------------------------------------
@@ -346,65 +378,62 @@ Zadaniem układu sterowania jest takie wyznaczenie chwil przełączeń łącznik
 aby składowa podstawowa napięcia wyjściowego miała zadaną amplitudę
 i~częstotliwość, a~harmoniczne wyższych rzędów były jak najmniejsze lub
 przesunięte w~zakres częstotliwości, w~którym można je łatwo odfiltrować.
-W~podrozdziale szczegółowo omówiono dwie odmiany komparacyjnej metody
-sinusoidalnej modulacji szerokości impulsów: modulację bipolarną
+W~podrozdziale szczegółowo omówiono dwie odmiany sinusoidalnej modulacji
+szerokości impulsów z~sygnałem nośnym: modulację bipolarną
 (podrozdz.~\ref{subsec:bipolarna}) i~unipolarną
 (podrozdz.~\ref{subsec:unipolarna}). Pozostałe metody sterowania
 przedstawiono skrótowo w~podrozdz.~\ref{subsec:pozostale}.
 
 W~modulacji szerokości impulsów (ang.~\textit{Pulse Width Modulation}, PWM)
 napięcie wyjściowe ma postać ciągu impulsów o~stałej amplitudzie i~zmiennej
-szerokości, którego wartość średnia w~każdym okresie łączeń odwzorowuje
-wartość chwilową przebiegu zadanego~\cite[s.~191--193, 200]{mohan2012}.
-W~komparacyjnej sinusoidalnej modulacji PWM porównywane są
-dwa sygnały: referencyjny (modulujący) $U_\mathrm{ref}$ oraz nośny
-$U_\mathrm{tri}$~\cite[s.~9]{instrukcja}, \cite[s.~191--192]{mohan2012}.
+szerokości. Wartość średnia tego napięcia w~każdym okresie przełączania
+odwzorowuje wartość chwilową przebiegu zadanego~\cite[s.~191--193, 200]{mohan2012}.
+W~sinusoidalnej modulacji PWM (SPWM) porównywane są dwa sygnały: referencyjny
+$U_\mathrm{ref}$ oraz nośny $U_\mathrm{tri}$~\cite[s.~191--192]{mohan2012}.
 
-Częstotliwość sygnału referencyjnego jest równa częstotliwości podstawowej
-napięcia wyjściowego $f_1$. Sygnał ten jest zazwyczaj sinusoidalny, ale może
-mieć też inny kształt, np.~trapezowy lub będący sumą przebiegów
-sinusoidalnych o~różnych częstotliwościach~\cite[s.~9]{instrukcja}.
+Sygnał referencyjny jest sinusoidalny, a~jego częstotliwość jest równa
+częstotliwości podstawowej napięcia wyjściowego $f_1$. Sygnał nośny ma
+przebieg trójkątny, a~jego częstotliwość jest równa częstotliwości
+przełączania $f_\mathrm{s}$ i~wielokrotnie większa od $f_1$. W~wyniku
+porównania obu sygnałów powstaje sygnał PWM, który steruje
+łącznikami~\cite[s.~191--192]{mohan2012}, \cite[podrozdz.~8-2-1]{mohan2003}.
 
-Sygnał nośny ma przebieg trójkątny, a~jego częstotliwość $f_\mathrm{s}$ jest
-równa częstotliwości kluczowania i~wielokrotnie
-większa od $f_1$~\cite[s.~9, 20]{instrukcja}, \cite[s.~191--192]{mohan2012}.
-W~wyniku porównania obu sygnałów powstaje dwustanowy sygnał PWM, który
-steruje stanem łączników~\cite[s.~9--10]{instrukcja}, \cite[s.~191--192]{mohan2012}.
-
-Właściwości modulacji opisują dwa współczynniki:
+Właściwości modulacji opisują dwa współczynniki~\cite[podrozdz.~8-2-1]{mohan2003}:
 \begin{itemize}
-  \item \textbf{współczynnik głębokości modulacji amplitudowej}
+  \item \textbf{współczynnik modulacji amplitudowej}
     \begin{equation}
       m_\mathrm{a} = \frac{\hat{U}_\mathrm{ref}}{\hat{U}_\mathrm{tri}},
       \label{eq:ma}
     \end{equation}
+    gdzie:
+    \begin{conditions}
+      \hat{U}_\mathrm{ref} & amplituda sygnału referencyjnego, \\
+      \hat{U}_\mathrm{tri} & amplituda sygnału nośnego.
+    \end{conditions}
+    Współczynnik $m_\mathrm{a}$ decyduje o~amplitudzie składowej podstawowej
+    napięcia wyjściowego:
     \begin{itemize}
       \item $0 \leq m_\mathrm{a} \leq 1$ -- zakres liniowy, amplituda proporcjonalna do $m_\mathrm{a}$,
       \item $m_\mathrm{a} > 1$ -- nadmodulacja, pojawiają się harmoniczne niskich rzędów,
-      \item $m_\mathrm{a} \gg 1$ -- praca półokresowa (przebieg prostokątny).
+      \item $m_\mathrm{a} \gg 1$ -- praca z~przebiegiem prostokątnym;
     \end{itemize}
-    Współczynnik $m_\mathrm{a}$ jest stosunkiem amplitudy sygnału
-    referencyjnego $\hat{U}_\mathrm{ref}$ do amplitudy sygnału nośnego
-    $\hat{U}_\mathrm{tri}$ i~decyduje o~amplitudzie składowej podstawowej
-    napięcia wyjściowego~\cite[s.~9, 11--12]{instrukcja};
   \item \textbf{współczynnik modulacji częstotliwościowej}
     \begin{equation}
       m_\mathrm{f} = \frac{f_\mathrm{s}}{f_1},
       \label{eq:mf}
     \end{equation}
-    \begin{itemize}
-      \item $m_\mathrm{f}$ całkowity -- modulacja synchroniczna,
-      \item $m_\mathrm{f}$ niecałkowity -- modulacja asynchroniczna,
-      \item $m_\mathrm{f} > 21$ -- częstotliwość nośna może być stała.
-    \end{itemize}
-    Współczynnik $m_\mathrm{f}$ jest stosunkiem częstotliwości sygnału nośnego
-    (częstotliwości kluczowania) $f_\mathrm{s}$ do częstotliwości podstawowej
-    napięcia wyjściowego $f_1$ i~decyduje o~położeniu wyższych harmonicznych
-    w~widmie napięcia wyjściowego. Przy małych wartościach $m_\mathrm{f}$
-    modulacja asynchroniczna wprowadza subharmoniczne i~niesymetrię napięcia,
-    dlatego stosuje się wtedy modulację synchroniczną. Dla $m_\mathrm{f} > 21$
-    efekty te są pomijalne~\cite[s.~9]{instrukcja},
-    \cite[podrozdz.~8-2-1]{mohan2003}. 
+    gdzie:
+    \begin{conditions}
+      f_\mathrm{s} & częstotliwość sygnału nośnego, równa częstotliwości przełączania, \\
+      f_1          & częstotliwość podstawowa napięcia wyjściowego.
+    \end{conditions}
+    Współczynnik $m_\mathrm{f}$ decyduje o~położeniu wyższych harmonicznych
+    w~widmie napięcia wyjściowego. Przy całkowitym $m_\mathrm{f}$ modulacja
+    jest synchroniczna, a~przy niecałkowitym asynchroniczna. Przy małych
+    wartościach $m_\mathrm{f}$ modulacja asynchroniczna wprowadza
+    subharmoniczne i~niesymetrię napięcia, dlatego stosuje się wtedy modulację
+    synchroniczną. Dla $m_\mathrm{f} > 21$ efekty te są pomijalne
+    i~częstotliwość nośna może być stała.
 \end{itemize}
 
 \subsection{Modulacja bipolarna}
@@ -417,27 +446,29 @@ gałęzią~a, po zanegowaniu gałęzią~b. Łączniki przełączane są więc pa
 po przekątnej mostka: gdy $U_\mathrm{ref} > U_\mathrm{tri}$, załączone są
 $Q_1$ i~$Q_4$, a~w~przeciwnym przypadku $Q_2$ i~$Q_3$. Między wyłączeniem
 jednej pary a~załączeniem drugiej wprowadzany jest czas
-martwy~\cite[s.~10, 20]{instrukcja}, \cite[podrozdz.~8-3-2-1]{mohan2003}.
+martwy~\cite[podrozdz.~8-3-2-1]{mohan2003}.
 
-Ponieważ gałąź b pracuje komplementarnie do gałęzi a,  stan zerowy nie występuje a mostek przechodzi wyłącznie między stanami aktywnymi. 
-(tab.~\ref{tab:stany-mostka}). Napięcie wyjściowe przyjmuje więc tylko
-dwie wartości, $+U_\mathrm{DC}$ i~$-U_\mathrm{DC}$, i~w~każdym okresie
-łączeń zmienia znak (rys.~\ref{fig:pwm-bipolarna}
-oraz rys.~\ref{fig:mostek-stany}a--d)~\cite[s.~20]{instrukcja}.
-Gdy sygnał referencyjny jest dodatni, impulsy $+U_\mathrm{DC}$ są dłuższe
-od impulsów $-U_\mathrm{DC}$ i~wartość średnia jest dodatnia. Przy
-przejściu $U_\mathrm{ref}$ przez zero oba impulsy mają jednakową
-szerokość, a~w~ujemnym półokresie przeważają impulsy $-U_\mathrm{DC}$.
-Wartość średnia napięcia wyjściowego odwzorowuje więc przebieg
-sinusoidalny sygnału referencyjnego.
-W~zakresie liniowym amplituda składowej
-podstawowej napięcia wyjściowego wynosi~\cite[s.~11--12]{instrukcja},
-\cite[podrozdz.~8-3-2-1]{mohan2003}:
+Ponieważ gałąź~b pracuje komplementarnie do gałęzi~a, stan zerowy nie
+występuje, a~mostek przechodzi wyłącznie między stanami aktywnymi
+(tab.~\ref{tab:stany-mostka}). Napięcie wyjściowe przyjmuje więc tylko dwie
+wartości, $U_\mathrm{DC}$ i~$-U_\mathrm{DC}$, i~w~każdym okresie przełączania
+zmienia znak (rys.~\ref{fig:pwm-bipolarna} oraz
+rys.~\ref{fig:mostek-stany}a--d). Gdy sygnał referencyjny jest dodatni,
+impulsy dodatnie są dłuższe od ujemnych i~wartość średnia napięcia jest
+dodatnia. Przy przejściu $U_\mathrm{ref}$ przez zero oba impulsy mają
+jednakową szerokość, a~w~ujemnym półokresie przeważają impulsy ujemne.
+Wartość średnia napięcia wyjściowego odwzorowuje więc przebieg sinusoidalny
+sygnału referencyjnego. W~zakresie liniowym amplituda składowej podstawowej
+napięcia wyjściowego wynosi~\cite[podrozdz.~8-3-2-1]{mohan2003}:
 \begin{equation}
   \hat{U}_{\mathrm{o}(1)} = m_\mathrm{a}\, U_\mathrm{DC},
-  \qquad 0 \leq m_\mathrm{a} \leq 1.
+  \qquad 0 \leq m_\mathrm{a} \leq 1,
   \label{eq:uo1}
 \end{equation}
+gdzie:
+\begin{conditions}
+  \hat{U}_{\mathrm{o}(1)} & amplituda składowej podstawowej napięcia wyjściowego.
+\end{conditions}
 
 \begin{figure}[htbp]
   \centering
@@ -446,7 +477,7 @@ podstawowej napięcia wyjściowego wynosi~\cite[s.~11--12]{instrukcja},
     (u~góry) oraz napięcie wyjściowe falownika mostkowego wraz ze składową
     podstawową (u~dołu); $m_\mathrm{a} = 0{,}8$, $m_\mathrm{f} = 9$}
   \label{fig:pwm-bipolarna}
-  \zrodlo{opracowanie własne}
+  \zrodlo{opracowanie własne z~wykorzystaniem narzędzia AI (Claude, Anthropic) na podstawie~\cite[podrozdz.~8-3-2-1]{mohan2003}}
 \end{figure}
 
 Napięcie wyjściowe falownika nie jest sinusoidą, lecz ciągiem impulsów.
@@ -455,54 +486,67 @@ składowe o~wyższych częstotliwościach, czyli harmoniczne
 (rys.~\ref{fig:widma}a).
 
 Napięcie wyjściowe ma postać przebiegu prostokątnego o~częstotliwości
-łączeń $f_\mathrm{s}$, którego współczynnik wypełnienia zmienia się
+przełączania $f_\mathrm{s}$, którego współczynnik wypełnienia zmienia się
 zgodnie z~sygnałem referencyjnym. Gdyby współczynnik wypełnienia był
 stały, widmo zawierałoby pojedyncze prążki o~częstotliwościach
 $f_\mathrm{s}$, $2f_\mathrm{s}$, $3f_\mathrm{s}$ itd. Zmiana współczynnika
 wypełnienia w~rytm sygnału referencyjnego o~częstotliwości $f_1$ powoduje
-pojawienie się obok każdego z~tych prążków mniejszych bocznych prążków, odległych od niego o~wielokrotności
-$f_1$~\cite[s.~192]{mohan2012}, \cite[podrozdz.~8-3-1]{mohan2003}.
+pojawienie się obok każdego z~tych prążków mniejszych prążków bocznych,
+odległych od niego o~wielokrotności $f_1$~\cite[s.~192]{mohan2012},
+\cite[podrozdz.~8-2-1]{mohan2003}.
 
 Ponieważ $f_\mathrm{s}$ jest wielokrotnie większa od $f_1$, harmoniczne
 leżą daleko od składowej podstawowej i~łatwo je usunąć filtrem
-dolnoprzepustowym, który przepuszcza składową
-podstawową~\cite[s.~202]{mohan2012}.
+dolnoprzepustowym, który nie tłumi składowej
+podstawowej~\cite[s.~202]{mohan2012}.
 
 Dla $m_\mathrm{a} > 1$ (nadmodulacja) zależność~\eqref{eq:uo1} przestaje
 obowiązywać. Amplituda składowej podstawowej rośnie nieliniowo aż do
 wartości $\frac{4}{\pi}U_\mathrm{DC}$, odpowiadającej pracy z~przebiegiem
 prostokątnym, a~w~widmie pojawiają się harmoniczne niskich
-rzędów~\cite[s.~11--12]{instrukcja}, \cite[podrozdz.~8-2-1]{mohan2003}.
+rzędów~\cite[podrozdz.~8-2-1]{mohan2003}.
 
 Zaletą modulacji bipolarnej jest prostota realizacji (jeden komparator,
 jeden sygnał sterujący i~jego negacja), wadą natomiast duża amplituda
 skoków napięcia wyjściowego, równa $2U_\mathrm{DC}$, oraz związane z~nią
-duże tętnienia prądu w~dławiku filtru wyjściowego~\cite[s.~10, 20]{instrukcja}. Zakładając, że napięcie
-na kondensatorze filtru jest w~okresie łączeń w~przybliżeniu stałe,
-maksymalna międzyszczytowa wartość tętnień prądu dławika o~indukcyjności
-$L_\mathrm{f}$, występująca przy przejściu napięcia wyjściowego przez zero,
-wynosi:
+duże tętnienia prądu w~dławiku filtru wyjściowego~\cite[podrozdz.~8-3-2-6]{mohan2003}.
+Największe tętnienia wyznaczono z~zależności $u_L = L_\mathrm{f}\,
+\mathrm{d}i_L/\mathrm{d}t$, przy założeniu, że napięcie na kondensatorze
+filtru jest w~okresie przełączania w~przybliżeniu stałe. Występują one przy
+przejściu napięcia wyjściowego przez zero ($D_\mathrm{a} = 0{,}5$). Na
+dławiku występuje wtedy napięcie $U_\mathrm{DC}$ przez pół okresu
+przełączania, a~przyrost prądu wynosi:
 \begin{equation}
-  \Delta I_{L,\mathrm{pp,max}}^{\mathrm{bip}} = \frac{U_\mathrm{DC}}{2\, L_\mathrm{f}\, f_\mathrm{s}}.
+  \Delta I_{L,\mathrm{pp,max}}^{\mathrm{bip}}
+  = \frac{U_\mathrm{DC}}{L_\mathrm{f}} \cdot \frac{T_\mathrm{s}}{2}
+  = \frac{U_\mathrm{DC}}{2\, L_\mathrm{f}\, f_\mathrm{s}},
   \label{eq:tetnienia-bip}
 \end{equation}
+gdzie:
+\begin{conditions}
+  \Delta I_{L,\mathrm{pp,max}}^{\mathrm{bip}} & największa międzyszczytowa wartość
+                                                tętnień prądu dławika przy modulacji bipolarnej, \\
+  L_\mathrm{f} & indukcyjność dławika filtru wyjściowego, \\
+  T_\mathrm{s} & okres przełączania, $T_\mathrm{s} = 1/f_\mathrm{s}$.
+\end{conditions}
 
 \subsection{Modulacja unipolarna}
 \label{subsec:unipolarna}
 
 W~modulacji unipolarnej (jednobiegunowej) każda gałąź mostka sterowana
 jest niezależnie. Gałąź~a przełączana jest na podstawie porównania sygnału
-nośnego z~sygnałem $U_\mathrm{ref}$, a~gałąź~b poprzez porównania
+nośnego z~sygnałem $U_\mathrm{ref}$, a~gałąź~b na podstawie porównania
 tego samego sygnału nośnego z~sygnałem odwróconym $-U_\mathrm{ref}$
 (rys.~\ref{fig:pwm-unipolarna}). Wykorzystywane są przy tym również stany
 zerowe mostka (tab.~\ref{tab:stany-mostka},
-rys.~\ref{fig:mostek-stany}e i~\ref{fig:mostek-stany}f). W~dodatnim półokresie składowej
-podstawowej napięcie wyjściowe przełącza się między wartościami
-$+U_\mathrm{DC}$ i~$0$, a~w~ujemnym między $0$ i~$-U_\mathrm{DC}$~\cite[s.~11--12]{instrukcja}.
-Amplituda składowej podstawowej w~zakresie liniowym jest taka sama jak
-w~modulacji bipolarnej i~opisuje ją zależność~\eqref{eq:uo1}.
+rys.~\ref{fig:mostek-stany}e i~\ref{fig:mostek-stany}f). W~dodatnim
+półokresie składowej podstawowej napięcie wyjściowe przełącza się między
+wartościami $U_\mathrm{DC}$ i~$0$, a~w~ujemnym między $0$
+i~$-U_\mathrm{DC}$~\cite[podrozdz.~8-3-2-2]{mohan2003}. Amplituda składowej
+podstawowej w~zakresie liniowym jest taka sama jak w~modulacji bipolarnej
+i~opisuje ją zależność~\eqref{eq:uo1}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \input{Pictures/2_Theory/rozdz2_pwm_unipolarna}
   \caption{Zasada unipolarnej modulacji SPWM: sygnał nośny i~sygnały
@@ -512,7 +556,7 @@ w~modulacji bipolarnej i~opisuje ją zależność~\eqref{eq:uo1}.
     falownika wraz ze składową podstawową; $m_\mathrm{a} = 0{,}8$,
     $m_\mathrm{f} = 9$}
   \label{fig:pwm-unipolarna}
-  \zrodlo{opracowanie własne}
+  \zrodlo{opracowanie własne z~wykorzystaniem narzędzia AI (Claude, Anthropic) na podstawie~\cite[podrozdz.~8-3-2-2]{mohan2003}}
 \end{figure}
 
 Impulsy napięć obu gałęzi są względem siebie przesunięte, dlatego
@@ -523,44 +567,71 @@ $3f_\mathrm{s}$ itd. występują w~napięciach obu gałęzi w~tej samej fazie,
 więc w~napięciu wyjściowym, będącym ich różnicą, się
 znoszą~\cite[s.~192]{mohan2012}. W~widmie (rys.~\ref{fig:widma}b) pierwsza
 grupa harmonicznych występuje więc dopiero wokół $2f_\mathrm{s}$, tak jakby
-częstotliwość łączeń była dwukrotnie większa~\cite[s.~12]{instrukcja},
-\cite[podrozdz.~8-3-2-2]{mohan2003}.
+częstotliwość przełączania była dwukrotnie
+większa~\cite[podrozdz.~8-3-2-2]{mohan2003}.
 
 Mniejszy jest również skok napięcia wyjściowego przy pojedynczym
 przełączeniu, który wynosi $U_\mathrm{DC}$, a~nie $2U_\mathrm{DC}$.
-Przy analogicznych założeniach jak dla zależności~\eqref{eq:tetnienia-bip}
-maksymalne tętnienia prądu dławika wynoszą:
+Największe tętnienia prądu dławika występują teraz przy
+$\bar{u}_\mathrm{o} = U_\mathrm{DC}/2$. Napięcie wyjściowe przełącza się
+wtedy między $U_\mathrm{DC}$ i~$0$ z~częstotliwością $2f_\mathrm{s}$, a~na
+dławiku przez połowę tego okresu występuje napięcie $U_\mathrm{DC}/2$:
 \begin{equation}
-  \Delta I_{L,\mathrm{pp,max}}^{\mathrm{uni}} = \frac{U_\mathrm{DC}}{8\, L_\mathrm{f}\, f_\mathrm{s}},
+  \Delta I_{L,\mathrm{pp,max}}^{\mathrm{uni}}
+  = \frac{U_\mathrm{DC}}{2\, L_\mathrm{f}} \cdot \frac{T_\mathrm{s}}{4}
+  = \frac{U_\mathrm{DC}}{8\, L_\mathrm{f}\, f_\mathrm{s}},
   \label{eq:tetnienia-uni}
 \end{equation}
-a~więc są czterokrotnie mniejsze niż w~modulacji bipolarnej przy tej samej
-częstotliwości łączeń. Pozwala to na zastosowanie mniejszego dławika filtru
-wyjściowego lub obniżenie częstotliwości łączeń, a~tym samym strat
-łączeniowych.
+gdzie:
+\begin{conditions}
+  \Delta I_{L,\mathrm{pp,max}}^{\mathrm{uni}} & największa międzyszczytowa wartość
+                                                tętnień prądu dławika przy modulacji unipolarnej.
+\end{conditions}
+Tętnienia są więc czterokrotnie mniejsze niż w~modulacji bipolarnej przy tej
+samej częstotliwości przełączania. Pozwala to na zastosowanie mniejszego
+dławika filtru wyjściowego lub obniżenie częstotliwości przełączania, a~tym
+samym strat łączeniowych.
 
-\begin{figure}[H]
+Na rys.~\ref{fig:przebiegi-fft} pokazano przebiegi napięcia wyjściowego dla
+obu metod modulacji przy $m_\mathrm{a} = 0{,}8$
+i~$m_\mathrm{f} = 21$, a~na rys.~\ref{fig:widma} ich widma amplitudowe
+obliczone szybką transformatą Fouriera (FFT) z~jednego okresu składowej
+podstawowej.
+
+\begin{figure}[htbp]
+  \centering
+  \input{Pictures/2_Theory/rozdz2_przebiegi_fft}
+  \caption{Przebiegi napięcia wyjściowego falownika mostkowego odniesione do
+    $U_\mathrm{DC}$, z~których obliczono widma z~rys.~\ref{fig:widma};
+    $m_\mathrm{a} = 0{,}8$, $m_\mathrm{f} = 21$ (linia przerywana: składowa
+    podstawowa)}
+  \label{fig:przebiegi-fft}
+  \zrodlo{opracowanie własne z~wykorzystaniem narzędzia AI (Claude, Anthropic) }
+\end{figure}
+
+\begin{figure}[htbp]
   \centering
   \input{Pictures/2_Theory/rozdz2_widma}
   \caption{Widma amplitudowe napięcia wyjściowego falownika mostkowego
     odniesione do $U_\mathrm{DC}$ dla $m_\mathrm{a} = 0{,}8$
     i~$f_\mathrm{s} = 21 f_1$}
   \label{fig:widma}
-  \zrodlo{opracowanie własne, obliczenia numeryczne (FFT)}
+  \zrodlo{opracowanie własne z~wykorzystaniem narzędzia AI (Claude, Anthropic) (obliczenia numeryczne FFT przebiegów z~rys.~\ref{fig:przebiegi-fft})}
 \end{figure}
 
 Wadą modulacji unipolarnej jest konieczność generowania dwóch sygnałów
 sterujących, po jednym dla każdej gałęzi. Ponadto średni potencjał obu
 zacisków wyjściowych względem ujemnego bieguna zasilania (tzw.~napięcie
-wspólne) zmienia się skokowo z~częstotliwością łączeń. W~falownikach
+wspólne) zmienia się skokowo z~częstotliwością przełączania. W~falownikach
 fotowoltaicznych bez transformatora powoduje to przepływ prądu
 upływu~\cite[s.~5--15]{teodorescu2011}. Właściwości obu omówionych metod
 zestawiono w~tabeli~\ref{tab:porownanie-pwm}.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Porównanie bipolarnej i~unipolarnej modulacji SPWM w~falowniku mostkowym}
   \label{tab:porownanie-pwm}
+  \small
   \begin{tabular}{lcc}
     \toprule
     Właściwość & Modulacja bipolarna & Modulacja unipolarna \\
@@ -575,8 +646,7 @@ zestawiono w~tabeli~\ref{tab:porownanie-pwm}.
     Liczba niezależnych sygnałów sterujących & 1 & 2 \\
     \bottomrule
   \end{tabular}
-  \zrodlo{opracowanie własne na podstawie~\cite[s.~10--12]{instrukcja},
-    \cite[podrozdz.~8-3-2]{mohan2003}}
+  \zrodlo{opracowanie własne na podstawie~\cite[podrozdz.~8-3-2]{mohan2003}}
 \end{table}
 
 \subsection{Pozostałe metody sterowania}
@@ -587,18 +657,16 @@ w~których łączniki przełączane są z~częstotliwością napięcia wyjściow
 $f_1$. W~metodzie półokresowej (ang.~\textit{square-wave operation}) każda
 gałąź sterowana jest przebiegiem prostokątnym o~współczynniku wypełnienia
 50\,\%, a~na wyjściu powstaje napięcie prostokątne o~amplitudzie składowej
-podstawowej $\frac{4}{\pi}\,U_\mathrm{DC}$. W~metodzie modulacji szerokości
-pojedynczego impulsu w~półokresie (ang.~\textit{phase-shift control})
-sygnały sterujące obu gałęzi mostka są względem siebie przesunięte
-w~fazie, co pozwala regulować szerokość impulsu napięcia wyjściowego,
-a~tym samym jego wartość skuteczną~\cite[s.~6--9]{instrukcja},
-\cite[podrozdz.~8-3-2-4]{mohan2003}.
+podstawowej $\frac{4}{\pi}\,U_\mathrm{DC}$~\cite[podrozdz.~8-3-2-3]{mohan2003}.
+W~metodzie modulacji szerokości pojedynczego impulsu w~półokresie
+(ang.~\textit{phase-shift control}) sygnały sterujące obu gałęzi mostka są
+względem siebie przesunięte w~fazie. Pozwala to regulować szerokość impulsu
+napięcia wyjściowego, a~tym samym jego wartość
+skuteczną~\cite[podrozdz.~8-3-2-4]{mohan2003}.
 
 Obie metody charakteryzują się małymi stratami łączeniowymi, jednak
 napięcie wyjściowe zawiera harmoniczne niskich rzędów (3., 5., 7.), których
-usunięcie wymaga dużego filtru. Z~tego względu stosuje się je głównie
-w~przekształtnikach wysokiej częstotliwości współpracujących
-z~transformatorem~\cite[s.~15--17]{instrukcja}.
+usunięcie wymaga dużego filtru~\cite[podrozdz.~8-3-2-3]{mohan2003}.
 
 % ---------------------------------------------------------------------
 \section{Zastosowania falowników w~energoelektronice}
@@ -612,9 +680,9 @@ Do najważniejszych obszarów zastosowań należą~\cite[s.~148--152, 169, 172--
   \item \textbf{Odnawialne źródła energii i~magazyny energii.} Falowniki
     sieciowe przekształcają energię z~paneli fotowoltaicznych lub
     akumulatorów na energię prądu przemiennego oddawaną do sieci.
-  \item \textbf{Zasilacze bezprzerwowe (UPS).} Falownik zasilany
-    z~akumulatora wytwarza sinusoidalne napięcie wyjściowe, niezależne od
-    zakłóceń w~sieci zasilającej.
+  \item \textbf{Zasilacze awaryjne UPS} (ang.~\textit{Uninterruptible Power
+    Supply}). Falownik zasilany z~akumulatora wytwarza sinusoidalne napięcie
+    wyjściowe, niezależne od zakłóceń w~sieci zasilającej.
   \item \textbf{Napędy elektryczne.} Falowniki jednofazowe zasilają silniki
     małej mocy, np.~w~sprzęcie AGD, pompach i~wentylatorach. W~napędach
     większej mocy stosuje się falowniki trójfazowe, których gałęzie działają
@@ -633,12 +701,13 @@ Do najważniejszych obszarów zastosowań należą~\cite[s.~148--152, 169, 172--
 \end{itemize}
 
 Wspólną cechą przedstawionych zastosowań jest to, że niezależnie od mocy
-i~przeznaczenia urządzenia jego obwód mocy składa się z~gałęzi łącznikowych
-sterowanych sygnałami PWM, a~o~jakości jego działania decydują te same
-zagadnienia: dobór łączników i~ich sterowników bramkowych, sposób modulacji,
-czas martwy, filtracja napięcia wyjściowego oraz zabezpieczenia. Z~tego
-względu jednofazowy falownik mostkowy jest dobrym obiektem dydaktycznym,
-umożliwiającym praktyczne zapoznanie się z~zasadami pracy przekształtników
-energoelektronicznych. Na tej podstawie w~rozdziale~\ref{chap: Charakterystyka projektowanego stanowiska laboratoryjnego}
+i~przeznaczenia urządzenia jego część energoelektroniczna składa się
+z~gałęzi sterowanych sygnałami PWM. O~jakości działania urządzenia decydują
+więc te same zagadnienia: dobór łączników i~ich sterowników bramkowych,
+sposób modulacji, czas martwy, filtracja napięcia wyjściowego oraz
+zabezpieczenia. Z~tego względu jednofazowy falownik mostkowy jest dobrym
+obiektem dydaktycznym, umożliwiającym praktyczne zapoznanie się z~zasadami
+pracy przekształtników energoelektronicznych. Na tej podstawie
+w~rozdziale~\ref{chap: Charakterystyka projektowanego stanowiska laboratoryjnego}
 przedstawiono wymagania i~architekturę projektowanego stanowiska
 laboratoryjnego.

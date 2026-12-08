@@ -3,7 +3,7 @@
 % \mostekstan{n}:
 %   1 - Q1 i Q4, io>0, uo=+UDC     2 - Q2 i Q3, io<0, uo=-UDC
 %   3 - D2 i D3, io>0, uo=-UDC     4 - D1 i D4, io<0, uo=+UDC
-%   5 - Q1 i D3, io>0, uo=0        6 - Q2 i D4, io<0, uo=0
+%   5 - Q1 i Q3, io>0, uo=0        6 - Q2 i Q4, io<0, uo=0
 \definecolor{stanakt}{RGB}{196,30,58}   % element/przewod przewodzacy
 \definecolor{stannie}{gray}{0}          % elementy nieaktywne (czarne)
 \tikzset{stanakt/.style={color=stanakt, line width=1.3pt},
@@ -25,7 +25,7 @@
     % 1: Q1, Q4
     \let\cC\A\let\cTL\A\let\cQa\A\let\cLaa\A\let\cNa\A
     \let\cLbb\A\let\cQd\A\let\cBM\A\let\cBA\A\let\cBL\A
-    \def\uo{+U_\mathrm{DC}}%
+    \def\uo{U_\mathrm{DC}}%
   \or
     % 2: Q2, Q3
     \let\cC\A\let\cTL\A\let\cTA\A\let\cTM\A\let\cQc\A\let\cLba\A
@@ -40,16 +40,16 @@
     % 4: D1, D4
     \let\cC\A\let\cBL\A\let\cBA\A\let\cBM\A\let\cBB\A\let\cDd\A
     \let\cNb\A\let\cDa\A\let\cTA\A\let\cTL\A
-    \def\uo{+U_\mathrm{DC}}%
+    \def\uo{U_\mathrm{DC}}%
   \or
-    % 5: Q1, D3 (stan zerowy, lacznik gorny)
-    \let\cQa\A\let\cLaa\A\let\cNa\A\let\cNb\A\let\cDc\A
-    \let\cTB\A\let\cTM\A\let\cTA\A
+    % 5: Q1, Q3 (stan zerowy, laczniki gorne; kanal Q3 przewodzi wstecznie)
+    \let\cQa\A\let\cLaa\A\let\cNa\A\let\cQc\A\let\cLba\A
+    \let\cTM\A\let\cTA\A
     \def\uo{0}%
   \or
-    % 6: Q2, D4 (stan zerowy, lacznik dolny)
-    \let\cQb\A\let\cLab\A\let\cNa\A\let\cBA\A\let\cBM\A\let\cBB\A
-    \let\cDd\A\let\cNb\A
+    % 6: Q2, Q4 (stan zerowy, laczniki dolne; kanal Q4 przewodzi wstecznie)
+    \let\cQb\A\let\cLab\A\let\cNa\A\let\cBA\A\let\cBM\A
+    \let\cQd\A\let\cLbb\A
     \def\uo{0}%
   \fi
   \begin{circuitikz}[european, scale=0.68, transform shape, font=\normalsize,
@@ -57,21 +57,20 @@
       w/.style={line width=1.2pt}]
     \useasboundingbox (-1.25,-0.75) rectangle (9.45,6.45);
     % zrodlo i kondensator obwodu DC
-    \draw[stannie] (0,0) to[V, invert] (0,6);
-    \draw[-{Latex[length=2mm]}] (-0.6,1.9) -- node[left]{$U_\mathrm{DC}$} (-0.6,4.1);
+    \zrodloDC{0}{0}{6}{$U_\mathrm{DC}$}
     \draw[stannie] (0,6) -- (1.4,6);
     \draw[stannie] (0,0) -- (1.4,0);
     \draw[\cC] (1.4,6) to[C, l=$C_\mathrm{DC}$, color=\cC] (1.4,0);
-    \node[above] at (0.7,6) {P};
-    \node[below] at (0.7,0) {N};
+    \node[above=2pt] at (0.7,6) {P};
+    \node[below=2pt] at (0.7,0) {N};
     % szyny
     \draw[\cTL] (1.4,6) -- (3.6,6);  \draw[\cBL] (1.4,0) -- (3.6,0);
     \draw[\cTA] (3.6,6) -- (4.5,6);  \draw[\cBA] (3.6,0) -- (4.5,0);
     \draw[\cTM] (4.5,6) -- (7.6,6);  \draw[\cBM] (4.5,0) -- (7.6,0);
     \draw[\cTB] (7.6,6) -- (8.5,6);  \draw[\cBB] (7.6,0) -- (8.5,0);
     % galaz a
-    \node[nmos, anchor=D, color=\cQa] (Q1) at (3.6,6) {};
-    \node[nmos, anchor=S, color=\cQb] (Q2) at (3.6,0) {};
+    \node[nigfete, solderdot, anchor=D, color=\cQa] (Q1) at (3.6,6) {};
+    \node[nigfete, solderdot, anchor=S, color=\cQb] (Q2) at (3.6,0) {};
     \node[left, text=\cQa] at (Q1.G) {$Q_1$};
     \node[left, text=\cQb] at (Q2.G) {$Q_2$};
     \draw[\cLaa] (Q1.S) -- (3.6,3);
@@ -80,8 +79,8 @@
     \draw[\cDa] (4.5,3) to[D*, l_=$D_1$, color=\cDa] (4.5,6);
     \draw[\cDb] (4.5,0) to[D*, l_=$D_2$, color=\cDb] (4.5,3);
     % galaz b
-    \node[nmos, anchor=D, color=\cQc] (Q3) at (7.6,6) {};
-    \node[nmos, anchor=S, color=\cQd] (Q4) at (7.6,0) {};
+    \node[nigfete, solderdot, anchor=D, color=\cQc] (Q3) at (7.6,6) {};
+    \node[nigfete, solderdot, anchor=S, color=\cQd] (Q4) at (7.6,0) {};
     \node[left, text=\cQc] at (Q3.G) {$Q_3$};
     \node[left, text=\cQd] at (Q4.G) {$Q_4$};
     \draw[\cLba] (Q3.S) -- (7.6,3);
@@ -92,7 +91,7 @@
     % obciazenie
     \draw[stanakt] (4.5,3) to[generic, l=$Z_\mathrm{o}$, color=stanakt] (7.6,3);
     % wezly
-    \foreach \p in {(1.4,6),(1.4,0),(3.6,3),(4.5,3),(4.5,6),(4.5,0),
+    \foreach \p in {(1.4,6),(1.4,0),(3.6,6),(3.6,0),(3.6,3),(4.5,3),(4.5,6),(4.5,0),
                     (7.6,3),(8.5,3),(7.6,6),(7.6,0)}
       \fill \p circle (1.6pt);
     \node[below left] at (3.6,3) {a};
@@ -122,11 +121,11 @@
       \draw[prad] (3.0,6) -- ++(-0.5,0);    \draw[prad] (7.35,3) -- ++(-0.45,0);
       \node[above, text=stanakt] at (7.15,3.02) {$i_\mathrm{o}$};
     \or
-      \draw[prad] (3.6,3.95) -- ++(0,-0.6); \draw[prad] (8.5,3.35) -- ++(0,0.6);
+      \draw[prad] (3.6,3.95) -- ++(0,-0.6); \draw[prad] (7.6,3.35) -- ++(0,0.6);
       \draw[prad] (6.6,6) -- ++(-0.6,0);    \draw[prad] (4.75,3) -- ++(0.45,0);
       \node[above, text=stanakt] at (4.95,3.02) {$i_\mathrm{o}$};
     \or
-      \draw[prad] (3.6,2.45) -- ++(0,-0.6); \draw[prad] (8.5,2.1) -- ++(0,0.6);
+      \draw[prad] (3.6,2.45) -- ++(0,-0.6); \draw[prad] (7.6,1.85) -- ++(0,0.6);
       \draw[prad] (5.7,0) -- ++(0.6,0);     \draw[prad] (7.35,3) -- ++(-0.45,0);
       \node[above, text=stanakt] at (7.15,3.02) {$i_\mathrm{o}$};
     \fi
@@ -146,22 +145,22 @@
 \begin{subfigure}[b]{0.48\textwidth}
   \centering
   \mostekstan{3}
-  \caption{$i_\mathrm{o} > 0$, przewodzą diody $D_2$ i~$D_3$}
+  \caption{$i_\mathrm{o} > 0$, czas martwy: przewodzą diody $D_2$ i~$D_3$}
 \end{subfigure}\hfill
 \begin{subfigure}[b]{0.48\textwidth}
   \centering
   \mostekstan{4}
-  \caption{$i_\mathrm{o} < 0$, przewodzą diody $D_1$ i~$D_4$}
+  \caption{$i_\mathrm{o} < 0$, czas martwy: przewodzą diody $D_1$ i~$D_4$}
 \end{subfigure}
 
 \vspace{4mm}
 \begin{subfigure}[b]{0.48\textwidth}
   \centering
   \mostekstan{5}
-  \caption{$i_\mathrm{o} > 0$, stan zerowy: $Q_1$ i~$D_3$}
+  \caption{$i_\mathrm{o} > 0$, stan zerowy: $Q_1$ i~$Q_3$}
 \end{subfigure}\hfill
 \begin{subfigure}[b]{0.48\textwidth}
   \centering
   \mostekstan{6}
-  \caption{$i_\mathrm{o} < 0$, stan zerowy: $Q_2$ i~$D_4$}
+  \caption{$i_\mathrm{o} < 0$, stan zerowy: $Q_2$ i~$Q_4$}
 \end{subfigure}

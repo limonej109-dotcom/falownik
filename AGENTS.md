@@ -203,6 +203,26 @@ z autorem, czy nadal są aktualne.
 
 ## 6. Otwarte sprawy w tekście
 
+- Uwagi promotora (PDF „V0_SFo”, wprowadzone 2026-12-08):
+  - **Instrukcji laboratoryjnej (`instrukcja`) nie cytujemy** — „instrukcji nie umieszczamy
+    w bibliografii”. Wpis został w .bib, ale nie może być cytowany.
+  - Terminologia: „gałąź falownika” (nie „gałąź łącznikowa”), „okres/częstotliwość
+    przełączania” (nie „łączeń”; „straty łączeniowe” zostają), „potencjał odniesienia”
+    (nie „masa”), bez plusa przed $U_\mathrm{DC}$ w tekście i na rysunkach.
+  - Pod rysunkami wykonanymi przez Claude w linii źródła: „opracowanie własne
+    z~wykorzystaniem narzędzia AI (Claude, Anthropic) na podstawie~…” (decyzja autora).
+  - Płytki stanowiska: „filtr wejściowy” (dawniej moduł E_IN) i „filtr wyjściowy LC”
+    (dawniej płytka LLC). Sterowanie: „mikrokontroler lub układ FPGA”.
+  - Każdy wzór ma objaśnienie symboli; każde twierdzenie i rysunek ma źródło.
+  - Schematy: MOSFET jako `nigfete, solderdot`; źródło przez makro `\zrodloDC`
+    (okrąg ze strzałką wewnątrz); kropki tylko w węzłach (nie w narożnikach).
+  - W stanie zerowym i po czasie martwym prąd przewodzi kanał MOSFET wstecznie;
+    diody zwrotne przewodzą tylko w czasie martwym.
+- Schematy blokowe .drawio eksportowane do PDF headless (viewer drawio + Playwright),
+  bez aplikacji draw.io.
+- Do uzupełnienia (tabela 3.3): typy izolatorów cyfrowych PWM, bramki OR, komparatora
+  OV, stabilizatora LDO i mikrokontrolera/FPGA.
+
 - Wyłącznik nadnapięciowy E_IN (2026-12-07, schemat autora): PMOS Q9, S od strony elektrolitów,
   D od strony mostka. Dioda body Q9 to droga zwrotna energii z obciążenia do elektrolitów
   (opisane w 3.5 i 4.3). Bez niej foliowe 20 µF przy 0,1 H/10 A -> ok. 700 V.

@@ -1,15 +1,14 @@
 % Schemat jednofazowego falownika mostkowego (mostek H) z obciazeniem
 \begin{circuitikz}[european, scale=0.9, transform shape, font=\small]
-  \draw (0,0) to[V, invert] (0,6);
-  \draw[-{Latex[length=2mm]}] (-0.65,1.9) -- node[left]{$U_\mathrm{DC}$} (-0.65,4.1);
+  \zrodloDC{0}{0}{6}{$U_\mathrm{DC}$}
   \draw (0,6) -- (9.4,6);
   \draw (0,0) -- (9.4,0);
   \draw (1.8,6) to[C, l_=$C_\mathrm{DC}$, *-*] (1.8,0);
-  \node[above] at (0.9,6) {P};
-  \node[below] at (0.9,0) {N};
+  \node[above=2pt] at (0.9,6) {P};
+  \node[below=2pt] at (0.9,0) {N};
   % galaz A
-  \node[nmos, anchor=D] (Q1) at (3.6,6) {};
-  \node[nmos, anchor=S] (Q2) at (3.6,0) {};
+  \node[nigfete, solderdot, anchor=D] (Q1) at (3.6,6) {};
+  \node[nigfete, solderdot, anchor=S] (Q2) at (3.6,0) {};
   \draw (Q1.S) -- (Q2.D);
   \node[left] at (Q1.G) {$Q_1$};
   \node[left] at (Q2.G) {$Q_2$};
@@ -17,8 +16,8 @@
   \draw (4.5,0) to[D*, l_=$D_2$, *-*] (4.5,3);
   \draw (3.6,3) node[circ]{} -- (4.5,3);
   % galaz B
-  \node[nmos, anchor=D] (Q3) at (8.5,6) {};
-  \node[nmos, anchor=S] (Q4) at (8.5,0) {};
+  \node[nigfete, solderdot, anchor=D] (Q3) at (8.5,6) {};
+  \node[nigfete, solderdot, anchor=S] (Q4) at (8.5,0) {};
   \draw (Q3.S) -- (Q4.D);
   \node[left] at (Q3.G) {$Q_3$};
   \node[left] at (Q4.G) {$Q_4$};
@@ -27,6 +26,7 @@
   \draw (8.5,3) node[circ]{} -- (9.4,3);
   \node[above left] at (3.6,3) {a};
   \node[above right] at (8.5,3) {b};
+  \foreach \p in {(3.6,6),(3.6,0),(8.5,6),(8.5,0)} \fill \p circle (1.6pt);
   % obciazenie
   \draw (4.5,3) to[short, i>^=$i_\mathrm{o}$] (5.6,3) to[generic, l=$Z_\mathrm{o}$] (6.9,3) -- (Q4.D |- 0,3);
   \draw[-{Latex[length=2mm]}] (7.7,2.4) -- node[below]{$u_\mathrm{o}$} (5.0,2.4);

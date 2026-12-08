@@ -22,7 +22,7 @@
         <mxCell id="g6" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=17;fontFamily=Helvetica;fontColor=#000000;" value="Zasilacz 48 V" vertex="1">
           <mxGeometry height="40" width="200" x="190" y="16" as="geometry" />
         </mxCell>
-        <mxCell id="g7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fontSize=19;fontFamily=Helvetica;fontColor=#000000;" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;Moduł wejściowy E&lt;sub&gt;IN&lt;/sub&gt;" vertex="1">
+        <mxCell id="g7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fontSize=19;fontFamily=Helvetica;fontColor=#000000;" value="&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;Filtr wejściowy" vertex="1">
           <mxGeometry height="385" width="483" x="20" y="85" as="geometry" />
         </mxCell>
         <mxCell id="g8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontSize=18;fontFamily=Helvetica;fontColor=#000000;" value="Bezpiecznik" vertex="1">
@@ -296,13 +296,11 @@
         <mxCell id="g76" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#F2F2F2;fontSize=16;fontFamily=Helvetica;fontColor=#000000;" value="XT" vertex="1">
           <mxGeometry height="30" width="40" x="135" y="1096" as="geometry" />
         </mxCell>
-        <mxCell id="g77" edge="1" parent="1" source="g25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontSize=16;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;strokeWidth=4;endArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="g75" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="g78" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fontSize=19;fontFamily=Helvetica;fontColor=#000000;" value="Płytka LLC" vertex="1">
+        <mxCell id="g77" edge="1" parent="1" source="g24" target="g75" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=4;endArrow=none;exitX=0;exitY=0.85;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="30" y="880"/><mxPoint x="30" y="1045"/><mxPoint x="155" y="1045"/></Array></mxGeometry></mxCell>
+        <mxCell id="g78" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=none;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;fontStyle=1;fontSize=19;fontFamily=Helvetica;fontColor=#000000;" value="Filtr wyjściowy LC" vertex="1">
           <mxGeometry height="120" width="490" x="20" y="1135" as="geometry" />
         </mxCell>
-        <mxCell id="g79" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontSize=18;fontFamily=Helvetica;fontColor=#000000;" value="Filtry wyjściowe LC" vertex="1">
+        <mxCell id="g79" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#FFFFFF;fontSize=18;fontFamily=Helvetica;fontColor=#000000;" value="Dławiki i kondensatory LC" vertex="1">
           <mxGeometry height="60" width="230" x="40" y="1175" as="geometry" />
         </mxCell>
         <mxCell id="g80" edge="1" parent="1" source="g76" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;fontSize=16;fontFamily=Helvetica;fontColor=#000000;labelBackgroundColor=#FFFFFF;strokeWidth=4;endArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="g79" value="">
@@ -351,10 +349,10 @@
         <mxCell id="g90" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontFamily=Helvetica;fontColor=#000000;" value="bariera izolacji galwanicznej" vertex="1">
           <mxGeometry height="28" width="300" x="482" y="1276" as="geometry" />
         </mxCell>
-        <mxCell id="n6-Uutl7HgdddxfSdCHq-4" parent="1" style="text;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: nowrap; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;&lt;b&gt;Mikrokontroler&lt;/b&gt;&lt;/span&gt;" vertex="1">
+        <mxCell id="n6-Uutl7HgdddxfSdCHq-4" parent="1" style="text;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: nowrap; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;&quot;&gt;&lt;b&gt;Mikrokontroler&lt;br&gt;lub FPGA&lt;/b&gt;&lt;/span&gt;" vertex="1">
           <mxGeometry height="40" width="80" x="880" y="635" as="geometry" />
         </mxCell>
-      </root>
+      <mxCell id="r1" edge="1" parent="1" source="g25" target="g4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=4;endArrow=none;jumpStyle=arc;jumpSize=14;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="155" y="1022"/><mxPoint x="6" y="1022"/><mxPoint x="6" y="36"/></Array></mxGeometry></mxCell><mxCell id="r2" value="przewód powrotny (−)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontFamily=Helvetica;fontColor=#000000;rotation=-90;" vertex="1" parent="1"><mxGeometry x="-100" y="545" width="190" height="24" as="geometry"/></mxCell></root>
     </mxGraphModel>
   </diagram>
 </mxfile>

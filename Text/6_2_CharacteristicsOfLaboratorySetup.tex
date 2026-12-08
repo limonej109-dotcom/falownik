@@ -19,50 +19,38 @@ układzie przebiegów omówionych
 w~rozdziale~\ref{chap: Falowniki jednofazowe - podstawy teoretyczne} oraz
 obserwację zjawisk pomijanych w~modelach idealnych, takich jak procesy
 łączeniowe tranzystorów, wpływ czasu martwego czy straty mocy. Wymagania
-funkcjonalne zestawiono w~tabeli~\ref{tab:wymagania-funkcjonalne} wraz ze
-wskazaniem miejsc pracy, w~których opisano ich realizację. Wartości
-liczbowe podano w~podrozdziale~\ref{sec: Parametry elektryczne projektowanego układu},
+funkcjonalne zestawiono w~tabeli~\ref{tab:wymagania-funkcjonalne}.
+Wymaganiom nadano oznaczenia złożone z~litery i~numeru: F~-- wymagania
+funkcjonalne, B~-- dotyczące bezpieczeństwa, D~-- dydaktyczne. Oznaczenia te
+służą do odwołań w~dalszej części pracy. Wartości liczbowe podano w~podrozdziale~\ref{sec: Parametry elektryczne projektowanego układu},
 a~szczegółowe wymagania dotyczące bezpieczeństwa i~dydaktyki
 w~podrozdziałach~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}
 i~\ref{sec: Wymagania dydaktyczne}.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Zestawienie wymagań funkcjonalnych projektowanego stanowiska}
   \label{tab:wymagania-funkcjonalne}
   \small
-  \begin{tabular}{@{}C{10mm} L{80mm} L{55mm}@{}}
+  \begin{tabular}{@{}C{12mm} L{130mm}@{}}
     \toprule
-    \textbf{Nr} & \textbf{Wymaganie} & \textbf{Realizacja / weryfikacja} \\
+    \textbf{Ozn.} & \textbf{Wymaganie} \\
     \midrule
-    F1  & Przekształcanie DC/AC w~układzie mostka~H, zasilanie DC-link
-          z~regulowanego zasilacza laboratoryjnego
-        & podrozdz.~\ref{sec: Architektura projektowanego stanowiska},
-          \ref{sec: Dobór kondensatorów DC-link} \\
-    F2  & Niezależne, galwanicznie izolowane sterowanie każdego
-          z~tranzystorów $Q_1$--$Q_4$
-        & podrozdz.~\ref{sec: Dobór sterowników bramkowych} \\
-    F3  & Sterowanie bipolarną i~unipolarną modulacją SPWM bez zmian
-          w~obwodzie mocy
-        & podrozdz.~\ref{sec: Analiza przebiegów napięć i prądów},
-          \ref{sec: Przebiegi napięć i prądów} \\
-    F4  & Regulacja $m_\mathrm{a}$, $f_\mathrm{s}$ i~$t_\mathrm{d}$
-          (czas martwy tylko w~zakresie bezpiecznym)
-        & podrozdz.~\ref{sec: Możliwe ćwiczenia laboratoryjne} \\
-    F5  & Separacja galwaniczna mikrokontrolera i~przetworników ADC od obwodu mocy
-        & podrozdz.~\ref{sec: Architektura projektowanego stanowiska},
-          \ref{sec: Projekt obwodu drukowanego} \\
-    F6  & Zasilanie obciążenia R, RL oraz filtru wyjściowego LC
-        & podrozdz.~\ref{sec: Przebiegi napięć i prądów} \\
-    F7  & Możliwość pomiaru sprawności przekształtnika
-        & podrozdz.~\ref{sec: Badanie sprawności przekształtnika} \\
-    F8  & Zabezpieczenie nadprądowe, nadnapięciowe, podnapięciowe
-          i~przed odwrotną polaryzacją, rozładowanie $C_\mathrm{DC}$,
-          sygnalizacja stanu
-        & podrozdz.~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania},
-          \ref{sec: Ocena działania zabezpieczeń} \\
-    F9  & Wymiana tranzystorów bez lutowania
-        & podrozdz.~\ref{sec: Projekt obwodu drukowanego} \\
+    F1 & Przekształcanie DC/AC w~układzie mostka~H, zasilanie DC-link
+         z~regulowanego zasilacza laboratoryjnego \\
+    F2 & Niezależne, galwanicznie izolowane sterowanie każdego
+         z~tranzystorów $Q_1$--$Q_4$ \\
+    F3 & Sterowanie bipolarną i~unipolarną modulacją SPWM bez zmian
+         w~obwodzie mocy \\
+    F4 & Regulacja $m_\mathrm{a}$, $f_\mathrm{s}$ i~$t_\mathrm{d}$
+         (czas martwy tylko w~zakresie bezpiecznym) \\
+    F5 & Separacja galwaniczna mikrokontrolera i~przetworników ADC od obwodu mocy \\
+    F6 & Zasilanie obciążenia R, RL oraz filtru wyjściowego LC \\
+    F7 & Możliwość pomiaru sprawności przekształtnika \\
+    F8 & Zabezpieczenie nadprądowe, nadnapięciowe, podnapięciowe
+         i~przed odwrotną polaryzacją, rozładowanie $C_\mathrm{DC}$,
+         sygnalizacja stanu \\
+    F9 & Wymiana tranzystorów bez lutowania \\
     \bottomrule
   \end{tabular}
   \zrodlo{opracowanie własne}
@@ -75,14 +63,16 @@ Parametry elektryczne stanowiska zestawiono
 w~tabeli~\ref{tab:parametry-elektryczne}. Ćwiczenia prowadzi się przy
 napięciu DC-link \SI{48}{\volt}, a~poza zajęciami stanowisko może pracować
 przy napięciu do \SI{100}{\volt}, dlatego część wartości podano dla obu
-napięć, w~kolejności \SI{48}{\volt}~/~\SI{100}{\volt}. Prąd pobierany z~DC-link jest mierzony w~ujemnej szynie DC-link
-i~ograniczony progiem zabezpieczenia nadprądowego. Moc średnią i~średni prąd
+napięć, w~kolejności \SI{48}{\volt}~/~\SI{100}{\volt}. Największy prąd
+DC-link wyznacza próg zabezpieczenia nadprądowego, które mierzy prąd
+bocznikiem w~ujemnej szynie DC-link
+(podrozdział~\ref{sec: Architektura projektowanego stanowiska}). Moc średnią i~średni prąd
 zasilacza podano dla obciążenia rezystancyjnego i~$m_\mathrm{a} = 1$.
 Parametry te są punktem wyjścia do doboru elementów
 w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
 % SPRAWDZIĆ: próg zabezpieczenia nadnapięciowego (120 V) i zakres t_d (0,5-2 us)
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Parametry elektryczne projektowanego stanowiska}
   \label{tab:parametry-elektryczne}
@@ -108,7 +98,7 @@ w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
     \multicolumn{3}{@{}l}{\textit{Sterowanie}} \\
     Metody modulacji                       & ---                    & SPWM bipolarna i~unipolarna \\
     Częstotliwość podstawowa               & $f_1$                  & \SI{50}{\hertz} \\
-    Częstotliwość łączeń                   & $f_\mathrm{s}$         & \SIrange{10}{100}{\kilo\hertz} \\
+    Częstotliwość przełączania             & $f_\mathrm{s}$         & \SIrange{10}{100}{\kilo\hertz} \\
     Współczynnik modulacji amplitudowej    & $m_\mathrm{a}$         & $0$--$1$ (zakres liniowy), $> 1$ (nadmodulacja) \\
     Współczynnik modulacji częstotliwościowej & $m_\mathrm{f}$      & \numrange{200}{2000} \\
     Czas martwy                            & $t_\mathrm{d}$         & \SIrange{0,5}{2}{\micro\second} \\
@@ -126,14 +116,14 @@ sterowania lub połączeń. Według normy PN-EN 61140 granica napięcia bardzo
 niskiego (ELV, ang.~\textit{Extra-Low Voltage}) wynosi \SI{50}{\volt}
 wartości skutecznej napięcia przemiennego oraz \SI{120}{\volt} napięcia
 stałego bez tętnień~\cite{pn61140}. Napięcie wyjściowe falownika
-przyjmuje wartości $+U_\mathrm{DC}$, $0$ i~$-U_\mathrm{DC}$, więc jego
+przyjmuje wartości $U_\mathrm{DC}$, $0$ i~$-U_\mathrm{DC}$, więc jego
 wartość skuteczna nie przekracza $U_\mathrm{DC}$. Przy napięciu
 znamionowym $U_\mathrm{DC} = \SI{48}{\volt}$ wszystkie napięcia
 stanowiska mieszczą się więc w~zakresie napięcia bardzo niskiego. Poza
 zajęciami stanowisko może jednak pracować przy napięciu DC-link do
 \SI{100}{\volt}, a~wtedy wartość skuteczna składowej podstawowej napięcia
-wyjściowego dochodzi do \SI{70,7}{\volt} i~granica
-\SI{50}{\volt} napięcia przemiennego zostaje przekroczona. Obwód
+wyjściowego dochodzi do \SI{70,7}{\volt}. Przekracza więc granicę
+\SI{50}{\volt} ustaloną dla napięcia przemiennego. Obwód
 mocy należy więc traktować jako niebezpieczny przy dotyku. Przyjęto następujące wymagania
 dotyczące bezpieczeństwa.
 
@@ -158,7 +148,13 @@ dotyczące bezpieczeństwa.
   \item \textbf{Ochrona przed odwrotną polaryzacją.} Odwrotne podłączenie
     zasilacza nie może uszkodzić stanowiska. Bez tej ochrony kondensatory
     elektrolityczne zostałyby spolaryzowane zaporowo, a~diody wewnętrzne
-    tranzystorów obu gałęzi zwarłyby zasilacz przez mostek.
+    tranzystorów obu gałęzi zwarłyby zasilacz przez mostek. Ochrona nie może
+    przy tym blokować zwrotu energii z~obciążenia do DC-link. Dlatego
+    umieszczono ją między zasilaczem a~baterią kondensatorów
+    elektrolitycznych. Energia zwracana przez diody mostka trafia do
+    kondensatorów DC-link tak samo jak bez ochrony, a~zablokowany zostaje
+    tylko przepływ prądu do zasilacza, który i~tak nie przyjmuje energii
+    (podrozdział~\ref{sec: Architektura projektowanego stanowiska}).
 
   \item \textbf{Blokada przy zbyt niskim napięciu sterowników.} Tranzystory
     nie mogą być załączane, gdy napięcie zasilania sterowników bramkowych
@@ -182,16 +178,17 @@ dotyczące bezpieczeństwa.
     galwanicznie odizolowane od obwodu mocy (wymaganie F5), natomiast
     pomiary przyrządami zewnętrznymi nie są. Napięcia w~mostku należy
     mierzyć sondami różnicowymi lub oscyloskopem o~izolowanych kanałach.
-    Dołączenie uziemionego przewodu masy zwykłej sondy do węzła gałęzi
-    powoduje zwarcie przez przewód ochronny oscyloskopu.
+    Przewód odniesienia zwykłej sondy jest połączony z~przewodem ochronnym
+    oscyloskopu. Dołączenie go do węzła gałęzi powoduje więc zwarcie przez
+    przewód ochronny.
 
 \end{enumerate}
 
 \section{Wymagania dydaktyczne}
 \label{sec: Wymagania dydaktyczne}
 
-Stanowisko ma uzupełniać zajęcia symulacyjne z~falowników
-jednofazowych~\cite{instrukcja}. Student powinien móc porównać przebiegi
+Stanowisko ma uzupełniać zajęcia symulacyjne z~falowników jednofazowych,
+prowadzone w~ramach przedmiotu Napęd elektryczny i~energoelektronika. Student powinien móc porównać przebiegi
 uzyskane w~symulacji z~przebiegami zmierzonymi w~rzeczywistym układzie
 i~wyjaśnić różnice między nimi. Przyjęto następujące wymagania
 dydaktyczne.
@@ -201,13 +198,16 @@ dydaktyczne.
   \item \textbf{Porównanie metod modulacji.} Przy tych samych
     parametrach sterowania ma być możliwe porównanie modulacji bipolarnej
     i~unipolarnej: poziomów napięcia wyjściowego, położenia harmonicznych
-    w~widmie (rys.~\ref{fig:widma}) i~tętnień prądu obciążenia.
+    w~widmie (rys.~\ref{fig:widma}) i~tętnień prądu obciążenia. Przebiegi
+    rejestruje się oscyloskopem z~sondami różnicowymi (wymaganie B8),
+    a~widmo napięcia wyjściowego wyznacza się funkcją FFT oscyloskopu lub
+    z~zapisanych przebiegów, tak jak na rys.~\ref{fig:widma}.
 
   \item \textbf{Wpływ parametrów sterowania.} Student ma zaobserwować,
     jak współczynnik $m_\mathrm{a}$ zmienia amplitudę składowej
     podstawowej i~jak w~zakresie nadmodulacji pojawiają się harmoniczne
     niskich rzędów. Zmiana $f_\mathrm{s}$ ma pokazywać zależność tętnień
-    prądu od częstotliwości łączeń, a~zmiana $t_\mathrm{d}$
+    prądu od częstotliwości przełączania, a~zmiana $t_\mathrm{d}$
     zniekształcenia napięcia wywołane czasem martwym.
 
   \item \textbf{Rola kondensatorów DC-link.} Przełączanie baterii
@@ -222,6 +222,13 @@ dydaktyczne.
     napięcia bardzo niskiego
     (podrozdział~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}).
 
+  \item \textbf{Filtr wyjściowy.} Dołączenie filtru wyjściowego LC ma
+    pokazywać, jak filtr tłumi harmoniczne związane z~przełączaniem i~jak
+    napięcie na obciążeniu zbliża się do sinusoidy. Student ma porównać
+    zmierzone tętnienia prądu dławika przy modulacji bipolarnej
+    i~unipolarnej z~wartościami ze wzorów~\eqref{eq:tetnienia-bip}
+    i~\eqref{eq:tetnienia-uni}.
+
 \end{enumerate}
 
 Proponowane ćwiczenia laboratoryjne, wynikające z~tych wymagań, opisano
@@ -230,18 +237,20 @@ w~podrozdziale~\ref{sec: Możliwe ćwiczenia laboratoryjne}.
 \section{Architektura projektowanego stanowiska}
 \label{sec: Architektura projektowanego stanowiska}
 
-Stanowisko ma budowę modułową. Składa się z~czterech płytek: modułu
-wejściowego E\textsubscript{IN}, płytki obwodu mocy, płytki sterowników
-bramkowych i~płytki filtrów wyjściowych LLC, oraz z~mikrokontrolera, który
-generuje sygnały sterujące. Płytka sterowników bramkowych jest nakładana od
-góry na płytkę obwodu mocy, nad mostkiem H, a~płytkę mikrokontrolera wpina
-się z~przodu płytki obwodu mocy. Płytki połączono złączami XT, przez które płynie prąd toru mocy,
-oraz złączami GPIO, przez które przesyłane są sygnały. Podział na płytki
-pozwala uruchamiać i~sprawdzać każdy moduł osobno, a~w~razie uszkodzenia
-wymienić tylko jeden z~nich. Schemat blokowy stanowiska przedstawiono na
-rys.~\ref{fig:architektura-stanowiska}, a~szczegółowy schemat blokowy,
-obejmujący zabezpieczenia i~izolację galwaniczną torów sterowania, na
-rys.~\ref{fig:architektura-szczegolowa}.
+Stanowisko ma budowę modułową. Składa się z~czterech płytek: filtru
+wejściowego, płytki obwodu mocy, płytki sterowników bramkowych i~filtru
+wyjściowego LC, oraz z~mikrokontrolera lub układu FPGA, który generuje
+sygnały sterujące. Dalej dla uproszczenia mowa jest o~mikrokontrolerze.
+Płytka sterowników bramkowych jest nakładana od góry na płytkę obwodu mocy,
+nad mostkiem~H, a~płytkę mikrokontrolera wpina się z~przodu płytki obwodu
+mocy. Płytki połączono złączami XT, przez które płynie prąd toru mocy, oraz
+złączami GPIO, przez które przesyłane są sygnały sterujące. Podział na
+płytki pozwala uruchamiać i~sprawdzać każdy moduł osobno, a~w~razie
+uszkodzenia wymienić tylko jeden z~nich. Schemat blokowy stanowiska
+przedstawiono na rys.~\ref{fig:architektura-stanowiska}, a~szczegółowy
+schemat blokowy, obejmujący zabezpieczenia i~izolację galwaniczną torów
+sterowania, na rys.~\ref{fig:architektura-szczegolowa}. Układy scalone
+zastosowane w~stanowisku zestawiono w~tabeli~\ref{tab:uklady-scalone}.
 
 \begin{figure}[htbp]
   \centering
@@ -259,10 +268,11 @@ rys.~\ref{fig:architektura-szczegolowa}.
   \zrodlo{opracowanie własne}
 \end{figure}
 
-\subsubsection*{Moduł wejściowy}
+\subsubsection*{Filtr wejściowy}
 
-Moduł wejściowy E\textsubscript{IN} łączy zasilacz laboratoryjny z~płytką
-obwodu mocy. Na jego wejściu znajduje się bezpiecznik, który jest
+Filtr wejściowy łączy zasilacz laboratoryjny z~płytką obwodu mocy. Oprócz
+baterii kondensatorów elektrolitycznych DC-link zawiera on zabezpieczenia
+toru zasilania. Na jego wejściu znajduje się bezpiecznik, który jest
 ostateczną ochroną przed skutkami zwarcia (wymaganie B1). Zaraz za nim
 umieszczono ochronę przed odwrotną polaryzacją (wymaganie B4), a~dalej
 baterię kondensatorów elektrolitycznych DC-link, której część można
@@ -271,8 +281,9 @@ znajduje się rezystor pomiarowy z~dzielnikiem, a~za nim wyłącznik
 nadnapięciowy, przez który DC-link jest dołączony do płytki obwodu mocy.
 
 Sygnał z~rezystora pomiarowego trafia do zabezpieczenia nadnapięciowego.
-Gdy napięcie DC-link przekroczy $U_\mathrm{OV}$, zabezpieczenie wystawia
-sygnał OV, który rozwiera wyłącznik nadnapięciowy, blokuje sterowniki
+Gdy napięcie DC-link przekroczy próg zabezpieczenia nadnapięciowego
+$U_\mathrm{OV} = \SI{120}{\volt}$, zabezpieczenie wystawia sygnał OV
+(ang.~\textit{Over-Voltage}), który rozwiera wyłącznik nadnapięciowy, blokuje sterowniki
 bramkowe i~informuje mikrokontroler. W~ten sposób cały układ zostaje
 wyłączony (wymaganie B3). Wyłącznikiem jest tranzystor MOSFET z~kanałem
 typu p, którego dren jest dołączony od strony mostka. Jego dioda
@@ -288,16 +299,18 @@ Na płytce obwodu mocy znajduje się mostek H z~tranzystorami $Q_1$--$Q_4$,
 montowanymi w~podstawkach (wymaganie F9). Bezpośrednio przy tranzystorach
 umieszczono baterię kondensatorów foliowych, która zamyka pętlę komutacyjną
 (podrozdział~\ref{sec: Dobór kondensatorów DC-link}). W~ujemnej szynie
-DC-link znajduje się bocznik o~rezystancji \SI{5}{\milli\ohm}. Spadek napięcia na
-nim jest wzmacniany przez wzmacniacz pomiarowy, a~zabezpieczenie nadprądowe
-porównuje go z~progiem odpowiadającym prądowi
-$I_\mathrm{DC,max} = \SI{10}{\ampere}$ i~po jego przekroczeniu wystawia
-sygnał OC, który blokuje sterowniki bramkowe i informuje mikrokontroler.
+DC-link znajduje się bocznik o~rezystancji \SI{5}{\milli\ohm}. Spadek
+napięcia na nim wzmacnia wzmacniacz różnicowy zbudowany na wzmacniaczu operacyjnym OPA192. Dwa komparatory
+TLV1842 porównują to napięcie z~progami odpowiadającymi prądowi
+$\pm I_\mathrm{DC,max} = \pm\SI{10}{\ampere}$. Po przekroczeniu progu
+zatrzask na bramkach NAND SN74LVC2G00 wystawia sygnał OC
+(ang.~\textit{Over-Current}), który blokuje sterowniki bramkowe i~informuje
+mikrokontroler.
 
-\subsubsection*{Płytka LLC}
+\subsubsection*{Filtr wyjściowy LC}
 
-Płytka LLC zawiera wyłącznie filtry wyjściowe LC. Do jej wyjścia dołącza się
-obciążenie (wymaganie F6).
+Płytka filtru wyjściowego zawiera dławiki i~kondensatory filtru LC. Do jej
+wyjścia dołącza się obciążenie (wymaganie F6).
 
 \subsubsection*{Płytka sterowników bramkowych i~izolacja galwaniczna}
 
@@ -306,13 +319,16 @@ obwodu mocy. Sygnały PWM z~mikrokontrolera trafiają do niej przez płytkę
 obwodu mocy, a~sygnały bramkowe wracają do tranzystorów przez złącze między
 płytkami.
 Każdy tranzystor mostka ma własny kanał sterowania bramkowego (wymaganie
-F2). Kanały są zasilane z~zasilacza pomocniczego \SI{15}{\volt} przez
-osobne izolowane przetwornice, a~masa każdego kanału jest połączona ze
-źródłem sterowanego tranzystora. Sygnały sterujące docierają do kanału przez
+F2). Sterownikami bramkowymi są układy UCC27511A. Kanały są zasilane
+z~zasilacza pomocniczego \SI{15}{\volt} przez osobne izolowane przetwornice.
+Każdą przetwornicę tworzą sterownik push-pull SN6507, transformator
+Würth~750319692 z~odczepem środkowym i~prostownik, a~napięcia bramki
+wytwarza stabilizator liniowy. Potencjałem odniesienia każdego kanału jest
+potencjał źródła sterowanego tranzystora. Sygnały sterujące docierają do kanału przez
 własny izolator cyfrowy. Na wejście IN+ sterownika podawany jest sygnał PWM
 z~mikrokontrolera, a~na wejście IN$-$ sygnał FAULT.
 
-Sygnały OC i~OV przechodzą przez izolator cyfrowy na stronę
+Sygnały OC i~OV przechodzą przez izolator cyfrowy ISO7720 na stronę
 mikrokontrolera. Trafiają do mikrokontrolera, który rejestruje zadziałanie
 zabezpieczenia, oraz do bramki OR, która wytwarza sygnał FAULT. Sygnał ten
 blokuje przez wejścia IN wszystkie sterowniki bramkowe, niezależnie od
@@ -323,3 +339,25 @@ Bariera izolacji galwanicznej oddziela mikrokontroler od obwodu mocy
 i~FAULT w~stronę sterowników oraz OC i~OV w~stronę mikrokontrolera. Dobór
 elementów obwodu mocy i~sterowników bramkowych opisano
 w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
+
+% UZUPEŁNIĆ: typy izolatorów cyfrowych w kanałach PWM, bramki OR,
+% komparatora zabezpieczenia nadnapięciowego, stabilizatora LDO i mikrokontrolera/FPGA.
+\begin{table}[H]
+  \centering
+  \caption{Układy scalone zastosowane w~stanowisku}
+  \label{tab:uklady-scalone}
+  \small
+  \begin{tabular}{@{}L{35mm} L{105mm}@{}}
+    \toprule
+    \textbf{Układ} & \textbf{Funkcja} \\
+    \midrule
+    UCC27511A    & sterownik bramkowy tranzystora MOSFET (po jednym na kanał) \\
+    SN6507       & sterownik push-pull izolowanej przetwornicy zasilającej kanał \\
+    ISO7720      & izolator cyfrowy sygnałów OC i~OV \\
+    OPA192       & wzmacniacz operacyjny w~układzie wzmacniacza różnicowego napięcia bocznika \\
+    TLV1842      & komparatory zabezpieczenia nadprądowego \\
+    SN74LVC2G00  & bramki NAND tworzące zatrzask zabezpieczenia nadprądowego \\
+    \bottomrule
+  \end{tabular}
+  \zrodlo{opracowanie własne}
+\end{table}

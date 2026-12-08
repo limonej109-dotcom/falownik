@@ -38,6 +38,19 @@ Konfiguracji K2 nie dobierano obliczeniowo. Wyznaczono dla niej jedynie
 dopuszczalny prąd obciążenia, przy którym pojedynczy kondensator nie jest
 przeciążony prądem tętnień.
 
+Metodę doboru oparto na analizie prądu pobieranego przez mostek
+jednofazowy z~DC-link, przedstawionej w~\cite[s.~201--203]{mohan2012}.
+Składowa tego prądu o~częstotliwości $2f_1$ wyznacza tętnienia napięcia
+i~wymaganą pojemność kondensatorów
+elektrolitycznych~\cite[s.~118--119, 202]{mohan2012},
+\cite{vujacic2017}. Składowe o~częstotliwości przełączania zamyka
+kondensator o~małej indukcyjności własnej, umieszczony tuż przy
+łącznikach~\cite[s.~203]{mohan2012}. Prąd tętnień złożony ze składowych
+o~różnych częstotliwościach oceniono tak, jak zaleca producent kondensatorów
+elektrolitycznych~\cite{vishay_ripple}. Modulacja bipolarna obciąża
+kondensatory DC-link większym prądem tętnień niż
+unipolarna~\cite{baburajan2020}.
+
 Obliczenia przeprowadzono dla granicznego punktu pracy stanowiska przy
 napięciu znamionowym DC-link
 (podrozdział~\ref{sec: Parametry elektryczne projektowanego układu}):
@@ -74,7 +87,7 @@ gdzie:
   s_\mathrm{a},\ s_\mathrm{b} & funkcje przełączające gałęzi a~i~b, \\
   i_\mathrm{o}                & prąd wyjściowy falownika.
 \end{conditions}
-Po uśrednieniu w~okresie łączeń, przy założeniu bezstratnego mostka, moc
+Po uśrednieniu w~okresie przełączania, przy założeniu bezstratnego mostka, moc
 pobierana z~DC-link jest równa mocy oddawanej do
 obciążenia~\cite[s.~202]{mohan2012}:
 \begin{equation}
@@ -83,8 +96,8 @@ obciążenia~\cite[s.~202]{mohan2012}:
 \end{equation}
 gdzie:
 \begin{conditions}
-  \bar{i}_\mathrm{DC} & prąd $i_\mathrm{DC}$ uśredniony w~okresie łączeń, \\
-  \bar{u}_\mathrm{o}  & napięcie wyjściowe uśrednione w~okresie łączeń.
+  \bar{i}_\mathrm{DC} & prąd $i_\mathrm{DC}$ uśredniony w~okresie przełączania, \\
+  \bar{u}_\mathrm{o}  & napięcie wyjściowe uśrednione w~okresie przełączania.
 \end{conditions}
 Napięcie i~prąd wyjściowy są sinusoidalne:
 \begin{equation}
@@ -145,8 +158,8 @@ gdzie:
 \end{conditions}
 Moc pozorna nie zależy od kąta $\varphi$, więc amplituda
 $\hat{I}_{\mathrm{DC}2}$ jest taka sama przy obciążeniu rezystancyjnym
-i~biernym. Po podstawieniu zależności~\eqref{eq:uo1} napięcie $U_\mathrm{DC}$
-się skraca:
+i~biernym. Po podstawieniu zależności~\eqref{eq:uo1} amplituda
+$\hat{I}_{\mathrm{DC}2}$ przestaje zależeć od napięcia $U_\mathrm{DC}$:
 \begin{equation}
   \hat{I}_{\mathrm{DC}2}
   = \frac{m_\mathrm{a} U_\mathrm{DC}\, \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
@@ -156,7 +169,7 @@ się skraca:
   \label{eq:Id2}
 \end{equation}
 Oprócz składowych~\eqref{eq:id-sr} prąd chwilowy~\eqref{eq:id} zawiera
-składowe w~otoczeniu częstotliwości łączeń i~jej wielokrotności, które
+składowe w~otoczeniu częstotliwości przełączania i~jej wielokrotności, które
 zamykają się przez kondensatory~\cite[s.~203]{mohan2012}. W~modulacji
 bipolarnej pierwsza grupa tych składowych leży w~otoczeniu $f_\mathrm{s}$,
 a~w~modulacji unipolarnej w~otoczeniu $2f_\mathrm{s}$.
@@ -286,7 +299,7 @@ Amplituda $\hat{I}_{\mathrm{DC}2}$~\eqref{eq:Id2} wynika wyłącznie z~pulsacji
 mocy odbiornika i~nie zależy od metody modulacji. Wymagana
 pojemność~\eqref{eq:Cmin} jest więc taka sama dla modulacji bipolarnej
 i~unipolarnej. Metody modulacji różnią się natomiast składowymi prądu
-o~częstotliwości łączeń, które decydują o~nagrzewaniu kondensatorów.
+o~częstotliwości przełączania, które decydują o~nagrzewaniu kondensatorów.
 
 \subsubsection*{Napięcie znamionowe}
 
@@ -375,7 +388,7 @@ gdzie:
   I_\mathrm{DC,rms} & wartość skuteczna prądu $i_\mathrm{DC}$.
 \end{conditions}
 Prąd ten rozłożono na składową o~częstotliwości $2f_1$, wynikającą
-ze wzoru~\eqref{eq:Id2}, i~składowe związane z~łączeniami:
+ze wzoru~\eqref{eq:Id2}, i~składowe związane z~przełączaniem:
 \begin{align}
   I_{\mathrm{C}2} &= \frac{\hat{I}_{\mathrm{DC}2}}{\sqrt{2}}
   = \frac{\SI{5}{\ampere}}{\sqrt{2}} \approx \SI{3,54}{\ampere},
@@ -388,15 +401,17 @@ gdzie:
 \begin{conditions}
   I_{\mathrm{C}2}   & wartość skuteczna składowej $2f_1$, \\
   I_{\mathrm{C,HF}} & wartość skuteczna składowych w~otoczeniu częstotliwości
-                      łączeń i~jej wielokrotności.
+                      przełączania i~jej wielokrotności.
 \end{conditions}
 
 Przy równoległym połączeniu $N_\mathrm{C}$ jednakowych kondensatorów
 przyjęto, że prąd dzieli się między nie po równo. Obie składowe płyną przez
 kondensator jednocześnie, a~straty mocy wywołane każdą z~nich w~rezystancji
 szeregowej sumują się. Dopuszczalny prąd tętnień podany dla danej
-częstotliwości odpowiada tej samej dopuszczalnej mocy strat, dlatego
-obciążenie kondensatora oceniono współczynnikiem:
+częstotliwości odpowiada tej samej dopuszczalnej mocy strat. Dlatego każdą
+składową odniesiono do dopuszczalnego prądu przy jej częstotliwości,
+a~wyniki zsumowano geometrycznie~\cite{vishay_ripple}. Obciążenie
+kondensatora oceniono współczynnikiem:
 \begin{equation}
   k_\mathrm{C} = \frac{1}{N_\mathrm{C}}
     \sqrt{\left(\frac{I_{\mathrm{C}2}}{I_\mathrm{R,LF}}\right)^2
@@ -411,7 +426,7 @@ gdzie:
   I_\mathrm{R,LF}   & dopuszczalny prąd tętnień kondensatora przy
                       częstotliwości $2f_1$, \\
   I_\mathrm{R,HF}   & dopuszczalny prąd tętnień kondensatora przy
-                      częstotliwości łączeń.
+                      częstotliwości przełączania.
 \end{conditions}
 Z~warunku~\eqref{eq:wym-prad} wynika najmniejsza liczba kondensatorów
 danego typu:
@@ -603,7 +618,7 @@ znamionowego $U_\mathrm{DC}$:
 
 Napięcie znamionowe kondensatorów foliowych musi spełniać ten sam
 warunek~\eqref{eq:UR-wymaganie} co kondensatorów elektrolitycznych.
-Ponieważ podział składowych o~częstotliwości łączeń między kondensatory
+Ponieważ podział składowych o~częstotliwości przełączania między kondensatory
 zależy od impedancji połączeń, przyjęto z~zapasem, że pojedynczy kondensator
 foliowy musi przenieść je w~całości. Wymaganie wyznaczono dla modulacji
 bipolarnej~\eqref{eq:Ic-hf}:
@@ -682,7 +697,7 @@ Współczynnik obciążenia~\eqref{eq:wym-prad} wynosi więc
 $k_\mathrm{C} = 2{,}21/3 \approx 0{,}74$. Dwa kondensatory byłyby
 przeciążone ($k_\mathrm{C} \approx 1{,}10$) i~nie spełniałyby
 warunku~\eqref{eq:Cmin}. Przy
-częstotliwości łączeń \SI{10}{\kilo\hertz} współczynnik częstotliwościowy
+częstotliwości przełączania \SI{10}{\kilo\hertz} współczynnik częstotliwościowy
 wynosi $1{,}45$, a~współczynnik obciążenia rośnie do $0{,}75$, więc
 warunek~\eqref{eq:wym-prad} nadal jest spełniony.
 

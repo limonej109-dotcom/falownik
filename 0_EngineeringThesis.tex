@@ -20,6 +20,7 @@
 
 % Tables
 \usepackage{array}
+\usepackage{tabularx}            % środowisko conditions (objaśnienia symboli)
 \usepackage{longtable}
 \newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
 \newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
@@ -41,6 +42,14 @@
 \usetikzlibrary{arrows}
 \usetikzlibrary{arrows.meta}
 \usepackage{circuitikz}               % schematy elektryczne
+% Idealne źródło napięcia stałego: okrąg ze strzałką wewnątrz (konwencja PL).
+% \zrodloDC{x}{y_dol}{y_gora}{etykieta} -- źródło pionowe, strzałka w stronę y_gora
+\newcommand{\zrodloDC}[4]{%
+  \draw ({#1},{#2}) -- ({#1},{(#2+#3)/2-0.45});
+  \draw ({#1},{(#2+#3)/2+0.45}) -- ({#1},{#3});
+  \draw ({#1},{(#2+#3)/2}) circle (0.45);
+  \draw[-{Latex[length=2mm]}] ({#1},{(#2+#3)/2-0.32}) -- ({#1},{(#2+#3)/2+0.32});
+  \node[left] at ({#1-0.5},{(#2+#3)/2}) {#4};}
 \usepackage{pgfplots}                 % wykresy
 \usepgfplotslibrary{groupplots}
 \pgfplotsset{compat=1.17}
@@ -137,25 +146,25 @@
 \fieldofstudyen {Electrical Engineering}
 
 % title of the engineering project:
-\titlepl{Tytuł projektu inżynierskiego}
-\titleen{Project title in English}
+\titlepl{Projekt i~realizacja jednofazowego falownika napięcia do zastosowań dydaktycznych}
+\titleen{Design and implementation of a~single-phase voltage source inverter for educational purposes}
  
 
 
 % Author names and surname: 
-\authorpl{Jan Antoni Nowak}
-\authoren{Jan Antoni Nowak}
+\authorpl{Filip Szczęsny}
+\authoren{Filip Szczęsny}
 
 % first supervisor name with degrees:
-\supervisorpl{dr inż. Jan Nowak}
-\supervisoren{Jan Nowak, PhD}
+\supervisorpl{dr inż. Szymon Folmer}
+\supervisoren{Szymon Folmer, PhD}
 
 % second supervisor (or auxiliary supervisor) name with degress:
 %\secondsupervisor{Prof. dr hab. inż. Adam Iksiński} 
 \secondsupervisorpl{}
 \secondsupervisoren{}
 
-\date{202x}
+\date{2027}
 
 \acknowledgementspl{Specjalne podziękowania dla \dots}
 \acknowledgementsen{Special thanks to \dots}
@@ -225,6 +234,8 @@
     \renewcommand{\cite}[2][]{\citezlokalizacja{#2}}%
   \fi}
 
+% Bez rozciągania odstępów w pionie (uwaga promotora: dużo pustego miejsca na stronach z tabelami)
+\raggedbottom
 \begin{document}
 
 \frontmatter
@@ -273,9 +284,10 @@
 \fancyfoot[C]{\bfseries \thepage}
 %\thesisfoot
 
+% Objaśnienia symboli pod wzorem; długie opisy zawijają się w obrębie szerokości tekstu
 \newenvironment{conditions}
-{\par\vspace{5pt}\begin{tabular}{>{$}l<{$} @{${}-{}$} l}}
-  {\end{tabular}\par\vspace{\belowdisplayskip}}
+{\par\vspace{5pt}\noindent\tabularx{\linewidth}{>{$}l<{$} @{${}-{}$} >{\raggedright\arraybackslash}X}}
+  {\endtabularx\par\vspace{\belowdisplayskip}}
   
   %{\par\vspace{\abovedisplayskip}\noindent\begin{tabular}{>{$}l<{$} @{${}-{}$} l}}
   %{\end{tabular}\par\vspace{\belowdisplayskip}}
