@@ -352,9 +352,7 @@ i~transformatorem Würth~750319692 o~przekładni 1:1,4 z~odczepem środkowym
 uzwojenia wtórnego. Układ ten jest przeznaczony do izolowanych zasilaczy
 sterowników bramkowych, pracuje przy napięciu wejściowym od
 \SI{3}{\volt} do \SI{36}{\volt}, a~jego łączniki przewodzą prąd
-do \SI{0,5}{\ampere}~\cite[s.~1]{sn6507}. Transformator jest zalecany
-przez producenta do przetwornic \SI{12}{\volt} na
-\SI{15}{\volt}~\cite[s.~29]{sn6507}. Prostownik mostkowy z~odczepem
+do \SI{0,5}{\ampere}~\cite[s.~1]{sn6507}. Prostownik mostkowy z~odczepem
 środkowym daje dwa napięcia o~przeciwnych znakach względem
 odczepu~\cite[s.~29]{sn6507}. Przy napięciu wejściowym \SI{15}{\volt}
 napięcia te bez obciążenia wynoszą:
@@ -369,6 +367,26 @@ gdzie:
   n                & przekładnia transformatora, \\
   U_\mathrm{IN}    & napięcie wejściowe przetwornicy.
 \end{conditions}
+Aby rdzeń transformatora nie uległ nasyceniu, jego dopuszczalny iloczyn
+napięcia i~czasu musi być większy od iloczynu wymuszanego przez
+przetwornicę~\cite[s.~24--25]{sn6507}. Przy najmniejszej częstotliwości
+pracy układu SN6507 wynoszącej \SI{780}{\kilo\hertz}~\cite[s.~5]{sn6507}:
+\begin{equation}
+  (U t)_\mathrm{min} = \frac{U_\mathrm{IN}}{2 f_\mathrm{min}}
+  = \frac{\SI{15}{\volt}}{2 \cdot \SI{780}{\kilo\hertz}}
+  \approx \SI{9,6}{\volt\micro\second}
+  < \SI{22}{\volt\micro\second},
+  \label{eq:vt}
+\end{equation}
+gdzie:
+\begin{conditions}
+  (U t)_\mathrm{min} & wymagany iloczyn napięcia i~czasu transformatora, \\
+  f_\mathrm{min}     & najmniejsza częstotliwość pracy przetwornicy.
+\end{conditions}
+Transformator Würth~750319692 ma iloczyn napięcia i~czasu
+\SI{22}{\volt\micro\second}~\cite[s.~29]{sn6507}, więc przy napięciu
+\SI{15}{\volt} pracuje z~ponad dwukrotnym zapasem.
+
 Przetwornica nie stabilizuje napięcia wyjściowego, dlatego za
 prostownikiem umieszczono stabilizatory liniowe LDO, które wytwarzają
 napięcia $+\SI{12}{\volt}$ i~$-\SI{5}{\volt}$ względem źródła
