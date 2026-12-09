@@ -187,12 +187,25 @@ uszkodzony tranzystor można wymienić bez lutowania (wymaganie F9).
 
 Sterownik bramkowy zamienia sygnał logiczny PWM na napięcie bramka--źródło
 tranzystora i~dostarcza prąd potrzebny do szybkiego przeładowania
-pojemności bramki. Sterownik tranzystora górnego musi być zasilany ze
-źródła izolowanego, którego potencjałem odniesienia jest źródło
-sterowanego tranzystora~\cite[s.~29]{mohan2012}. W~stanowisku każdy z~czterech
-tranzystorów ma taki sam, osobny kanał sterowania
-(podrozdział~\ref{sec: Architektura projektowanego stanowiska}), dlatego
-wymagania dotyczą jednego kanału:
+pojemności bramki. Rodzaj sterownika wynika z~topologii mostka. Źródła
+tranzystorów dolnych są połączone z~ujemnym biegunem DC-link, natomiast
+źródło tranzystora górnego jest połączone z~węzłem wyjściowym gałęzi.
+Potencjał tego węzła przy każdym przełączeniu zmienia się między
+potencjałem ujemnego i~dodatniego bieguna DC-link~\eqref{eq:uaN}.
+Napięcie sterujące musi być podane między bramkę a~źródło, dlatego
+sterownik tranzystora górnego musi być zasilany ze źródła izolowanego,
+którego potencjałem odniesienia jest źródło tego
+tranzystora~\cite[s.~29]{mohan2012}. Z~tego samego powodu sygnał
+sterujący musi przejść przez barierę izolacji.
+
+W~stanowisku taki osobny, izolowany kanał ma każdy z~czterech
+tranzystorów, także dolnych
+(podrozdział~\ref{sec: Architektura projektowanego stanowiska}), więc
+wszystkie kanały są jednakowe. Względem własnego potencjału odniesienia
+każdy sterownik pracuje jak sterownik tranzystora dolnego. Wystarcza więc
+prosty sterownik jednokanałowy przeznaczony do tranzystorów
+dolnych~\cite[s.~1]{ucc27511a}, a~nie sterownik półmostka z~układem
+przesuwania poziomu napięcia. Wymagania dla jednego kanału są następujące:
 \begin{itemize}
   \item napięcie bramka--źródło $+\SI{12}{\volt}$ w~stanie załączenia
     i~$-\SI{5}{\volt}$ w~stanie wyłączenia,
@@ -217,12 +230,18 @@ gałęzi~\cite[s.~17]{ucc27511a}. Osobne wyjścia OUTH i~OUTL pozwalają
 dobrać oddzielne rezystory bramkowe dla załączania
 i~wyłączania~\cite[s.~16]{ucc27511a}.
 
-Wyjście sterownika jest w~stanie wysokim tylko wtedy, gdy na wejściu IN+
-jest stan wysoki, a~na wejściu IN$-$ stan niski~\cite[s.~18]{ucc27511a}.
-Sygnał PWM podano więc na wejście IN+, a~sygnał FAULT na wejście IN$-$.
-Stan wysoki sygnału FAULT wyłącza tranzystor bez udziału mikrokontrolera.
-Przy niepodłączonych wejściach wyjście również pozostaje w~stanie
-niskim~\cite[s.~18]{ucc27511a}.
+Sterownik ma dwa wejścia: nieodwracające IN+ i~odwracające IN$-$. Jego
+wyjście jest w~stanie wysokim tylko wtedy, gdy na wejściu IN+ jest stan
+wysoki, a~na wejściu IN$-$ stan niski~\cite[s.~18]{ucc27511a}. Na wejście
+IN+ podano sygnał PWM z~mikrokontrolera, a~na wejście IN$-$ sygnał FAULT
+z~zabezpieczeń (podrozdział~\ref{sec: Architektura projektowanego stanowiska}).
+W~normalnej pracy sygnał FAULT jest w~stanie niskim i~tranzystor
+przełącza się zgodnie z~sygnałem PWM. Po zadziałaniu zabezpieczenia
+nadprądowego lub nadnapięciowego FAULT przechodzi w~stan wysoki
+i~wyłącza tranzystor niezależnie od sygnału PWM i~bez udziału programu
+mikrokontrolera. Oba sygnały docierają do sterownika przez izolator
+cyfrowy kanału. Gdy wejścia nie są podłączone, wewnętrzne rezystory
+utrzymują wyjście sterownika w~stanie niskim~\cite[s.~12]{ucc27511a}.
 
 Tranzystor jest załączany napięciem bramka--źródło $+\SI{12}{\volt}$.
 Jest ono większe od napięcia \SI{10}{\volt}, dla którego producent podaje
