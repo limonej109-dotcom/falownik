@@ -189,17 +189,14 @@ Sterownik bramkowy zamienia sygnał logiczny PWM na napięcie bramka--źródło
 tranzystora i~dostarcza prąd potrzebny do szybkiego przeładowania
 pojemności bramki. Rodzaj sterownika wynika z~topologii mostka. Źródło
 tranzystora górnego jest połączone z~węzłem wyjściowym gałęzi, którego
-potencjał zmienia się podczas pracy falownika. Tranzystor załącza się,
-gdy napięcie między jego bramką a~źródłem przekroczy napięcie progowe,
-a~nie gdy potencjał bramki przekroczy stałą wartość. Sterownik odniesiony
-do ujemnego bieguna DC-link nie mógłby więc załączyć tranzystora górnego,
-gdy potencjał jego źródła jest bliski dodatniemu biegunowi. Dlatego masa
-sterownika tranzystora górnego jest dołączona do źródła tego tranzystora,
-a~sterownik jest zasilany ze źródła izolowanego~\cite[s.~29]{mohan2012}.
-Cały kanał sterowania podąża wtedy za potencjałem węzła wyjściowego,
-a~potencjał bramki jest zawsze o~napięcie sterujące wyższy od potencjału
-źródła, niezależnie od potencjału samego węzła. Z~tego samego powodu
-sygnał PWM musi przejść do kanału przez barierę izolacji.
+potencjał zmienia się podczas pracy falownika, a~tranzystor załącza
+napięcie między bramką a~źródłem. Dlatego zastosowano sterowanie
+z~pływającym potencjałem odniesienia (ang.~\textit{floating gate
+drive})~\cite[s.~19]{ucc27511a}: sterownik jest zasilany ze źródła
+izolowanego, odniesionego do źródła sterowanego
+tranzystora~\cite[s.~29]{mohan2012}. Kanał sterowania podąża za
+potencjałem węzła wyjściowego, a~sygnał PWM dociera do niego przez
+barierę izolacji.
 
 W~stanowisku taki osobny, izolowany kanał ma każdy z~czterech
 tranzystorów, także dolnych
