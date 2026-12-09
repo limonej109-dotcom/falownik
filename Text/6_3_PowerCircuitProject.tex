@@ -187,10 +187,11 @@ uszkodzony tranzystor można wymienić bez lutowania (wymaganie F9).
 
 Sterownik bramkowy zamienia sygnał logiczny PWM na napięcie bramka--źródło
 tranzystora i~dostarcza prąd potrzebny do szybkiego przeładowania
-pojemności bramki. Jego rodzaj wynika z~topologii mostka. Tranzystor górny
-jest połączony źródłem z~węzłem wyjściowym gałęzi, którego potencjał
-zmienia się podczas pracy falownika, a~o~jego stanie decyduje napięcie
-bramka--źródło. Zastosowano więc sterowanie z~pływającym potencjałem
+pojemności bramki. Jego rodzaj wynika z~topologii mostka. Tranzystor
+załącza się i~wyłącza pod wpływem napięcia między bramką a~źródłem.
+Źródło tranzystora górnego jest dołączone do wyjścia gałęzi, więc jego
+potencjał zmienia się przy każdym przełączeniu. Napięcie sterujące musi
+być podawane względem tego zmiennego potencjału. Zastosowano więc sterowanie z~pływającym potencjałem
 odniesienia (ang.~\textit{floating gate drive})~\cite[s.~19]{ucc27511a}:
 zasilacz sterownika jest izolowany i~odniesiony do źródła
 tranzystora~\cite[s.~29]{mohan2012}, a~sygnał PWM przechodzi przez
