@@ -246,14 +246,17 @@ w~tabeli~\ref{tab:sterownik-logika}.
   \zrodlo{opracowanie własne na podstawie~\cite[s.~18]{ucc27511a}}
 \end{table}
 
-Napięcie załączenia $+\SI{12}{\volt}$ przekracza \SI{10}{\volt}, czyli
-napięcie, przy którym producent gwarantuje rezystancję przewodzenia
-tranzystora~\cite[s.~2]{irfp260m}, więc tranzystor jest w~pełni
-załączony. Napięcie wyłączenia $-\SI{5}{\volt}$ utrzymuje bramkę
-wyłączonego tranzystora gałęzi wyraźnie poniżej napięcia
-progowego~\cite[s.~2]{irfp260m}, dlatego przełączanie drugiego tranzystora
-tej gałęzi go nie załączy. Ujemne napięcie przyspiesza także rozładowanie
-bramki, a~więc wyłączanie tranzystora~\cite[s.~27]{mohan2012}.
+Dodatnie napięcie załączenia $+\SI{12}{\volt}$ przekracza \SI{10}{\volt},
+czyli wartość, przy której producent gwarantuje określoną rezystancję
+przewodzenia tranzystora~\cite[s.~2]{irfp260m}. Zapewnia to jego pełne
+załączenie i~ograniczenie strat przewodzenia~\cite[s.~22]{mohan2012}.
+Z~kolei ujemne napięcie wyłączenia $-\SI{5}{\volt}$ utrzymuje bramkę
+wyłączonego tranzystora wyraźnie poniżej napięcia
+progowego~\cite[s.~2]{irfp260m}, co zapobiega jego przypadkowemu
+załączeniu podczas przełączania drugiego tranzystora w~tej samej gałęzi.
+Zastosowanie ujemnego napięcia przyspiesza również rozładowanie
+pojemności bramki, skracając czas wyłączania
+tranzystora~\cite[s.~27]{mohan2012}.
 Oba napięcia uzyskano, zasilając
 sterownik między szyną $+\SI{12}{\volt}$ a~szyną $-\SI{5}{\volt}$
 i~dołączając źródło tranzystora do punktu wspólnego szyn. Napięcie
