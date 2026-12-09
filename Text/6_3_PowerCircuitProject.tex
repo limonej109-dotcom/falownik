@@ -215,48 +215,33 @@ jednego kanału są następujące:
 
 \subsubsection*{Sterownik UCC27511A}
 
-Zastosowano jednokanałowy sterownik UCC27511A. Jego prąd szczytowy wynosi
-\SI{4}{\ampere} przy załączaniu i~\SI{8}{\ampere} przy wyłączaniu,
-a~typowe opóźnienie propagacji \SI{13}{\nano\second}~\cite[s.~1]{ucc27511a}.
-Duży prąd wyłączania i~mała rezystancja wyjściowa sterownika w~stanie niskim, typowo
-\SI{0,375}{\ohm}, ograniczają skok napięcia bramki wywołany prądem
-pojemności dren--bramka przy przełączaniu drugiego tranzystora
-gałęzi~\cite[s.~17]{ucc27511a}. Osobne wyjścia OUTH i~OUTL pozwalają
-dobrać oddzielne rezystory bramkowe dla załączania
-i~wyłączania~\cite[s.~16]{ucc27511a}.
+Zastosowano jednokanałowy sterownik UCC27511A, którego parametry
+zestawiono w~tabeli~\ref{tab:sterownik}. O~wyborze zdecydowały duży prąd
+wyłączania i~mała rezystancja wyjściowa w~stanie niskim. Ograniczają one
+skok napięcia bramki wywołany prądem pojemności dren--bramka przy
+przełączaniu drugiego tranzystora gałęzi~\cite[s.~17]{ucc27511a}. Osobne
+wyjścia OUTH i~OUTL pozwalają dobrać oddzielne rezystory bramkowe dla
+załączania i~wyłączania~\cite[s.~16]{ucc27511a}.
 
-Sterownik ma dwa wejścia: nieodwracające IN+ i~odwracające IN$-$. Jego
-wyjście jest w~stanie wysokim tylko wtedy, gdy na wejściu IN+ jest stan
-wysoki, a~na wejściu IN$-$ stan niski~\cite[s.~18]{ucc27511a}. Na wejście
-IN+ podano sygnał PWM z~mikrokontrolera, a~na wejście IN$-$ sygnał FAULT
-z~zabezpieczeń (podrozdział~\ref{sec: Architektura projektowanego stanowiska}).
-W~normalnej pracy sygnał FAULT jest w~stanie niskim i~tranzystor
-przełącza się zgodnie z~sygnałem PWM. Po zadziałaniu zabezpieczenia
-nadprądowego lub nadnapięciowego FAULT przechodzi w~stan wysoki
-i~wyłącza tranzystor niezależnie od sygnału PWM i~bez udziału programu
-mikrokontrolera. Oba sygnały docierają do sterownika przez izolator
-cyfrowy kanału. Gdy wejścia nie są podłączone, wewnętrzne rezystory
-utrzymują wyjście sterownika w~stanie niskim~\cite[s.~12]{ucc27511a}.
+Sygnał PWM podano na wejście nieodwracające IN+, a~sygnał FAULT na
+wejście odwracające IN$-$. Wyjście sterownika jest w~stanie wysokim tylko
+przy stanie wysokim na IN+ i~niskim na IN$-$~\cite[s.~18]{ucc27511a}.
+Stan wysoki sygnału FAULT po zadziałaniu zabezpieczenia wyłącza więc
+tranzystor niezależnie od sygnału PWM i~programu mikrokontrolera.
 
-Tranzystor jest załączany napięciem bramka--źródło $+\SI{12}{\volt}$.
-Jest ono większe od napięcia \SI{10}{\volt}, dla którego producent podaje
-rezystancję przewodzenia~\cite[s.~2]{irfp260m}, więc tranzystor jest
-w~pełni załączony, a~do dopuszczalnych \SI{20}{\volt} pozostaje zapas.
-Wyłączany jest napięciem $-\SI{5}{\volt}$. Opisany wyżej skok napięcia
-bramki przy przełączaniu drugiego tranzystora gałęzi musiałby wtedy być
-o~\SI{5}{\volt} większy, aby osiągnąć napięcie progowe
-wynoszące od \SI{2}{\volt} do \SI{4}{\volt}~\cite[s.~2]{irfp260m}.
-Ujemne napięcie wyłączenia uzupełnia więc ochronę przed niezamierzonym
-załączeniem, którą daje mała rezystancja wyjściowa sterownika.
-
-Oba napięcia uzyskano, zasilając sterownik napięciem między szyną
-$+\SI{12}{\volt}$ a~szyną $-\SI{5}{\volt}$ i~dołączając źródło
-tranzystora do punktu wspólnego tych szyn. Napięcie zasilania sterownika
-wynosi więc:
+Napięcie załączenia $+\SI{12}{\volt}$ jest większe od napięcia
+\SI{10}{\volt}, przy którym producent podaje rezystancję
+przewodzenia~\cite[s.~2]{irfp260m}, więc tranzystor jest w~pełni
+załączony. Przy napięciu wyłączenia $-\SI{5}{\volt}$ wspomniany skok
+napięcia bramki musiałby być o~\SI{5}{\volt} większy, aby osiągnąć
+napięcie progowe wynoszące od \SI{2}{\volt}
+do \SI{4}{\volt}~\cite[s.~2]{irfp260m}. Oba napięcia uzyskano, zasilając
+sterownik między szyną $+\SI{12}{\volt}$ a~szyną $-\SI{5}{\volt}$
+i~dołączając źródło tranzystora do punktu wspólnego szyn. Napięcie
+zasilania sterownika wynosi więc:
 \begin{equation}
   U_\mathrm{DD} = U_\mathrm{GS(on)} - U_\mathrm{GS(off)}
-  = \SI{12}{\volt} - (\SI{-5}{\volt}) = \SI{17}{\volt}
-  \leq \SI{18}{\volt},
+  = \SI{12}{\volt} - (\SI{-5}{\volt}) = \SI{17}{\volt},
   \label{eq:udd}
 \end{equation}
 gdzie:
@@ -265,15 +250,12 @@ gdzie:
   U_\mathrm{GS(on)}   & napięcie bramka--źródło w~stanie załączenia, \\
   U_\mathrm{GS(off)}  & napięcie bramka--źródło w~stanie wyłączenia.
 \end{conditions}
-Mieści się ono w~zakresie pracy sterownika od \SI{4,5}{\volt}
-do \SI{18}{\volt}~\cite[s.~1]{ucc27511a}, ale zapas wynosi tylko
-\SI{1}{\volt}, dlatego napięcia szyn są stabilizowane.
+Mieści się ono w~zakresie pracy sterownika, ale zapas do górnej granicy
+wynosi tylko \SI{1}{\volt}, dlatego napięcia szyn są stabilizowane.
 
-Średni prąd pobierany przez sterownik i~moc tracona przy przeładowywaniu
-bramki wynikają z~ładunku bramki~\cite[s.~23--24]{ucc27511a}. Dla
-ładunku bramki tranzystora IRFP260MPbF nie większego niż
-\SI{234}{\nano\coulomb}~\cite[s.~2]{irfp260m} i~częstotliwości
-przełączania \SI{100}{\kilo\hertz}:
+Średni prąd pobierany przez sterownik i~moc tracona w~obwodzie bramki
+wynikają z~ładunku bramki~\cite[s.~23--24]{ucc27511a}. Przy częstotliwości
+przełączania \SI{100}{\kilo\hertz} wynoszą:
 \begin{equation}
   I_\mathrm{G} = Q_\mathrm{G} f_\mathrm{s}
   = \SI{234}{\nano\coulomb} \cdot \SI{100}{\kilo\hertz}
@@ -289,19 +271,57 @@ przełączania \SI{100}{\kilo\hertz}:
 gdzie:
 \begin{conditions}
   I_\mathrm{G} & średni prąd pobierany przez sterownik na przeładowanie bramki, \\
-  Q_\mathrm{G} & całkowity ładunek bramki tranzystora, \\
+  Q_\mathrm{G} & całkowity ładunek bramki tranzystora (tabela~\ref{tab:mosfet}), \\
   f_\mathrm{s} & częstotliwość przełączania, \\
   P_\mathrm{G} & moc tracona w~obwodzie bramki jednego tranzystora.
 \end{conditions}
-Ładunek katalogowy podano dla napięcia bramki \SI{10}{\volt}, więc przy
-wahaniu \SI{17}{\volt} rzeczywiste wartości będą nieco większe. Moc ta
-wydziela się w~sterowniku i~w~rezystorze bramkowym, w~stosunku ich
+Moc ta wydziela się w~sterowniku i~w~rezystorze bramkowym, w~stosunku ich
 rezystancji~\cite[s.~24]{ucc27511a}.
 
-Wewnętrzna blokada podnapięciowa sterownika działa przy napięciu
-około \SI{4,2}{\volt}~\cite[s.~13]{ucc27511a}, a~więc zbyt niskim, aby
-chronić tranzystor przed pracą w~zakresie liniowym. Wymaganie blokady
+Wewnętrzna blokada podnapięciowa sterownika działa przy napięciu zbyt
+niskim, aby chronić tranzystor przed pracą w~zakresie liniowym. Blokadę
 przy zbyt niskim napięciu realizuje dlatego przetwornica zasilająca kanał.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Zestawienie wymagań i~parametrów sterownika UCC27511A}
+  \label{tab:sterownik}
+  \small
+  \begin{tabular}{@{}L{45mm} L{50mm} L{50mm}@{}}
+    \toprule
+    \textbf{Kryterium} & \textbf{Wymaganie} & \textbf{Wartość katalogowa} \\
+    \midrule
+    Napięcie zasilania
+      & \SI{17}{\volt}, wzór~\eqref{eq:udd}
+      & od \SI{4,5}{\volt} do \SI{18}{\volt} \\
+    Prąd szczytowy załączania / wyłączania
+      & rzędu amperów
+      & \SI{4}{\ampere} / \SI{8}{\ampere} \\
+    Rezystancja wyjściowa w~stanie niskim
+      & możliwie mała
+      & \SI{0,375}{\ohm} (typowo) \\
+    Opóźnienie propagacji
+      & znacznie mniejsze od czasu martwego
+      & \SI{13}{\nano\second} (typowo) \\
+    Średni prąd wyjściowy
+      & \SI{23}{\milli\ampere}, wzór~\eqref{eq:ig}
+      & --- \\
+    Wejście blokujące
+      & sygnał FAULT (wymaganie B2)
+      & wejście odwracające IN$-$ \\
+    Wyjścia
+      & osobne rezystory bramkowe
+      & OUTH i~OUTL \\
+    Blokada podnapięciowa
+      & ---
+      & \SI{4,2}{\volt} (typowo) \\
+    Obudowa
+      & ---
+      & SOT-23-6 \\
+    \bottomrule
+  \end{tabular}
+  \zrodlo{opracowanie własne na podstawie~\cite{ucc27511a}}
+\end{table}
 
 \subsubsection*{Izolowane zasilanie kanału}
 
