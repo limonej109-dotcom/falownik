@@ -224,10 +224,29 @@ wyjścia OUTH i~OUTL pozwalają dobrać oddzielne rezystory bramkowe dla
 załączania i~wyłączania~\cite[s.~16]{ucc27511a}.
 
 Sygnał PWM podano na wejście nieodwracające IN+, a~sygnał FAULT na
-wejście odwracające IN$-$. Wyjście sterownika jest w~stanie wysokim tylko
-przy stanie wysokim na IN+ i~niskim na IN$-$~\cite[s.~18]{ucc27511a}.
-Stan wysoki sygnału FAULT po zadziałaniu zabezpieczenia wyłącza więc
-tranzystor niezależnie od sygnału PWM i~programu mikrokontrolera.
+wejście odwracające IN$-$. Stany wyjścia sterownika zestawiono
+w~tabeli~\ref{tab:sterownik-logika}. Stan wysoki sygnału FAULT po
+zadziałaniu zabezpieczenia wyłącza tranzystor niezależnie od sygnału PWM
+i~programu mikrokontrolera.
+
+\begin{table}[H]
+  \centering
+  \caption{Stany wyjścia sterownika UCC27511A}
+  \label{tab:sterownik-logika}
+  \small
+  \begin{tabular}{@{}c c c l@{}}
+    \toprule
+    \textbf{IN+ (PWM)} & \textbf{IN$-$ (FAULT)} & \textbf{Wyjście}
+      & \textbf{Stan tranzystora} \\
+    \midrule
+    L & L & L & wyłączony (PWM w~stanie niskim) \\
+    H & L & H & załączony \\
+    L & H & L & wyłączony (zabezpieczenie) \\
+    H & H & L & wyłączony (zabezpieczenie) \\
+    \bottomrule
+  \end{tabular}
+  \zrodlo{opracowanie własne na podstawie~\cite[s.~18]{ucc27511a}}
+\end{table}
 
 Napięcie załączenia $+\SI{12}{\volt}$ jest większe od napięcia
 \SI{10}{\volt}, przy którym producent podaje rezystancję
