@@ -190,6 +190,138 @@ uszkodzony tranzystor można wymienić bez lutowania (wymaganie F9).
 \section{Dobór sterowników bramkowych}
 \label{sec: Dobór sterowników bramkowych}
 
+Sterownik bramkowy zamienia sygnał logiczny PWM na napięcie bramka--źródło
+tranzystora i~dostarcza prąd potrzebny do szybkiego przeładowania
+pojemności bramki. Sterownik tranzystora górnego musi być zasilany ze
+źródła izolowanego, którego potencjałem odniesienia jest źródło
+sterowanego tranzystora~\cite[s.~29]{mohan2012}. W~stanowisku każdy z~czterech
+tranzystorów ma taki sam, osobny kanał sterowania
+(podrozdział~\ref{sec: Architektura projektowanego stanowiska}), dlatego
+wymagania dotyczą jednego kanału:
+\begin{itemize}
+  \item napięcie bramka--źródło $+\SI{12}{\volt}$ w~stanie załączenia
+    i~$-\SI{5}{\volt}$ w~stanie wyłączenia
+    (podrozdział~\ref{sec: Dobór tranzystorów MOSFET}),
+  \item prąd szczytowy rzędu amperów, aby przy częstotliwości
+    przełączania do \SI{100}{\kilo\hertz} czasy przełączania były krótkie
+    względem okresu przełączania,
+  \item wejście blokujące, przez które sygnał FAULT wyłącza tranzystor
+    niezależnie od sygnału PWM (wymaganie B2),
+  \item utrzymanie tranzystora w~stanie wyłączenia przy zbyt niskim
+    napięciu zasilania.
+\end{itemize}
+
+\subsubsection*{Sterownik UCC27511A}
+
+Zastosowano jednokanałowy sterownik UCC27511A. Jego prąd szczytowy wynosi
+\SI{4}{\ampere} przy załączaniu i~\SI{8}{\ampere} przy wyłączaniu,
+a~typowe opóźnienie propagacji \SI{13}{\nano\second}~\cite[s.~1]{ucc27511a}.
+Duży prąd wyłączania i~mała rezystancja stopnia ściągającego, typowo
+\SI{0,375}{\ohm}, ograniczają skok napięcia bramki wywołany prądem
+pojemności dren--bramka przy przełączaniu drugiego tranzystora
+gałęzi~\cite[s.~17]{ucc27511a}. Osobne wyjścia OUTH i~OUTL pozwalają
+dobrać oddzielne rezystory bramkowe dla załączania
+i~wyłączania~\cite[s.~16]{ucc27511a}.
+
+Wyjście sterownika jest w~stanie wysokim tylko wtedy, gdy na wejściu IN+
+jest stan wysoki, a~na wejściu IN$-$ stan niski~\cite[s.~18]{ucc27511a}.
+Sygnał PWM podano więc na wejście IN+, a~sygnał FAULT na wejście IN$-$.
+Stan wysoki sygnału FAULT wyłącza tranzystor bez udziału mikrokontrolera.
+Przy niepodłączonych wejściach wyjście również pozostaje w~stanie
+niskim~\cite[s.~18]{ucc27511a}.
+
+Sterownik jest zasilany napięciem między szyną $+\SI{12}{\volt}$
+a~szyną $-\SI{5}{\volt}$, a~źródło tranzystora dołączono do punktu
+wspólnego tych szyn. Napięcie zasilania sterownika wynosi więc:
+\begin{equation}
+  U_\mathrm{DD} = U_\mathrm{GS(on)} - U_\mathrm{GS(off)}
+  = \SI{12}{\volt} - (\SI{-5}{\volt}) = \SI{17}{\volt}
+  \leq \SI{18}{\volt},
+  \label{eq:udd}
+\end{equation}
+gdzie:
+\begin{conditions}
+  U_\mathrm{DD}       & napięcie zasilania sterownika, \\
+  U_\mathrm{GS(on)}   & napięcie bramka--źródło w~stanie załączenia, \\
+  U_\mathrm{GS(off)}  & napięcie bramka--źródło w~stanie wyłączenia.
+\end{conditions}
+Mieści się ono w~zakresie pracy sterownika od \SI{4,5}{\volt}
+do \SI{18}{\volt}~\cite[s.~1]{ucc27511a}, ale zapas wynosi tylko
+\SI{1}{\volt}, dlatego napięcia szyn są stabilizowane.
+
+Średni prąd pobierany przez sterownik i~moc tracona przy przeładowywaniu
+bramki wynikają z~ładunku bramki~\cite[s.~23--24]{ucc27511a}. Dla
+ładunku bramki tranzystora IRFP260MPbF nie większego niż
+\SI{234}{\nano\coulomb}~\cite[s.~2]{irfp260m} i~częstotliwości
+przełączania \SI{100}{\kilo\hertz}:
+\begin{equation}
+  I_\mathrm{G} = Q_\mathrm{G} f_\mathrm{s}
+  = \SI{234}{\nano\coulomb} \cdot \SI{100}{\kilo\hertz}
+  \approx \SI{23}{\milli\ampere},
+  \label{eq:ig}
+\end{equation}
+\begin{equation}
+  P_\mathrm{G} = Q_\mathrm{G}\, U_\mathrm{DD}\, f_\mathrm{s}
+  = \SI{234}{\nano\coulomb} \cdot \SI{17}{\volt} \cdot \SI{100}{\kilo\hertz}
+  \approx \SI{0,4}{\watt},
+  \label{eq:pg}
+\end{equation}
+gdzie:
+\begin{conditions}
+  I_\mathrm{G} & średni prąd pobierany przez sterownik na przeładowanie bramki, \\
+  Q_\mathrm{G} & całkowity ładunek bramki tranzystora, \\
+  f_\mathrm{s} & częstotliwość przełączania, \\
+  P_\mathrm{G} & moc tracona w~obwodzie bramki jednego tranzystora.
+\end{conditions}
+Ładunek katalogowy podano dla napięcia bramki \SI{10}{\volt}, więc przy
+wahaniu \SI{17}{\volt} rzeczywiste wartości będą nieco większe. Moc ta
+wydziela się w~sterowniku i~w~rezystorze bramkowym, w~stosunku ich
+rezystancji~\cite[s.~24]{ucc27511a}.
+
+Wewnętrzna blokada podnapięciowa sterownika działa przy napięciu
+około \SI{4,2}{\volt}~\cite[s.~13]{ucc27511a}, a~więc zbyt niskim, aby
+chronić tranzystor przed pracą w~zakresie liniowym. Wymaganie blokady
+przy zbyt niskim napięciu realizuje dlatego przetwornica zasilająca kanał.
+
+\subsubsection*{Izolowane zasilanie kanału}
+
+Każdy kanał zasila osobna przetwornica przeciwsobna z~układem SN6507
+i~transformatorem Würth~750319692 o~przekładni 1:1,4 z~odczepem środkowym
+uzwojenia wtórnego. Układ ten jest przeznaczony do izolowanych zasilaczy
+sterowników bramkowych, pracuje przy napięciu wejściowym od
+\SI{3}{\volt} do \SI{36}{\volt}, a~jego łączniki przewodzą prąd
+do \SI{0,5}{\ampere}~\cite[s.~1]{sn6507}. Transformator jest zalecany
+przez producenta do przetwornic \SI{12}{\volt} na
+\SI{15}{\volt}~\cite[s.~29]{sn6507}. Prostownik mostkowy z~odczepem
+środkowym daje dwa napięcia o~przeciwnych znakach względem
+odczepu~\cite[s.~29]{sn6507}. Przy napięciu wejściowym \SI{15}{\volt}
+napięcia te bez obciążenia wynoszą:
+\begin{equation}
+  U_\mathrm{S,max} = \pm n\, U_\mathrm{IN} = \pm 1{,}4 \cdot \SI{15}{\volt}
+  = \pm\SI{21}{\volt},
+  \label{eq:us-max}
+\end{equation}
+gdzie:
+\begin{conditions}
+  U_\mathrm{S,max} & napięcie wyprostowane bez obciążenia, \\
+  n                & przekładnia transformatora, \\
+  U_\mathrm{IN}    & napięcie wejściowe przetwornicy.
+\end{conditions}
+Przetwornica nie stabilizuje napięcia wyjściowego, dlatego za
+prostownikiem umieszczono stabilizatory liniowe LDO, które wytwarzają
+napięcia $+\SI{12}{\volt}$ i~$-\SI{5}{\volt}$ względem źródła
+tranzystora~\cite[s.~23]{sn6507}. Napięcie wejściowe stabilizatorów musi
+być większe od sumy napięcia wyjściowego i~napięcia spadku, a~ich
+dopuszczalne napięcie wejściowe większe od napięcia bez
+obciążenia~\eqref{eq:us-max}~\cite[s.~23]{sn6507}. Prąd pobierany przez
+kanał~\eqref{eq:ig} jest wielokrotnie mniejszy od obciążalności
+przetwornicy.
+
+Próg blokady podnapięciowej przetwornicy ustawia dzielnik rezystancyjny
+na wejściu EN/UVLO~\cite[s.~18]{sn6507}. Przy zbyt niskim napięciu
+zasilacza pomocniczego przetwornica przestaje pracować, napięcie
+zasilania sterownika spada i~tranzystor pozostaje wyłączony.
+
 \section{Dobór kondensatorów DC-link}
 \label{sec: Dobór kondensatorów DC-link}
 
