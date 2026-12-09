@@ -196,11 +196,11 @@ tranzystora~\cite[s.~29]{mohan2012}, a~sygnał PWM dociera do niego przez
 barierę izolacji.
 
 W~stanowisku tak zasilane są wszystkie cztery kanały sterowania
-(podrozdział~\ref{sec: Architektura projektowanego stanowiska}). Każdy
-z~nich jest odniesiony do źródła sterowanego łącznika, tak jak sterownik
-tranzystora dolnego, dlatego wystarcza prosty układ jednokanałowy
-przeznaczony do takich zastosowań~\cite[s.~1]{ucc27511a}. Wymagania dla
-pojedynczego kanału są następujące:
+(podrozdział~\ref{sec: Architektura projektowanego stanowiska}). Ponieważ
+każdy sterownik jest odniesiony do źródła swojego tranzystora, wystarczy
+prosty układ jednokanałowy przeznaczony do tranzystorów dolnych
+(ang.~\textit{low-side gate driver})~\cite[s.~1]{ucc27511a}. Wymagania dla
+jednego kanału są następujące:
 \begin{itemize}
   \item napięcie bramka--źródło $+\SI{12}{\volt}$ w~stanie załączenia
     i~$-\SI{5}{\volt}$ w~stanie wyłączenia,
