@@ -195,17 +195,7 @@ tranzystorów ma taki sam, osobny kanał sterowania
 wymagania dotyczą jednego kanału:
 \begin{itemize}
   \item napięcie bramka--źródło $+\SI{12}{\volt}$ w~stanie załączenia
-    i~$-\SI{5}{\volt}$ w~stanie wyłączenia. Napięcie \SI{12}{\volt} jest
-    większe od napięcia \SI{10}{\volt}, dla którego producent podaje
-    rezystancję przewodzenia~\cite[s.~2]{irfp260m}, więc tranzystor jest
-    w~pełni załączony, a~jednocześnie zachowany jest zapas względem
-    dopuszczalnych \SI{20}{\volt}. Napięcie ujemne zwiększa odstęp od
-    napięcia progowego, wynoszącego od \SI{2}{\volt}
-    do \SI{4}{\volt}~\cite[s.~2]{irfp260m}. Przy przełączaniu drugiego
-    tranzystora gałęzi prąd pojemności dren--bramka podnosi napięcie
-    bramki wyłączonego tranzystora i~może go niezamierzenie
-    załączyć~\cite[s.~17]{ucc27511a}. Przy $-\SI{5}{\volt}$ skok ten musi
-    być większy o~\SI{5}{\volt}, aby do tego doszło,
+    i~$-\SI{5}{\volt}$ w~stanie wyłączenia,
   \item prąd szczytowy rzędu amperów, aby przy częstotliwości
     przełączania do \SI{100}{\kilo\hertz} czasy przełączania były krótkie
     względem okresu przełączania,
@@ -234,9 +224,21 @@ Stan wysoki sygnału FAULT wyłącza tranzystor bez udziału mikrokontrolera.
 Przy niepodłączonych wejściach wyjście również pozostaje w~stanie
 niskim~\cite[s.~18]{ucc27511a}.
 
-Sterownik jest zasilany napięciem między szyną $+\SI{12}{\volt}$
-a~szyną $-\SI{5}{\volt}$, a~źródło tranzystora dołączono do punktu
-wspólnego tych szyn. Napięcie zasilania sterownika wynosi więc:
+Tranzystor jest załączany napięciem bramka--źródło $+\SI{12}{\volt}$.
+Jest ono większe od napięcia \SI{10}{\volt}, dla którego producent podaje
+rezystancję przewodzenia~\cite[s.~2]{irfp260m}, więc tranzystor jest
+w~pełni załączony, a~do dopuszczalnych \SI{20}{\volt} pozostaje zapas.
+Wyłączany jest napięciem $-\SI{5}{\volt}$. Opisany wyżej skok napięcia
+bramki przy przełączaniu drugiego tranzystora gałęzi musiałby wtedy być
+o~\SI{5}{\volt} większy, aby osiągnąć napięcie progowe
+wynoszące od \SI{2}{\volt} do \SI{4}{\volt}~\cite[s.~2]{irfp260m}.
+Ujemne napięcie wyłączenia uzupełnia więc ochronę przed niezamierzonym
+załączeniem, którą daje mała rezystancja wyjściowa sterownika.
+
+Oba napięcia uzyskano, zasilając sterownik napięciem między szyną
+$+\SI{12}{\volt}$ a~szyną $-\SI{5}{\volt}$ i~dołączając źródło
+tranzystora do punktu wspólnego tych szyn. Napięcie zasilania sterownika
+wynosi więc:
 \begin{equation}
   U_\mathrm{DD} = U_\mathrm{GS(on)} - U_\mathrm{GS(off)}
   = \SI{12}{\volt} - (\SI{-5}{\volt}) = \SI{17}{\volt}
