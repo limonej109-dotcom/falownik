@@ -187,25 +187,22 @@ uszkodzony tranzystor można wymienić bez lutowania (wymaganie F9).
 
 Sterownik bramkowy zamienia sygnał logiczny PWM na napięcie bramka--źródło
 tranzystora i~dostarcza prąd potrzebny do szybkiego przeładowania
-pojemności bramki. Rodzaj sterownika wynika z~topologii mostka. Źródło
-tranzystora górnego jest połączone z~węzłem wyjściowym gałęzi, którego
-potencjał zmienia się podczas pracy falownika, a~tranzystor załącza
-napięcie między bramką a~źródłem. Dlatego zastosowano sterowanie
-z~pływającym potencjałem odniesienia (ang.~\textit{floating gate
-drive})~\cite[s.~19]{ucc27511a}: sterownik jest zasilany ze źródła
-izolowanego, odniesionego do źródła sterowanego
-tranzystora~\cite[s.~29]{mohan2012}. Kanał sterowania podąża za
-potencjałem węzła wyjściowego, a~sygnał PWM dociera do niego przez
+pojemności bramki. Jego rodzaj wynika z~topologii mostka. Tranzystor górny
+jest połączony źródłem z~węzłem wyjściowym gałęzi, którego potencjał
+zmienia się podczas pracy falownika, a~o~jego stanie decyduje napięcie
+bramka--źródło. Zastosowano więc sterowanie z~pływającym potencjałem
+odniesienia (ang.~\textit{floating gate drive})~\cite[s.~19]{ucc27511a}:
+zasilacz sterownika jest izolowany i~odniesiony do źródła
+tranzystora~\cite[s.~29]{mohan2012}, a~sygnał PWM przechodzi przez
 barierę izolacji.
 
-W~stanowisku taki osobny, izolowany kanał ma każdy z~czterech
-tranzystorów, także dolnych
-(podrozdział~\ref{sec: Architektura projektowanego stanowiska}), więc
-wszystkie kanały są jednakowe. Względem własnego potencjału odniesienia
-każdy sterownik pracuje jak sterownik tranzystora dolnego. Wystarcza więc
-prosty sterownik jednokanałowy przeznaczony do tranzystorów
-dolnych~\cite[s.~1]{ucc27511a}, a~nie sterownik półmostka z~układem
-przesuwania poziomu napięcia. Wymagania dla jednego kanału są następujące:
+W~stanowisku tak sterowany jest każdy z~czterech tranzystorów, także
+dolnych (podrozdział~\ref{sec: Architektura projektowanego stanowiska}).
+Względem własnego potencjału odniesienia każdy sterownik pracuje jak
+w~układzie z~tranzystorem dolnym, dlatego wystarcza prosty układ
+jednokanałowy przeznaczony do takich zastosowań~\cite[s.~1]{ucc27511a},
+bez przesuwania poziomu napięcia. Wymagania dla jednego kanału są
+następujące:
 \begin{itemize}
   \item napięcie bramka--źródło $+\SI{12}{\volt}$ w~stanie załączenia
     i~$-\SI{5}{\volt}$ w~stanie wyłączenia,
