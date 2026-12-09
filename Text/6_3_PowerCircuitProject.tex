@@ -368,9 +368,14 @@ gdzie:
   U_\mathrm{IN}    & napięcie wejściowe przetwornicy.
 \end{conditions}
 Przetwornica nie stabilizuje napięcia wyjściowego, dlatego za
-prostownikiem umieszczono stabilizatory liniowe LDO, które wytwarzają
+prostownikiem umieszczono stabilizatory liniowe, które wytwarzają
 napięcia $+\SI{12}{\volt}$ i~$-\SI{5}{\volt}$ względem źródła
-tranzystora~\cite[s.~23]{sn6507}. Napięcie wejściowe stabilizatorów musi
+tranzystora~\cite[s.~23]{sn6507}. Wykonano je z~elementów dyskretnych.
+Napięcie odniesienia i~wzmocnienie błędu zapewnia regulowane źródło
+napięcia odniesienia TL431, którego napięcie wyjściowe ustala dzielnik
+z~dwóch rezystorów~\cite[s.~1]{tl431}. Elementem regulacyjnym jest
+tranzystor PZT2222A w~szynie dodatniej i~PZT4403 w~szynie ujemnej,
+sterowany przez tranzystor PMBT4403. Napięcie wejściowe stabilizatorów musi
 być większe od sumy napięcia wyjściowego i~napięcia spadku, a~ich
 dopuszczalne napięcie wejściowe większe od napięcia bez
 obciążenia~\eqref{eq:us-max}~\cite[s.~23]{sn6507}. Prąd pobierany przez
