@@ -116,9 +116,6 @@ Straty łączeniowe wyznaczono w~podrozdziale~\ref{sec: Analiza strat mocy}.
 Sterowniki bramkowe podają napięcia $\SI{12}{\volt}$ i~$-\SI{5}{\volt}$
 (podrozdział~\ref{sec: Dobór sterowników bramkowych}), które mieszczą się
 w~dopuszczalnym zakresie $\pm\SI{20}{\volt}$~\cite[s.~1]{irfp260m}.
-Napięcie \SI{12}{\volt} jest większe od napięcia \SI{10}{\volt}, dla
-którego podano rezystancję przewodzenia, więc tranzystor jest w~pełni
-załączony.
 
 Czas martwy musi być dłuższy od czasu wyłączania tranzystora, aby oba
 tranzystory gałęzi nie przewodziły jednocześnie. Typowe czasy opóźnienia
@@ -198,8 +195,17 @@ tranzystorów ma taki sam, osobny kanał sterowania
 wymagania dotyczą jednego kanału:
 \begin{itemize}
   \item napięcie bramka--źródło $+\SI{12}{\volt}$ w~stanie załączenia
-    i~$-\SI{5}{\volt}$ w~stanie wyłączenia
-    (podrozdział~\ref{sec: Dobór tranzystorów MOSFET}),
+    i~$-\SI{5}{\volt}$ w~stanie wyłączenia. Napięcie \SI{12}{\volt} jest
+    większe od napięcia \SI{10}{\volt}, dla którego producent podaje
+    rezystancję przewodzenia~\cite[s.~2]{irfp260m}, więc tranzystor jest
+    w~pełni załączony, a~jednocześnie zachowany jest zapas względem
+    dopuszczalnych \SI{20}{\volt}. Napięcie ujemne zwiększa odstęp od
+    napięcia progowego, wynoszącego od \SI{2}{\volt}
+    do \SI{4}{\volt}~\cite[s.~2]{irfp260m}. Przy przełączaniu drugiego
+    tranzystora gałęzi prąd pojemności dren--bramka podnosi napięcie
+    bramki wyłączonego tranzystora i~może go niezamierzenie
+    załączyć~\cite[s.~17]{ucc27511a}. Przy $-\SI{5}{\volt}$ skok ten musi
+    być większy o~\SI{5}{\volt}, aby do tego doszło,
   \item prąd szczytowy rzędu amperów, aby przy częstotliwości
     przełączania do \SI{100}{\kilo\hertz} czasy przełączania były krótkie
     względem okresu przełączania,
