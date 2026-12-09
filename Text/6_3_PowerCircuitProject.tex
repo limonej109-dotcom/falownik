@@ -195,12 +195,12 @@ jest zasilany z~izolowanej przetwornicy DC/DC odniesionej do źródła
 tranzystora~\cite[s.~29]{mohan2012}, a~sygnał PWM dociera do niego przez
 barierę izolacji.
 
-W~stanowisku takie zasilanie ma każdy z~czterech tranzystorów
-(podrozdział~\ref{sec: Architektura projektowanego stanowiska}). Ponieważ
-każdy sterownik jest odniesiony do źródła swojego tranzystora, wystarcza
-prosty układ jednokanałowy przeznaczony do tranzystorów
-dolnych~\cite[s.~1]{ucc27511a}. Wymagania dla jednego kanału są
-następujące:
+W~stanowisku tak zasilane są wszystkie cztery kanały sterowania
+(podrozdział~\ref{sec: Architektura projektowanego stanowiska}). Każdy
+z~nich jest odniesiony do źródła sterowanego łącznika, tak jak sterownik
+tranzystora dolnego, dlatego wystarcza prosty układ jednokanałowy
+przeznaczony do takich zastosowań~\cite[s.~1]{ucc27511a}. Wymagania dla
+pojedynczego kanału są następujące:
 \begin{itemize}
   \item napięcie bramka--źródło $+\SI{12}{\volt}$ w~stanie załączenia
     i~$-\SI{5}{\volt}$ w~stanie wyłączenia,
