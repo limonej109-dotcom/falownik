@@ -187,16 +187,19 @@ uszkodzony tranzystor można wymienić bez lutowania (wymaganie F9).
 
 Sterownik bramkowy zamienia sygnał logiczny PWM na napięcie bramka--źródło
 tranzystora i~dostarcza prąd potrzebny do szybkiego przeładowania
-pojemności bramki. Rodzaj sterownika wynika z~topologii mostka. Źródła
-tranzystorów dolnych są połączone z~ujemnym biegunem DC-link, natomiast
-źródło tranzystora górnego jest połączone z~węzłem wyjściowym gałęzi.
-Potencjał tego węzła przy każdym przełączeniu zmienia się między
-potencjałem ujemnego i~dodatniego bieguna DC-link~\eqref{eq:uaN}.
-Napięcie sterujące musi być podane między bramkę a~źródło, dlatego
-sterownik tranzystora górnego musi być zasilany ze źródła izolowanego,
-którego potencjałem odniesienia jest źródło tego
-tranzystora~\cite[s.~29]{mohan2012}. Z~tego samego powodu sygnał
-sterujący musi przejść przez barierę izolacji.
+pojemności bramki. Rodzaj sterownika wynika z~topologii mostka. Źródło
+tranzystora górnego jest połączone z~węzłem wyjściowym gałęzi, którego
+potencjał zmienia się podczas pracy falownika. Tranzystor załącza się,
+gdy napięcie między jego bramką a~źródłem przekroczy napięcie progowe,
+a~nie gdy potencjał bramki przekroczy stałą wartość. Sterownik odniesiony
+do ujemnego bieguna DC-link nie mógłby więc załączyć tranzystora górnego,
+gdy potencjał jego źródła jest bliski dodatniemu biegunowi. Dlatego masa
+sterownika tranzystora górnego jest dołączona do źródła tego tranzystora,
+a~sterownik jest zasilany ze źródła izolowanego~\cite[s.~29]{mohan2012}.
+Cały kanał sterowania podąża wtedy za potencjałem węzła wyjściowego,
+a~potencjał bramki jest zawsze o~napięcie sterujące wyższy od potencjału
+źródła, niezależnie od potencjału samego węzła. Z~tego samego powodu
+sygnał PWM musi przejść do kanału przez barierę izolacji.
 
 W~stanowisku taki osobny, izolowany kanał ma każdy z~czterech
 tranzystorów, także dolnych
