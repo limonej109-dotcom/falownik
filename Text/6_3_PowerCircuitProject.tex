@@ -1190,14 +1190,12 @@ gdzie:
   L_\mathrm{f} & indukcyjność filtru, \\
   C_\mathrm{f} & pojemność kondensatora filtru.
 \end{conditions}
-Aby harmoniczne związane z~przełączaniem były dobrze tłumione,
-częstotliwość rezonansowa filtru nie powinna przekraczać
-$0{,}1 f_\mathrm{s}$~\cite[s.~13]{tiduay6}. Przy modulacji unipolarnej
-pierwsza grupa harmonicznych leży w~otoczeniu $2f_\mathrm{s}$
-(podrozdział~\ref{subsec:unipolarna}), dlatego to samo kryterium
-odniesiono do tej częstotliwości, co daje $f_0 \leq 0{,}2 f_\mathrm{s}$.
-Po przekształceniu zależności~\eqref{eq:f0} dla dobranych dławików
-otrzymuje się najmniejsze pojemności:
+Częstotliwość rezonansowa filtru powinna być co najmniej dziesięciokrotnie
+mniejsza od częstotliwości przełączania~\cite[s.~13]{tiduay6}. Przy
+modulacji unipolarnej pierwsza grupa harmonicznych leży przy
+$2f_\mathrm{s}$ (podrozdział~\ref{subsec:unipolarna}), więc w~tym
+przypadku przyjęto $f_0 \leq 0{,}2 f_\mathrm{s}$. Z~zależności~\eqref{eq:f0}
+wynikają najmniejsze pojemności:
 \begin{equation}
   \begin{aligned}
     C_\mathrm{f,bip} &\geq \frac{1}{\left(2\pi \cdot 0{,}1 f_\mathrm{s}\right)^2 L_\mathrm{f,bip}}
@@ -1214,11 +1212,8 @@ gdzie:
   C_\mathrm{f,bip},\ C_\mathrm{f,uni} & pojemność kondensatora filtru dla modulacji
     bipolarnej i~unipolarnej.
 \end{conditions}
-Wymagane pojemności są prawie jednakowe, ponieważ przy modulacji
-unipolarnej dopuszczalna częstotliwość rezonansowa jest dwukrotnie wyższa,
-a~indukcyjność filtru około czterokrotnie mniejsza. Przyjęto kondensator
-\SI{22}{\micro\farad}, wspólny dla obu metod modulacji, więc filtry różnią
-się tylko dławikami.
+Obie wartości są zbliżone, dlatego dla obu metod przyjęto kondensator
+\SI{22}{\micro\farad}. Filtry różnią się więc tylko dławikami.
 
 Tłumienie harmonicznych oszacowano z~modułu transmitancji
 nieobciążonego filtru LC:
