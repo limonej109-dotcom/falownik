@@ -571,11 +571,10 @@ Stanowisko pracuje przy napięciu DC-link do \SI{100}{\volt}, ale przy
 błędnej nastawie zasilacza napięcie to może wzrosnąć aż do progu
 zabezpieczenia nadnapięciowego $U_\mathrm{OV} = \SI{120}{\volt}$.
 Najgorszy przypadek występuje, gdy przy tym napięciu zadziała
-zabezpieczenie nadprądowe. Wszystkie tranzystory zostają wtedy wyłączone,
-a~energia zgromadzona w~indukcyjności obciążenia wraca przez diody zwrotne
-do kondensatorów elektrolitycznych. Dzieje się tak także po rozwarciu
-wyłącznika nadnapięciowego, ponieważ ma on własną diodę zwrotną
-(podrozdział~\ref{sec: Architektura projektowanego stanowiska}). Zasilacz
+zabezpieczenie nadprądowe, także przy rozwartym wyłączniku nadnapięciowym.
+Wszystkie tranzystory zostają wtedy wyłączone, a~energia zgromadzona
+w~indukcyjności obciążenia wraca przez diody zwrotne do kondensatorów
+elektrolitycznych. Zasilacz
 nie może pobierać prądu, więc nie przejmuje tej energii. Z~bilansu energii,
 przy pominięciu strat w~diodach i~rezystancji obciążenia, wynika:
 \begin{equation}
