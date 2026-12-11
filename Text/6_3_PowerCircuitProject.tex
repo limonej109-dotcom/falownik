@@ -1357,3 +1357,154 @@ ponieważ wartość szczytową prądu ogranicza zabezpieczenie nadprądowe.
 
 \section{Dobór i~działanie zabezpieczeń}
 \label{sec: Dobór i działanie zabezpieczeń}
+
+Wymagania dotyczące zabezpieczeń sformułowano w~podrozdziale~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania},
+a~ich rozmieszczenie na płytkach stanowiska opisano
+w~podrozdziale~\ref{sec: Architektura projektowanego stanowiska}. Blokadę
+podnapięciową sterowników i~blokowanie ich sygnałem FAULT omówiono przy
+doborze sterowników bramkowych
+(podrozdział~\ref{sec: Dobór sterowników bramkowych}). W~tym podrozdziale
+dobrano elementy bezpiecznika, ochrony przed odwrotną polaryzacją oraz
+zabezpieczeń nadnapięciowego i~nadprądowego.
+
+% UZUPEŁNIĆ: wersja robocza napisana bez schematów zabezpieczeń.
+% Do uzupełnienia ze schematu KiCad: bezpiecznik, rozwiązanie ochrony przed
+% odwrotną polaryzacją, dzielnik i komparator OV, typ tranzystora Q9,
+% rezystory wzmacniacza OPA192, progi komparatorów TLV1842, kasowanie zatrzasku.
+
+% ---------------------------------------------------------------------
+\subsection{Bezpiecznik i~ochrona przed odwrotną polaryzacją}
+\label{subsec:zab-polaryzacja}
+
+Z~zasilacza płynie tylko średni prąd pobierany przez mostek, ponieważ
+składową o~częstotliwości $2f_1$ i~składowe związane z~przełączaniem
+przejmują kondensatory DC-link
+(podrozdział~\ref{sec: Dobór kondensatorów DC-link}). Największy średni
+prąd zasilacza, przy obciążeniu rezystancyjnym i~$m_\mathrm{a} = 1$,
+wynosi $I_\mathrm{DC} = \SI{5}{\ampere}$
+(tabela~\ref{tab:parametry-elektryczne}). Prąd znamionowy bezpiecznika
+musi być większy od tej wartości, a~bezpiecznik musi przerwać obwód przy
+zwarciu w~mostku (wymaganie B1).
+% UZUPEŁNIĆ: typ i prąd znamionowy bezpiecznika
+
+Element ochrony przed odwrotną polaryzacją jest połączony szeregowo
+z~zasilaczem, więc przewodzi ten sam prąd średni. Przy odwrotnym
+podłączeniu blokuje napięcie zasilacza, które może wynosić do
+\SI{100}{\volt}. Z~takim samym zapasem jak dla tranzystorów mostka
+(zależność~\eqref{eq:ubr-wym}) wymagane napięcie wsteczne wynosi:
+\begin{equation}
+  U_\mathrm{R,pol} \geq k_\mathrm{U}\, U_\mathrm{DC,max}
+  = 1{,}5 \cdot \SI{100}{\volt} = \SI{150}{\volt},
+  \label{eq:upol}
+\end{equation}
+gdzie:
+\begin{conditions}
+  U_\mathrm{R,pol}  & wymagane napięcie wsteczne elementu ochrony przed odwrotną polaryzacją, \\
+  U_\mathrm{DC,max} & największe napięcie zasilacza.
+\end{conditions}
+% UZUPEŁNIĆ: zastosowane rozwiązanie (dioda / tranzystor MOSFET), jego typ
+% i straty przy prądzie 5 A.
+
+% ---------------------------------------------------------------------
+\subsection{Zabezpieczenie nadnapięciowe}
+\label{subsec:zab-ov}
+
+Napięcie DC-link jest mierzone dzielnikiem rezystancyjnym, a~komparator
+porównuje napięcie z~dzielnika z~napięciem odniesienia. Próg zadziałania
+wynosi:
+\begin{equation}
+  U_\mathrm{OV} = U_\mathrm{ref} \left(1 + \frac{R_\mathrm{OV1}}{R_\mathrm{OV2}}\right),
+  \label{eq:uov-dzielnik}
+\end{equation}
+gdzie:
+\begin{conditions}
+  U_\mathrm{ref}  & napięcie odniesienia komparatora, \\
+  R_\mathrm{OV1}  & rezystancja górnej gałęzi dzielnika, \\
+  R_\mathrm{OV2}  & rezystancja dolnej gałęzi dzielnika.
+\end{conditions}
+% UZUPEŁNIĆ: U_ref, R_OV1, R_OV2, typ komparatora, ewentualna histereza;
+% podstawienie do wzoru i wynik 120 V.
+
+Wyłącznikiem nadnapięciowym jest tranzystor MOSFET z~kanałem typu p.
+W~stanie wyłączenia blokuje on napięcie DC-link, więc jego napięcie
+przebicia dobrano tak jak dla tranzystorów mostka, czyli co najmniej
+\SI{180}{\volt} (zależność~\eqref{eq:ubr-wym}). W~stanie załączenia
+przewodzi prąd płynący z~kondensatorów elektrolitycznych do płytki obwodu
+mocy, ograniczony progiem zabezpieczenia nadprądowego
+$I_\mathrm{DC,max} = \SI{10}{\ampere}$. Taki sam prąd musi przewodzić jego
+dioda wewnętrzna, przez którą po rozwarciu wyłącznika wraca energia
+z~obciążenia indukcyjnego
+(podrozdział~\ref{sec: Architektura projektowanego stanowiska}). Źródło
+tranzystora jest na potencjale DC-link, dlatego układ sterowania bramką
+musi ograniczać napięcie bramka--źródło do wartości dopuszczalnej
+tranzystora.
+% UZUPEŁNIĆ: typ tranzystora Q9, U_DSS, I_D, R_DS(on), U_GS,max i straty
+% przewodzenia przy 10 A.
+
+% ---------------------------------------------------------------------
+\subsection{Zabezpieczenie nadprądowe}
+\label{subsec:zab-oc}
+
+Prąd DC-link jest mierzony bocznikiem o~rezystancji
+$R_\mathrm{sh} = \SI{5}{\milli\ohm}$ w~ujemnej szynie DC-link. Przy progu
+zabezpieczenia spadek napięcia i~moc tracona w~boczniku wynoszą:
+\begin{equation}
+  \begin{aligned}
+    U_\mathrm{sh} &= R_\mathrm{sh}\, I_\mathrm{DC,max}
+      = \SI{5}{\milli\ohm} \cdot \SI{10}{\ampere} = \SI{50}{\milli\volt}, \\
+    P_\mathrm{sh} &= R_\mathrm{sh}\, I_\mathrm{DC,max}^2
+      = \SI{5}{\milli\ohm} \cdot \left(\SI{10}{\ampere}\right)^2 = \SI{0,5}{\watt},
+  \end{aligned}
+  \label{eq:bocznik}
+\end{equation}
+gdzie:
+\begin{conditions}
+  R_\mathrm{sh} & rezystancja bocznika, \\
+  U_\mathrm{sh} & spadek napięcia na boczniku przy progu zabezpieczenia, \\
+  P_\mathrm{sh} & moc tracona w~boczniku przy prądzie równym progowi.
+\end{conditions}
+Moc $P_\mathrm{sh}$ jest górnym oszacowaniem, ponieważ prąd szyny ujemnej
+płynie tylko w~stanach aktywnych mostka i~nie może trwale osiągać progu.
+% UZUPEŁNIĆ: typ bocznika i jego moc znamionowa.
+
+Spadek napięcia na boczniku wzmacnia wzmacniacz różnicowy na układzie
+OPA192. Czułość toru pomiarowego wynosi \SI{100}{\milli\volt\per\ampere},
+więc wymagane wzmocnienie i~napięcie na wyjściu wzmacniacza przy progu
+wynoszą:
+\begin{equation}
+  \begin{aligned}
+    k_\mathrm{A} &= \frac{S_\mathrm{I}}{R_\mathrm{sh}}
+      = \frac{\SI{100}{\milli\volt\per\ampere}}{\SI{5}{\milli\ohm}} = 20, \\
+    U_\mathrm{OC} &= S_\mathrm{I}\, I_\mathrm{DC,max}
+      = \SI{100}{\milli\volt\per\ampere} \cdot \SI{10}{\ampere} = \SI{1}{\volt},
+  \end{aligned}
+  \label{eq:wzmocnienie-oc}
+\end{equation}
+gdzie:
+\begin{conditions}
+  k_\mathrm{A}  & wzmocnienie wzmacniacza różnicowego, \\
+  S_\mathrm{I}  & czułość toru pomiaru prądu, \\
+  U_\mathrm{OC} & napięcie na wyjściu wzmacniacza przy progu zabezpieczenia.
+\end{conditions}
+% UZUPEŁNIĆ: rezystory wzmacniacza różnicowego i podstawienie do k_A.
+
+Prąd w~ujemnej szynie DC-link zmienia kierunek, gdy energia wraca
+z~obciążenia przez diody mostka do kondensatorów. Dlatego napięcie
+wzmacniacza porównują dwa komparatory TLV1842, tworzące komparator
+okienkowy o~progach $\pm U_\mathrm{OC} = \pm\SI{1}{\volt}$. Zabezpieczenie
+działa więc przy przekroczeniu \SI{10}{\ampere} w~obu kierunkach.
+% UZUPEŁNIĆ: sposób wytworzenia progów ±1 V (dzielnik, napięcie odniesienia).
+
+Wyjścia komparatorów ustawiają zatrzask zbudowany z~dwóch bramek NAND
+układu SN74LVC2G00. Po zadziałaniu zabezpieczenia tranzystory zostają
+wyłączone i~prąd szybko maleje, ale zatrzask utrzymuje sygnał OC aż do
+jego świadomego skasowania (wymaganie B2).
+% UZUPEŁNIĆ: sposób kasowania zatrzasku (przycisk / sygnał z mikrokontrolera).
+Sygnał OC przechodzi przez izolator cyfrowy ISO7720 na stronę
+mikrokontrolera, gdzie bramka OR wytwarza z~sygnałów OC i~OV sygnał FAULT.
+Sygnał ten wyłącza wszystkie sterowniki przez wejście IN$-$
+(tabela~\ref{tab:sterownik-logika}). Opóźnienie od wejścia IN$-$ do
+wyjścia sterownika wynosi typowo \SI{13}{\nano\second}, a~najwyżej
+\SI{23}{\nano\second}~\cite[s.~7]{ucc27511a}. Czas zadziałania całego toru
+zabezpieczenia zmierzono w~podrozdziale~\ref{sec: Ocena działania zabezpieczeń}.
+
