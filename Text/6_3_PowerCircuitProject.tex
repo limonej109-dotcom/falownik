@@ -1087,6 +1087,245 @@ w~tabeli~\ref{tab:kondensatory-dc}.
 \section{Dobór filtra wyjściowego LC}
 \label{sec: Dobór filtra wyjściowego LC}
 
+Filtr wyjściowy LC tłumi harmoniczne napięcia wyjściowego związane
+z~przełączaniem. Ich widmo zależy od metody modulacji
+(podrozdział~\ref{sec: Metody modulacji PWM}). W~modulacji bipolarnej
+pierwsza grupa harmonicznych leży w~otoczeniu $f_\mathrm{s}$, a~skok
+napięcia przy przełączeniu wynosi $2U_\mathrm{DC}$. W~modulacji unipolarnej
+pierwsza grupa leży w~otoczeniu $2f_\mathrm{s}$, a~skok wynosi
+$U_\mathrm{DC}$. Dlatego filtr dobrano osobno dla każdej metody modulacji.
+
+Obliczenia przeprowadzono dla punktu pracy~\eqref{eq:punkt-pracy}
+i~najmniejszej częstotliwości przełączania stanowiska
+$f_\mathrm{s} = \SI{10}{\kilo\hertz}$
+(tabela~\ref{tab:parametry-elektryczne}), przy której tętnienia prądu
+dławika są największe, a~harmoniczne leżą najbliżej składowej podstawowej.
+
+% ---------------------------------------------------------------------
+\subsection{Indukcyjność dławika}
+\label{subsec:filtr-dlawik}
+
+Przyjęto, że międzyszczytowe tętnienia prądu dławika nie mogą przekraczać
+\SI{20}{\percent} amplitudy prądu wyjściowego~\cite[s.~13]{tiduay6}:
+\begin{equation}
+  \Delta I_{L,\mathrm{dop}} = 0{,}2\,\hat{I}_\mathrm{o}
+  = 0{,}2 \cdot \SI{10}{\ampere} = \SI{2}{\ampere},
+  \label{eq:dIL-dop}
+\end{equation}
+gdzie:
+\begin{conditions}
+  \Delta I_{L,\mathrm{dop}} & dopuszczalna międzyszczytowa wartość tętnień prądu dławika.
+\end{conditions}
+Z~zależności~\eqref{eq:tetnienia-bip} i~\eqref{eq:tetnienia-uni} wynikają
+najmniejsze indukcyjności dławika dla obu metod modulacji:
+\begin{equation}
+  \begin{aligned}
+    L_\mathrm{f,bip} &\geq \frac{U_\mathrm{DC}}{2 f_\mathrm{s}\, \Delta I_{L,\mathrm{dop}}}
+      = \frac{\SI{48}{\volt}}{2 \cdot \SI{10}{\kilo\hertz} \cdot \SI{2}{\ampere}}
+      = \SI{1,2}{\milli\henry}, \\
+    L_\mathrm{f,uni} &\geq \frac{U_\mathrm{DC}}{8 f_\mathrm{s}\, \Delta I_{L,\mathrm{dop}}}
+      = \frac{\SI{48}{\volt}}{8 \cdot \SI{10}{\kilo\hertz} \cdot \SI{2}{\ampere}}
+      = \SI{0,3}{\milli\henry},
+  \end{aligned}
+  \label{eq:Lf-min}
+\end{equation}
+gdzie:
+\begin{conditions}
+  L_\mathrm{f,bip} & indukcyjność dławika filtru dla modulacji bipolarnej, \\
+  L_\mathrm{f,uni} & indukcyjność dławika filtru dla modulacji unipolarnej.
+\end{conditions}
+Przyjęto wartości z~szeregu E12: $L_\mathrm{f,bip} = \SI{1,2}{\milli\henry}$
+i~$L_\mathrm{f,uni} = \SI{0,33}{\milli\henry}$. Dławik dla modulacji
+unipolarnej ma prawie czterokrotnie mniejszą indukcyjność przy tych samych
+tętnieniach, co jest bezpośrednim skutkiem przesunięcia harmonicznych do
+otoczenia $2f_\mathrm{s}$.
+
+Tętnienia są proporcjonalne do napięcia $U_\mathrm{DC}$, więc przy napięciu
+\SI{100}{\volt} rosną ponad dwukrotnie:
+\begin{equation}
+  \begin{aligned}
+    \Delta I_{L,\mathrm{bip}} &= \frac{\SI{100}{\volt}}{2 \cdot \SI{10}{\kilo\hertz} \cdot \SI{1,2}{\milli\henry}}
+      \approx \SI{4,17}{\ampere}, \\
+    \Delta I_{L,\mathrm{uni}} &= \frac{\SI{100}{\volt}}{8 \cdot \SI{10}{\kilo\hertz} \cdot \SI{0,33}{\milli\henry}}
+      \approx \SI{3,79}{\ampere},
+  \end{aligned}
+  \label{eq:dIL-100}
+\end{equation}
+gdzie:
+\begin{conditions}
+  \Delta I_{L,\mathrm{bip}},\ \Delta I_{L,\mathrm{uni}} & największa międzyszczytowa wartość
+    tętnień prądu dławika przy modulacji bipolarnej i~unipolarnej.
+\end{conditions}
+Kryterium~\eqref{eq:dIL-dop} odniesiono do napięcia znamionowego
+\SI{48}{\volt}, przy którym prowadzone są ćwiczenia. Przy wyższym napięciu
+wystarczy podwyższyć częstotliwość przełączania, ponieważ tętnienia maleją
+odwrotnie proporcjonalnie do $f_\mathrm{s}$.
+
+Dławik nie może się nasycić przed zadziałaniem zabezpieczenia
+nadprądowego, dlatego jego prąd nasycenia wyznaczono dla największych
+tętnień~\eqref{eq:dIL-100}:
+\begin{equation}
+  \hat{I}_L = \hat{I}_\mathrm{o} + \frac{\Delta I_{L,\mathrm{bip}}}{2}
+  = \SI{10}{\ampere} + \frac{\SI{4,17}{\ampere}}{2}
+  \approx \SI{12,1}{\ampere},
+  \label{eq:IL-szczyt}
+\end{equation}
+gdzie:
+\begin{conditions}
+  \hat{I}_L & wartość szczytowa prądu dławika.
+\end{conditions}
+Wartość skuteczna prądu dławika jest bliska wartości skutecznej prądu
+wyjściowego $\hat{I}_\mathrm{o}/\sqrt{2} \approx \SI{7,07}{\ampere}$, ponieważ
+składowa tętnień o~przebiegu trójkątnym ma wartość skuteczną
+$\Delta I_L/(2\sqrt{3}) \approx \SI{1,2}{\ampere}$, a~obie składowe sumują
+się geometrycznie. Prąd skuteczny dławika wynosi więc około
+\SI{7,2}{\ampere} dla obu metod modulacji.
+
+Na reaktancji dławika odkłada się część napięcia składowej podstawowej:
+\begin{equation}
+  \begin{aligned}
+    \omega_1 L_\mathrm{f,bip}\, \hat{I}_\mathrm{o}
+      &= 2\pi \cdot \SI{50}{\hertz} \cdot \SI{1,2}{\milli\henry} \cdot \SI{10}{\ampere}
+      \approx \SI{3,8}{\volt}, \\
+    \omega_1 L_\mathrm{f,uni}\, \hat{I}_\mathrm{o}
+      &= 2\pi \cdot \SI{50}{\hertz} \cdot \SI{0,33}{\milli\henry} \cdot \SI{10}{\ampere}
+      \approx \SI{1,0}{\volt},
+  \end{aligned}
+  \label{eq:dUL}
+\end{equation}
+czyli odpowiednio \SI{7,9}{\percent} i~\SI{2,2}{\percent} amplitudy
+$\hat{U}_{\mathrm{o}(1)} = \SI{48}{\volt}$.
+
+% ---------------------------------------------------------------------
+\subsection{Pojemność kondensatora}
+\label{subsec:filtr-kondensator}
+
+Częstotliwość rezonansowa filtru wynosi~\cite[s.~169]{mohan2012}:
+\begin{equation}
+  f_0 = \frac{1}{2\pi\sqrt{L_\mathrm{f} C_\mathrm{f}}},
+  \label{eq:f0}
+\end{equation}
+gdzie:
+\begin{conditions}
+  f_0          & częstotliwość rezonansowa filtru, \\
+  C_\mathrm{f} & pojemność kondensatora filtru.
+\end{conditions}
+Aby harmoniczne związane z~przełączaniem były dobrze tłumione,
+częstotliwość rezonansowa nie może przekraczać jednej dziesiątej
+częstotliwości pierwszej grupy harmonicznych~\cite[s.~13]{tiduay6}. Grupa ta
+leży w~otoczeniu $f_\mathrm{s}$ przy modulacji bipolarnej i~$2f_\mathrm{s}$
+przy unipolarnej, co po przekształceniu~\eqref{eq:f0} daje najmniejsze
+pojemności:
+\begin{equation}
+  \begin{aligned}
+    C_\mathrm{f,bip} &\geq \frac{1}{\left(2\pi \cdot 0{,}1 f_\mathrm{s}\right)^2 L_\mathrm{f,bip}}
+      = \frac{1}{\left(2\pi \cdot \SI{1}{\kilo\hertz}\right)^2 \cdot \SI{1,2}{\milli\henry}}
+      \approx \SI{21,1}{\micro\farad}, \\
+    C_\mathrm{f,uni} &\geq \frac{1}{\left(2\pi \cdot 0{,}2 f_\mathrm{s}\right)^2 L_\mathrm{f,uni}}
+      = \frac{1}{\left(2\pi \cdot \SI{2}{\kilo\hertz}\right)^2 \cdot \SI{0,33}{\milli\henry}}
+      \approx \SI{19,2}{\micro\farad},
+  \end{aligned}
+  \label{eq:Cf-filtr-min}
+\end{equation}
+gdzie:
+\begin{conditions}
+  C_\mathrm{f,bip},\ C_\mathrm{f,uni} & pojemność kondensatora filtru dla modulacji
+    bipolarnej i~unipolarnej.
+\end{conditions}
+Oba warunki spełnia kondensator \SI{22}{\micro\farad}, dlatego przyjęto go
+dla obu metod modulacji. Filtry różnią się więc tylko dławikiem.
+Częstotliwości rezonansowe wynoszą:
+\begin{equation}
+  \begin{aligned}
+    f_{0,\mathrm{bip}} &= \frac{1}{2\pi\sqrt{\SI{1,2}{\milli\henry} \cdot \SI{22}{\micro\farad}}}
+      \approx \SI{980}{\hertz}, \\
+    f_{0,\mathrm{uni}} &= \frac{1}{2\pi\sqrt{\SI{0,33}{\milli\henry} \cdot \SI{22}{\micro\farad}}}
+      \approx \SI{1,87}{\kilo\hertz}.
+  \end{aligned}
+  \label{eq:f0-wynik}
+\end{equation}
+
+Tłumienie harmonicznych oszacowano z~modułu transmitancji
+nieobciążonego filtru LC:
+\begin{equation}
+  \left|H(f)\right| = \frac{1}{\left|1 - \left(f/f_0\right)^2\right|},
+  \label{eq:H-LC}
+\end{equation}
+gdzie:
+\begin{conditions}
+  \left|H(f)\right| & moduł transmitancji napięciowej filtru, \\
+  f                 & częstotliwość.
+\end{conditions}
+Dla pierwszej grupy harmonicznych otrzymuje się:
+\begin{equation}
+  \begin{aligned}
+    \left|H_\mathrm{bip}(f_\mathrm{s})\right|
+      &= \frac{1}{\left(\SI{10}{\kilo\hertz}/\SI{980}{\hertz}\right)^2 - 1}
+      \approx 0{,}0097 \;\;(\SI{-40}{\deci\bel}), \\
+    \left|H_\mathrm{uni}(2f_\mathrm{s})\right|
+      &= \frac{1}{\left(\SI{20}{\kilo\hertz}/\SI{1,87}{\kilo\hertz}\right)^2 - 1}
+      \approx 0{,}0088 \;\;(\SI{-41}{\deci\bel}).
+  \end{aligned}
+  \label{eq:H-wynik}
+\end{equation}
+Oba filtry tłumią więc pierwszą grupę harmonicznych w~podobnym stopniu.
+Dla składowej podstawowej moduł transmitancji~\eqref{eq:H-LC} wynosi
+$1{,}003$ przy modulacji bipolarnej i~$1{,}001$ przy unipolarnej, więc
+filtr praktycznie nie zmienia jej amplitudy.
+
+Napięcie kondensatora nie przekracza napięcia DC-link, a~więc progu
+zabezpieczenia nadnapięciowego $U_\mathrm{OV} = \SI{120}{\volt}$. Przez
+kondensator płynie prąd składowej podstawowej i~prawie cała składowa
+tętnień prądu dławika. Przy napięciu \SI{100}{\volt}, bez obciążenia,
+prąd składowej podstawowej wynosi:
+\begin{equation}
+  I_{C\mathrm{f}(1)} = \omega_1 C_\mathrm{f}\, U_{\mathrm{o}(1)}
+  = 2\pi \cdot \SI{50}{\hertz} \cdot \SI{22}{\micro\farad} \cdot \SI{70,7}{\volt}
+  \approx \SI{0,49}{\ampere},
+  \label{eq:ICf1}
+\end{equation}
+gdzie:
+\begin{conditions}
+  I_{C\mathrm{f}(1)} & wartość skuteczna składowej podstawowej prądu kondensatora, \\
+  U_{\mathrm{o}(1)}  & wartość skuteczna składowej podstawowej napięcia wyjściowego.
+\end{conditions}
+Po dodaniu geometrycznym składowej tętnień~\eqref{eq:dIL-100}, o~wartości
+skutecznej $\Delta I_{L,\mathrm{bip}}/(2\sqrt{3}) \approx \SI{1,2}{\ampere}$,
+prąd skuteczny kondensatora wynosi około \SI{1,3}{\ampere}. Kondensator
+powinien być foliowy, przystosowany do pracy przy napięciu przemiennym.
+
+Wymagania dla elementów obu filtrów zestawiono
+w~tabeli~\ref{tab:filtr-lc}.
+
+\begin{table}[H]
+  \centering
+  \caption{Wymagania dla elementów filtru wyjściowego LC}
+  \label{tab:filtr-lc}
+  \small
+  \begin{tabular}{@{}L{60mm} C{40mm} C{40mm}@{}}
+    \toprule
+    \textbf{Parametr} & \textbf{Modulacja bipolarna} & \textbf{Modulacja unipolarna} \\
+    \midrule
+    Indukcyjność dławika             & \SI{1,2}{\milli\henry}   & \SI{0,33}{\milli\henry} \\
+    Prąd nasycenia dławika           & $\geq \SI{12,1}{\ampere}$ & $\geq \SI{11,9}{\ampere}$ \\
+    Prąd skuteczny dławika           & \SI{7,2}{\ampere}        & \SI{7,2}{\ampere} \\
+    Tętnienia prądu (\SI{48}{\volt} / \SI{100}{\volt})
+                                     & \SI{2,0}{\ampere} / \SI{4,2}{\ampere}
+                                     & \SI{1,8}{\ampere} / \SI{3,8}{\ampere} \\
+    \midrule
+    Pojemność kondensatora           & \SI{22}{\micro\farad}    & \SI{22}{\micro\farad} \\
+    Napięcie znamionowe kondensatora & $\geq \SI{120}{\volt}$   & $\geq \SI{120}{\volt}$ \\
+    Prąd skuteczny kondensatora      & \SI{1,3}{\ampere}        & \SI{1,2}{\ampere} \\
+    \midrule
+    Częstotliwość rezonansowa        & \SI{980}{\hertz}         & \SI{1,87}{\kilo\hertz} \\
+    Tłumienie pierwszej grupy harmonicznych & \SI{-40}{\deci\bel} & \SI{-41}{\deci\bel} \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip\footnotesize Wartości dla $f_\mathrm{s} = \SI{10}{\kilo\hertz}$
+  i~$\hat{I}_\mathrm{o} = \SI{10}{\ampere}$; prądy dławika i~kondensatora przy \SI{100}{\volt}
+  \zrodlo{opracowanie własne}
+\end{table}
+
 \section{Dobór radiatora}
 \label{sec: Dobór radiatora}
 
