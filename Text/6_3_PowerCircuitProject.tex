@@ -1174,6 +1174,21 @@ nasycały się w~całym zakresie pracy stanowiska. Jest to górne oszacowanie,
 ponieważ zabezpieczenie nadprądowe wyłącza mostek po przekroczeniu
 $I_\mathrm{DC,max} = \SI{10}{\ampere}$.
 
+Prąd dławika jest sumą sinusoidalnego prądu wyjściowego i~tętnień
+o~przebiegu trójkątnym, więc jego wartość skuteczna wynosi:
+\begin{equation}
+  I_L = \sqrt{\left(\frac{\hat{I}_\mathrm{o}}{\sqrt{2}}\right)^2
+        + \left(\frac{\Delta I_{L,\mathrm{uni}}}{2\sqrt{3}}\right)^2}
+      = \sqrt{\left(\frac{\SI{10}{\ampere}}{\sqrt{2}}\right)^2
+        + \left(\frac{\SI{4,17}{\ampere}}{2\sqrt{3}}\right)^2}
+      \approx \SI{7,2}{\ampere},
+  \label{eq:IL-rms}
+\end{equation}
+gdzie:
+\begin{conditions}
+  I_L & wartość skuteczna prądu dławika.
+\end{conditions}
+
 % ---------------------------------------------------------------------
 \subsection{Pojemność kondensatora}
 \label{subsec:filtr-kondensator}
@@ -1244,9 +1259,21 @@ gdzie:
   I_{C\mathrm{f}(1)} & wartość skuteczna składowej podstawowej prądu kondensatora, \\
   U_{\mathrm{o}(1)}  & wartość skuteczna składowej podstawowej napięcia wyjściowego.
 \end{conditions}
-Wraz ze składową tętnień, której wartość skuteczna wynosi do
-\SI{1,2}{\ampere}, prąd skuteczny kondensatora wynosi około
-\SI{1,3}{\ampere}. Kondensator powinien być foliowy, przystosowany do pracy
+Wraz ze składową tętnień, taką samą jak we wzorze~\eqref{eq:IL-rms},
+prąd skuteczny kondensatora wynosi:
+\begin{equation}
+  I_{C\mathrm{f}} = \sqrt{I_{C\mathrm{f}(1)}^2
+        + \left(\frac{\Delta I_{L,\mathrm{uni}}}{2\sqrt{3}}\right)^2}
+      = \sqrt{\left(\SI{0,49}{\ampere}\right)^2
+        + \left(\frac{\SI{4,17}{\ampere}}{2\sqrt{3}}\right)^2}
+      \approx \SI{1,3}{\ampere},
+  \label{eq:ICf-rms}
+\end{equation}
+gdzie:
+\begin{conditions}
+  I_{C\mathrm{f}} & wartość skuteczna prądu kondensatora.
+\end{conditions}
+Kondensator powinien być foliowy, przystosowany do pracy
 przy napięciu przemiennym.
 
 % ---------------------------------------------------------------------
