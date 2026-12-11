@@ -1157,10 +1157,8 @@ gdzie:
   \Delta I_{L,\mathrm{bip}},\ \Delta I_{L,\mathrm{uni}} & międzyszczytowa wartość tętnień prądu
     dławika przy modulacji bipolarnej i~unipolarnej.
 \end{conditions}
-Wartości te posłużyły do wyznaczenia prądu nasycenia dławików.
-Dławiki nie mogą się nasycić przed zadziałaniem zabezpieczenia
-nadprądowego, dlatego prąd nasycenia wyznaczono dla większej z~tych
-wartości:
+Wartości te posłużyły do wyznaczenia największej wartości chwilowej
+prądu dławików. Dla większych z~tych tętnień wynosi ona:
 \begin{equation}
   \hat{I}_L = \hat{I}_\mathrm{o} + \frac{\Delta I_{L,\mathrm{uni}}}{2}
   = \SI{10}{\ampere} + \frac{\SI{4,17}{\ampere}}{2}
@@ -1169,9 +1167,12 @@ wartości:
 \end{equation}
 gdzie:
 \begin{conditions}
-  \hat{I}_L & wartość szczytowa prądu dławika.
+  \hat{I}_L & największa wartość chwilowa prądu dławika.
 \end{conditions}
-Wartość skuteczna prądu dławików wynosi około \SI{7,2}{\ampere}, ponieważ
+Prąd nasycenia dławików musi być większy od tej wartości, aby dławiki nie
+nasycały się w~całym zakresie pracy stanowiska. Jest to górne oszacowanie,
+ponieważ zabezpieczenie nadprądowe wyłącza mostek po przekroczeniu
+$I_\mathrm{DC,max} = \SI{10}{\ampere}$. Wartość skuteczna prądu dławików wynosi około \SI{7,2}{\ampere}, ponieważ
 składowa tętnień niewiele zwiększa wartość skuteczną prądu wyjściowego
 $\hat{I}_\mathrm{o}/\sqrt{2} \approx \SI{7,07}{\ampere}$.
 
