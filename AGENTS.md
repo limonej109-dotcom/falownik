@@ -101,9 +101,10 @@ szkielety z nagłówkami podrozdziałów.
   Mohan 2003 podrozdz. 9-3-2 – do sprawdzenia), potem podstawienie i wynik.
 - Rysunki: podpis **pod** rysunkiem, tabele: podpis **nad** tabelą. Pod
   każdym rysunkiem i tabelą linia ze źródłem:
-  pod **rysunkiem** (decyzja autora 2026-12-08): program + AI + źródło wzoru, np.
-  `\zrodlo{opracowanie własne w~programie \LaTeX{} (pakiet circuitikz) z~wykorzystaniem
-  narzędzia AI (Claude, Anthropic), wzorowano na~\cite[…]{…}}`; bez „na podstawie”.
+  pod **rysunkiem**: program + źródło wzoru, np.
+  `\zrodlo{opracowanie własne w~programie \LaTeX{} (pakiet circuitikz), wzorowano
+  na~\cite[…]{…}}`; bez „na podstawie”. **Bez dopisku o narzędziu AI** (decyzja autora
+  2026-12-11; dopisek usunięty ze wszystkich rysunków).
   Pod **tabelą** nadal `opracowanie własne` albo `opracowanie własne na podstawie~\cite{…}`.
 - Rysunki rysowane w TikZ/circuitikz/pgfplots jako osobne pliki
   w `Pictures/<n>_<Nazwa>/` i wstawiane przez `\input{Pictures/...}`.
@@ -222,8 +223,8 @@ z autorem, czy nadal są aktualne.
   - Terminologia: „gałąź falownika” (nie „gałąź łącznikowa”), „okres/częstotliwość
     przełączania” (nie „łączeń”; „straty łączeniowe” zostają), „potencjał odniesienia”
     (nie „masa”), bez plusa przed $U_\mathrm{DC}$ w tekście i na rysunkach.
-  - Pod rysunkami wykonanymi przez Claude w linii źródła: „opracowanie własne
-    z~wykorzystaniem narzędzia AI (Claude, Anthropic) na podstawie~…” (decyzja autora).
+  - Linia źródła pod rysunkami: tylko program (np. draw.io, \LaTeX{}/circuitikz) i źródło
+    wzoru, bez dopisku o narzędziu AI (decyzja autora 2026-12-11).
   - Płytki stanowiska: „filtr wejściowy” (dawniej moduł E_IN) i „filtr wyjściowy LC”
     (dawniej płytka LLC). Sterowanie: „mikrokontroler lub układ FPGA”.
   - Objaśnienia symboli dodane przy wzorach wskazanych przez promotora; każdy rysunek ma źródło.
