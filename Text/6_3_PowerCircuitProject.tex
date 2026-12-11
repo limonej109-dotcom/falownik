@@ -567,18 +567,17 @@ o~częstotliwości przełączania, które decydują o~nagrzewaniu kondensatorów
 
 \subsubsection*{Napięcie znamionowe}
 
-Stanowisko może pracować przy napięciu DC-link do \SI{100}{\volt},
-a~napięcie to może wzrosnąć, na przykład przy błędnej nastawie zasilacza,
-aż do progu zabezpieczenia nadnapięciowego $U_\mathrm{OV} = \SI{120}{\volt}$. Największe napięcie występuje, gdy przy
-takim napięciu zadziała zabezpieczenie nadprądowe. Wszystkie tranzystory
-zostają wtedy wyłączone, a~energia zgromadzona w~indukcyjności obciążenia
-przepływa przez diody zwrotne do kondensatorów. Wyłącznik
-nadnapięciowy ma diodę zwrotną
-(podrozdział~\ref{sec: Architektura projektowanego stanowiska}), więc
-także po jego rozwarciu energia ta trafia do kondensatorów
-elektrolitycznych. Zasilacz nie może pobierać prądu i~nie przejmuje tej
-energii. Z~bilansu energii, przy pominięciu strat w~diodach i~rezystancji
-obciążenia, wynika:
+Stanowisko pracuje przy napięciu DC-link do \SI{100}{\volt}, ale przy
+błędnej nastawie zasilacza napięcie to może wzrosnąć aż do progu
+zabezpieczenia nadnapięciowego $U_\mathrm{OV} = \SI{120}{\volt}$.
+Najgorszy przypadek występuje, gdy przy tym napięciu zadziała
+zabezpieczenie nadprądowe. Wszystkie tranzystory zostają wtedy wyłączone,
+a~energia zgromadzona w~indukcyjności obciążenia wraca przez diody zwrotne
+do kondensatorów elektrolitycznych. Dzieje się tak także po rozwarciu
+wyłącznika nadnapięciowego, ponieważ ma on własną diodę zwrotną
+(podrozdział~\ref{sec: Architektura projektowanego stanowiska}). Zasilacz
+nie może pobierać prądu, więc nie przejmuje tej energii. Z~bilansu energii,
+przy pominięciu strat w~diodach i~rezystancji obciążenia, wynika:
 \begin{equation}
   \frac{1}{2} C_\mathrm{DC} U_\mathrm{DC,max}^2
   = \frac{1}{2} C_\mathrm{DC} U_\mathrm{OV}^2 + \frac{1}{2} L_\mathrm{o} \hat{I}_\mathrm{o}^2
