@@ -267,3 +267,9 @@ z autorem, czy nadal są aktualne.
   możliwości stanowiska zgadza się z rozdziałem 3.
 - Dane autora, tytuł pracy i promotora w `0_EngineeringThesis.tex` są jeszcze
   przykładowe (z szablonu).
+
+- Filtr wyjściowy LC (4.4, 2026-12-11): dławiki ITG PFC219167D (681K 680 µH – bipolarna, 351K 350 µH,
+  201K 203 µH – unipolarna; po 2 szt., jeden w każdym przewodzie), kondensatory TDK MKP AC
+  B32796G2226 22 µF (obie metody), B32794D2106 10 µF, B32794D2405 4 µF. Isat z DigiKey (12,4 A dla 681K) –
+  definicję (spadek L o 20 %?) sprawdzić w karcie ITG.
+
