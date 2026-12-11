@@ -1127,16 +1127,28 @@ gdzie:
     i~unipolarnej (suma indukcyjności dławików w~obu przewodach wyjściowych), \\
   \Delta I_{L,\mathrm{dop}}           & dopuszczalna międzyszczytowa wartość tętnień prądu dławika.
 \end{conditions}
-Indukcyjność podzielono na dwa jednakowe dławiki, po jednym w~każdym
-przewodzie wyjściowym mostka. Zastosowano dławiki toroidalne na rdzeniu
-proszkowym z~serii PFC219167D firmy ITG Electronics~\cite{itg_pfc219167d}:
-$2 \times \SI{680}{\micro\henry}$ (PFC219167D-681K) dla modulacji
-bipolarnej ($L_\mathrm{f,bip} = \SI{1,36}{\milli\henry}$)
-i~$2 \times \SI{203}{\micro\henry}$ (PFC219167D-201K) dla modulacji
-unipolarnej ($L_\mathrm{f,uni} = \SI{0,406}{\milli\henry}$). W~serii nie ma
-dławika \SI{150}{\micro\henry}, dlatego dla modulacji unipolarnej wybrano
-najbliższą większą wartość. Uzyskane tętnienia podano
-w~tabeli~\ref{tab:filtr-warianty-L}.
+Indukcyjność podzielono na dwa jednakowe zestawy dławików, po jednym
+w~każdym przewodzie wyjściowym mostka. W~każdym zestawie znajdują się trzy
+jednakowe dławiki toroidalne na rdzeniu proszkowym PFC219167D-681K firmy
+ITG Electronics o~indukcyjności \SI{680}{\micro\henry}~\cite{itg_pfc219167d},
+dołączane równolegle zworkami. Wszystkie dławiki płytki mają więc tę samą
+obudowę, a~indukcyjność filtru zależy od liczby dławików załączonych
+w~jednym przewodzie:
+\begin{equation}
+  L_\mathrm{f} = \frac{2 L_1}{n},
+  \label{eq:Lf-n}
+\end{equation}
+gdzie:
+\begin{conditions}
+  L_\mathrm{f} & indukcyjność filtru, \\
+  L_1 & indukcyjność jednego dławika (\SI{680}{\micro\henry}), \\
+  n   & liczba dławików połączonych równolegle w~jednym przewodzie ($n = 1, 2, 3$).
+\end{conditions}
+Dla modulacji bipolarnej przyjęto $n = 1$
+($L_\mathrm{f,bip} = \SI{1,36}{\milli\henry}$), a~dla modulacji
+unipolarnej $n = 3$ ($L_\mathrm{f,uni} \approx \SI{0,453}{\milli\henry}$).
+Obie wartości spełniają warunek~\eqref{eq:Lf-min}. Uzyskane tętnienia
+podano w~tabeli~\ref{tab:filtr-warianty-L}.
 
 Tętnienia są proporcjonalne do napięcia $U_\mathrm{DC}$, więc przy
 napięciu \SI{100}{\volt}, dopuszczalnym poza zajęciami, przekraczają
@@ -1150,8 +1162,8 @@ wynoszą one:
       = \frac{\SI{100}{\volt}}{2 \cdot \SI{10}{\kilo\hertz} \cdot \SI{1,36}{\milli\henry}}
       \approx \SI{3,68}{\ampere}, \\
     \Delta I_{L,\mathrm{uni}} &= \frac{U_\mathrm{DC}}{8 f_\mathrm{s} L_\mathrm{f,uni}}
-      = \frac{\SI{100}{\volt}}{8 \cdot \SI{10}{\kilo\hertz} \cdot \SI{0,406}{\milli\henry}}
-      \approx \SI{3,08}{\ampere},
+      = \frac{\SI{100}{\volt}}{8 \cdot \SI{10}{\kilo\hertz} \cdot \SI{0,453}{\milli\henry}}
+      \approx \SI{2,76}{\ampere},
   \end{aligned}
   \label{eq:dIL-100}
 \end{equation}
@@ -1176,8 +1188,9 @@ Prąd nasycenia dławików musi być większy od tej wartości, aby dławiki nie
 nasycały się w~całym zakresie pracy stanowiska. Jest to górne oszacowanie,
 ponieważ zabezpieczenie nadprądowe wyłącza mostek po przekroczeniu
 $I_\mathrm{DC,max} = \SI{10}{\ampere}$. Prąd nasycenia dławika
-PFC219167D-681K wynosi \SI{12,4}{\ampere}, a~dławika PFC219167D-201K
-\SI{22,6}{\ampere}~\cite{digikey_pfc219167d}.
+PFC219167D-681K wynosi \SI{12,4}{\ampere}~\cite{digikey_pfc219167d}. Przy
+równoległym połączeniu dławików prąd dzieli się między nie, więc każdy
+z~nich jest obciążony słabiej.
 % SPRAWDZIĆ: w karcie katalogowej ITG, przy jakim spadku indukcyjności podano prąd nasycenia (Isat1 = 20 %?)
 
 Prąd dławika jest sumą sinusoidalnego prądu wyjściowego i~tętnień
@@ -1194,9 +1207,9 @@ gdzie:
 \begin{conditions}
   I_L & wartość skuteczna prądu dławika.
 \end{conditions}
-Prąd znamionowy dławików wynosi \SI{12,3}{\ampere} (PFC219167D-681K)
-i~\SI{22,3}{\ampere} (PFC219167D-201K)~\cite{digikey_pfc219167d}, więc jest
-większy od tej wartości.
+Prąd znamionowy dławika PFC219167D-681K wynosi
+\SI{12,3}{\ampere}~\cite{digikey_pfc219167d}, więc jest większy od tej
+wartości.
 
 % ---------------------------------------------------------------------
 \subsection{Pojemność kondensatora}
@@ -1210,7 +1223,6 @@ Częstotliwość rezonansowa filtru wynosi~\cite[s.~169]{mohan2012}:
 gdzie:
 \begin{conditions}
   f_0          & częstotliwość rezonansowa filtru, \\
-  L_\mathrm{f} & indukcyjność filtru, \\
   C_\mathrm{f} & pojemność kondensatora filtru.
 \end{conditions}
 Częstotliwość rezonansowa filtru powinna być co najmniej dziesięciokrotnie
@@ -1225,8 +1237,8 @@ wynikają najmniejsze pojemności:
       = \frac{1}{\left(2\pi \cdot \SI{1}{\kilo\hertz}\right)^2 \cdot \SI{1,36}{\milli\henry}}
       \approx \SI{18,6}{\micro\farad}, \\
     C_\mathrm{f,uni} &\geq \frac{1}{\left(2\pi \cdot 0{,}2 f_\mathrm{s}\right)^2 L_\mathrm{f,uni}}
-      = \frac{1}{\left(2\pi \cdot \SI{2}{\kilo\hertz}\right)^2 \cdot \SI{0,406}{\milli\henry}}
-      \approx \SI{15,6}{\micro\farad},
+      = \frac{1}{\left(2\pi \cdot \SI{2}{\kilo\hertz}\right)^2 \cdot \SI{0,453}{\milli\henry}}
+      \approx \SI{14,0}{\micro\farad},
   \end{aligned}
   \label{eq:Cf-filtr-min}
 \end{equation}
@@ -1236,7 +1248,7 @@ gdzie:
     bipolarnej i~unipolarnej.
 \end{conditions}
 Oba warunki spełnia kondensator \SI{22}{\micro\farad}, dlatego przyjęto go
-dla obu metod modulacji. Filtry różnią się więc tylko dławikami.
+dla obu metod modulacji.
 
 Tłumienie harmonicznych oszacowano z~modułu transmitancji
 nieobciążonego filtru LC:
@@ -1283,33 +1295,34 @@ gdzie:
 \begin{conditions}
   I_{C\mathrm{f}} & wartość skuteczna prądu kondensatora.
 \end{conditions}
-Zastosowano polipropylenowy kondensator foliowy TDK B32796G2226
-przeznaczony do filtrów napięcia przemiennego. Jego napięcie znamionowe
-wynosi \SI{250}{\volt} AC i~\SI{630}{\volt} DC, a~dopuszczalny prąd
-skuteczny \SI{15}{\ampere}~\cite[s.~7]{tdk_b3279x}, więc z~dużym zapasem
-spełnia oba wymagania.
+Zastosowano polipropylenowy kondensator foliowy TDK B32796E2226
+przeznaczony do filtrów napięcia przemiennego, w~obudowie o~wymiarach
+$20 \times 39{,}5 \times \SI{42}{\milli\metre}$ i~rastrze
+\SI{37,5}{\milli\metre}. Jego napięcie znamionowe wynosi \SI{250}{\volt} AC
+i~\SI{630}{\volt} DC, a~dopuszczalny prąd skuteczny
+\SI{14}{\ampere}~\cite[s.~7]{tdk_b3279x}, więc z~dużym zapasem spełnia oba
+wymagania.
 
 % ---------------------------------------------------------------------
 \subsection{Warianty filtra}
 \label{subsec:filtr-warianty}
 
-W~każdym przewodzie wyjściowym płytki filtru znajdują się trzy dławiki,
-a~równolegle do wyjścia trzy kondensatory, załączane zworkami. Oprócz
-elementów dobranych dla obu metod modulacji przewidziano dławiki
-\SI{350}{\micro\henry} (PFC219167D-351K)~\cite{itg_pfc219167d} oraz
-kondensatory \SI{10}{\micro\farad} (B32794D2106)
-i~\SI{4}{\micro\farad} (B32794D2405)~\cite[s.~6]{tdk_b3279x}.
-Indukcyjność filtru jest sumą indukcyjności dławików załączonych w~obu
-przewodach.
+Na płytce filtru znajdują się trzy kondensatory, dołączane równolegle do
+wyjścia zworkami. Oprócz kondensatora \SI{22}{\micro\farad} przewidziano
+kondensatory \SI{10}{\micro\farad} (B32796E8106) i~\SI{7,5}{\micro\farad}
+(B32796E4755) z~tej samej serii i~w~tej samej obudowie co
+kondensator podstawowy~\cite[s.~7]{tdk_b3279x}. Wszystkie kondensatory
+można więc montować na jednakowych polach lutowniczych.
 
-Tętnienia prądu we wszystkich wariantach indukcyjności zestawiono
-w~tabeli~\ref{tab:filtr-warianty-L}. Każdy wariant można zbadać przy obu
-metodach modulacji. Na przykład dławiki dobrane dla modulacji unipolarnej
-dają przy modulacji bipolarnej tętnienia około trzykrotnie większe od
-dopuszczalnych. Przy modulacji bipolarnej i~małej indukcyjności wartość
-szczytowa prądu dławika osiąga próg zabezpieczenia nadprądowego przy
-mniejszym obciążeniu, dlatego amplitudę prądu wyjściowego trzeba ograniczyć
-do $I_\mathrm{DC,max} - \Delta I_{L,\mathrm{bip}}/2$.
+Tętnienia prądu dla różnej liczby dławików połączonych równolegle
+zestawiono w~tabeli~\ref{tab:filtr-warianty-L}. Każdy wariant można zbadać
+przy obu metodach modulacji. Na przykład dławiki dobrane dla modulacji
+unipolarnej dają przy modulacji bipolarnej tętnienia około
+dwuipółkrotnie większe od dopuszczalnych. Przy modulacji bipolarnej
+i~małej indukcyjności wartość szczytowa prądu dławika osiąga próg
+zabezpieczenia nadprądowego przy mniejszym obciążeniu, dlatego amplitudę
+prądu wyjściowego trzeba ograniczyć do
+$I_\mathrm{DC,max} - \Delta I_{L,\mathrm{bip}}/2$.
 
 \begin{table}[H]
   \centering
@@ -1318,15 +1331,16 @@ do $I_\mathrm{DC,max} - \Delta I_{L,\mathrm{bip}}/2$.
   \small
   \begin{tabular}{@{}c c c c c@{}}
     \toprule
-    \textbf{Dławiki} & $L_\mathrm{f}$ & $\Delta I_{L,\mathrm{bip}}$ & $\Delta I_{L,\mathrm{uni}}$
+    $n$ & $L_\mathrm{f}$ & $\Delta I_{L,\mathrm{bip}}$ & $\Delta I_{L,\mathrm{uni}}$
       & $\hat{I}_\mathrm{o,dop}$ (bipolarna) \\
     \midrule
-    $2 \times \SI{680}{\micro\henry}$ & \SI{1,36}{\milli\henry}  & \SI{1,76}{\ampere} & \SI{0,44}{\ampere} & \SI{9,1}{\ampere} \\
-    $2 \times \SI{350}{\micro\henry}$ & \SI{0,70}{\milli\henry}  & \SI{3,43}{\ampere} & \SI{0,86}{\ampere} & \SI{8,3}{\ampere} \\
-    $2 \times \SI{203}{\micro\henry}$ & \SI{0,406}{\milli\henry} & \SI{5,91}{\ampere} & \SI{1,48}{\ampere} & \SI{7,0}{\ampere} \\
+    1 & \SI{1,36}{\milli\henry}  & \SI{1,76}{\ampere} & \SI{0,44}{\ampere} & \SI{9,1}{\ampere} \\
+    2 & \SI{0,68}{\milli\henry}  & \SI{3,53}{\ampere} & \SI{0,88}{\ampere} & \SI{8,2}{\ampere} \\
+    3 & \SI{0,453}{\milli\henry} & \SI{5,29}{\ampere} & \SI{1,32}{\ampere} & \SI{7,4}{\ampere} \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize Wartości dla $U_\mathrm{DC} = \SI{48}{\volt}$ i~$f_\mathrm{s} = \SI{10}{\kilo\hertz}$;
+  $n$: liczba dławików \SI{680}{\micro\henry} połączonych równolegle w~jednym przewodzie;
   $\Delta I_{L,\mathrm{bip}}$, $\Delta I_{L,\mathrm{uni}}$: międzyszczytowe tętnienia prądu dławika przy
   modulacji bipolarnej i~unipolarnej; $\hat{I}_\mathrm{o,dop}$: amplituda prądu wyjściowego, przy której wartość szczytowa prądu dławika
   osiąga próg $I_\mathrm{DC,max} = \SI{10}{\ampere}$
@@ -1337,7 +1351,7 @@ Zmniejszenie pojemności lub indukcyjności podwyższa częstotliwość
 rezonansową i~osłabia tłumienie harmonicznych
 (tabela~\ref{tab:filtr-warianty-C}). Wartości elementów dobrano tak, aby
 także w~najmniej korzystnym połączeniu częstotliwość rezonansowa była
-ponad dwukrotnie mniejsza od $f_\mathrm{s}$, a~filtr nie wzmacniał
+ponad trzykrotnie mniejsza od $f_\mathrm{s}$, a~filtr nie wzmacniał
 harmonicznych związanych z~przełączaniem. Dławików nie wolno zwierać przy
 dołączonym kondensatorze, ponieważ kondensator znalazłby się bezpośrednio
 na wyjściu mostka i~przy każdym przełączeniu płynąłby przez niego impuls
@@ -1353,17 +1367,17 @@ prądu ograniczony jedynie rezystancją obwodu.
   \begin{tabular}{@{}c c c c@{}}
     \toprule
     $L_\mathrm{f}$ & $C_\mathrm{f} = \SI{22}{\micro\farad}$ & $C_\mathrm{f} = \SI{10}{\micro\farad}$
-      & $C_\mathrm{f} = \SI{4}{\micro\farad}$ \\
+      & $C_\mathrm{f} = \SI{7,5}{\micro\farad}$ \\
     \midrule
     \SI{1,36}{\milli\henry}  & \SI{920}{\hertz}; \SI{-41}{\deci\bel} / \SI{-54}{\deci\bel}
       & \SI{1,37}{\kilo\hertz}; \SI{-34}{\deci\bel} / \SI{-47}{\deci\bel}
-      & \SI{2,16}{\kilo\hertz}; \SI{-26}{\deci\bel} / \SI{-39}{\deci\bel} \\
-    \SI{0,70}{\milli\henry}  & \SI{1,28}{\kilo\hertz}; \SI{-36}{\deci\bel} / \SI{-48}{\deci\bel}
-      & \SI{1,90}{\kilo\hertz}; \SI{-29}{\deci\bel} / \SI{-41}{\deci\bel}
-      & \SI{3,01}{\kilo\hertz}; \SI{-20}{\deci\bel} / \SI{-33}{\deci\bel} \\
-    \SI{0,406}{\milli\henry} & \SI{1,68}{\kilo\hertz}; \SI{-31}{\deci\bel} / \SI{-43}{\deci\bel}
-      & \SI{2,50}{\kilo\hertz}; \SI{-24}{\deci\bel} / \SI{-36}{\deci\bel}
-      & \SI{3,95}{\kilo\hertz}; \SI{-15}{\deci\bel} / \SI{-28}{\deci\bel} \\
+      & \SI{1,58}{\kilo\hertz}; \SI{-32}{\deci\bel} / \SI{-44}{\deci\bel} \\
+    \SI{0,68}{\milli\henry}  & \SI{1,30}{\kilo\hertz}; \SI{-35}{\deci\bel} / \SI{-47}{\deci\bel}
+      & \SI{1,93}{\kilo\hertz}; \SI{-28}{\deci\bel} / \SI{-41}{\deci\bel}
+      & \SI{2,23}{\kilo\hertz}; \SI{-26}{\deci\bel} / \SI{-38}{\deci\bel} \\
+    \SI{0,453}{\milli\henry} & \SI{1,59}{\kilo\hertz}; \SI{-32}{\deci\bel} / \SI{-44}{\deci\bel}
+      & \SI{2,36}{\kilo\hertz}; \SI{-25}{\deci\bel} / \SI{-37}{\deci\bel}
+      & \SI{2,73}{\kilo\hertz}; \SI{-22}{\deci\bel} / \SI{-34}{\deci\bel} \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize W~każdej komórce: częstotliwość rezonansowa $f_0$; tłumienie przy $f_\mathrm{s}$ (modulacja bipolarna)
@@ -1372,32 +1386,28 @@ prądu ograniczony jedynie rezystancją obwodu.
 \end{table}
 
 Dobrane elementy płytki filtru zestawiono w~tabeli~\ref{tab:filtr-lc}.
-Wszystkie dławiki spełniają wymaganie dotyczące prądu nasycenia, ponieważ
-wartość szczytową prądu ogranicza zabezpieczenie nadprądowe, a~prąd
-nasycenia dławików o~mniejszej indukcyjności jest większy.
 
 \begin{table}[H]
   \centering
   \caption{Elementy filtru wyjściowego LC}
   \label{tab:filtr-lc}
   \small
-  \begin{tabular}{@{}L{30mm} L{38mm} L{77mm}@{}}
+  \begin{tabular}{@{}L{32mm} L{36mm} L{77mm}@{}}
     \toprule
     \textbf{Element} & \textbf{Typ} & \textbf{Parametry katalogowe} \\
     \midrule
-    \multicolumn{3}{@{}l}{\textit{Dławiki, po 2~szt. (wymagania: prąd nasycenia $\geq \SI{11,8}{\ampere}$, prąd skuteczny $\geq \SI{7,2}{\ampere}$)}} \\
-    \SI{680}{\micro\henry} (bipolarna) & ITG PFC219167D-681K & $I_\mathrm{sat} = \SI{12,4}{\ampere}$, prąd znam. \SI{12,3}{\ampere}, \SI{59}{\milli\ohm} \\
-    \SI{350}{\micro\henry}             & ITG PFC219167D-351K & $I_\mathrm{sat} = \SI{17,3}{\ampere}$, prąd znam. \SI{16,6}{\ampere}, \SI{33,5}{\milli\ohm} \\
-    \SI{203}{\micro\henry} (unipolarna) & ITG PFC219167D-201K & $I_\mathrm{sat} = \SI{22,6}{\ampere}$, prąd znam. \SI{22,3}{\ampere}, \SI{20,5}{\milli\ohm} \\
+    \multicolumn{3}{@{}l}{\textit{Dławiki, 6~szt. (wymagania: prąd nasycenia $\geq \SI{11,8}{\ampere}$, prąd skuteczny $\geq \SI{7,2}{\ampere}$)}} \\
+    \SI{680}{\micro\henry} & ITG PFC219167D-681K & $I_\mathrm{sat} = \SI{12,4}{\ampere}$, prąd znam. \SI{12,3}{\ampere}, \SI{59}{\milli\ohm} \\
     \midrule
-    \multicolumn{3}{@{}l}{\textit{Kondensatory foliowe MKP AC (wymagania: $\geq \SI{120}{\volt}$, prąd skuteczny $\geq \SI{1,2}{\ampere}$)}} \\
-    \SI{22}{\micro\farad} (obie metody) & TDK B32796G2226 & \SI{250}{\volt} AC / \SI{630}{\volt} DC, \SI{15}{\ampere} \\
-    \SI{10}{\micro\farad}               & TDK B32794D2106 & \SI{250}{\volt} AC / \SI{630}{\volt} DC, \SI{11}{\ampere} \\
-    \SI{4}{\micro\farad}                & TDK B32794D2405 & \SI{250}{\volt} AC / \SI{630}{\volt} DC, \SI{6}{\ampere} \\
+    \multicolumn{3}{@{}l}{\textit{Kondensatory foliowe MKP AC, obudowa $20 \times 39{,}5 \times \SI{42}{\milli\metre}$, raster \SI{37,5}{\milli\metre}}} \\
+    \multicolumn{3}{@{}l}{\textit{(wymagania: $\geq \SI{120}{\volt}$, prąd skuteczny $\geq \SI{1,2}{\ampere}$)}} \\
+    \SI{22}{\micro\farad} (obie metody) & TDK B32796E2226 & \SI{250}{\volt} AC / \SI{630}{\volt} DC, \SI{14}{\ampere} \\
+    \SI{10}{\micro\farad}               & TDK B32796E8106 & \SI{350}{\volt} AC, \SI{11}{\ampere} \\
+    \SI{7,5}{\micro\farad}              & TDK B32796E4755 & \SI{400}{\volt} AC, \SI{10}{\ampere} \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize Prąd skuteczny kondensatorów podany przez producenta dla \SI{60}{\celsius} i~\SI{10}{\kilo\hertz}
-  \zrodlo{opracowanie własne na podstawie~\cite{digikey_pfc219167d}, \cite[s.~6--7]{tdk_b3279x}}
+  \zrodlo{opracowanie własne na podstawie~\cite{digikey_pfc219167d}, \cite[s.~7]{tdk_b3279x}}
 \end{table}
 
 \section{Dobór radiatora}

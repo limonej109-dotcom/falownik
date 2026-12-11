@@ -268,8 +268,7 @@ z autorem, czy nadal są aktualne.
 - Dane autora, tytuł pracy i promotora w `0_EngineeringThesis.tex` są jeszcze
   przykładowe (z szablonu).
 
-- Filtr wyjściowy LC (4.4, 2026-12-11): dławiki ITG PFC219167D (681K 680 µH – bipolarna, 351K 350 µH,
-  201K 203 µH – unipolarna; po 2 szt., jeden w każdym przewodzie), kondensatory TDK MKP AC
-  B32796G2226 22 µF (obie metody), B32794D2106 10 µF, B32794D2405 4 µF. Isat z DigiKey (12,4 A dla 681K) –
-  definicję (spadek L o 20 %?) sprawdzić w karcie ITG.
-
+- Filtr wyjściowy LC (4.4, 2026-12-11, decyzja autora: jednakowe obudowy): 6 × dławik ITG PFC219167D-681K
+  (680 µH), w każdym przewodzie 3 sztuki łączone równolegle zworkami; n = 1 → L_f = 1,36 mH (bipolarna),
+  n = 3 → 0,453 mH (unipolarna). Kondensatory TDK B32796E w jednej obudowie 20×39,5×42 mm, raster 37,5 mm:
+  22 µF (E2226, obie metody), 10 µF (E8106), 7,5 µF (E4755). Isat 12,4 A z DigiKey – definicję sprawdzić w karcie ITG.
