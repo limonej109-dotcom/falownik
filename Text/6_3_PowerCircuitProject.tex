@@ -456,45 +456,12 @@ gdzie:
   s_\mathrm{a},\ s_\mathrm{b} & funkcje przełączające gałęzi a~i~b, \\
   i_\mathrm{o}                & prąd wyjściowy falownika.
 \end{conditions}
-Po uśrednieniu w~okresie przełączania, przy założeniu bezstratnego mostka, moc
-pobierana z~DC-link jest równa mocy oddawanej do
-obciążenia~\cite[s.~202]{mohan2012}:
-\begin{equation}
-  U_\mathrm{DC}\, \bar{i}_\mathrm{DC} = \bar{u}_\mathrm{o}\, i_\mathrm{o},
-  \label{eq:bilans-mocy}
-\end{equation}
-gdzie:
-\begin{conditions}
-  \bar{i}_\mathrm{DC} & prąd $i_\mathrm{DC}$ uśredniony w~okresie przełączania, \\
-  \bar{u}_\mathrm{o}  & napięcie wyjściowe uśrednione w~okresie przełączania.
-\end{conditions}
-Napięcie i~prąd wyjściowy są sinusoidalne:
-\begin{equation}
-  \bar{u}_\mathrm{o} = \hat{U}_{\mathrm{o}(1)} \sin\omega_1 t, \qquad
-  i_\mathrm{o} = \hat{I}_\mathrm{o} \sin\left(\omega_1 t - \varphi\right), \qquad
-  \omega_1 = 2\pi f_1,
-  \label{eq:uo-io}
-\end{equation}
-gdzie:
-\begin{conditions}
-  \hat{U}_{\mathrm{o}(1)} & amplituda składowej podstawowej napięcia wyjściowego, \\
-  \omega_1                & pulsacja składowej podstawowej, \\
-  \varphi                 & kąt przesunięcia fazowego prądu względem napięcia, \\
-  t                       & czas.
-\end{conditions}
-Iloczyn funkcji sinus przekształcono za pomocą tożsamości:
-\begin{equation}
-  \sin\alpha \sin\beta = \frac{1}{2}\left[\cos(\alpha - \beta) - \cos(\alpha + \beta)\right],
-  \qquad \alpha = \omega_1 t, \quad \beta = \omega_1 t - \varphi.
-  \label{eq:tozsamosc}
-\end{equation}
-Po podstawieniu~\eqref{eq:uo-io} do~\eqref{eq:bilans-mocy}
-i~zastosowaniu tożsamości~\eqref{eq:tozsamosc} otrzymuje
-się~\cite[s.~202]{mohan2012}:
+Po uśrednieniu w~okresie przełączania, przy założeniu bezstratnego mostka
+i~sinusoidalnego prądu wyjściowego przesuniętego o~kąt $\varphi$ względem
+napięcia, prąd ten zawiera składową stałą i~składową o~częstotliwości
+$2f_1$~\cite[s.~202]{mohan2012}:
 \begin{equation}
   \bar{i}_\mathrm{DC}
-  = \frac{\hat{U}_{\mathrm{o}(1)} \hat{I}_\mathrm{o}}{U_\mathrm{DC}}
-    \sin\omega_1 t \sin\left(\omega_1 t - \varphi\right)
   = \underbrace{\frac{\hat{U}_{\mathrm{o}(1)} \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
       \cos\varphi}_{I_\mathrm{DC}}
   \; \underbrace{- \frac{\hat{U}_{\mathrm{o}(1)} \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
@@ -503,40 +470,33 @@ się~\cite[s.~202]{mohan2012}:
 \end{equation}
 gdzie:
 \begin{conditions}
-  I_\mathrm{DC}    & składowa stała prądu $\bar{i}_\mathrm{DC}$, \\
-  i_{\mathrm{DC}2} & składowa prądu $\bar{i}_\mathrm{DC}$ o~częstotliwości $2f_1$.
+  \bar{i}_\mathrm{DC}     & prąd $i_\mathrm{DC}$ uśredniony w~okresie przełączania, \\
+  \hat{U}_{\mathrm{o}(1)} & amplituda składowej podstawowej napięcia wyjściowego, \\
+  \omega_1                & pulsacja składowej podstawowej, $\omega_1 = 2\pi f_1$, \\
+  \varphi                 & kąt przesunięcia fazowego prądu względem napięcia, \\
+  t                       & czas, \\
+  I_\mathrm{DC}           & składowa stała prądu $\bar{i}_\mathrm{DC}$, \\
+  i_{\mathrm{DC}2}        & składowa prądu $\bar{i}_\mathrm{DC}$ o~częstotliwości $2f_1$.
 \end{conditions}
 Składowa $i_{\mathrm{DC}2}$ wynika z~pulsacji mocy chwilowej odbiornika
 jednofazowego. Moc ta jest iloczynem napięcia i~prądu wyjściowego,
 czyli dwóch przebiegów sinusoidalnych o~częstotliwości $f_1$, więc pulsuje
-z~częstotliwością $2f_1$. Amplituda
-składowej $i_{\mathrm{DC}2}$ wynosi:
+z~częstotliwością $2f_1$. Amplituda składowej $i_{\mathrm{DC}2}$ nie zależy
+od kąta $\varphi$, więc jest taka sama przy obciążeniu rezystancyjnym
+i~biernym. Po podstawieniu zależności~\eqref{eq:uo1} przestaje ona zależeć
+od napięcia $U_\mathrm{DC}$:
 \begin{equation}
-  \begin{aligned}
-    \hat{I}_{\mathrm{DC}2} &= \frac{\hat{U}_{\mathrm{o}(1)} \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
-    = \frac{S}{U_\mathrm{DC}}, \\
-    S &= \frac{\hat{U}_{\mathrm{o}(1)}\hat{I}_\mathrm{o}}{2} = U_\mathrm{o} I_\mathrm{o},
-  \end{aligned}
-  \label{eq:Id2-ogolny}
+  \hat{I}_{\mathrm{DC}2}
+  = \frac{\hat{U}_{\mathrm{o}(1)} \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
+  = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2}
+  = \frac{1 \cdot \SI{10}{\ampere}}{2}
+  = \SI{5}{\ampere},
+  \label{eq:Id2}
 \end{equation}
 gdzie:
 \begin{conditions}
-  \hat{I}_{\mathrm{DC}2}      & amplituda składowej $i_{\mathrm{DC}2}$, \\
-  S                           & moc pozorna odbiornika, \\
-  U_\mathrm{o},\ I_\mathrm{o} & wartości skuteczne napięcia i~prądu wyjściowego.
+  \hat{I}_{\mathrm{DC}2} & amplituda składowej $i_{\mathrm{DC}2}$.
 \end{conditions}
-Moc pozorna nie zależy od kąta $\varphi$, więc amplituda
-$\hat{I}_{\mathrm{DC}2}$ jest taka sama przy obciążeniu rezystancyjnym
-i~biernym. Po podstawieniu zależności~\eqref{eq:uo1} amplituda
-$\hat{I}_{\mathrm{DC}2}$ przestaje zależeć od napięcia $U_\mathrm{DC}$:
-\begin{equation}
-  \hat{I}_{\mathrm{DC}2}
-  = \frac{m_\mathrm{a} U_\mathrm{DC}\, \hat{I}_\mathrm{o}}{2U_\mathrm{DC}}
-  = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2}
-  = \frac{1 \cdot \SI{10}{\ampere}}{2}
-  = \SI{5}{\ampere}.
-  \label{eq:Id2}
-\end{equation}
 Oprócz składowych~\eqref{eq:id-sr} prąd chwilowy~\eqref{eq:id} zawiera
 składowe w~otoczeniu częstotliwości przełączania i~jej wielokrotności, które
 zamykają się przez kondensatory~\cite[s.~203]{mohan2012}. W~modulacji
@@ -552,90 +512,27 @@ a~w~modulacji unipolarnej w~otoczeniu $2f_\mathrm{s}$.
 Pojemność kondensatorów ogranicza tętnienia napięcia o~częstotliwości
 $2f_1$. Tętnienia te muszą być małe, aby napięcie $U_\mathrm{DC}$ można było
 uznać za stałe, jak w~analizie z~rozdziału~\ref{chap: Falowniki jednofazowe - podstawy teoretyczne}.
-Prąd kondensatorów jest różnicą prądu zasilacza i~prądu mostka:
-\begin{equation}
-  \begin{aligned}
-    i_\mathrm{C} &= i_\mathrm{z} - \bar{i}_\mathrm{DC}, \\
-    i_\mathrm{z} &\geq 0,
-  \end{aligned}
-  \label{eq:wezel}
-\end{equation}
-gdzie:
-\begin{conditions}
-  i_\mathrm{C} & prąd kondensatorów elektrolitycznych, \\
-  i_\mathrm{z} & prąd zasilacza.
-\end{conditions}
-Przyjęto że zasilacz nie przenosi składowej $i_{\mathrm{DC}2}$, Założenie to jest ściśle spełnione przy obciążeniu
-czysto biernym ($\varphi = \SI{90}{\degree}$), dla którego składowa stała
-$I_\mathrm{DC}$ jest równa zeru. W~stanie ustalonym wartość średnia prądu
-kondensatorów jest równa zeru, więc wartość średnia prądu zasilacza jest
-równa $I_\mathrm{DC} = 0$. Prąd zasilacza nie może być ujemny, więc jest
-równy zeru w~każdej chwili, a~całą składową $i_{\mathrm{DC}2}$ przenoszą
-kondensatory:
-\begin{equation}
-  i_\mathrm{z} = 0
-  \quad\Rightarrow\quad
-  i_\mathrm{C} = -i_{\mathrm{DC}2}
-  = \hat{I}_{\mathrm{DC}2} \cos\left(2\omega_1 t - \varphi\right).
-  \label{eq:ic-bierne}
-\end{equation}
-Prąd i~napięcie kondensatorów wiąże zależność:
-\begin{equation}
-  i_\mathrm{C} = C_\mathrm{DC}\,\frac{\mathrm{d}u_\mathrm{DC}}{\mathrm{d}t},
-  \label{eq:ic-cdu}
-\end{equation}
-gdzie:
-\begin{conditions}
-  u_\mathrm{DC}(t) & wartość chwilowa napięcia DC-link, \\
-  C_\mathrm{DC}    & łączna pojemność kondensatorów elektrolitycznych.
-\end{conditions}
-Po scałkowaniu~\eqref{eq:ic-cdu} z~prądem~\eqref{eq:ic-bierne} otrzymuje się:
-\begin{equation}
-  \begin{split}
-  u_\mathrm{DC}(t)
-  &= U_\mathrm{DC} + \frac{1}{C_\mathrm{DC}} \int i_\mathrm{C}\, \mathrm{d}t
-   = U_\mathrm{DC} + \frac{\hat{I}_{\mathrm{DC}2}}{C_\mathrm{DC}}
-     \int \cos\left(2\omega_1 t - \varphi\right) \mathrm{d}t \\
-  &= \underbrace{U_\mathrm{DC}}_{\text{wartość stała}}
-   + \underbrace{\frac{\hat{I}_{\mathrm{DC}2}}{2\omega_1 C_\mathrm{DC}}
-     \sin\left(2\omega_1 t - \varphi\right)}_{\text{tętnienia}}.
-  \end{split}
-  \label{eq:udc-t}
-\end{equation}
-Stałą całkowania jest $U_\mathrm{DC}$, ponieważ wartość średnią napięcia
-ustala zasilacz. Tętnienia mają częstotliwość $2f_1$, a~ich amplituda
-wynosi:
+Przyjęto, że składowa $i_{\mathrm{DC}2}$ płynie w~całości przez kondensatory
+elektrolityczne~\cite[s.~119]{mohan2012}. Zasilacz nie może pobierać prądu,
+więc przy obciążeniu czysto biernym ($\varphi = \SI{90}{\degree}$), dla
+którego składowa stała $I_\mathrm{DC}$ jest równa zeru, założenie to jest
+spełnione ściśle. Amplituda tętnień napięcia jest wtedy iloczynem amplitudy
+składowej $i_{\mathrm{DC}2}$ i~reaktancji kondensatorów przy częstotliwości
+$2f_1$~\cite[s.~119]{mohan2012}:
 \begin{equation}
   \hat{U}_{\mathrm{DC}2} = \frac{\hat{I}_{\mathrm{DC}2}}{2\omega_1 C_\mathrm{DC}},
-  \label{eq:Udc2-def}
+  \label{eq:Udc2}
 \end{equation}
 gdzie:
 \begin{conditions}
-  \hat{U}_{\mathrm{DC}2} & amplituda tętnień napięcia DC-link.
+  \hat{U}_{\mathrm{DC}2} & amplituda tętnień napięcia DC-link, \\
+  C_\mathrm{DC}          & łączna pojemność kondensatorów elektrolitycznych.
 \end{conditions}
-Amplituda tętnień jest iloczynem amplitudy prądu i~reaktancji kondensatora
-przy częstotliwości $2f_1$~\cite[s.~119]{mohan2012}. Po podstawieniu
-amplitudy prądu~\eqref{eq:Id2} otrzymuje się:
-\begin{equation}
-  \hat{U}_{\mathrm{DC}2}
-  = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2} \cdot \frac{1}{2\omega_1 C_\mathrm{DC}}
-  = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{4\omega_1 C_\mathrm{DC}}.
-  \label{eq:Udc2}
-\end{equation}
-Dla wartości sinusa równych $-1$ i~$1$ napięcie osiąga odpowiednio wartość
-najmniejszą i~największą, więc zmienia się w~przedziale:
-\begin{equation}
-  U_\mathrm{DC} - \hat{U}_{\mathrm{DC}2}
-  \leq u_\mathrm{DC}(t) \leq
-  U_\mathrm{DC} + \hat{U}_{\mathrm{DC}2}.
-  \label{eq:udc-przedzial}
-\end{equation}
-Wartość międzyszczytowa tętnień jest różnicą końców tego przedziału:
+Wartość międzyszczytowa tętnień jest dwukrotnie większa od ich amplitudy. Po
+podstawieniu amplitudy prądu~\eqref{eq:Id2} wynosi ona:
 \begin{equation}
   \Delta U_\mathrm{DC}
-  = \left(U_\mathrm{DC} + \hat{U}_{\mathrm{DC}2}\right) - \left(U_\mathrm{DC} - \hat{U}_{\mathrm{DC}2}\right)
   = 2\hat{U}_{\mathrm{DC}2}
-  = 2 \cdot \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{4\omega_1 C_\mathrm{DC}}
   = \frac{m_\mathrm{a}\hat{I}_\mathrm{o}}{2\omega_1 C_\mathrm{DC}},
   \label{eq:dUdc}
 \end{equation}
@@ -884,75 +781,23 @@ gdzie:
 \end{conditions}
 W~modulacji unipolarnej różnica ta zmienia się między $\pm 1$ i~$0$, więc
 skok jest dwukrotnie mniejszy. Kondensatory elektrolityczne zamodelowano jako
-idealne źródło napięcia $U_\mathrm{DC}$, a~przełączenie jako skok prądu
-$\Delta I_\mathrm{DC}$ w~chwili $t = 0$:
+idealne źródło napięcia $U_\mathrm{DC}$, połączone z~kondensatorami foliowymi
+przez indukcyjność $L_\mathrm{el}$, a~przełączenie jako skok prądu
+$\Delta I_\mathrm{DC}$ w~chwili $t = 0$. Dla tego skoku indukcyjność
+$L_\mathrm{el}$ i~pojemność $C_\mathrm{fol}$ tworzą nietłumiony równoległy
+obwód rezonansowy, pobudzony ze stanu zerowego. Napięcie kondensatorów
+foliowych zmienia się wtedy sinusoidalnie, a~jego największy spadek jest
+równy iloczynowi skoku prądu i~impedancji charakterystycznej
+obwodu~\cite[podrozdz.~9-3-2]{mohan2003}: % SPRAWDZIĆ numer podrozdziału / strony w książce
 \begin{equation}
-  \begin{aligned}
-    L_\mathrm{el}\frac{\mathrm{d}i_\mathrm{el}}{\mathrm{d}t} &= U_\mathrm{DC} - u_\mathrm{fol}, \\
-    C_\mathrm{fol}\frac{\mathrm{d}u_\mathrm{fol}}{\mathrm{d}t} &= i_\mathrm{el} - \Delta I_\mathrm{DC},
-  \end{aligned}
-  \label{eq:lc-rownania}
-\end{equation}
-gdzie:
-\begin{conditions}
-  L_\mathrm{el}  & indukcyjność połączenia kondensatorów elektrolitycznych z~foliowymi, \\
-  i_\mathrm{el}  & przyrost prądu płynącego od kondensatorów elektrolitycznych
-                   po przełączeniu, \\
-  C_\mathrm{fol} & łączna pojemność kondensatorów foliowych, \\
-  u_\mathrm{fol} & napięcie kondensatorów foliowych.
-\end{conditions}
-Dla spadku napięcia kondensatorów foliowych z~drugiego
-równania~\eqref{eq:lc-rownania} wynika:
-\begin{equation}
-  \Delta u_\mathrm{fol} = U_\mathrm{DC} - u_\mathrm{fol}
-  \quad\Rightarrow\quad
-  \frac{\mathrm{d}\Delta u_\mathrm{fol}}{\mathrm{d}t}
-  = \frac{\Delta I_\mathrm{DC} - i_\mathrm{el}}{C_\mathrm{fol}},
-  \label{eq:lc-dx}
-\end{equation}
-gdzie:
-\begin{conditions}
-  \Delta u_\mathrm{fol} & spadek napięcia kondensatorów foliowych.
-\end{conditions}
-Po zróżniczkowaniu~\eqref{eq:lc-dx} i~podstawieniu pierwszego
-równania~\eqref{eq:lc-rownania} otrzymuje się równanie oscylatora
-harmonicznego:
-\begin{equation}
-  \begin{aligned}
-    \frac{\mathrm{d}^2 \Delta u_\mathrm{fol}}{\mathrm{d}t^2}
-    &= -\frac{1}{C_\mathrm{fol}}\frac{\mathrm{d}i_\mathrm{el}}{\mathrm{d}t}
-    = -\frac{1}{C_\mathrm{fol}} \cdot \frac{\Delta u_\mathrm{fol}}{L_\mathrm{el}}
-    = -\omega_0^2\, \Delta u_\mathrm{fol}, \\
-    \omega_0 &= \frac{1}{\sqrt{L_\mathrm{el} C_\mathrm{fol}}},
-  \end{aligned}
-  \label{eq:lc-oscylator}
-\end{equation}
-gdzie:
-\begin{conditions}
-  \omega_0 & pulsacja drgań własnych obwodu $L_\mathrm{el}C_\mathrm{fol}$.
-\end{conditions}
-Warunki początkowe wynikają ze stanu obwodu przed przełączeniem:
-\begin{equation}
-  \begin{aligned}
-    u_\mathrm{fol}(0) &= U_\mathrm{DC}
-    &&\Rightarrow\quad \Delta u_\mathrm{fol}(0) = 0, \\
-    i_\mathrm{el}(0) &= 0
-    &&\Rightarrow\quad \left.\frac{\mathrm{d}\Delta u_\mathrm{fol}}{\mathrm{d}t}\right|_{t=0}
-    = \frac{\Delta I_\mathrm{DC}}{C_\mathrm{fol}}.
-  \end{aligned}
-  \label{eq:lc-warunki}
-\end{equation}
-Rozwiązanie równania~\eqref{eq:lc-oscylator} spełniające te warunki
-i~jego wartość największa wynoszą:
-\begin{equation}
-  \Delta u_\mathrm{fol}(t) = \Delta I_\mathrm{DC} \sqrt{\frac{L_\mathrm{el}}{C_\mathrm{fol}}} \sin\omega_0 t
-  \quad\Rightarrow\quad
   \Delta U_\mathrm{fol} = \Delta I_\mathrm{DC} \sqrt{\frac{L_\mathrm{el}}{C_\mathrm{fol}}},
   \label{eq:dUf}
 \end{equation}
 gdzie:
 \begin{conditions}
-  \Delta U_\mathrm{fol} & największy spadek napięcia kondensatorów foliowych.
+  \Delta U_\mathrm{fol} & największy spadek napięcia kondensatorów foliowych, \\
+  L_\mathrm{el}         & indukcyjność połączenia kondensatorów elektrolitycznych z~foliowymi, \\
+  C_\mathrm{fol}        & łączna pojemność kondensatorów foliowych.
 \end{conditions}
 Z~warunku, aby spadek ten nie przekroczył wartości dopuszczalnej, wynika
 wymagana pojemność:
