@@ -1547,7 +1547,7 @@ gdzie:
 Zabezpieczenie nadnapięciowe (wymaganie B3) chroni tranzystory przed
 napięciem wyższym od przyjętego przy ich doborze. Napięcie DC-link może
 wzrosnąć przy błędnej nastawie zasilacza albo wskutek energii zwracanej
-z~obciążenia indukcyjnego. Mierzy je dzielnik rezystancyjny, a~komparator
+z~obciążenia indukcyjnego. Mierzymy je za pomocą dzielnika rezystancyjnego, a~komparator
 porównuje napięcie z~dzielnika z~napięciem odniesienia. Po przekroczeniu
 progu komparator wystawia sygnał OV, który rozwiera wyłącznik
 nadnapięciowy i~przez sygnał FAULT wyłącza tranzystory mostka. Próg
@@ -1594,9 +1594,7 @@ gdzie:
     zabezpieczenia nadnapięciowego.
 \end{conditions}
 % SPRAWDZIĆ: tolerancja rezystorów dzielnika (przyjęto 1 %).
-Najmniejszy próg jest większy od największego napięcia pracy
-\SI{100}{\volt}, a~największy mniejszy od napięcia \SI{180}{\volt}, dla
-którego dobrano tranzystory mostka. Przy progu przez dzielnik płynie prąd
+Przy progu przez dzielnik płynie prąd
 \SI{0,12}{\milli\ampere}. Na każdym rezystorze górnej gałęzi występuje
 wtedy napięcie ok.~\SI{30}{\volt}, a~moc tracona w~nim nie przekracza
 \SI{4}{\milli\watt}. Pojedynczy rezystor \SI{990}{\kilo\ohm} musiałby
