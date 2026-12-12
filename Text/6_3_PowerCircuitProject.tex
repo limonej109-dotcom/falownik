@@ -1638,7 +1638,8 @@ przekroczy $I_\mathrm{DC,max} = \SI{10}{\ampere}$.
 Prąd w~ujemnej szynie DC-link mierzy bocznik. Spadek napięcia na nim
 wzmacnia wzmacniacz różnicowy na układzie OPA192, a~napięcie wzmacniacza
 porównują dwa komparatory TLV1842. Tworzą one komparator okienkowy
-o~progach $\pm U_\mathrm{OC}$, ponieważ prąd w~tej szynie zmienia kierunek,
+o~progach $\pm U_\mathrm{OC}$, które wytwarza stabilizator z~układem
+TL432~\cite{tl431}. Okno jest potrzebne, ponieważ prąd w~tej szynie zmienia kierunek,
 gdy energia wraca z~obciążenia przez diody mostka do kondensatorów.
 Zabezpieczenie działa więc przy przekroczeniu \SI{10}{\ampere} w~obu
 kierunkach. Po przekroczeniu progu komparator ustawia zatrzask zbudowany
@@ -1649,7 +1650,7 @@ szybko maleje i~komparatory wracają do stanu spoczynkowego. Bez zatrzasku
 mostek załączyłby się ponownie, a~przy trwającym przeciążeniu
 zabezpieczenie działałoby cyklicznie. Zatrzask utrzymuje więc sygnał OC aż
 do jego świadomego skasowania.
-% UZUPEŁNIĆ: sposób wytworzenia progów ±1 V (dzielnik, napięcie odniesienia)
+% UZUPEŁNIĆ: sposób uzyskania progów ±1 V ze stabilizatora TL432
 % i sposób kasowania zatrzasku (przycisk / sygnał z mikrokontrolera).
 
 Komparatory reagują na wartość chwilową prądu. W~stanach aktywnych mostka
