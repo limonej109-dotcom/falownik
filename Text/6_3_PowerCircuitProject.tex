@@ -208,7 +208,8 @@ jednego kanału są następujące:
     przełączania do \SI{100}{\kilo\hertz} czasy przełączania były krótkie
     względem okresu przełączania,
   \item wejście blokujące, przez które sygnał FAULT wyłącza tranzystor
-    niezależnie od sygnału PWM (wymaganie B2),
+    niezależnie od sygnału PWM (wymaganie B2,
+    podrozdział~\ref{subsec:zab-fault}),
   \item utrzymanie tranzystora w~stanie wyłączenia przy zbyt niskim
     napięciu zasilania.
 \end{itemize}
@@ -223,8 +224,8 @@ przełączaniu drugiego tranzystora gałęzi~\cite[s.~17]{ucc27511a}. Osobne
 wyjścia OUTH i~OUTL pozwalają dobrać oddzielne rezystory bramkowe dla
 załączania i~wyłączania~\cite[s.~16]{ucc27511a}.
 
-Sygnał PWM podano na wejście nieodwracające IN+, a~sygnał FAULT na
-wejście odwracające IN$-$. Stany wyjścia sterownika zestawiono
+Sygnał PWM podano na wejście nieodwracające IN+, a~sygnał FAULT
+(podrozdział~\ref{subsec:zab-fault}) na wejście odwracające IN$-$. Stany wyjścia sterownika zestawiono
 w~tabeli~\ref{tab:sterownik-logika}. 
 
 \begin{table}[H]

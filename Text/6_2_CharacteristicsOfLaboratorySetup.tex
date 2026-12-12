@@ -318,13 +318,15 @@ F2). Kanały są zasilane z~zasilacza pomocniczego \SI{15}{\volt} przez
 osobne izolowane przetwornice, a~potencjałem odniesienia każdego kanału
 jest potencjał źródła sterowanego tranzystora. Sygnały sterujące docierają do kanału przez
 własny izolator cyfrowy. Na wejście IN+ sterownika podawany jest sygnał PWM
-z~mikrokontrolera, a~na wejście IN$-$ sygnał FAULT.
+z~mikrokontrolera, a~na wejście IN$-$ sygnał FAULT
+(podrozdział~\ref{subsec:zab-fault}).
 
 Sygnały OC i~OV przechodzą przez izolator cyfrowy na stronę
 mikrokontrolera. Trafiają do mikrokontrolera, który rejestruje zadziałanie
 zabezpieczenia, oraz do bramki OR, która wytwarza sygnał FAULT. Sygnał ten
 blokuje przez wejścia IN wszystkie sterowniki bramkowe, niezależnie od
-programu mikrokontrolera (wymaganie B2).
+programu mikrokontrolera (wymaganie B2,
+podrozdział~\ref{subsec:zab-fault}).
 
 Bariera izolacji galwanicznej oddziela mikrokontroler od obwodu mocy
 (wymaganie F5). Przechodzą przez nią wyłącznie sygnały logiczne, czyli PWM
