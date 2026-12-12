@@ -1452,21 +1452,30 @@ wszystkich zabezpieczeń zestawiono w~tabeli~\ref{tab:zabezpieczenia}.
 \end{table}
 
 % UZUPEŁNIĆ: wersja robocza napisana bez schematów zabezpieczeń.
-% Do uzupełnienia ze schematu KiCad: bezpiecznik, rozwiązanie ochrony przed
+% Do uzupełnienia ze schematu KiCad: rozwiązanie ochrony przed
 % odwrotną polaryzacją, dzielnik i komparator OV, typ tranzystora Q9,
 % rezystory wzmacniacza OPA192, progi komparatorów TLV1842, kasowanie zatrzasku,
 % sygnalizacja zadziałania (wymaganie B7).
 
 % ---------------------------------------------------------------------
-\subsection{Bezpiecznik i~ochrona przed odwrotną polaryzacją}
-\label{subsec:zab-polaryzacja}
+\subsection{Bezpiecznik}
+\label{subsec:zab-bezpiecznik}
 
 Bezpiecznik jest ostatnim stopniem ochrony przed skutkami zwarcia
 (wymaganie B1). Przeciążenie mostka wyłącza zabezpieczenie nadprądowe,
-a~prąd zasilacza ogranicza jego nastawa. Bezpiecznik przerywa obwód
+a~prąd zasilacza ogranicza jego nastawa. Bezpiecznik ma przerwać obwód
 dopiero przy zwarciu, którego nie usuwa wyłączenie tranzystorów, na
 przykład przy przebitym tranzystorze i~zbyt dużej nastawie ograniczenia
-prądu zasilacza.
+prądu zasilacza. Nie może przy tym zadziałać wcześniej niż zabezpieczenie
+nadprądowe, bo wtedy każde przeciążenie kończyłoby się jego wymianą.
+Bezpiecznik dobrano więc według trzech warunków:
+\begin{itemize}
+  \item prąd znamionowy większy od największego średniego prądu zasilacza,
+  \item czas zadziałania dłuższy od czasu zadziałania zabezpieczenia
+    nadprądowego,
+  \item napięcie znamionowe prądu stałego nie mniejsze od największego
+    napięcia zasilacza.
+\end{itemize}
 
 Z~zasilacza płynie tylko średni prąd pobierany przez mostek, ponieważ
 składową o~częstotliwości $2f_1$ i~składowe związane z~przełączaniem
@@ -1474,9 +1483,55 @@ przejmują kondensatory DC-link
 (podrozdział~\ref{sec: Dobór kondensatorów DC-link}). Największy średni
 prąd zasilacza, przy obciążeniu rezystancyjnym i~$m_\mathrm{a} = 1$,
 wynosi $I_\mathrm{DC} = \SI{5}{\ampere}$
-(tabela~\ref{tab:parametry-elektryczne}). Prąd znamionowy bezpiecznika
-musi więc być większy od tej wartości.
-% UZUPEŁNIĆ: typ i prąd znamionowy bezpiecznika
+(tabela~\ref{tab:parametry-elektryczne}). Z~zapasem przyjęto prąd
+znamionowy bezpiecznika $I_\mathrm{F} = \SI{8}{\ampere}$.
+
+Zabezpieczenie nadprądowe wyłącza tranzystory po czasie wynikającym
+z~opóźnień toru sygnału OC
+(podrozdziały~\ref{subsec:zab-oc} i~\ref{subsec:zab-fault}). Największe
+opóźnienia wnoszą komparator, izolator cyfrowy i~sterownik bramkowy:
+\begin{equation}
+  t_\mathrm{OC} \approx t_\mathrm{K} + t_\mathrm{ISO} + t_\mathrm{UCC}
+  = \SI{110}{\nano\second} + \SI{18,5}{\nano\second} + \SI{23}{\nano\second}
+  \approx \SI{150}{\nano\second},
+  \label{eq:t-oc}
+\end{equation}
+gdzie:
+\begin{conditions}
+  t_\mathrm{OC}  & czas zadziałania zabezpieczenia nadprądowego, \\
+  t_\mathrm{K}   & opóźnienie komparatora TLV1842, typowo przy przesterowaniu
+                   \SI{10}{\milli\volt}~\cite{tlv1842}, \\
+  t_\mathrm{ISO} & największe opóźnienie izolatora ISO7720~\cite{iso7720}, \\
+  t_\mathrm{UCC} & największe opóźnienie sterownika UCC27511A od wejścia
+                   IN$-$~\cite[s.~7]{ucc27511a}.
+\end{conditions}
+% SPRAWDZIĆ: numery stron w kartach TLV1842 (110 ns) i ISO7720 (18,5 ns)
+Opóźnienia wzmacniacza, bramek logicznych i~czas wyłączania tranzystorów
+wydłużają ten czas, ale pozostaje on znacznie krótszy od milisekundy. Czas zadziałania
+całego toru zmierzono w~podrozdziale~\ref{sec: Ocena działania zabezpieczeń}.
+
+Zastosowano bezpiecznik zwłoczny (T) Schurter SPT 5$\times$20
+o~prądzie znamionowym \SI{8}{\ampere} (0001.2513). Nawet przy prądzie
+dziesięciokrotnie większym od znamionowego jego czas przedłukowy wynosi co
+najmniej \SI{10}{\milli\second}~\cite[s.~2]{schurter_spt}, czyli jest
+o~kilka rzędów wielkości dłuższy od $t_\mathrm{OC}$. Przy prądzie równym
+progowi zabezpieczenia nadprądowego,
+$I_\mathrm{DC,max} = \SI{10}{\ampere} = 1{,}25\,I_\mathrm{F}$, bezpiecznik
+nie przepali się w~ciągu co najmniej \SI{30}{\minute}, bo taki czas
+producent gwarantuje już przy prądzie
+$1{,}5\,I_\mathrm{F}$~\cite[s.~2]{schurter_spt}. Ponadto prąd zwarcia
+mostka pochodzi najpierw z~kondensatorów DC-link, które znajdują się między
+bezpiecznikiem a~mostkiem. Przez bezpiecznik płynie więc tylko prąd
+zasilacza, ograniczony jego nastawą.
+
+Napięcie znamionowe bezpiecznika dla prądu stałego wynosi \SI{150}{\volt},
+a~zdolność wyłączania \SI{1500}{\ampere} przy tym
+napięciu~\cite[s.~2--3]{schurter_spt}, więc wystarcza dla napięcia
+zasilacza do \SI{100}{\volt}.
+
+% ---------------------------------------------------------------------
+\subsection{Ochrona przed odwrotną polaryzacją}
+\label{subsec:zab-polaryzacja}
 
 Ochrona przed odwrotną polaryzacją (wymaganie B4) jest elementem
 połączonym szeregowo z~zasilaczem, który przewodzi prąd tylko przy
@@ -1486,8 +1541,8 @@ ani przez diody wewnętrzne tranzystorów mostka. Element ten znajduje się
 przed baterią kondensatorów elektrolitycznych, dlatego nie blokuje zwrotu
 energii z~obciążenia do DC-link.
 
-W~normalnej pracy element ten przewodzi ten sam prąd średni co
-bezpiecznik, a~przy odwrotnym podłączeniu musi wytrzymać napięcie
+W~normalnej pracy element ten przewodzi średni prąd zasilacza
+($I_\mathrm{DC} = \SI{5}{\ampere}$), a~przy odwrotnym podłączeniu musi wytrzymać napięcie
 zasilacza do \SI{100}{\volt}. Z~takim samym zapasem jak dla
 tranzystorów mostka (zależność~\eqref{eq:ubr-wym}) wymagane napięcie
 wsteczne wynosi:
