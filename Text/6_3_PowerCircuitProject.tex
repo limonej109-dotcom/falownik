@@ -1128,7 +1128,7 @@ gdzie:
   \Delta I_{L,\mathrm{dop}}           & dopuszczalna międzyszczytowa wartość tętnień prądu dławika.
 \end{conditions}
 Indukcyjność filtru złożono z~jednakowych dławików Bourns 1140-221K-RC
-o~indukcyjności \SI{220}{\micro\henry}~\cite{farnell_1140_221k}~\cite{mouser_bourns1140}. W~każdym
+o~indukcyjności \SI{220}{\micro\henry}~\cite{bourns_1140}~\cite{mouser_bourns1140}. W~każdym
 przewodzie wyjściowym mostka połączono szeregowo trzy dławiki. Jeden z~nich
 jest dołączony na stałe, a~dwa pozostałe można zwierać zworkami, więc
 indukcyjność filtru wynosi:
@@ -1186,8 +1186,7 @@ Prąd nasycenia dławików musi być większy od tej wartości, aby dławiki nie
 nasycały się w~całym zakresie pracy stanowiska. Jest to górne oszacowanie,
 ponieważ zabezpieczenie nadprądowe wyłącza mostek po przekroczeniu
 $I_\mathrm{DC,max} = \SI{10}{\ampere}$. Prąd nasycenia dławika
-1140-221K-RC wynosi \SI{14}{\ampere}~\cite{farnell_1140_221k}.
-% SPRAWDZIĆ: Mouser podaje dla 1140-221K-RC „Maximum DC Current” 11,4 A; sprawdzić w karcie Bourns definicję Isat (14 A)
+1140-221K-RC wynosi \SI{14}{\ampere}~\cite{bourns_1140}.
 
 Prąd dławika jest sumą sinusoidalnego prądu wyjściowego i~tętnień
 o~przebiegu trójkątnym, więc jego wartość skuteczna wynosi:
@@ -1204,7 +1203,7 @@ gdzie:
   I_L & wartość skuteczna prądu dławika.
 \end{conditions}
 Dopuszczalny prąd skuteczny dławika wynosi
-\SI{7,4}{\ampere}~\cite{farnell_1140_221k}, więc jest większy od tej
+\SI{7,4}{\ampere}~\cite{bourns_1140}, więc jest większy od tej
 wartości, choć z~niewielkim zapasem.
 
 % ---------------------------------------------------------------------
@@ -1401,7 +1400,7 @@ Dobrane elementy płytki filtru zestawiono w~tabeli~\ref{tab:filtr-lc}.
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize Prąd skuteczny kondensatorów podany przez producenta dla \SI{60}{\celsius} i~\SI{10}{\kilo\hertz}
-  \zrodlo{opracowanie własne na podstawie~\cite{farnell_1140_221k}, \cite[s.~7]{tdk_b3279x}}
+  \zrodlo{opracowanie własne na podstawie~\cite{bourns_1140}, \cite[s.~7]{tdk_b3279x}}
 \end{table}
 
 \section{Dobór radiatora}
