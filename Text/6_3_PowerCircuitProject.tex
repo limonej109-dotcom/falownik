@@ -1550,7 +1550,7 @@ z~obciążenia indukcyjnego.
 
 Napięcie DC-link jest mierzone na dzielniku rezystancyjnym. Komparator TLV1842
 porównuje napięcie z~dzielnika z~napięciem odniesienia $U_\mathrm{ref}$,
-które wytwarza stabilizator z~układem TL431~\cite{tl431}. Po przekroczeniu
+które wytwarza stabilizator z~układem TL432~\cite{tl431}. Po przekroczeniu
 progu komparator ustawia zatrzask, który wystawia sygnał OV. Sygnał ten
 rozwiera wyłącznik nadnapięciowy i~przez sygnał FAULT wyłącza tranzystory
 mostka (podrozdział~\ref{subsec:zab-fault}). Zatrzask działa tak jak w~zabezpieczeniu nadprądowym
@@ -1559,7 +1559,7 @@ mostka (podrozdział~\ref{subsec:zab-fault}). Zatrzask działa tak jak w~zabezpi
 bliskim progu. Po załączeniu zasilania zabezpieczenie zaczyna działać
 z~opóźnieniem, aby nie zadziałało, zanim ustalą się napięcia zasilania
 i~napięcie odniesienia.
-% UZUPEŁNIĆ: sposób uzyskania 1,2 V ze stabilizatora TL431, czas opóźnienia
+% UZUPEŁNIĆ: sposób uzyskania 1,2 V ze stabilizatora TL432, czas opóźnienia
 % przy załączeniu i jego realizacja, układ zatrzasku OV i sposób jego kasowania.
 
 Próg zadziałania zabezpieczenia wynosi:
@@ -1638,8 +1638,8 @@ przekroczy $I_\mathrm{DC,max} = \SI{10}{\ampere}$.
 Prąd w~ujemnej szynie DC-link mierzy bocznik. Spadek napięcia na nim
 wzmacnia wzmacniacz różnicowy na układzie OPA192, a~napięcie wzmacniacza
 porównują dwa komparatory TLV1842. Tworzą one komparator okienkowy
-o~progach $\pm U_\mathrm{OC}$, które wytwarza stabilizator z~układem
-TL432~\cite{tl431}. Okno jest potrzebne, ponieważ prąd w~tej szynie zmienia kierunek,
+o~progach $\pm U_\mathrm{OC}$, które wytwarza ten sam stabilizator co
+napięcie odniesienia zabezpieczenia nadnapięciowego, z~innym dzielnikiem. Okno jest potrzebne, ponieważ prąd w~tej szynie zmienia kierunek,
 gdy energia wraca z~obciążenia przez diody mostka do kondensatorów.
 Zabezpieczenie działa więc przy przekroczeniu \SI{10}{\ampere} w~obu
 kierunkach. Po przekroczeniu progu komparator ustawia zatrzask zbudowany
@@ -1650,7 +1650,7 @@ szybko maleje i~komparatory wracają do stanu spoczynkowego. Bez zatrzasku
 mostek załączyłby się ponownie, a~przy trwającym przeciążeniu
 zabezpieczenie działałoby cyklicznie. Zatrzask utrzymuje więc sygnał OC aż
 do jego świadomego skasowania.
-% UZUPEŁNIĆ: sposób uzyskania progów ±1 V ze stabilizatora TL432
+% UZUPEŁNIĆ: dzielnik progów ±1 V (ze stabilizatora TL432)
 % i sposób kasowania zatrzasku (przycisk / sygnał z mikrokontrolera).
 
 Komparatory reagują na wartość chwilową prądu. W~stanach aktywnych mostka
