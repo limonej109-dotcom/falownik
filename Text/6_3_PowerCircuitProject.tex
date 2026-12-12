@@ -1553,9 +1553,9 @@ porównuje napięcie z~dzielnika z~napięciem odniesienia $U_\mathrm{ref}$,
 które wytwarza stabilizator z~układem TL431~\cite{tl431}. Po przekroczeniu
 progu komparator ustawia zatrzask, który wystawia sygnał OV. Sygnał ten
 rozwiera wyłącznik nadnapięciowy i~przez sygnał FAULT wyłącza tranzystory
-mostka. Zatrzask działa tak jak w~zabezpieczeniu nadprądowym
+mostka (podrozdział~\ref{subsec:zab-fault}). Zatrzask działa tak jak w~zabezpieczeniu nadprądowym
 (podrozdział~\ref{subsec:zab-oc}), więc sygnał OV trwa aż do jego
-skasowania, a~wyłącznik nie przełącza się wielokrotnie przy napięciu
+świadomego skasowania, a~wyłącznik nie przełącza się wielokrotnie przy napięciu
 bliskim progu. Po załączeniu zasilania zabezpieczenie zaczyna działać
 z~opóźnieniem, aby nie zadziałało, zanim ustalą się napięcia zasilania
 i~napięcie odniesienia.
