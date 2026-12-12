@@ -1546,9 +1546,11 @@ napięciem wyższym od przyjętego przy ich doborze. Napięcie DC-link może
 wzrosnąć przy błędnej nastawie zasilacza albo wskutek energii zwracanej
 z~obciążenia indukcyjnego.
 
-Napięcie DC-link jest mierzone na dzielniku rezystancyjnym. Komparator
-TLV1842 porównuje napięcie z~dzielnika z~napięciem odniesienia
-$U_\mathrm{ref}$. Po przekroczeniu progu komparator ustawia zatrzask,
+Napięcie DC-link jest mierzone na dzielniku rezystancyjnym. Napięcie
+z~dzielnika porównują dwa komparatory układu TLV1842, tworzące komparator
+okienkowy o~progach $\pm U_\mathrm{ref}$. Zabezpieczenie działa więc także
+przy ujemnym napięciu na dzielniku. Po przekroczeniu progu komparator
+ustawia zatrzask,
 który wystawia sygnał OV. Sygnał ten rozwiera wyłącznik nadnapięciowy
 i~przez sygnał FAULT wyłącza tranzystory mostka
 (podrozdział~\ref{subsec:zab-fault}). Zatrzask działa tak jak
@@ -1559,9 +1561,9 @@ zasilania zabezpieczenie zaczyna działać z~opóźnieniem, aby nie
 zadziałało, zanim ustalą się napięcia zasilania i~napięcie odniesienia.
 % UZUPEŁNIĆ: czas opóźnienia przy załączeniu i jego realizacja.
 
-Napięcie odniesienia $U_\mathrm{ref}$ uzyskuje się dzielnikiem z~napięcia
-\SI{5}{\volt}, które wytwarza stabilizator z~układem TL431D. Jego napięcie
-wyjściowe wynosi~\cite{tl431}:
+Progi $\pm U_\mathrm{ref}$ uzyskuje się dzielnikiem z~symetrycznych napięć
+odniesienia $\pm\SI{5}{\volt}$, które wytwarzają stabilizatory z~układami
+TL431D. Napięcie wyjściowe każdego z~nich wynosi~\cite{tl431}:
 \begin{equation}
   U_\mathrm{5} = U_\mathrm{TL} \left(1 + \frac{R_\mathrm{S1}}{R_\mathrm{S2}}\right)
   = \SI{2,495}{\volt} \cdot \left(1 + \frac{\SI{8,2}{\kilo\ohm}}{\SI{8,06}{\kilo\ohm}}\right)
@@ -1575,8 +1577,8 @@ gdzie:
   R_\mathrm{S1},\ R_\mathrm{S2} & rezystancje dzielnika stabilizatora.
 \end{conditions}
 % SPRAWDZIĆ: strona karty TL431 z napięciem odniesienia 2,495 V.
-Taki sam stabilizator wytwarza napięcie $-U_\mathrm{5}$, wykorzystywane
-w~zabezpieczeniu nadprądowym.
+Te same napięcia $\pm U_\mathrm{5}$ wykorzystuje zabezpieczenie
+nadprądowe.
 % UZUPEŁNIĆ: rezystory dzielnika 1,2 V zasilanego z napięcia 5 V.
 
 Próg zadziałania zabezpieczenia wynosi:
