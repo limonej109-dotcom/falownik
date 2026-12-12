@@ -1639,14 +1639,22 @@ gdzie:
                                   (kolejno R7, R9, R14 i~R19).
 \end{conditions}
 W~układzie $R_\mathrm{A2}/R_\mathrm{A1} = R_\mathrm{A4}/R_\mathrm{A3}
-= \SI{20}{\kilo\ohm}/\SI{1}{\kilo\ohm}$, więc wzór upraszcza się do postaci:
+= \SI{20}{\kilo\ohm}/\SI{1}{\kilo\ohm}$, a~różnica napięć zacisków jest
+spadkiem napięcia na boczniku. Wzór upraszcza się więc do postaci:
 \begin{equation}
   U_\mathrm{A} = 20 \left(U_\mathrm{N+} - U_\mathrm{N-}\right)
-  = k_\mathrm{A}\, U_\mathrm{sh}.
+  = k_\mathrm{A}\, R_\mathrm{sh}\, i_\mathrm{DC},
   \label{eq:ka-rezystory}
 \end{equation}
+gdzie:
+\begin{conditions}
+  i_\mathrm{DC} & prąd w~ujemnej szynie DC-link.
+\end{conditions}
 Wzmocnienie wynosi więc $k_\mathrm{A} = 20$, a~napięcie wspólne obu
-zacisków bocznika się znosi.
+zacisków bocznika się znosi. Przy prądzie $I_\mathrm{DC,max}$ spadek
+napięcia na boczniku wynosi \SI{50}{\milli\volt}
+(zależność~\eqref{eq:bocznik}), a~napięcie na wyjściu wzmacniacza
+\SI{1}{\volt}.
 % SPRAWDZIĆ: podrozdział i strona Horowitz cz. 1 (wzmacniacz różnicowy, rozdz. 4).
 
 Progi komparatora okienkowego wytwarza dzielnik z~rezystorów R25, R26
