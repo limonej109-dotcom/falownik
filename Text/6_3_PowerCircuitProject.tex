@@ -1489,6 +1489,7 @@ gdzie:
   t_\mathrm{UCC} & opóźnienie sterownika UCC27511A~\cite[s.~7]{ucc27511a}.
 \end{conditions}
 % SPRAWDZIĆ: numer strony w karcie ISO7720 (18,5 ns maks.)
+% SPRAWDZIĆ: t_OC nie uwzględnia izolatora cyfrowego kanału sterownika (typ do uzupełnienia).
 Czas zadziałania całego toru zmierzono
 w~podrozdziale~\ref{sec: Ocena działania zabezpieczeń}.
 
@@ -1775,8 +1776,10 @@ elektrolitycznych. Musi on spełniać trzy wymagania:
 Sygnały OV i~OC przechodzą przez izolator cyfrowy ISO7720FDR na stronę
 mikrokontrolera. Trafiają tam do mikrokontrolera, który rejestruje
 zadziałanie zabezpieczenia, oraz do bramki OR, która wytwarza z~nich
-sygnał FAULT. Sygnał ten jest podany na wejście IN$-$ wszystkich
-sterowników bramkowych, więc wyłącza tranzystory niezależnie od sygnałów
+sygnał FAULT. Sygnał ten przechodzi z~powrotem przez izolatory cyfrowe
+poszczególnych kanałów, które przenoszą go na potencjał odniesienia
+sterowników, i~trafia na wejście IN$-$ wszystkich sterowników bramkowych.
+Wyłącza więc tranzystory niezależnie od sygnałów
 PWM i~programu mikrokontrolera (tabela~\ref{tab:sterownik-logika}).
 Opóźnienie od wejścia IN$-$ do wyjścia sterownika wynosi typowo
 \SI{13}{\nano\second}, a~najwyżej \SI{23}{\nano\second}~\cite[s.~7]{ucc27511a}.
