@@ -1461,35 +1461,21 @@ wszystkich zabezpieczeń zestawiono w~tabeli~\ref{tab:zabezpieczenia}.
 \subsection{Bezpiecznik}
 \label{subsec:zab-bezpiecznik}
 
-Bezpiecznik jest ostatnim stopniem ochrony przed skutkami zwarcia
-(wymaganie B1). Przeciążenie mostka wyłącza zabezpieczenie nadprądowe,
-a~prąd zasilacza ogranicza jego nastawa. Bezpiecznik ma przerwać obwód
-dopiero przy trwałym zwarciu, na przykład przy przebitym tranzystorze, gdy
-wyłączenie pozostałych tranzystorów nie przerywa prądu, a~nastawa
-ograniczenia prądu zasilacza jest zbyt duża. Nie może przy tym zadziałać wcześniej niż zabezpieczenie
-nadprądowe, bo wtedy każde przeciążenie kończyłoby się jego wymianą.
-Bezpiecznik dobrano więc według trzech warunków:
-\begin{itemize}
-  \item prąd znamionowy większy od największego średniego prądu zasilacza,
-  \item czas zadziałania dłuższy od czasu zadziałania zabezpieczenia
-    nadprądowego,
-  \item napięcie znamionowe prądu stałego nie mniejsze od największego
-    napięcia zasilacza.
-\end{itemize}
+Bezpiecznik chroni stanowisko przy trwałym zwarciu, na przykład przy
+przebitym tranzystorze, którego nie usuwa wyłączenie pozostałych
+tranzystorów (wymaganie B1). Nie może przy tym zadziałać wcześniej niż
+zabezpieczenie nadprądowe.
 
-Z~zasilacza płynie tylko średni prąd pobierany przez mostek, ponieważ
-składową o~częstotliwości $2f_1$ i~składowe związane z~przełączaniem
+Z~zasilacza płynie tylko średni prąd mostka, ponieważ pozostałe składowe
 przejmują kondensatory DC-link
-(podrozdział~\ref{sec: Dobór kondensatorów DC-link}). Największy średni
-prąd zasilacza, przy obciążeniu rezystancyjnym i~$m_\mathrm{a} = 1$,
-wynosi $I_\mathrm{DC} = \SI{5}{\ampere}$
-(tabela~\ref{tab:parametry-elektryczne}). Z~zapasem przyjęto prąd
-znamionowy bezpiecznika $I_\mathrm{F} = \SI{8}{\ampere}$.
+(podrozdział~\ref{sec: Dobór kondensatorów DC-link}). Prąd ten wynosi
+najwyżej $I_\mathrm{DC} = \SI{5}{\ampere}$
+(tabela~\ref{tab:parametry-elektryczne}), dlatego przyjęto bezpiecznik
+o~prądzie znamionowym $I_\mathrm{F} = \SI{8}{\ampere}$.
 
-Zabezpieczenie nadprądowe wyłącza tranzystory po czasie wynikającym
-z~opóźnień toru sygnału OC
-(podrozdziały~\ref{subsec:zab-oc} i~\ref{subsec:zab-fault}). Największe
-opóźnienia wnoszą komparator, izolator cyfrowy i~sterownik bramkowy:
+Czas zadziałania zabezpieczenia nadprądowego wynika głównie z~opóźnień
+komparatora, izolatora cyfrowego i~sterownika bramkowego
+(podrozdziały~\ref{subsec:zab-oc} i~\ref{subsec:zab-fault}):
 \begin{equation}
   t_\mathrm{OC} \approx t_\mathrm{K} + t_\mathrm{ISO} + t_\mathrm{UCC}
   = \SI{110}{\nano\second} + \SI{18,5}{\nano\second} + \SI{23}{\nano\second}
@@ -1499,43 +1485,31 @@ opóźnienia wnoszą komparator, izolator cyfrowy i~sterownik bramkowy:
 gdzie:
 \begin{conditions}
   t_\mathrm{OC}  & czas zadziałania zabezpieczenia nadprądowego, \\
-  t_\mathrm{K}   & opóźnienie komparatora TLV1842, typowo przy przesterowaniu
-                   \SI{10}{\milli\volt}~\cite{tlv1842}, \\
-  t_\mathrm{ISO} & największe opóźnienie izolatora ISO7720~\cite{iso7720}, \\
-  t_\mathrm{UCC} & największe opóźnienie sterownika UCC27511A od wejścia
-                   IN$-$~\cite[s.~7]{ucc27511a}.
+  t_\mathrm{K}   & opóźnienie komparatora TLV1842~\cite{tlv1842}, \\
+  t_\mathrm{ISO} & opóźnienie izolatora ISO7720~\cite{iso7720}, \\
+  t_\mathrm{UCC} & opóźnienie sterownika UCC27511A~\cite[s.~7]{ucc27511a}.
 \end{conditions}
-% SPRAWDZIĆ: numery stron w kartach TLV1842 (110 ns) i ISO7720 (18,5 ns)
-Opóźnienia wzmacniacza, bramek logicznych i~czas wyłączania tranzystorów
-wydłużają ten czas, ale pozostaje on znacznie krótszy od milisekundy. Czas zadziałania
-całego toru zmierzono w~podrozdziale~\ref{sec: Ocena działania zabezpieczeń}.
+% SPRAWDZIĆ: numery stron w kartach TLV1842 (110 ns przy przesterowaniu 10 mV)
+% i ISO7720 (18,5 ns maks.)
+Czas zadziałania całego toru zmierzono
+w~podrozdziale~\ref{sec: Ocena działania zabezpieczeń}.
 
-Zastosowano bezpiecznik zwłoczny (T) Schurter SPT 5$\times$20
-o~prądzie znamionowym \SI{8}{\ampere} (0001.2513). Nawet przy prądzie
-dziesięciokrotnie większym od znamionowego jego czas przedłukowy wynosi co
-najmniej \SI{10}{\milli\second}~\cite[s.~2]{schurter_spt}, czyli jest
-o~kilka rzędów wielkości dłuższy od $t_\mathrm{OC}$. Przy prądzie równym
-progowi zabezpieczenia nadprądowego,
-$I_\mathrm{DC,max} = \SI{10}{\ampere} = 1{,}25\,I_\mathrm{F}$, bezpiecznik
-nie przepali się w~ciągu co najmniej \SI{30}{\minute}, bo taki czas
-producent gwarantuje już przy prądzie
-$1{,}5\,I_\mathrm{F}$~\cite[s.~2]{schurter_spt}. Ponadto prąd zwarcia
-mostka pochodzi najpierw z~kondensatorów DC-link, które znajdują się między
-bezpiecznikiem a~mostkiem. Przez bezpiecznik płynie więc tylko prąd
-zasilacza, ograniczony jego nastawą.
+Zastosowano bezpiecznik zwłoczny Schurter SPT 5$\times$20 o~prądzie
+znamionowym \SI{8}{\ampere} (0001.2513). Nawet przy prądzie
+$10\,I_\mathrm{F}$ przepala się on dopiero po co najmniej
+\SI{10}{\milli\second}~\cite[s.~2]{schurter_spt}, czyli znacznie później
+niż działa zabezpieczenie nadprądowe. Przy prądzie \SI{10}{\ampere},
+równym progowi tego zabezpieczenia, nie przepali się przez co najmniej
+\SI{30}{\minute}, bo tyle producent gwarantuje już przy
+\SI{12}{\ampere}~\cite[s.~2]{schurter_spt}. Napięcie znamionowe
+bezpiecznika dla prądu stałego wynosi
+\SI{150}{\volt}~\cite[s.~2]{schurter_spt}, więc wystarcza dla zasilacza
+do \SI{100}{\volt}.
 
-Napięcie znamionowe bezpiecznika dla prądu stałego wynosi \SI{150}{\volt},
-a~zdolność wyłączania \SI{1500}{\ampere} przy tym
-napięciu~\cite[s.~2--3]{schurter_spt}, więc wystarcza dla napięcia
-zasilacza do \SI{100}{\volt}.
-
-Bezpiecznik osadzono w~oprawce Schurter FPG4 (3101.0045) do montażu na
-płytce~\cite[s.~1--2]{schurter_fpg4}. Wkładka znajduje się w~nasadce
-mocowanej bagnetowo, którą w~tej wersji obraca się palcami. Bezpiecznik
-można więc wymienić szybko, bez narzędzi i~bez lutowania. Oprawka ma
-kategorię ochrony przed dotykiem PC2, a~jej prąd znamionowy wynosi
-\SI{10}{\ampere}~\cite[s.~1]{schurter_fpg4}, czyli jest większy od prądu
-znamionowego bezpiecznika.
+Bezpiecznik umieszczono w~oprawce Schurter FPG4 (3101.0045) z~nasadką
+bagnetową, którą obraca się palcami~\cite[s.~1--2]{schurter_fpg4}. Można
+go więc wymienić bez narzędzi. Prąd znamionowy oprawki wynosi
+\SI{10}{\ampere}~\cite[s.~1]{schurter_fpg4}.
 
 % ---------------------------------------------------------------------
 \subsection{Ochrona przed odwrotną polaryzacją}
