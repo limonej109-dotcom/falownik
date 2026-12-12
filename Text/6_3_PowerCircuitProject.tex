@@ -1725,19 +1725,11 @@ odniesienia wynosi:
   = \SI{1,2}{\volt}.
   \label{eq:uov-uref}
 \end{equation}
-Progi $\pm U_\mathrm{ref}$ wytwarza dzielnik z~rezystorów R50, R51 i~R52,
-zasilany napięciami $\pm U_\mathrm{5}$, tak jak w~zabezpieczeniu
-nadprądowym (zależność~\eqref{eq:uoc-progi}). Przy skrajnych rezystorach
-$R_\mathrm{P1} = \SI{4}{\kilo\ohm}$ wymagana rezystancja środkowego
-rezystora wynosi:
-\begin{equation}
-  R_\mathrm{P2} = \frac{2R_\mathrm{P1}\, U_\mathrm{ref}}{U_\mathrm{5} - U_\mathrm{ref}}
-  = \frac{2 \cdot \SI{4}{\kilo\ohm} \cdot \SI{1,2}{\volt}}{\SI{5,03}{\volt} - \SI{1,2}{\volt}}
-  \approx \SI{2,51}{\kilo\ohm}.
-  \label{eq:uov-rp2}
-\end{equation}
-Przyjęto rezystor \SI{2,49}{\kilo\ohm} z~szeregu E96. Napięcie odniesienia
-i~próg zabezpieczenia wynoszą wtedy:
+Progi $\pm U_\mathrm{ref}$ wytwarza dzielnik z~rezystorów R50, R51 i~R52
+(\SI{4}{\kilo\ohm}, \SI{2,49}{\kilo\ohm} i~\SI{4}{\kilo\ohm}), zasilany
+napięciami $\pm U_\mathrm{5}$, tak jak w~zabezpieczeniu nadprądowym
+(zależność~\eqref{eq:uoc-progi}). Napięcie odniesienia i~próg
+zabezpieczenia wynoszą więc:
 \begin{equation}
   \begin{aligned}
     U_\mathrm{ref} &= \SI{5,03}{\volt} \cdot
