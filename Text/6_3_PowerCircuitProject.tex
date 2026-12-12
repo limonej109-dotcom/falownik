@@ -1434,7 +1434,7 @@ wszystkich zabezpieczeń zestawiono w~tabeli~\ref{tab:zabezpieczenia}.
     \toprule
     \textbf{Zabezpieczenie} & \textbf{Warunek zadziałania} & \textbf{Skutek} \\
     \midrule
-    Bezpiecznik (B1) & zwarcie, którego nie przerywa wyłączenie tranzystorów
+    Bezpiecznik (B1) & trwałe zwarcie, np. przebity tranzystor
       & przerwanie obwodu zasilania \\
     Ochrona przed odwrotną polaryzacją (B4) & odwrotne podłączenie zasilacza
       & zablokowanie prądu zasilacza \\
@@ -1464,9 +1464,9 @@ wszystkich zabezpieczeń zestawiono w~tabeli~\ref{tab:zabezpieczenia}.
 Bezpiecznik jest ostatnim stopniem ochrony przed skutkami zwarcia
 (wymaganie B1). Przeciążenie mostka wyłącza zabezpieczenie nadprądowe,
 a~prąd zasilacza ogranicza jego nastawa. Bezpiecznik ma przerwać obwód
-dopiero przy zwarciu, którego nie usuwa wyłączenie tranzystorów, na
-przykład przy przebitym tranzystorze i~zbyt dużej nastawie ograniczenia
-prądu zasilacza. Nie może przy tym zadziałać wcześniej niż zabezpieczenie
+dopiero przy trwałym zwarciu, na przykład przy przebitym tranzystorze, gdy
+wyłączenie pozostałych tranzystorów nie przerywa prądu, a~nastawa
+ograniczenia prądu zasilacza jest zbyt duża. Nie może przy tym zadziałać wcześniej niż zabezpieczenie
 nadprądowe, bo wtedy każde przeciążenie kończyłoby się jego wymianą.
 Bezpiecznik dobrano więc według trzech warunków:
 \begin{itemize}
