@@ -1633,28 +1633,20 @@ Napięcie wyjściowe wzmacniacza różnicowego wynosi~\cite{horowitz2018a}:
 \end{equation}
 gdzie:
 \begin{conditions}
-  U_\mathrm{A}                      & napięcie wyjściowe wzmacniacza, \\
-  U_\mathrm{N+},\ U_\mathrm{N-}     & napięcia zacisków pomiarowych bocznika
-                                      względem potencjału odniesienia, \\
-  R_\mathrm{A1},\ R_\mathrm{A2}     & rezystancje dzielnika wejścia nieodwracającego
-                                      (R7, R9), \\
-  R_\mathrm{A3},\ R_\mathrm{A4}     & rezystancja wejściowa i~rezystancja sprzężenia
-                                      zwrotnego wejścia odwracającego (R14, R19).
+  U_\mathrm{A}                  & napięcie wyjściowe wzmacniacza, \\
+  U_\mathrm{N+},\ U_\mathrm{N-} & napięcia zacisków pomiarowych bocznika, \\
+  R_\mathrm{A1} \ldots R_\mathrm{A4} & rezystancje wzmacniacza
+                                  (kolejno R7, R9, R14 i~R19).
 \end{conditions}
-W~układzie stosunki rezystancji w~obu gałęziach są jednakowe,
-$R_\mathrm{A2}/R_\mathrm{A1} = R_\mathrm{A4}/R_\mathrm{A3}$, więc
-zależność~\eqref{eq:wzm-roznicowy} upraszcza się do postaci:
+W~układzie $R_\mathrm{A2}/R_\mathrm{A1} = R_\mathrm{A4}/R_\mathrm{A3}
+= \SI{20}{\kilo\ohm}/\SI{1}{\kilo\ohm}$, więc wzór upraszcza się do postaci:
 \begin{equation}
-  \begin{aligned}
-    U_\mathrm{A} &= \frac{R_\mathrm{A4}}{R_\mathrm{A3}}
-      \left(U_\mathrm{N+} - U_\mathrm{N-}\right) = k_\mathrm{A}\, U_\mathrm{sh}, \\
-    k_\mathrm{A} &= \frac{R_\mathrm{A4}}{R_\mathrm{A3}}
-      = \frac{\SI{20}{\kilo\ohm}}{\SI{1}{\kilo\ohm}} = 20.
-  \end{aligned}
+  U_\mathrm{A} = 20 \left(U_\mathrm{N+} - U_\mathrm{N-}\right)
+  = k_\mathrm{A}\, U_\mathrm{sh}.
   \label{eq:ka-rezystory}
 \end{equation}
-Wzmacniacz wzmacnia więc tylko spadek napięcia na boczniku, a~napięcie
-wspólne obu zacisków się znosi.
+Wzmocnienie wynosi więc $k_\mathrm{A} = 20$, a~napięcie wspólne obu
+zacisków bocznika się znosi.
 % SPRAWDZIĆ: podrozdział i strona Horowitz cz. 1 (wzmacniacz różnicowy, rozdz. 4).
 
 Progi komparatora okienkowego wytwarza dzielnik z~rezystorów R25, R26
