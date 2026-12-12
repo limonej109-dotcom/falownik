@@ -1413,21 +1413,60 @@ Dobrane elementy płytki filtru zestawiono w~tabeli~\ref{tab:filtr-lc}.
 
 Wymagania dotyczące zabezpieczeń sformułowano w~podrozdziale~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania},
 a~ich rozmieszczenie na płytkach stanowiska opisano
-w~podrozdziale~\ref{sec: Architektura projektowanego stanowiska}. Blokadę
-podnapięciową sterowników i~blokowanie ich sygnałem FAULT omówiono przy
-doborze sterowników bramkowych
-(podrozdział~\ref{sec: Dobór sterowników bramkowych}). W~tym podrozdziale
-dobrano elementy bezpiecznika, ochrony przed odwrotną polaryzacją oraz
-zabezpieczeń nadnapięciowego i~nadprądowego.
+w~podrozdziale~\ref{sec: Architektura projektowanego stanowiska}.
+Zabezpieczenia działają na dwa sposoby. Bezpiecznik i~ochrona przed
+odwrotną polaryzacją są elementami połączonymi szeregowo z~zasilaczem
+i~działają bez udziału układów elektronicznych. Zabezpieczenia
+nadnapięciowe i~nadprądowe mierzą napięcie i~prąd DC-link, a~po
+przekroczeniu progu wystawiają sygnały OV i~OC. Oba sygnały wyłączają
+tranzystory mostka przez wspólny sygnał FAULT
+(podrozdział~\ref{subsec:zab-fault}). Blokadę podnapięciową sterowników
+omówiono przy ich doborze
+(podrozdział~\ref{sec: Dobór sterowników bramkowych}). Działanie
+wszystkich zabezpieczeń zestawiono w~tabeli~\ref{tab:zabezpieczenia}.
+
+\begin{table}[H]
+  \centering
+  \caption{Zabezpieczenia stanowiska}
+  \label{tab:zabezpieczenia}
+  \small
+  \begin{tabular}{@{}L{38mm} L{42mm} L{65mm}@{}}
+    \toprule
+    \textbf{Zabezpieczenie} & \textbf{Warunek zadziałania} & \textbf{Skutek} \\
+    \midrule
+    Bezpiecznik (B1) & zwarcie, którego nie przerywa wyłączenie tranzystorów
+      & przerwanie obwodu zasilania \\
+    Ochrona przed odwrotną polaryzacją (B4) & odwrotne podłączenie zasilacza
+      & zablokowanie prądu zasilacza \\
+    Nadnapięciowe (B3) & $U_\mathrm{DC} > \SI{120}{\volt}$
+      & rozwarcie wyłącznika nadnapięciowego, wyłączenie tranzystorów sygnałem FAULT \\
+    Nadprądowe (B2) & $\left|i_\mathrm{DC}\right| > \SI{10}{\ampere}$
+      & wyłączenie tranzystorów sygnałem FAULT do czasu skasowania zatrzasku \\
+    Blokada podnapięciowa (B5) & zbyt niskie napięcie zasilania sterownika
+      & wyłączenie tranzystora przez sterownik \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip\footnotesize W~nawiasach podano numer wymagania
+  z~podrozdziału~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}
+  \zrodlo{opracowanie własne}
+\end{table}
 
 % UZUPEŁNIĆ: wersja robocza napisana bez schematów zabezpieczeń.
 % Do uzupełnienia ze schematu KiCad: bezpiecznik, rozwiązanie ochrony przed
 % odwrotną polaryzacją, dzielnik i komparator OV, typ tranzystora Q9,
-% rezystory wzmacniacza OPA192, progi komparatorów TLV1842, kasowanie zatrzasku.
+% rezystory wzmacniacza OPA192, progi komparatorów TLV1842, kasowanie zatrzasku,
+% sygnalizacja zadziałania (wymaganie B7).
 
 % ---------------------------------------------------------------------
 \subsection{Bezpiecznik i~ochrona przed odwrotną polaryzacją}
 \label{subsec:zab-polaryzacja}
+
+Bezpiecznik jest ostatnim stopniem ochrony przed skutkami zwarcia
+(wymaganie B1). Przeciążenie mostka wyłącza zabezpieczenie nadprądowe,
+a~prąd zasilacza ogranicza jego nastawa. Bezpiecznik przerywa obwód
+dopiero przy zwarciu, którego nie usuwa wyłączenie tranzystorów, na
+przykład przy przebitym tranzystorze i~zbyt dużej nastawie ograniczenia
+prądu zasilacza.
 
 Z~zasilacza płynie tylko średni prąd pobierany przez mostek, ponieważ
 składową o~częstotliwości $2f_1$ i~składowe związane z~przełączaniem
@@ -1436,15 +1475,22 @@ przejmują kondensatory DC-link
 prąd zasilacza, przy obciążeniu rezystancyjnym i~$m_\mathrm{a} = 1$,
 wynosi $I_\mathrm{DC} = \SI{5}{\ampere}$
 (tabela~\ref{tab:parametry-elektryczne}). Prąd znamionowy bezpiecznika
-musi być większy od tej wartości, a~bezpiecznik musi przerwać obwód przy
-zwarciu w~mostku (wymaganie B1).
+musi więc być większy od tej wartości.
 % UZUPEŁNIĆ: typ i prąd znamionowy bezpiecznika
 
-Element ochrony przed odwrotną polaryzacją jest połączony szeregowo
-z~zasilaczem, więc przewodzi ten sam prąd średni. Przy odwrotnym
-podłączeniu blokuje napięcie zasilacza, które może wynosić do
-\SI{100}{\volt}. Z~takim samym zapasem jak dla tranzystorów mostka
-(zależność~\eqref{eq:ubr-wym}) wymagane napięcie wsteczne wynosi:
+Ochrona przed odwrotną polaryzacją (wymaganie B4) jest elementem
+połączonym szeregowo z~zasilaczem, który przewodzi prąd tylko przy
+prawidłowej polaryzacji. Przy odwrotnym podłączeniu blokuje napięcie
+zasilacza, więc prąd nie płynie ani przez kondensatory elektrolityczne,
+ani przez diody wewnętrzne tranzystorów mostka. Element ten znajduje się
+przed baterią kondensatorów elektrolitycznych, dlatego nie blokuje zwrotu
+energii z~obciążenia do DC-link.
+
+W~normalnej pracy element ten przewodzi ten sam prąd średni co
+bezpiecznik, a~przy odwrotnym podłączeniu musi wytrzymać napięcie
+zasilacza do \SI{100}{\volt}. Z~takim samym zapasem jak dla
+tranzystorów mostka (zależność~\eqref{eq:ubr-wym}) wymagane napięcie
+wsteczne wynosi:
 \begin{equation}
   U_\mathrm{R,pol} \geq k_\mathrm{U}\, U_\mathrm{DC,max}
   = 1{,}5 \cdot \SI{100}{\volt} = \SI{150}{\volt},
@@ -1462,9 +1508,14 @@ gdzie:
 \subsection{Zabezpieczenie nadnapięciowe}
 \label{subsec:zab-ov}
 
-Napięcie DC-link jest mierzone dzielnikiem rezystancyjnym, a~komparator
-porównuje napięcie z~dzielnika z~napięciem odniesienia. Próg zadziałania
-wynosi:
+Zabezpieczenie nadnapięciowe (wymaganie B3) chroni tranzystory przed
+napięciem wyższym od przyjętego przy ich doborze. Napięcie DC-link może
+wzrosnąć przy błędnej nastawie zasilacza albo wskutek energii zwracanej
+z~obciążenia indukcyjnego. Mierzy je dzielnik rezystancyjny, a~komparator
+porównuje napięcie z~dzielnika z~napięciem odniesienia. Po przekroczeniu
+progu komparator wystawia sygnał OV, który rozwiera wyłącznik
+nadnapięciowy i~przez sygnał FAULT wyłącza tranzystory mostka. Próg
+zadziałania wynosi:
 \begin{equation}
   U_\mathrm{OV} = U_\mathrm{ref} \left(1 + \frac{R_\mathrm{OV1}}{R_\mathrm{OV2}}\right),
   \label{eq:uov-dzielnik}
@@ -1478,15 +1529,16 @@ gdzie:
 % UZUPEŁNIĆ: U_ref, R_OV1, R_OV2, typ komparatora, ewentualna histereza;
 % podstawienie do wzoru i wynik 120 V.
 
-Wyłącznikiem nadnapięciowym jest tranzystor MOSFET z~kanałem typu p.
-W~stanie wyłączenia blokuje on napięcie DC-link, więc jego napięcie
-przebicia dobrano tak jak dla tranzystorów mostka, czyli co najmniej
-\SI{180}{\volt} (zależność~\eqref{eq:ubr-wym}). W~stanie załączenia
-przewodzi prąd płynący z~kondensatorów elektrolitycznych do płytki obwodu
-mocy, ograniczony progiem zabezpieczenia nadprądowego
+Wyłącznik nadnapięciowy odłącza płytkę obwodu mocy od zasilacza i~baterii
+kondensatorów elektrolitycznych. Jest nim tranzystor MOSFET z~kanałem
+typu p. W~stanie wyłączenia blokuje on napięcie DC-link, więc jego
+napięcie przebicia dobrano tak jak dla tranzystorów mostka, czyli co
+najmniej \SI{180}{\volt} (zależność~\eqref{eq:ubr-wym}). W~stanie
+załączenia przewodzi prąd płynący z~kondensatorów elektrolitycznych do
+płytki obwodu mocy, ograniczony progiem zabezpieczenia nadprądowego
 $I_\mathrm{DC,max} = \SI{10}{\ampere}$. Taki sam prąd musi przewodzić jego
-dioda wewnętrzna, przez którą po rozwarciu wyłącznika wraca energia
-z~obciążenia indukcyjnego
+dioda wewnętrzna, przez którą po rozwarciu wyłącznika energia z~obciążenia
+wraca do kondensatorów elektrolitycznych
 (podrozdział~\ref{sec: Architektura projektowanego stanowiska}). Źródło
 tranzystora jest na potencjale DC-link, dlatego układ sterowania bramką
 musi ograniczać napięcie bramka--źródło do wartości dopuszczalnej
@@ -1498,8 +1550,17 @@ tranzystora.
 \subsection{Zabezpieczenie nadprądowe}
 \label{subsec:zab-oc}
 
-Prąd DC-link jest mierzony bocznikiem o~rezystancji
-$R_\mathrm{sh} = \SI{5}{\milli\ohm}$ w~ujemnej szynie DC-link. Przy progu
+Zabezpieczenie nadprądowe (wymaganie B2) wyłącza tranzystory, gdy prąd
+w~ujemnej szynie DC-link przekroczy $I_\mathrm{DC,max} = \SI{10}{\ampere}$.
+Prąd ten mierzy bocznik, którego spadek napięcia wzmacnia wzmacniacz
+różnicowy. Komparatory porównują napięcie wzmacniacza z~progiem, a~po jego
+przekroczeniu zatrzask wystawia sygnał OC. Komparatory reagują na wartość
+chwilową prądu. W~stanach aktywnych mostka przez bocznik płynie prąd
+dławików filtru wyjściowego, więc zabezpieczenie zadziała, gdy wartość
+szczytowa tego prądu, razem z~tętnieniami, przekroczy próg
+(podrozdział~\ref{subsec:filtr-dlawik}).
+
+Bocznik ma rezystancję $R_\mathrm{sh} = \SI{5}{\milli\ohm}$. Przy progu
 zabezpieczenia spadek napięcia i~moc tracona w~boczniku wynoszą:
 \begin{equation}
   \begin{aligned}
@@ -1520,8 +1581,7 @@ Moc $P_\mathrm{sh}$ jest górnym oszacowaniem, ponieważ prąd szyny ujemnej
 płynie tylko w~stanach aktywnych mostka i~nie może trwale osiągać progu.
 % UZUPEŁNIĆ: typ bocznika i jego moc znamionowa.
 
-Spadek napięcia na boczniku wzmacnia wzmacniacz różnicowy na układzie
-OPA192. Czułość toru pomiarowego wynosi \SI{100}{\milli\volt\per\ampere},
+Wzmacniacz różnicowy zbudowano na układzie OPA192. Czułość toru pomiarowego wynosi \SI{100}{\milli\volt\per\ampere},
 więc wymagane wzmocnienie i~napięcie na wyjściu wzmacniacza przy progu
 wynoszą:
 \begin{equation}
@@ -1548,16 +1608,25 @@ okienkowy o~progach $\pm U_\mathrm{OC} = \pm\SI{1}{\volt}$. Zabezpieczenie
 działa więc przy przekroczeniu \SI{10}{\ampere} w~obu kierunkach.
 % UZUPEŁNIĆ: sposób wytworzenia progów ±1 V (dzielnik, napięcie odniesienia).
 
-Wyjścia komparatorów ustawiają zatrzask zbudowany z~dwóch bramek NAND
-układu SN74LVC2G00. Po zadziałaniu zabezpieczenia tranzystory zostają
-wyłączone i~prąd szybko maleje, ale zatrzask utrzymuje sygnał OC aż do
-jego świadomego skasowania (wymaganie B2).
+Po wyłączeniu tranzystorów prąd szybko maleje i~komparatory wracają do
+stanu spoczynkowego. Bez pamięci mostek załączyłby się ponownie,
+a~przy trwającym przeciążeniu zabezpieczenie działałoby cyklicznie.
+Dlatego wyjścia komparatorów ustawiają zatrzask zbudowany z~dwóch bramek
+NAND układu SN74LVC2G00. Zatrzask utrzymuje sygnał OC aż do jego
+świadomego skasowania (wymaganie B2).
 % UZUPEŁNIĆ: sposób kasowania zatrzasku (przycisk / sygnał z mikrokontrolera).
-Sygnał OC przechodzi przez izolator cyfrowy ISO7720 na stronę
-mikrokontrolera, gdzie bramka OR wytwarza z~sygnałów OC i~OV sygnał FAULT.
-Sygnał ten wyłącza wszystkie sterowniki przez wejście IN$-$
-(tabela~\ref{tab:sterownik-logika}). Opóźnienie od wejścia IN$-$ do
-wyjścia sterownika wynosi typowo \SI{13}{\nano\second}, a~najwyżej
-\SI{23}{\nano\second}~\cite[s.~7]{ucc27511a}. Czas zadziałania całego toru
-zabezpieczenia zmierzono w~podrozdziale~\ref{sec: Ocena działania zabezpieczeń}.
 
+% ---------------------------------------------------------------------
+\subsection{Wyłączanie tranzystorów sygnałem FAULT}
+\label{subsec:zab-fault}
+
+Sygnały OV i~OC przechodzą przez izolator cyfrowy ISO7720 na stronę
+mikrokontrolera. Trafiają tam do mikrokontrolera, który rejestruje
+zadziałanie zabezpieczenia, oraz do bramki OR, która wytwarza z~nich
+sygnał FAULT. Sygnał ten jest podany na wejście IN$-$ wszystkich
+sterowników bramkowych, więc wyłącza tranzystory niezależnie od sygnałów
+PWM i~programu mikrokontrolera (tabela~\ref{tab:sterownik-logika}).
+Opóźnienie od wejścia IN$-$ do wyjścia sterownika wynosi typowo
+\SI{13}{\nano\second}, a~najwyżej \SI{23}{\nano\second}~\cite[s.~7]{ucc27511a}.
+Czas zadziałania całego toru zabezpieczenia zmierzono
+w~podrozdziale~\ref{sec: Ocena działania zabezpieczeń}.
