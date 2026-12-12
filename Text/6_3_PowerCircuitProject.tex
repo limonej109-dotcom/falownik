@@ -1548,13 +1548,7 @@ przekroczy $I_\mathrm{DC,max} = \SI{10}{\ampere}$.
 Prąd w~ujemnej szynie DC-link mierzy bocznik. Spadek napięcia na nim
 wzmacnia wzmacniacz różnicowy na układzie OPA192, a~napięcie wzmacniacza
 porównują dwa komparatory układu TLV1842. Tworzą one komparator okienkowy
-o~progach $\pm U_\mathrm{OC}$, ponieważ prąd w~tej szynie zmienia kierunek,
-gdy energia wraca z~obciążenia przez diody mostka do kondensatorów.
-Zabezpieczenie działa więc przy przekroczeniu \SI{10}{\ampere} w~obu
-kierunkach. Komparatory reagują na wartość chwilową prądu. W~stanach
-aktywnych mostka przez bocznik płynie prąd dławików filtru wyjściowego,
-więc zabezpieczenie zadziała, gdy wartość szczytowa tego prądu, razem
-z~tętnieniami, przekroczy próg (podrozdział~\ref{subsec:filtr-dlawik}).
+o~progach $\pm U_\mathrm{OC}$, ponieważ prąd w~tej szynie zmienia kierunek. Komparatory reagują na wartość chwilową prądu. 
 
 Wyjście każdego komparatora steruje tranzystorem. Oba tranzystory tworzą
 funkcję OR, więc przekroczenie dowolnego z~progów ustawia zatrzask zbudowany z~dwóch bramek NAND układu SN74LVC2G00.
