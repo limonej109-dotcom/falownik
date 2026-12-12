@@ -1567,20 +1567,21 @@ gdzie:
 % UZUPEŁNIĆ: U_ref, R_OV1, R_OV2, typ komparatora, ewentualna histereza;
 % podstawienie do wzoru i wynik 120 V.
 
-Wyłącznik nadnapięciowy odłącza płytkę obwodu mocy od zasilacza i~baterii
-kondensatorów elektrolitycznych. Jest nim tranzystor MOSFET z~kanałem
-typu p. W~stanie wyłączenia blokuje on napięcie DC-link, więc jego
-napięcie przebicia dobrano tak jak dla tranzystorów mostka, czyli co
-najmniej \SI{180}{\volt} (zależność~\eqref{eq:ubr-wym}). W~stanie
-załączenia przewodzi prąd płynący z~kondensatorów elektrolitycznych do
-płytki obwodu mocy, ograniczony progiem zabezpieczenia nadprądowego
-$I_\mathrm{DC,max} = \SI{10}{\ampere}$. Taki sam prąd musi przewodzić jego
-dioda wewnętrzna, przez którą po rozwarciu wyłącznika energia z~obciążenia
-wraca do kondensatorów elektrolitycznych
-(podrozdział~\ref{sec: Architektura projektowanego stanowiska}). Źródło
-tranzystora jest na potencjale DC-link, dlatego układ sterowania bramką
-musi ograniczać napięcie bramka--źródło do wartości dopuszczalnej
-tranzystora.
+Wyłącznikiem nadnapięciowym jest tranzystor MOSFET z~kanałem typu p,
+który odłącza płytkę obwodu mocy od zasilacza i~kondensatorów
+elektrolitycznych. Musi on spełniać trzy wymagania:
+\begin{itemize}
+  \item napięcie przebicia co najmniej \SI{180}{\volt}, tak jak tranzystory
+    mostka (zależność~\eqref{eq:ubr-wym}), bo w~stanie wyłączenia blokuje
+    napięcie DC-link,
+  \item prąd drenu co najmniej $I_\mathrm{DC,max} = \SI{10}{\ampere}$,
+    zarówno przez kanał, jak i~przez diodę wewnętrzną, która po rozwarciu
+    wyłącznika przewodzi energię zwracaną z~obciążenia do kondensatorów
+    elektrolitycznych
+    (podrozdział~\ref{sec: Architektura projektowanego stanowiska}),
+  \item ograniczenie napięcia bramka--źródło w~układzie sterowania, bo
+    źródło tranzystora jest na potencjale DC-link.
+\end{itemize}
 % UZUPEŁNIĆ: typ tranzystora Q9, U_DSS, I_D, R_DS(on), U_GS,max i straty
 % przewodzenia przy 10 A.
 
