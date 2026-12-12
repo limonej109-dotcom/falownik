@@ -1631,15 +1631,31 @@ elektrolitycznych. Musi on spełniać trzy wymagania:
 \subsection{Zabezpieczenie nadprądowe}
 \label{subsec:zab-oc}
 
-Zabezpieczenie nadprądowe (wymaganie B2) wyłącza tranzystory, gdy prąd
-w~ujemnej szynie DC-link przekroczy $I_\mathrm{DC,max} = \SI{10}{\ampere}$.
-Prąd ten mierzy bocznik, którego spadek napięcia wzmacnia wzmacniacz
-różnicowy. Komparatory porównują napięcie wzmacniacza z~progiem, a~po jego
-przekroczeniu zatrzask wystawia sygnał OC. Komparatory reagują na wartość
-chwilową prądu. W~stanach aktywnych mostka przez bocznik płynie prąd
-dławików filtru wyjściowego, więc zabezpieczenie zadziała, gdy wartość
-szczytowa tego prądu, razem z~tętnieniami, przekroczy próg
-(podrozdział~\ref{subsec:filtr-dlawik}).
+Zabezpieczenie nadprądowe (wymaganie B2) chroni tranzystory przed
+przeciążeniem i~zwarciem. Wyłącza je, gdy prąd w~ujemnej szynie DC-link
+przekroczy $I_\mathrm{DC,max} = \SI{10}{\ampere}$.
+
+Prąd w~ujemnej szynie DC-link mierzy bocznik. Spadek napięcia na nim
+wzmacnia wzmacniacz różnicowy na układzie OPA192, a~napięcie wzmacniacza
+porównują dwa komparatory TLV1842. Tworzą one komparator okienkowy
+o~progach $\pm U_\mathrm{OC}$, ponieważ prąd w~tej szynie zmienia kierunek,
+gdy energia wraca z~obciążenia przez diody mostka do kondensatorów.
+Zabezpieczenie działa więc przy przekroczeniu \SI{10}{\ampere} w~obu
+kierunkach. Po przekroczeniu progu komparator ustawia zatrzask zbudowany
+z~dwóch bramek NAND układu SN74LVC2G00, który wystawia sygnał OC. Sygnał
+ten przez sygnał FAULT wyłącza tranzystory mostka
+(podrozdział~\ref{subsec:zab-fault}). Po wyłączeniu tranzystorów prąd
+szybko maleje i~komparatory wracają do stanu spoczynkowego. Bez zatrzasku
+mostek załączyłby się ponownie, a~przy trwającym przeciążeniu
+zabezpieczenie działałoby cyklicznie. Zatrzask utrzymuje więc sygnał OC aż
+do jego świadomego skasowania.
+% UZUPEŁNIĆ: sposób wytworzenia progów ±1 V (dzielnik, napięcie odniesienia)
+% i sposób kasowania zatrzasku (przycisk / sygnał z mikrokontrolera).
+
+Komparatory reagują na wartość chwilową prądu. W~stanach aktywnych mostka
+przez bocznik płynie prąd dławików filtru wyjściowego, więc zabezpieczenie
+zadziała, gdy wartość szczytowa tego prądu, razem z~tętnieniami, przekroczy
+próg (podrozdział~\ref{subsec:filtr-dlawik}).
 
 Bocznik ma rezystancję $R_\mathrm{sh} = \SI{5}{\milli\ohm}$. Przy progu
 zabezpieczenia spadek napięcia i~moc tracona w~boczniku wynoszą:
@@ -1662,8 +1678,8 @@ Moc $P_\mathrm{sh}$ jest górnym oszacowaniem, ponieważ prąd szyny ujemnej
 płynie tylko w~stanach aktywnych mostka i~nie może trwale osiągać progu.
 % UZUPEŁNIĆ: typ bocznika i jego moc znamionowa.
 
-Wzmacniacz różnicowy zbudowano na układzie OPA192. Czułość toru pomiarowego wynosi \SI{100}{\milli\volt\per\ampere},
-więc wymagane wzmocnienie i~napięcie na wyjściu wzmacniacza przy progu
+Czułość toru pomiarowego wynosi \SI{100}{\milli\volt\per\ampere}, więc
+wymagane wzmocnienie wzmacniacza i~napięcie na jego wyjściu przy progu
 wynoszą:
 \begin{equation}
   \begin{aligned}
@@ -1680,22 +1696,9 @@ gdzie:
   S_\mathrm{I}  & czułość toru pomiaru prądu, \\
   U_\mathrm{OC} & napięcie na wyjściu wzmacniacza przy progu zabezpieczenia.
 \end{conditions}
+Progi komparatora okienkowego wynoszą więc
+$\pm U_\mathrm{OC} = \pm\SI{1}{\volt}$.
 % UZUPEŁNIĆ: rezystory wzmacniacza różnicowego i podstawienie do k_A.
-
-Prąd w~ujemnej szynie DC-link zmienia kierunek, gdy energia wraca
-z~obciążenia przez diody mostka do kondensatorów. Dlatego napięcie
-wzmacniacza porównują dwa komparatory TLV1842, tworzące komparator
-okienkowy o~progach $\pm U_\mathrm{OC} = \pm\SI{1}{\volt}$. Zabezpieczenie
-działa więc przy przekroczeniu \SI{10}{\ampere} w~obu kierunkach.
-% UZUPEŁNIĆ: sposób wytworzenia progów ±1 V (dzielnik, napięcie odniesienia).
-
-Po wyłączeniu tranzystorów prąd szybko maleje i~komparatory wracają do
-stanu spoczynkowego. Bez pamięci mostek załączyłby się ponownie,
-a~przy trwającym przeciążeniu zabezpieczenie działałoby cyklicznie.
-Dlatego wyjścia komparatorów ustawiają zatrzask zbudowany z~dwóch bramek
-NAND układu SN74LVC2G00. Zatrzask utrzymuje sygnał OC aż do jego
-świadomego skasowania (wymaganie B2).
-% UZUPEŁNIĆ: sposób kasowania zatrzasku (przycisk / sygnał z mikrokontrolera).
 
 % ---------------------------------------------------------------------
 \subsection{Wyłączanie tranzystorów sygnałem FAULT}
