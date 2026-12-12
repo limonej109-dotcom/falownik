@@ -1624,19 +1624,37 @@ gdzie:
   S_\mathrm{I}  & czułość toru pomiaru prądu, \\
   U_\mathrm{OC} & napięcie na wyjściu wzmacniacza przy progu zabezpieczenia.
 \end{conditions}
-Wzmocnienie wzmacniacza różnicowego ustalają stosunki rezystancji
-w~obu jego gałęziach, które w~układzie są jednakowe~\cite{horowitz2018a}:
+Napięcie wyjściowe wzmacniacza różnicowego wynosi~\cite{horowitz2018a}:
 \begin{equation}
-  k_\mathrm{A} = \frac{R_\mathrm{A2}}{R_\mathrm{A1}}
-  = \frac{\SI{20}{\kilo\ohm}}{\SI{1}{\kilo\ohm}} = 20,
-  \label{eq:ka-rezystory}
+  U_\mathrm{A} = U_\mathrm{N+}\, \frac{R_\mathrm{A2}}{R_\mathrm{A1} + R_\mathrm{A2}}
+    \left(1 + \frac{R_\mathrm{A4}}{R_\mathrm{A3}}\right)
+    - U_\mathrm{N-}\, \frac{R_\mathrm{A4}}{R_\mathrm{A3}},
+  \label{eq:wzm-roznicowy}
 \end{equation}
 gdzie:
 \begin{conditions}
-  R_\mathrm{A1} & rezystancja wejściowa wzmacniacza (R7, R14), \\
-  R_\mathrm{A2} & rezystancja w~sprzężeniu zwrotnym i~w~gałęzi wejścia
-                  nieodwracającego (R19, R9).
+  U_\mathrm{A}                      & napięcie wyjściowe wzmacniacza, \\
+  U_\mathrm{N+},\ U_\mathrm{N-}     & napięcia zacisków pomiarowych bocznika
+                                      względem potencjału odniesienia, \\
+  R_\mathrm{A1},\ R_\mathrm{A2}     & rezystancje dzielnika wejścia nieodwracającego
+                                      (R7, R9), \\
+  R_\mathrm{A3},\ R_\mathrm{A4}     & rezystancja wejściowa i~rezystancja sprzężenia
+                                      zwrotnego wejścia odwracającego (R14, R19).
 \end{conditions}
+W~układzie stosunki rezystancji w~obu gałęziach są jednakowe,
+$R_\mathrm{A2}/R_\mathrm{A1} = R_\mathrm{A4}/R_\mathrm{A3}$, więc
+zależność~\eqref{eq:wzm-roznicowy} upraszcza się do postaci:
+\begin{equation}
+  \begin{aligned}
+    U_\mathrm{A} &= \frac{R_\mathrm{A4}}{R_\mathrm{A3}}
+      \left(U_\mathrm{N+} - U_\mathrm{N-}\right) = k_\mathrm{A}\, U_\mathrm{sh}, \\
+    k_\mathrm{A} &= \frac{R_\mathrm{A4}}{R_\mathrm{A3}}
+      = \frac{\SI{20}{\kilo\ohm}}{\SI{1}{\kilo\ohm}} = 20.
+  \end{aligned}
+  \label{eq:ka-rezystory}
+\end{equation}
+Wzmacniacz wzmacnia więc tylko spadek napięcia na boczniku, a~napięcie
+wspólne obu zacisków się znosi.
 % SPRAWDZIĆ: podrozdział i strona Horowitz cz. 1 (wzmacniacz różnicowy, rozdz. 4).
 
 Progi komparatora okienkowego wytwarza dzielnik z~rezystorów R25, R26
