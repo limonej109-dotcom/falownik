@@ -1550,7 +1550,7 @@ z~obciążenia indukcyjnego.
 
 Napięcie DC-link jest mierzone na dzielniku rezystancyjnym. Komparator TLV1842
 porównuje napięcie z~dzielnika z~napięciem odniesienia $U_\mathrm{ref}$,
-które wytwarza stabilizator z~układem TL432~\cite{tl431}. Po przekroczeniu
+które wytwarza stabilizator z~układem TL431D~\cite{tl431}. Po przekroczeniu
 progu komparator ustawia zatrzask, który wystawia sygnał OV. Sygnał ten
 rozwiera wyłącznik nadnapięciowy i~przez sygnał FAULT wyłącza tranzystory
 mostka (podrozdział~\ref{subsec:zab-fault}). Zatrzask działa tak jak w~zabezpieczeniu nadprądowym
@@ -1559,7 +1559,7 @@ mostka (podrozdział~\ref{subsec:zab-fault}). Zatrzask działa tak jak w~zabezpi
 bliskim progu. Po załączeniu zasilania zabezpieczenie zaczyna działać
 z~opóźnieniem, aby nie zadziałało, zanim ustalą się napięcia zasilania
 i~napięcie odniesienia.
-% UZUPEŁNIĆ: sposób uzyskania 1,2 V ze stabilizatora TL432, czas opóźnienia
+% UZUPEŁNIĆ: sposób uzyskania 1,2 V ze stabilizatora TL431D, czas opóźnienia
 % przy załączeniu i jego realizacja, układ zatrzasku OV i sposób jego kasowania.
 
 Próg zadziałania zabezpieczenia wynosi:
@@ -1650,7 +1650,7 @@ szybko maleje i~komparatory wracają do stanu spoczynkowego. Bez zatrzasku
 mostek załączyłby się ponownie, a~przy trwającym przeciążeniu
 zabezpieczenie działałoby cyklicznie. Zatrzask utrzymuje więc sygnał OC aż
 do jego świadomego skasowania.
-% UZUPEŁNIĆ: dzielnik progów ±1 V (ze stabilizatora TL432)
+% UZUPEŁNIĆ: dzielnik progów ±1 V (ze stabilizatora TL431D)
 % i sposób kasowania zatrzasku (przycisk / sygnał z mikrokontrolera).
 
 Komparatory reagują na wartość chwilową prądu. W~stanach aktywnych mostka
