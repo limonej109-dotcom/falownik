@@ -1657,8 +1657,13 @@ przez bocznik płynie prąd dławików filtru wyjściowego, więc zabezpieczenie
 zadziała, gdy wartość szczytowa tego prądu, razem z~tętnieniami, przekroczy
 próg (podrozdział~\ref{subsec:filtr-dlawik}).
 
-Bocznik ma rezystancję $R_\mathrm{sh} = \SI{5}{\milli\ohm}$. Przy progu
-zabezpieczenia spadek napięcia i~moc tracona w~boczniku wynoszą:
+Zastosowano czterozaciskowy bocznik Vishay WSK2512 (WSK25125L000FEA)
+o~rezystancji $R_\mathrm{sh} = \SI{5}{\milli\ohm}$, tolerancji
+\SI{1}{\percent} i~mocy znamionowej \SI{1}{\watt} w~temperaturze
+\SI{70}{\celsius}~\cite{vishay_wsk2512}. Spadek napięcia mierzy się na
+osobnej parze wyprowadzeń, więc rezystancja połączeń lutowanych nie
+wpływa na pomiar. Przy progu zabezpieczenia spadek napięcia i~moc tracona
+w~boczniku wynoszą:
 \begin{equation}
   \begin{aligned}
     U_\mathrm{sh} &= R_\mathrm{sh}\, I_\mathrm{DC,max}
@@ -1676,7 +1681,7 @@ gdzie:
 \end{conditions}
 Moc $P_\mathrm{sh}$ jest górnym oszacowaniem, ponieważ prąd szyny ujemnej
 płynie tylko w~stanach aktywnych mostka i~nie może trwale osiągać progu.
-% UZUPEŁNIĆ: typ bocznika i jego moc znamionowa.
+Jest ona dwukrotnie mniejsza od mocy znamionowej bocznika.
 
 Czułość toru pomiarowego wynosi \SI{100}{\milli\volt\per\ampere}, więc
 wymagane wzmocnienie wzmacniacza i~napięcie na jego wyjściu przy progu
