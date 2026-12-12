@@ -1562,34 +1562,29 @@ gdzie:
   R_\mathrm{OV1}  & rezystancja górnej gałęzi dzielnika, \\
   R_\mathrm{OV2}  & rezystancja dolnej gałęzi dzielnika.
 \end{conditions}
-Napięcie odniesienia wytwarza układ TL431B, którego napięcie odniesienia
-wynosi $U_\mathrm{ref} = \SI{2,495}{\volt}$ z~tolerancją
-$\pm\SI{0,5}{\percent}$~\cite{tl431}. Z~zależności~\eqref{eq:uov-dzielnik}
-wynika wymagany stosunek rezystancji dzielnika:
+Górną gałąź dzielnika tworzą cztery rezystory połączone szeregowo
+(\SI{249}{\kilo\ohm}, \SI{249}{\kilo\ohm}, \SI{249}{\kilo\ohm}
+i~\SI{243}{\kilo\ohm}), więc $R_\mathrm{OV1} = \SI{990}{\kilo\ohm}$,
+a~dolną gałąź rezystor $R_\mathrm{OV2} = \SI{10}{\kilo\ohm}$. Dzielnik
+zmniejsza napięcie DC-link stukrotnie, dlatego wymagane napięcie odniesienia
+komparatora wynosi:
 \begin{equation}
-  \frac{R_\mathrm{OV1}}{R_\mathrm{OV2}} = \frac{U_\mathrm{OV}}{U_\mathrm{ref}} - 1
-  = \frac{\SI{120}{\volt}}{\SI{2,495}{\volt}} - 1 \approx 47{,}1.
-  \label{eq:uov-stosunek}
+  U_\mathrm{ref} = \frac{U_\mathrm{OV}}{1 + R_\mathrm{OV1}/R_\mathrm{OV2}}
+  = \frac{\SI{120}{\volt}}{1 + \SI{990}{\kilo\ohm}/\SI{10}{\kilo\ohm}}
+  = \SI{1,2}{\volt}.
+  \label{eq:uov-uref}
 \end{equation}
-Przyjęto rezystory o~tolerancji \SI{1}{\percent}:
-$R_\mathrm{OV1} = \SI{470}{\kilo\ohm}$ i~$R_\mathrm{OV2} = \SI{10}{\kilo\ohm}$.
-Próg zabezpieczenia wynosi wtedy:
-\begin{equation}
-  U_\mathrm{OV} = \SI{2,495}{\volt} \cdot
-    \left(1 + \frac{\SI{470}{\kilo\ohm}}{\SI{10}{\kilo\ohm}}\right)
-  \approx \SI{119,8}{\volt}.
-  \label{eq:uov-wynik}
-\end{equation}
-Przy najmniej korzystnych odchyłkach napięcia odniesienia i~rezystorów
-próg mieści się w~granicach:
+% UZUPEŁNIĆ: sposób wytworzenia U_ref = 1,2 V i typ komparatora OV, ewentualna histereza.
+Przy rezystorach o~tolerancji \SI{1}{\percent} i~dokładnym napięciu
+odniesienia próg mieści się w~granicach:
 \begin{equation}
   \begin{aligned}
-    U_\mathrm{OV,min} &= 0{,}995\,U_\mathrm{ref}
+    U_\mathrm{OV,min} &= U_\mathrm{ref}
       \left(1 + \frac{0{,}99\,R_\mathrm{OV1}}{1{,}01\,R_\mathrm{OV2}}\right)
-      \approx \SI{116,9}{\volt}, \\
-    U_\mathrm{OV,max} &= 1{,}005\,U_\mathrm{ref}
+      \approx \SI{117,6}{\volt}, \\
+    U_\mathrm{OV,max} &= U_\mathrm{ref}
       \left(1 + \frac{1{,}01\,R_\mathrm{OV1}}{0{,}99\,R_\mathrm{OV2}}\right)
-      \approx \SI{122,7}{\volt},
+      \approx \SI{122,4}{\volt},
   \end{aligned}
   \label{eq:uov-tolerancja}
 \end{equation}
@@ -1598,15 +1593,15 @@ gdzie:
   U_\mathrm{OV,min},\ U_\mathrm{OV,max} & najmniejszy i~największy próg
     zabezpieczenia nadnapięciowego.
 \end{conditions}
+% SPRAWDZIĆ: tolerancja rezystorów dzielnika (przyjęto 1 %).
 Najmniejszy próg jest większy od największego napięcia pracy
 \SI{100}{\volt}, a~największy mniejszy od napięcia \SI{180}{\volt}, dla
-którego dobrano tranzystory mostka. Przy progu na rezystorze
-$R_\mathrm{OV1}$ występuje napięcie ok.~\SI{117,5}{\volt}, a~moc tracona
-w~nim wynosi ok.~\SI{30}{\milli\watt}. Rezystor ten musi więc mieć
-dopuszczalne napięcie pracy co najmniej \SI{150}{\volt}.
-% SPRAWDZIĆ: wartości z karty TL431B (2,495 V, ±0,5 %, numer strony) i zgodność
-% U_ref, R_OV1, R_OV2 ze schematem E_IN.
-% UZUPEŁNIĆ: typ komparatora OV i ewentualna histereza.
+którego dobrano tranzystory mostka. Przy progu przez dzielnik płynie prąd
+\SI{0,12}{\milli\ampere}. Na każdym rezystorze górnej gałęzi występuje
+wtedy napięcie ok.~\SI{30}{\volt}, a~moc tracona w~nim nie przekracza
+\SI{4}{\milli\watt}. Pojedynczy rezystor \SI{990}{\kilo\ohm} musiałby
+wytrzymać ok.~\SI{119}{\volt}, dlatego górną gałąź podzielono na cztery
+rezystory.
 
 Wyłącznikiem nadnapięciowym jest tranzystor MOSFET z~kanałem typu p,
 który odłącza płytkę obwodu mocy od zasilacza i~kondensatorów
