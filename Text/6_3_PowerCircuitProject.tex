@@ -1657,22 +1657,22 @@ porównują dwa komparatory układu TLV1842. Tworzą one komparator okienkowy
 o~progach $\pm U_\mathrm{OC}$, ponieważ prąd w~tej szynie zmienia kierunek,
 gdy energia wraca z~obciążenia przez diody mostka do kondensatorów.
 Zabezpieczenie działa więc przy przekroczeniu \SI{10}{\ampere} w~obu
-kierunkach. Wyjście każdego komparatora steruje tranzystorem, a~oba
-tranzystory ustawiają zatrzask zbudowany z~dwóch bramek NAND układu
-SN74LVC2G00. Zatrzask wystawia sygnał OC, który przez sygnał FAULT
-wyłącza tranzystory mostka (podrozdział~\ref{subsec:zab-fault}). Po
-wyłączeniu tranzystorów prąd szybko maleje i~komparatory wracają do stanu
-spoczynkowego. Bez zatrzasku mostek załączyłby się ponownie, a~przy
-trwającym przeciążeniu zabezpieczenie działałoby cyklicznie. Zatrzask
-utrzymuje więc sygnał OC aż do jego świadomego skasowania, które następuje
-przy ponownym załączeniu zasilania układu zabezpieczeń. Zadziałanie
-zabezpieczenia sygnalizuje czerwona dioda LED (wymaganie B7).
-% SPRAWDZIĆ: kasowanie zatrzasku tylko przy załączeniu zasilania (C18, R43, R44, Q11).
+kierunkach. Komparatory reagują na wartość chwilową prądu. W~stanach
+aktywnych mostka przez bocznik płynie prąd dławików filtru wyjściowego,
+więc zabezpieczenie zadziała, gdy wartość szczytowa tego prądu, razem
+z~tętnieniami, przekroczy próg (podrozdział~\ref{subsec:filtr-dlawik}).
 
-Komparatory reagują na wartość chwilową prądu. W~stanach aktywnych mostka
-przez bocznik płynie prąd dławików filtru wyjściowego, więc zabezpieczenie
-zadziała, gdy wartość szczytowa tego prądu, razem z~tętnieniami, przekroczy
-próg (podrozdział~\ref{subsec:filtr-dlawik}).
+Wyjście każdego komparatora steruje tranzystorem, a~oba tranzystory
+ustawiają zatrzask zbudowany z~dwóch bramek NAND układu SN74LVC2G00.
+Zatrzask wystawia sygnał OC, który przez sygnał FAULT wyłącza tranzystory
+mostka (podrozdział~\ref{subsec:zab-fault}). Po wyłączeniu tranzystorów
+prąd szybko maleje i~komparatory wracają do stanu spoczynkowego. Bez
+zatrzasku mostek załączyłby się ponownie, a~przy trwającym przeciążeniu
+zabezpieczenie działałoby cyklicznie. Zatrzask utrzymuje więc sygnał OC aż
+do jego świadomego skasowania, które następuje przy ponownym załączeniu
+zasilania układu zabezpieczeń. Zadziałanie zabezpieczenia sygnalizuje
+czerwona dioda LED (wymaganie B7).
+% SPRAWDZIĆ: kasowanie zatrzasku tylko przy załączeniu zasilania (C18, R43, R44, Q11).
 
 Zastosowano czterozaciskowy bocznik Vishay WSK2512 (WSK25125L000FEA)
 o~rezystancji $R_\mathrm{sh} = \SI{5}{\milli\ohm}$, tolerancji
@@ -1700,15 +1700,15 @@ Moc $P_\mathrm{sh}$ jest górnym oszacowaniem, ponieważ prąd szyny ujemnej
 płynie tylko w~stanach aktywnych mostka i~nie może trwale osiągać progu.
 Jest ona dwukrotnie mniejsza od mocy znamionowej bocznika.
 
-Czułość toru pomiarowego wynosi \SI{100}{\milli\volt\per\ampere}, więc
-wymagane wzmocnienie wzmacniacza i~napięcie na jego wyjściu przy progu
-wynoszą:
+Przyjęto czułość toru pomiarowego \SI{100}{\milli\volt\per\ampere}. Wymagane
+wzmocnienie wzmacniacza i~napięcie na jego wyjściu przy progu wynoszą
+więc:
 \begin{equation}
   \begin{aligned}
     k_\mathrm{A} &= \frac{S_\mathrm{I}}{R_\mathrm{sh}}
       = \frac{\SI{100}{\milli\volt\per\ampere}}{\SI{5}{\milli\ohm}} = 20, \\
-    U_\mathrm{OC} &= S_\mathrm{I}\, I_\mathrm{DC,max}
-      = \SI{100}{\milli\volt\per\ampere} \cdot \SI{10}{\ampere} = \SI{1}{\volt},
+    U_\mathrm{OC} &= k_\mathrm{A}\, U_\mathrm{sh}
+      = 20 \cdot \SI{50}{\milli\volt} = \SI{1}{\volt},
   \end{aligned}
   \label{eq:wzmocnienie-oc}
 \end{equation}
