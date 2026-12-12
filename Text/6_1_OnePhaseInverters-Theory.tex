@@ -552,7 +552,25 @@ większa~\cite[podrozdz.~8-3-2-2]{mohan2003}.
 Mniejszy jest również skok napięcia wyjściowego przy pojedynczym
 przełączeniu, który wynosi $U_\mathrm{DC}$, a~nie $2U_\mathrm{DC}$.
 Przy analogicznych założeniach jak dla zależności~\eqref{eq:tetnienia-bip}
-maksymalne tętnienia prądu dławika wynoszą:
+w~dodatnim półokresie napięcie wyjściowe przełącza się między
+$U_\mathrm{DC}$ i~$0$ z~częstotliwością $2f_\mathrm{s}$. Przy
+współczynniku wypełnienia $d = u_\mathrm{o}/U_\mathrm{DC}$ prąd dławika
+narasta przez czas $d/(2f_\mathrm{s})$ pod napięciem
+$U_\mathrm{DC} - u_\mathrm{o}$, więc tętnienia wynoszą:
+\begin{equation}
+  \Delta I_{L,\mathrm{pp}}^{\mathrm{uni}}
+  = \frac{\left(U_\mathrm{DC} - u_\mathrm{o}\right) d}{2 L_\mathrm{f} f_\mathrm{s}}
+  = \frac{U_\mathrm{DC}\, d\,(1 - d)}{2 L_\mathrm{f} f_\mathrm{s}},
+  \label{eq:tetnienia-uni-d}
+\end{equation}
+gdzie:
+\begin{conditions}
+  \Delta I_{L,\mathrm{pp}}^{\mathrm{uni}} & międzyszczytowa wartość tętnień prądu dławika
+                                            przy modulacji unipolarnej, \\
+  d                                       & współczynnik wypełnienia w~okresie przełączania.
+\end{conditions}
+Tętnienia są największe dla $d = 0{,}5$, czyli przy
+$u_\mathrm{o} = U_\mathrm{DC}/2$:
 \begin{equation}
   \Delta I_{L,\mathrm{pp,max}}^{\mathrm{uni}} = \frac{U_\mathrm{DC}}{8\, L_\mathrm{f}\, f_\mathrm{s}},
   \label{eq:tetnienia-uni}
