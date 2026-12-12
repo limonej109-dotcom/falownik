@@ -1624,37 +1624,22 @@ gdzie:
   S_\mathrm{I}  & czułość toru pomiaru prądu, \\
   U_\mathrm{OC} & napięcie na wyjściu wzmacniacza przy progu zabezpieczenia.
 \end{conditions}
-Napięcie wyjściowe wzmacniacza różnicowego wynosi~\cite{horowitz2018a}:
+Wzmacniacz różnicowy zbudowano z~dwóch par jednakowych rezystorów. Pierwszą
+parę tworzą rezystory wejściowe R7 i~R14, a~drugą rezystor sprzężenia
+zwrotnego R19 i~rezystor R9 między wejściem nieodwracającym a~potencjałem
+odniesienia. Dzięki temu wzmacniacz wzmacnia tylko spadek napięcia na
+boczniku, a~jego wzmocnienie wynosi~\cite{horowitz2018a}:
 \begin{equation}
-  U_\mathrm{A} = U_\mathrm{N+}\, \frac{R_\mathrm{A2}}{R_\mathrm{A1} + R_\mathrm{A2}}
-    \left(1 + \frac{R_\mathrm{A4}}{R_\mathrm{A3}}\right)
-    - U_\mathrm{N-}\, \frac{R_\mathrm{A4}}{R_\mathrm{A3}},
-  \label{eq:wzm-roznicowy}
-\end{equation}
-gdzie:
-\begin{conditions}
-  U_\mathrm{A}                  & napięcie wyjściowe wzmacniacza, \\
-  U_\mathrm{N+},\ U_\mathrm{N-} & napięcia zacisków pomiarowych bocznika, \\
-  R_\mathrm{A1} \ldots R_\mathrm{A4} & rezystancje wzmacniacza
-                                  (kolejno R7, R9, R14 i~R19).
-\end{conditions}
-W~układzie $R_\mathrm{A2}/R_\mathrm{A1} = R_\mathrm{A4}/R_\mathrm{A3}
-= \SI{20}{\kilo\ohm}/\SI{1}{\kilo\ohm}$, a~różnica napięć zacisków jest
-spadkiem napięcia na boczniku. Wzór upraszcza się więc do postaci:
-\begin{equation}
-  U_\mathrm{A} = 20 \left(U_\mathrm{N+} - U_\mathrm{N-}\right)
-  = k_\mathrm{A}\, R_\mathrm{sh}\, i_\mathrm{DC},
+  k_\mathrm{A} = \frac{R_\mathrm{A2}}{R_\mathrm{A1}}
+  = \frac{\SI{20}{\kilo\ohm}}{\SI{1}{\kilo\ohm}} = 20,
   \label{eq:ka-rezystory}
 \end{equation}
 gdzie:
 \begin{conditions}
-  i_\mathrm{DC} & prąd w~ujemnej szynie DC-link.
+  R_\mathrm{A1} & rezystancja rezystorów wejściowych (R7, R14), \\
+  R_\mathrm{A2} & rezystancja rezystora sprzężenia zwrotnego i~rezystora
+                  przy wejściu nieodwracającym (R19, R9).
 \end{conditions}
-Wzmocnienie wynosi więc $k_\mathrm{A} = 20$, a~napięcie wspólne obu
-zacisków bocznika się znosi. Przy prądzie $I_\mathrm{DC,max}$ spadek
-napięcia na boczniku wynosi \SI{50}{\milli\volt}
-(zależność~\eqref{eq:bocznik}), a~napięcie na wyjściu wzmacniacza
-\SI{1}{\volt}.
 % SPRAWDZIĆ: podrozdział i strona Horowitz cz. 1 (wzmacniacz różnicowy, rozdz. 4).
 
 Progi komparatora okienkowego wytwarza dzielnik z~rezystorów R25, R26
