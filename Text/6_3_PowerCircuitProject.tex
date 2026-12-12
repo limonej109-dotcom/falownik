@@ -1546,11 +1546,23 @@ gdzie:
 Zabezpieczenie nadnapięciowe (wymaganie B3) chroni tranzystory przed
 napięciem wyższym od przyjętego przy ich doborze. Napięcie DC-link może
 wzrosnąć przy błędnej nastawie zasilacza albo wskutek energii zwracanej
-z~obciążenia indukcyjnego. Mierzymy je za pomocą dzielnika rezystancyjnego, a~komparator
-porównuje napięcie z~dzielnika z~napięciem odniesienia. Po przekroczeniu
-progu komparator ustawia zatrzask, który wystawia sygnał OV. Sygnał ten rozwiera wyłącznik
-nadnapięciowy i~przez sygnał FAULT wyłącza tranzystory mostka. Próg
-zadziałania wynosi:
+z~obciążenia indukcyjnego.
+
+Napięcie DC-link mierzy dzielnik rezystancyjny. Komparator TLV1842
+porównuje napięcie z~dzielnika z~napięciem odniesienia $U_\mathrm{ref}$,
+które wytwarza stabilizator z~układem TL431~\cite{tl431}. Po przekroczeniu
+progu komparator ustawia zatrzask, który wystawia sygnał OV. Sygnał ten
+rozwiera wyłącznik nadnapięciowy i~przez sygnał FAULT wyłącza tranzystory
+mostka. Zatrzask działa tak jak w~zabezpieczeniu nadprądowym
+(podrozdział~\ref{subsec:zab-oc}), więc sygnał OV trwa aż do jego
+skasowania, a~wyłącznik nie przełącza się wielokrotnie przy napięciu
+bliskim progu. Po załączeniu zasilania zabezpieczenie zaczyna działać
+z~opóźnieniem, aby nie zadziałało, zanim ustalą się napięcia zasilania
+i~napięcie odniesienia.
+% UZUPEŁNIĆ: sposób uzyskania 1,2 V ze stabilizatora TL431, czas opóźnienia
+% przy załączeniu i jego realizacja, układ zatrzasku OV i sposób jego kasowania.
+
+Próg zadziałania zabezpieczenia wynosi:
 \begin{equation}
   U_\mathrm{OV} = U_\mathrm{ref} \left(1 + \frac{R_\mathrm{OV1}}{R_\mathrm{OV2}}\right),
   \label{eq:uov-dzielnik}
@@ -1565,24 +1577,14 @@ Górną gałąź dzielnika tworzą cztery rezystory połączone szeregowo
 (\SI{249}{\kilo\ohm}, \SI{249}{\kilo\ohm}, \SI{249}{\kilo\ohm}
 i~\SI{243}{\kilo\ohm}), więc $R_\mathrm{OV1} = \SI{990}{\kilo\ohm}$,
 a~dolną gałąź rezystor $R_\mathrm{OV2} = \SI{10}{\kilo\ohm}$. Dzielnik
-zmniejsza napięcie DC-link stukrotnie, dlatego wymagane napięcie odniesienia
-komparatora wynosi:
+zmniejsza napięcie DC-link stukrotnie, dlatego wymagane napięcie
+odniesienia wynosi:
 \begin{equation}
   U_\mathrm{ref} = \frac{U_\mathrm{OV}}{1 + R_\mathrm{OV1}/R_\mathrm{OV2}}
   = \frac{\SI{120}{\volt}}{1 + \SI{990}{\kilo\ohm}/\SI{10}{\kilo\ohm}}
   = \SI{1,2}{\volt}.
   \label{eq:uov-uref}
 \end{equation}
-Napięcie z~dzielnika porównuje komparator TLV1842, a~napięcie odniesienia
-$U_\mathrm{ref}$ wytwarza stabilizator z~układem TL431~\cite{tl431}.
-Wyjście komparatora ustawia zatrzask, tak jak w~zabezpieczeniu
-nadprądowym (podrozdział~\ref{subsec:zab-oc}), więc sygnał OV trwa aż do
-jego skasowania, a~wyłącznik nie przełącza się wielokrotnie przy napięciu
-bliskim progu. Po załączeniu zasilania
-zabezpieczenie zaczyna działać z~opóźnieniem, aby nie zadziałało, zanim
-ustalą się napięcia zasilania i~napięcie odniesienia.
-% UZUPEŁNIĆ: sposób uzyskania 1,2 V ze stabilizatora TL431, czas opóźnienia
-% przy załączeniu i jego realizacja, układ zatrzasku OV i sposób jego kasowania.
 Przy rezystorach o~tolerancji \SI{1}{\percent} i~dokładnym napięciu
 odniesienia próg mieści się w~granicach:
 \begin{equation}
@@ -1602,11 +1604,10 @@ gdzie:
     zabezpieczenia nadnapięciowego.
 \end{conditions}
 % SPRAWDZIĆ: tolerancja rezystorów dzielnika (przyjęto 1 %).
-
 Przy progu zadziałania zabezpieczenia przez dzielnik płynie prąd
 \SI{0,12}{\milli\ampere}. Na każdym rezystorze górnej gałęzi występuje
 wtedy napięcie ok.~\SI{30}{\volt}, a~moc tracona w~nim nie przekracza
-\SI{4}{\milli\watt}. 
+\SI{4}{\milli\watt}.
 
 Wyłącznikiem nadnapięciowym jest tranzystor MOSFET z~kanałem typu p,
 który odłącza płytkę obwodu mocy od zasilacza i~kondensatorów
