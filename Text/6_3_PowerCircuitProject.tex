@@ -1659,8 +1659,10 @@ i~R27, zasilany napięciami odniesienia $\pm U_\mathrm{5}$
 \end{equation}
 gdzie:
 \begin{conditions}
-  R_\mathrm{P1} & rezystancja skrajnych rezystorów dzielnika (R25, R27), \\
-  R_\mathrm{P2} & rezystancja środkowego rezystora dzielnika (R26).
+  R_\mathrm{P1} & rezystancja skrajnych rezystorów dzielnika progów
+                  (R25, R27; w~zabezpieczeniu nadnapięciowym R50, R52), \\
+  R_\mathrm{P2} & rezystancja środkowego rezystora dzielnika progów
+                  (R26; w~zabezpieczeniu nadnapięciowym R51).
 \end{conditions}
 Próg zabezpieczenia wynosi więc ok.~\SI{10,1}{\ampere} w~obu kierunkach,
 czyli praktycznie tyle, ile wymagano.
@@ -1687,8 +1689,6 @@ wielokrotnie przy napięciu bliskim progu. Po załączeniu zasilania
 zabezpieczenie zaczyna działać z~opóźnieniem, aby nie zadziałało, zanim
 ustalą się napięcia zasilania i~napięcie odniesienia.
 % UZUPEŁNIĆ: czas opóźnienia przy załączeniu i jego realizacja.
-% UZUPEŁNIĆ: dzielnik progów ±U_ref (R50–R52 = 4k/2k/4k daje 1,01 V, czyli próg
-% ok. 100,7 V; dla 120 V potrzeba 1,2 V, np. R51 = 2,49 kΩ) – decyzja autora.
 
 Próg zadziałania zabezpieczenia wynosi:
 \begin{equation}
@@ -1713,16 +1713,40 @@ odniesienia wynosi:
   = \SI{1,2}{\volt}.
   \label{eq:uov-uref}
 \end{equation}
-Przy rezystorach o~tolerancji \SI{0,1}{\percent} i~dokładnym napięciu
-odniesienia próg mieści się w~granicach:
+Progi $\pm U_\mathrm{ref}$ wytwarza dzielnik z~rezystorów R50, R51 i~R52,
+zasilany napięciami $\pm U_\mathrm{5}$, tak jak w~zabezpieczeniu
+nadprądowym (zależność~\eqref{eq:uoc-progi}). Przy skrajnych rezystorach
+$R_\mathrm{P1} = \SI{4}{\kilo\ohm}$ wymagana rezystancja środkowego
+rezystora wynosi:
+\begin{equation}
+  R_\mathrm{P2} = \frac{2R_\mathrm{P1}\, U_\mathrm{ref}}{U_\mathrm{5} - U_\mathrm{ref}}
+  = \frac{2 \cdot \SI{4}{\kilo\ohm} \cdot \SI{1,2}{\volt}}{\SI{5,03}{\volt} - \SI{1,2}{\volt}}
+  \approx \SI{2,51}{\kilo\ohm}.
+  \label{eq:uov-rp2}
+\end{equation}
+Przyjęto rezystor \SI{2,49}{\kilo\ohm} z~szeregu E96. Napięcie odniesienia
+i~próg zabezpieczenia wynoszą wtedy:
+\begin{equation}
+  \begin{aligned}
+    U_\mathrm{ref} &= \SI{5,03}{\volt} \cdot
+      \frac{\SI{2,49}{\kilo\ohm}}{2 \cdot \SI{4}{\kilo\ohm} + \SI{2,49}{\kilo\ohm}}
+      \approx \SI{1,195}{\volt}, \\
+    U_\mathrm{OV} &= \SI{1,195}{\volt} \cdot
+      \left(1 + \frac{\SI{990}{\kilo\ohm}}{\SI{10}{\kilo\ohm}}\right)
+      \approx \SI{119,5}{\volt}.
+  \end{aligned}
+  \label{eq:uov-wynik}
+\end{equation}
+Przy rezystorach dzielnika napięcia DC-link o~tolerancji \SI{0,1}{\percent}
+i~dokładnym napięciu odniesienia próg mieści się w~granicach:
 \begin{equation}
   \begin{aligned}
     U_\mathrm{OV,min} &= U_\mathrm{ref}
       \left(1 + \frac{0{,}999\,R_\mathrm{OV1}}{1{,}001\,R_\mathrm{OV2}}\right)
-      \approx \SI{119,8}{\volt}, \\
+      \approx \SI{119,2}{\volt}, \\
     U_\mathrm{OV,max} &= U_\mathrm{ref}
       \left(1 + \frac{1{,}001\,R_\mathrm{OV1}}{0{,}999\,R_\mathrm{OV2}}\right)
-      \approx \SI{120,2}{\volt},
+      \approx \SI{119,7}{\volt},
   \end{aligned}
   \label{eq:uov-tolerancja}
 \end{equation}
@@ -1731,7 +1755,7 @@ gdzie:
   U_\mathrm{OV,min},\ U_\mathrm{OV,max} & najmniejszy i~największy próg
     zabezpieczenia nadnapięciowego.
 \end{conditions}
-Przy progu zadziałania zabezpieczenia przez dzielnik płynie prąd
+Przy progu przez dzielnik napięcia DC-link płynie prąd
 \SI{0,12}{\milli\ampere}. Na każdym rezystorze górnej gałęzi występuje
 wtedy napięcie ok.~\SI{30}{\volt}, a~moc tracona w~nim nie przekracza
 \SI{4}{\milli\watt}.
