@@ -1452,8 +1452,8 @@ wszystkich zabezpieczeń zestawiono w~tabeli~\ref{tab:zabezpieczenia}.
 \end{table}
 
 % UZUPEŁNIĆ ze schematu KiCad: rozwiązanie ochrony przed odwrotną polaryzacją,
-% typ tranzystora Q9, dzielniki z TL431D (1,2 V i ±1 V), opóźnienie OV po
-% załączeniu, kasowanie zatrzasków, sygnalizacja zadziałania (wymaganie B7).
+% typ tranzystora Q9, dzielnik 1,2 V (OV), opóźnienie OV po załączeniu,
+% kasowanie zatrzasku OV i sygnalizacja OV.
 
 % ---------------------------------------------------------------------
 \subsection{Bezpiecznik}
@@ -1546,19 +1546,38 @@ napięciem wyższym od przyjętego przy ich doborze. Napięcie DC-link może
 wzrosnąć przy błędnej nastawie zasilacza albo wskutek energii zwracanej
 z~obciążenia indukcyjnego.
 
-Napięcie DC-link jest mierzone na dzielniku rezystancyjnym. Komparator TLV1842
-porównuje napięcie z~dzielnika z~napięciem odniesienia $U_\mathrm{ref}$,
-które wytwarza stabilizator z~układem TL431D~\cite{tl431}. Po przekroczeniu
-progu komparator ustawia zatrzask, który wystawia sygnał OV. Sygnał ten
-rozwiera wyłącznik nadnapięciowy i~przez sygnał FAULT wyłącza tranzystory
-mostka (podrozdział~\ref{subsec:zab-fault}). Zatrzask działa tak jak w~zabezpieczeniu nadprądowym
-(podrozdział~\ref{subsec:zab-oc}), więc sygnał OV trwa aż do jego
-świadomego skasowania, a~wyłącznik nie przełącza się wielokrotnie przy napięciu
-bliskim progu. Po załączeniu zasilania zabezpieczenie zaczyna działać
-z~opóźnieniem, aby nie zadziałało, zanim ustalą się napięcia zasilania
-i~napięcie odniesienia.
-% UZUPEŁNIĆ: sposób uzyskania 1,2 V ze stabilizatora TL431D, czas opóźnienia
-% przy załączeniu i jego realizacja, układ zatrzasku OV i sposób jego kasowania.
+Napięcie DC-link jest mierzone na dzielniku rezystancyjnym. Komparator
+TLV1842 porównuje napięcie z~dzielnika z~napięciem odniesienia
+$U_\mathrm{ref}$. Po przekroczeniu progu komparator ustawia zatrzask,
+który wystawia sygnał OV. Sygnał ten rozwiera wyłącznik nadnapięciowy
+i~przez sygnał FAULT wyłącza tranzystory mostka
+(podrozdział~\ref{subsec:zab-fault}). Zatrzask działa tak jak
+w~zabezpieczeniu nadprądowym (podrozdział~\ref{subsec:zab-oc}), więc
+sygnał OV trwa aż do jego świadomego skasowania, a~wyłącznik nie
+przełącza się wielokrotnie przy napięciu bliskim progu. Po załączeniu
+zasilania zabezpieczenie zaczyna działać z~opóźnieniem, aby nie
+zadziałało, zanim ustalą się napięcia zasilania i~napięcie odniesienia.
+% UZUPEŁNIĆ: czas opóźnienia przy załączeniu i jego realizacja.
+
+Napięcie odniesienia $U_\mathrm{ref}$ uzyskuje się dzielnikiem z~napięcia
+\SI{5}{\volt}, które wytwarza stabilizator z~układem TL431D. Jego napięcie
+wyjściowe wynosi~\cite{tl431}:
+\begin{equation}
+  U_\mathrm{5} = U_\mathrm{TL} \left(1 + \frac{R_\mathrm{S1}}{R_\mathrm{S2}}\right)
+  = \SI{2,495}{\volt} \cdot \left(1 + \frac{\SI{8,2}{\kilo\ohm}}{\SI{8,06}{\kilo\ohm}}\right)
+  \approx \SI{5,03}{\volt},
+  \label{eq:u5}
+\end{equation}
+gdzie:
+\begin{conditions}
+  U_\mathrm{5}                  & napięcie wyjściowe stabilizatora napięcia odniesienia, \\
+  U_\mathrm{TL}                 & napięcie odniesienia układu TL431D, \\
+  R_\mathrm{S1},\ R_\mathrm{S2} & rezystancje dzielnika stabilizatora.
+\end{conditions}
+% SPRAWDZIĆ: strona karty TL431 z napięciem odniesienia 2,495 V.
+Taki sam stabilizator wytwarza napięcie $-U_\mathrm{5}$, wykorzystywane
+w~zabezpieczeniu nadprądowym.
+% UZUPEŁNIĆ: rezystory dzielnika 1,2 V zasilanego z napięcia 5 V.
 
 Próg zadziałania zabezpieczenia wynosi:
 \begin{equation}
@@ -1583,16 +1602,16 @@ odniesienia wynosi:
   = \SI{1,2}{\volt}.
   \label{eq:uov-uref}
 \end{equation}
-Przy rezystorach o~tolerancji \SI{1}{\percent} i~dokładnym napięciu
+Przy rezystorach o~tolerancji \SI{0,1}{\percent} i~dokładnym napięciu
 odniesienia próg mieści się w~granicach:
 \begin{equation}
   \begin{aligned}
     U_\mathrm{OV,min} &= U_\mathrm{ref}
-      \left(1 + \frac{0{,}99\,R_\mathrm{OV1}}{1{,}01\,R_\mathrm{OV2}}\right)
-      \approx \SI{117,6}{\volt}, \\
+      \left(1 + \frac{0{,}999\,R_\mathrm{OV1}}{1{,}001\,R_\mathrm{OV2}}\right)
+      \approx \SI{119,8}{\volt}, \\
     U_\mathrm{OV,max} &= U_\mathrm{ref}
-      \left(1 + \frac{1{,}01\,R_\mathrm{OV1}}{0{,}99\,R_\mathrm{OV2}}\right)
-      \approx \SI{122,4}{\volt},
+      \left(1 + \frac{1{,}001\,R_\mathrm{OV1}}{0{,}999\,R_\mathrm{OV2}}\right)
+      \approx \SI{120,2}{\volt},
   \end{aligned}
   \label{eq:uov-tolerancja}
 \end{equation}
@@ -1601,7 +1620,6 @@ gdzie:
   U_\mathrm{OV,min},\ U_\mathrm{OV,max} & najmniejszy i~największy próg
     zabezpieczenia nadnapięciowego.
 \end{conditions}
-% SPRAWDZIĆ: tolerancja rezystorów dzielnika (przyjęto 1 %).
 Przy progu zadziałania zabezpieczenia przez dzielnik płynie prąd
 \SI{0,12}{\milli\ampere}. Na każdym rezystorze górnej gałęzi występuje
 wtedy napięcie ok.~\SI{30}{\volt}, a~moc tracona w~nim nie przekracza
@@ -1635,21 +1653,21 @@ przekroczy $I_\mathrm{DC,max} = \SI{10}{\ampere}$.
 
 Prąd w~ujemnej szynie DC-link mierzy bocznik. Spadek napięcia na nim
 wzmacnia wzmacniacz różnicowy na układzie OPA192, a~napięcie wzmacniacza
-porównują dwa komparatory TLV1842. Tworzą one komparator okienkowy
-o~progach $\pm U_\mathrm{OC}$, które wytwarza ten sam stabilizator co
-napięcie odniesienia zabezpieczenia nadnapięciowego, z~innym dzielnikiem. Okno jest potrzebne, ponieważ prąd w~tej szynie zmienia kierunek,
+porównują dwa komparatory układu TLV1842. Tworzą one komparator okienkowy
+o~progach $\pm U_\mathrm{OC}$, ponieważ prąd w~tej szynie zmienia kierunek,
 gdy energia wraca z~obciążenia przez diody mostka do kondensatorów.
 Zabezpieczenie działa więc przy przekroczeniu \SI{10}{\ampere} w~obu
-kierunkach. Po przekroczeniu progu komparator ustawia zatrzask zbudowany
-z~dwóch bramek NAND układu SN74LVC2G00, który wystawia sygnał OC. Sygnał
-ten przez sygnał FAULT wyłącza tranzystory mostka
-(podrozdział~\ref{subsec:zab-fault}). Po wyłączeniu tranzystorów prąd
-szybko maleje i~komparatory wracają do stanu spoczynkowego. Bez zatrzasku
-mostek załączyłby się ponownie, a~przy trwającym przeciążeniu
-zabezpieczenie działałoby cyklicznie. Zatrzask utrzymuje więc sygnał OC aż
-do jego świadomego skasowania.
-% UZUPEŁNIĆ: dzielnik progów ±1 V (ze stabilizatora TL431D)
-% i sposób kasowania zatrzasku (przycisk / sygnał z mikrokontrolera).
+kierunkach. Wyjście każdego komparatora steruje tranzystorem, a~oba
+tranzystory ustawiają zatrzask zbudowany z~dwóch bramek NAND układu
+SN74LVC2G00. Zatrzask wystawia sygnał OC, który przez sygnał FAULT
+wyłącza tranzystory mostka (podrozdział~\ref{subsec:zab-fault}). Po
+wyłączeniu tranzystorów prąd szybko maleje i~komparatory wracają do stanu
+spoczynkowego. Bez zatrzasku mostek załączyłby się ponownie, a~przy
+trwającym przeciążeniu zabezpieczenie działałoby cyklicznie. Zatrzask
+utrzymuje więc sygnał OC aż do jego świadomego skasowania, które następuje
+przy ponownym załączeniu zasilania układu zabezpieczeń. Zadziałanie
+zabezpieczenia sygnalizuje czerwona dioda LED (wymaganie B7).
+% SPRAWDZIĆ: kasowanie zatrzasku tylko przy załączeniu zasilania (C18, R43, R44, Q11).
 
 Komparatory reagują na wartość chwilową prądu. W~stanach aktywnych mostka
 przez bocznik płynie prąd dławików filtru wyjściowego, więc zabezpieczenie
@@ -1716,8 +1734,24 @@ gdzie:
                   nieodwracającego (R19, R9).
 \end{conditions}
 % SPRAWDZIĆ: podrozdział i strona Horowitz cz. 1 (wzmacniacz różnicowy, rozdz. 4).
-Wzmocnienie jest więc równe wymaganemu, a~progi komparatora okienkowego
-wynoszą $\pm U_\mathrm{OC} = \pm\SI{1}{\volt}$.
+Wzmocnienie jest więc równe wymaganemu.
+
+Progi komparatora okienkowego wytwarza dzielnik z~rezystorów R25, R26
+i~R27, zasilany napięciami $\pm U_\mathrm{5}$ ze stabilizatorów opisanych
+w~podrozdziale~\ref{subsec:zab-ov} (zależność~\eqref{eq:u5}):
+\begin{equation}
+  U_\mathrm{OC} = U_\mathrm{5}\, \frac{R_\mathrm{P2}}{2R_\mathrm{P1} + R_\mathrm{P2}}
+  = \SI{5,03}{\volt} \cdot \frac{\SI{2}{\kilo\ohm}}{2 \cdot \SI{4}{\kilo\ohm} + \SI{2}{\kilo\ohm}}
+  \approx \SI{1,01}{\volt},
+  \label{eq:uoc-progi}
+\end{equation}
+gdzie:
+\begin{conditions}
+  R_\mathrm{P1} & rezystancja skrajnych rezystorów dzielnika (R25, R27), \\
+  R_\mathrm{P2} & rezystancja środkowego rezystora dzielnika (R26).
+\end{conditions}
+Próg zabezpieczenia wynosi więc ok.~\SI{10,1}{\ampere} w~obu kierunkach,
+czyli praktycznie tyle, ile wymagano.
 
 % ---------------------------------------------------------------------
 \subsection{Wyłączanie tranzystorów sygnałem FAULT}
