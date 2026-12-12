@@ -1439,7 +1439,7 @@ wszystkich zabezpieczeń zestawiono w~tabeli~\ref{tab:zabezpieczenia}.
     Ochrona przed odwrotną polaryzacją (B4) & odwrotne podłączenie zasilacza
       & zablokowanie prądu zasilacza \\
     Nadnapięciowe (B3) & $U_\mathrm{DC} > \SI{120}{\volt}$
-      & rozwarcie wyłącznika nadnapięciowego, wyłączenie tranzystorów sygnałem FAULT \\
+      & rozwarcie wyłącznika nadnapięciowego, wyłączenie tranzystorów sygnałem FAULT do czasu skasowania zatrzasku \\
     Nadprądowe (B2) & $\left|i_\mathrm{DC}\right| > \SI{10}{\ampere}$
       & wyłączenie tranzystorów sygnałem FAULT do czasu skasowania zatrzasku \\
     Blokada podnapięciowa (B5) & zbyt niskie napięcie zasilania sterownika
@@ -1548,7 +1548,7 @@ napięciem wyższym od przyjętego przy ich doborze. Napięcie DC-link może
 wzrosnąć przy błędnej nastawie zasilacza albo wskutek energii zwracanej
 z~obciążenia indukcyjnego. Mierzymy je za pomocą dzielnika rezystancyjnego, a~komparator
 porównuje napięcie z~dzielnika z~napięciem odniesienia. Po przekroczeniu
-progu komparator wystawia sygnał OV, który rozwiera wyłącznik
+progu komparator ustawia zatrzask, który wystawia sygnał OV. Sygnał ten rozwiera wyłącznik
 nadnapięciowy i~przez sygnał FAULT wyłącza tranzystory mostka. Próg
 zadziałania wynosi:
 \begin{equation}
@@ -1575,9 +1575,15 @@ komparatora wynosi:
 \end{equation}
 Napięcie z~dzielnika porównuje komparator TLV1842, a~napięcie odniesienia
 $U_\mathrm{ref}$ wytwarza stabilizator z~układem TL431~\cite{tl431}.
-Komparator TLV1842 nie ma wewnętrznej histerezy~\cite[s.~7]{tlv1842}.
-% UZUPEŁNIĆ: sposób uzyskania 1,2 V ze stabilizatora TL431; histereza (rezystor
-% z wyjścia komparatora na wejście, jeśli jest na schemacie).
+Komparator TLV1842 nie ma wewnętrznej histerezy~\cite[s.~7]{tlv1842}, ale
+nie jest ona potrzebna. Wyjście komparatora ustawia zatrzask, tak jak
+w~zabezpieczeniu nadprądowym (podrozdział~\ref{subsec:zab-oc}), więc
+sygnał OV trwa aż do jego skasowania, a~wyłącznik nie przełącza się
+wielokrotnie przy napięciu bliskim progu. Po załączeniu zasilania
+zabezpieczenie zaczyna działać z~opóźnieniem, aby nie zadziałało, zanim
+ustalą się napięcia zasilania i~napięcie odniesienia.
+% UZUPEŁNIĆ: sposób uzyskania 1,2 V ze stabilizatora TL431, czas opóźnienia
+% przy załączeniu i jego realizacja, układ zatrzasku OV i sposób jego kasowania.
 Przy rezystorach o~tolerancji \SI{1}{\percent} i~dokładnym napięciu
 odniesienia próg mieści się w~granicach:
 \begin{equation}
