@@ -1485,12 +1485,11 @@ komparatora, izolatora cyfrowego i~sterownika bramkowego
 gdzie:
 \begin{conditions}
   t_\mathrm{OC}  & czas zadziałania zabezpieczenia nadprądowego, \\
-  t_\mathrm{K}   & opóźnienie komparatora TLV1842~\cite{tlv1842}, \\
+  t_\mathrm{K}   & opóźnienie komparatora TLV1842~\cite[s.~8]{tlv1842}, \\
   t_\mathrm{ISO} & opóźnienie izolatora ISO7720~\cite{iso7720}, \\
   t_\mathrm{UCC} & opóźnienie sterownika UCC27511A~\cite[s.~7]{ucc27511a}.
 \end{conditions}
-% SPRAWDZIĆ: numery stron w kartach TLV1842 (110 ns przy przesterowaniu 10 mV)
-% i ISO7720 (18,5 ns maks.)
+% SPRAWDZIĆ: numer strony w karcie ISO7720 (18,5 ns maks.)
 Czas zadziałania całego toru zmierzono
 w~podrozdziale~\ref{sec: Ocena działania zabezpieczeń}.
 
@@ -1574,7 +1573,11 @@ komparatora wynosi:
   = \SI{1,2}{\volt}.
   \label{eq:uov-uref}
 \end{equation}
-% UZUPEŁNIĆ: sposób wytworzenia U_ref = 1,2 V i typ komparatora OV, ewentualna histereza.
+Napięcie z~dzielnika porównuje komparator TLV1842, a~napięcie odniesienia
+$U_\mathrm{ref}$ wytwarza stabilizator z~układem TL431~\cite{tl431}.
+Komparator TLV1842 nie ma wewnętrznej histerezy~\cite[s.~7]{tlv1842}.
+% UZUPEŁNIĆ: sposób uzyskania 1,2 V ze stabilizatora TL431; histereza (rezystor
+% z wyjścia komparatora na wejście, jeśli jest na schemacie).
 Przy rezystorach o~tolerancji \SI{1}{\percent} i~dokładnym napięciu
 odniesienia próg mieści się w~granicach:
 \begin{equation}
