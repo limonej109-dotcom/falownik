@@ -69,8 +69,8 @@ Mapowanie rozdziałów na pliki:
 | 4 | Dobór elementów obwodu mocy falownika | `Text/6_3_PowerCircuitProject.tex` |
 | 5 | Symulacje | `Text/6_4_Simulations.tex` |
 | 6 | Wykonanie modelu falownika | `Text/6_5_InverterPrototype.tex` |
-| 7 | Badania eksperymentalne | `Text/6_6_Experiment.tex` |
-| 8 | Ocena przydatności dydaktycznej stanowiska | `Text/6_7_DidacticInverterUsage.tex` |
+| — | Badania eksperymentalne: wyłączony 2026-12-13 (zakomentowany `\include`), falownik nie zostanie zbudowany przed oddaniem pracy | `Text/6_6_Experiment.tex` |
+| 7 | Ocena przydatności dydaktycznej stanowiska | `Text/6_7_DidacticInverterUsage.tex` |
 | — | Podsumowanie | `Text/7_Summary.tex` |
 
 Stan na 2026-11-16: **rozdział 2 napisany w całości**, pozostałe rozdziały to
