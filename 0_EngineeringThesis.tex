@@ -77,6 +77,12 @@
 \newcommand{\zrodlo}[1]{%
   \par\vspace{3pt}{\centering\footnotesize Źródło: #1\par}}
 
+% Miejsce do uzupełnienia (czerwony tekst w PDF): \uzup{opis}
+\newcommand{\uzup}[1]{\textcolor{red}{[#1]}}
+% Pusta ramka zamiast rysunku do wstawienia: \rysunekdouzup{opis}
+\newcommand{\rysunekdouzup}[1]{%
+  \fbox{\parbox[c][45mm][c]{0.8\textwidth}{\centering\textcolor{red}{[#1]}}}}
+
 \def  \EQNSCALE {1.1}
 \def  \EQNTAB {1.1}
 \NewEnviron{EQNSIZE}{% 
