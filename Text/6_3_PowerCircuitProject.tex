@@ -349,7 +349,7 @@ tę przejmuje przetwornica SN6507 zasilająca kanał.
 \subsubsection*{Izolowane zasilanie kanału}
 
 Każdy kanał zasila osobna przetwornica przeciwsobna z~układem SN6507
-i~transformatorem Würth~750319692 o~przekładni 1:1,4~\cite[s.~29]{sn6507} z~odczepem środkowym
+i~transformatorem Würth~750319692~\cite[s.~29]{sn6507} o~przekładni 1:1,33~\cite[s.~1]{wurth750319692} z~odczepem środkowym
 uzwojenia wtórnego. Układ ten jest przeznaczony do izolowanych zasilaczy
 sterowników bramkowych, pracuje przy napięciu wejściowym od
 \SI{3}{\volt} do \SI{36}{\volt}, a~jego łączniki przewodzą prąd
@@ -358,8 +358,8 @@ do \SI{0,5}{\ampere}~\cite[s.~1]{sn6507}. Prostownik mostkowy z~odczepem
 odczepu~\cite[s.~29]{sn6507}. Przy napięciu wejściowym \SI{15}{\volt}
 napięcia te bez obciążenia wynoszą:
 \begin{equation}
-  U_\mathrm{S,max} = \pm n\, U_\mathrm{IN} = \pm 1{,}4 \cdot \SI{15}{\volt}
-  = \pm\SI{21}{\volt},
+  U_\mathrm{S,max} = \pm n\, U_\mathrm{IN} = \pm 1{,}33 \cdot \SI{15}{\volt}
+  \approx \pm\SI{20}{\volt},
   \label{eq:us-max}
 \end{equation}
 gdzie:
