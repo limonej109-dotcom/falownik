@@ -8,26 +8,26 @@
 % w PDF) i \rysunekdouzup{...} (pusta ramka). Po uzupełnieniu usunąć
 % makra i ten komentarz.
 
-Model symulacyjny falownika zbudowano w~programie
-LTspice~\uzup{wersja, np.~26.0.1}~\cite{ltspice}. Symulacje mają dwa cele.
-Pierwszym jest sprawdzenie elementów dobranych
-w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}. Drugim jest
-uzyskanie przebiegów odniesienia, z~którymi na zajęciach można porównać
-przebiegi zmierzone na stanowisku. Model składa się z~obwodu
-mocy oraz z~układu sterowania, który wytwarza sygnały bramkowe
-tranzystorów.
+Modele symulacyjne zbudowano w~programie
+LTspice~\uzup{wersja, np.~26.0.1}~\cite{ltspice}. Symulacje służą
+sprawdzeniu elementów dobranych
+w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}. Badano trzy
+części stanowiska: obwód mocy z~filtrami, zabezpieczenia oraz stabilizator
+napięć zasilania sterowników bramkowych. Każdą część zamodelowano
+\uzup{w~osobnym pliku / w~jednym wspólnym modelu}. Układu sterowania nie
+modelowano. Sygnały bramkowe tranzystorów podają idealne źródła napięcia.
 
-\subsection{Obwód mocy}
+\subsection{Obwód mocy z~filtrami}
 \label{subsec:model-obwod-mocy}
 
-Schemat obwodu mocy w~modelu pokazano na
+Schemat modelu obwodu mocy pokazano na
 rysunku~\ref{fig:model-obwod-mocy}. Odwzorowuje on stanowisko od zacisków
 zasilacza do odbiornika.
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{schemat obwodu mocy z~programu LTspice}
-  \caption{Schemat obwodu mocy w~modelu symulacyjnym}
+  \rysunekdouzup{schemat modelu obwodu mocy z~programu LTspice}
+  \caption{Model obwodu mocy z~filtrami}
   \label{fig:model-obwod-mocy}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
@@ -41,64 +41,90 @@ Kondensatory opisano pojemnością, rezystancją ESR i~indukcyjnością ESL
 \uzup{wartości ESR i~ESL albo: modelowano jako idealne}.
 
 Mostek H zbudowano z~tranzystorów opisanych modelem
-\uzup{IRFP260M, model SPICE producenta / inny model}. Bramki sterowano
-\uzup{idealnymi źródłami napięcia / modelem sterownika UCC27511A} przez
-rezystory $R_\mathrm{G} = \uzup{...}~\si{\ohm}$, z~napięciem
-$+\SI{12}{\volt}$ w~stanie załączenia i~$-\SI{5}{\volt}$ w~stanie
-wyłączenia. Źródło każdego sygnału bramkowego jest odniesione do źródła
-swojego tranzystora, tak jak w~izolowanych kanałach sterowników.
+\uzup{IRFP260M, model SPICE producenta / inny model}. Każdą bramkę zasila
+idealne źródło napięcia przez rezystor
+$R_\mathrm{G} = \uzup{...}~\si{\ohm}$. Źródło daje $+\SI{12}{\volt}$
+w~stanie załączenia i~$-\SI{5}{\volt}$ w~stanie wyłączenia i~jest odniesione
+do źródła swojego tranzystora. Przebiegi sygnałów bramkowych odpowiadają
+modulacji bipolarnej i~unipolarnej
+(podrozdział~\ref{sec: Metody modulacji PWM}) i~zawierają czas martwy
+$t_\mathrm{d}$. Wytworzono je
+\uzup{źródłami PULSE / źródłami behawioralnymi porównującymi sinusoidę
+z~nośną trójkątną}.
 
-Filtr wyjściowy LC odwzorowano zgodnie z~podrozdziałem~\ref{sec: Dobór filtra wyjściowego LC}.
-Dławiki opisano indukcyjnością $L_\mathrm{f}$ i~rezystancją uzwojeń
+Filtr wyjściowy LC odwzorowano zgodnie
+z~podrozdziałem~\ref{sec: Dobór filtra wyjściowego LC}. Dławiki opisano
+indukcyjnością $L_\mathrm{f}$ i~rezystancją uzwojeń
 \uzup{... \si{\milli\ohm}}, a~kondensator pojemnością
 $C_\mathrm{f} = \SI{22}{\micro\farad}$. Odbiornikiem jest
 \uzup{rezystor $R_\mathrm{o}$ / szeregowe połączenie $R_\mathrm{o}$
 i~$L_\mathrm{o}$}.
 
-\subsection{Układ sterowania}
-\label{subsec:model-sterowanie}
+\subsection{Zabezpieczenia}
+\label{subsec:model-zabezpieczenia}
 
-Sygnały bramkowe wytwarza układ sinusoidalnej modulacji PWM, opisanej
-w~podrozdziale~\ref{sec: Metody modulacji PWM}. Sygnał odniesienia
-o~częstotliwości $f_1$ i~amplitudzie $m_\mathrm{a}$ porównywany jest
-z~nośną trójkątną o~częstotliwości $f_\mathrm{s}$ i~amplitudzie
-\SI{1}{\volt}. Komparatory zrealizowano jako
-\uzup{źródła behawioralne / modele komparatorów}.
-
-W~modulacji bipolarnej jeden komparator steruje obiema gałęziami mostka.
-Para tranzystorów Q1 i~Q4 przewodzi, gdy sygnał odniesienia jest większy od
-nośnej, a~para Q2 i~Q3 w~przeciwnym przypadku. W~modulacji unipolarnej
-każda gałąź ma własny komparator. Gałąź A porównuje nośną z~sygnałem
-odniesienia, a~gałąź B z~tym samym sygnałem o~przeciwnym znaku.
-Metodę modulacji wybiera się \uzup{przełącznikiem w~modelu / osobnymi
-plikami modelu}.
-
-Między wyłączeniem jednego tranzystora gałęzi a~załączeniem drugiego
-wprowadzono czas martwy $t_\mathrm{d}$, realizowany przez
-\uzup{opóźnienie zbocza narastającego / przesunięcie progów komparatorów}.
-Schemat układu sterowania pokazano na
-rysunku~\ref{fig:model-sterowanie}.
+Model zabezpieczeń pokazano na rysunku~\ref{fig:model-zabezpieczenia}.
+Zawiera tory nadprądowy i~nadnapięciowy opisane
+w~podrozdziałach~\ref{subsec:zab-oc} i~\ref{subsec:zab-ov}.
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{schemat układu sterowania z~programu LTspice}
-  \caption{Schemat układu sterowania w~modelu symulacyjnym}
-  \label{fig:model-sterowanie}
+  \rysunekdouzup{schemat modelu zabezpieczeń z~programu LTspice}
+  \caption{Model zabezpieczeń nadprądowego i~nadnapięciowego}
+  \label{fig:model-zabezpieczenia}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
+
+Tor nadprądowy składa się z~bocznika \SI{5}{\milli\ohm}, wzmacniacza
+różnicowego z~układem OPA192, komparatorów TLV1842 i~zatrzasku. Tor
+nadnapięciowy składa się z~dzielnika napięcia DC-link, komparatora TLV1842
+i~zatrzasku. Napięcia odniesienia $\pm\SI{5}{\volt}$ wytwarzają
+stabilizatory z~układami TL431D. Wzmacniacz, komparatory i~TL431D opisano
+modelami producenta \uzup{tak / inne}, a~zatrzask
+\uzup{modelem bramek SN74LVC2G00 / idealnymi bramkami NAND}.
+
+Prąd bocznika wymuszono \uzup{źródłem prądu narastającym liniowo do ...
+\si{\ampere} / obwodem mocy z~podrozdziału~\ref{subsec:model-obwod-mocy}}.
+Napięcie DC-link wymuszono \uzup{źródłem napięcia narastającym do ...
+\si{\volt}}. Z~symulacji odczytuje się progi zadziałania obu zabezpieczeń
+oraz czas od przekroczenia progu do pojawienia się sygnału FAULT.
+
+\subsection{Stabilizator napięć zasilania sterowników}
+\label{subsec:model-stabilizator}
+
+Model stabilizatora jednego kanału sterownika pokazano na
+rysunku~\ref{fig:model-stabilizator}. Odwzorowuje on stabilizatory
+napięć $+\SI{12}{\volt}$ i~$-\SI{5}{\volt}$ z~układami TL431, opisane
+w~podrozdziale~\ref{sec: Dobór sterowników bramkowych}.
+
+\begin{figure}[htbp]
+  \centering
+  \rysunekdouzup{schemat modelu stabilizatora z~programu LTspice}
+  \caption{Model stabilizatora napięć zasilania sterownika}
+  \label{fig:model-stabilizator}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+
+Napięcie wejściowe stabilizatorów podaje
+\uzup{model przetwornicy z~układem SN6507 i~transformatorem / idealne
+źródło $\pm\SI{21}{\volt}$}. Obciążeniem jest
+\uzup{źródło prądu ... \si{\milli\ampere} odpowiadające średniemu prądowi
+bramki / model sterownika UCC27511A z~pojemnością bramki}. Z~symulacji
+odczytuje się napięcia wyjściowe stabilizatorów i~ich zmianę przy zmianie
+obciążenia \uzup{i~napięcia wejściowego}.
 
 \subsection{Parametry symulacji}
 \label{subsec:model-parametry}
 
-Parametry modelu zestawiono w~tabeli~\ref{tab:model-parametry}. Wartości
-elementów przyjęto z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika}.
-Indukcyjność filtru zależy od metody modulacji, ponieważ dla każdej metody
-dobrano inną liczbę dławików
-(tabela~\ref{tab:filtr-warianty-L}).
+Parametry modelu obwodu mocy zestawiono
+w~tabeli~\ref{tab:model-parametry}. Wartości elementów przyjęto
+z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika}. Indukcyjność
+filtru zależy od metody modulacji, ponieważ dla każdej metody dobrano inną
+liczbę dławików (tabela~\ref{tab:filtr-warianty-L}).
 
 \begin{table}[htbp]
   \centering
-  \caption{Parametry modelu symulacyjnego}
+  \caption{Parametry modelu obwodu mocy}
   \label{tab:model-parametry}
   \small
   \begin{tabular}{@{}l l l@{}}
@@ -127,9 +153,10 @@ dobrano inną liczbę dławików
 
 Maksymalny krok obliczeń ograniczono do \uzup{...}, czyli znacznie mniej
 niż okres przełączania i~czas martwy. Przy dłuższym kroku program pomijałby
-zbocza sygnałów PWM. Symulację prowadzono przez
-\uzup{...}~okresów napięcia wyjściowego. Do analizy w~podrozdziale~\ref{sec: Analiza przebiegów napięć i prądów}
-wybrano przebiegi po zaniku stanu nieustalonego, który wynika z~ładowania
+zbocza sygnałów bramkowych. Symulację prowadzono przez
+\uzup{...}~okresów napięcia wyjściowego. Do analizy
+w~podrozdziale~\ref{sec: Analiza przebiegów napięć i prądów} wybrano
+przebiegi po zaniku stanu nieustalonego, który wynika z~ładowania
 kondensatorów DC-link i~filtru.
 
 \section{Analiza przebiegów napięć i prądów}
