@@ -63,7 +63,39 @@ i~$L_\mathrm{o}$}.
 \subsection{Zabezpieczenia}
 \label{subsec:model-zabezpieczenia}
 
-Model zabezpieczeń pokazano na rysunku~\ref{fig:model-zabezpieczenia}.
+Model filtru wejściowego pokazano na rysunku~\ref{fig:model-filtr-wejsciowy}.
+Zawiera ochronę przed odwrotną polaryzacją
+(podrozdział~\ref{subsec:zab-polaryzacja}), baterię kondensatorów
+elektrolitycznych, dzielnik napięcia DC-link oraz wyłącznik nadnapięciowy
+(podrozdział~\ref{subsec:zab-ov}). Za wyłącznikiem dołączono kondensatory
+foliowe i~rezystor $R_{15}$, który zastępuje płytkę obwodu mocy. Oba układy
+pracują szeregowo w~tym samym torze zasilania, dlatego zamodelowano je
+razem. Rysunek podzielono na dwie części, które łączy górna szyna DC-link.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{\textwidth}
+    \centering
+    \includegraphics[width=0.95\textwidth]{Pictures/5_Simulations/model_filtr_wejsciowy_a.pdf}
+    \caption{ochrona przed odwrotną polaryzacją, kondensatory elektrolityczne i~dzielnik napięcia}
+    \label{fig:model-filtr-wejsciowy-a}
+  \end{subfigure}
+
+  \vspace{4mm}
+  \begin{subfigure}{\textwidth}
+    \centering
+    \includegraphics[width=0.95\textwidth]{Pictures/5_Simulations/model_filtr_wejsciowy_b.pdf}
+    \caption{wyłącznik nadnapięciowy i~kondensatory foliowe}
+    \label{fig:model-filtr-wejsciowy-b}
+  \end{subfigure}
+  \caption{Model filtru wejściowego}
+  \label{fig:model-filtr-wejsciowy}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+% SPRAWDZIĆ: Q1 w modelu to BCP53-16, na schemacie płytki (Q28) MMBTA92.
+% UZUPEŁNIĆ: wymuszenia (V1, V2) i przebiegi do podrozdziału 5.2.
+
+Model układów wykrywających pokazano na rysunku~\ref{fig:model-zabezpieczenia}.
 Zawiera tory nadprądowy i~nadnapięciowy opisane
 w~podrozdziałach~\ref{subsec:zab-oc} i~\ref{subsec:zab-ov}.
 
