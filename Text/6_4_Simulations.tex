@@ -131,17 +131,19 @@ w~podrozdziale~\ref{sec: Dobór sterowników bramkowych}.
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{schemat modelu stabilizatora z~programu LTspice}
+  \includegraphics[width=\textwidth]{Pictures/5_Simulations/model_stabilizator.pdf}
   \caption{Model stabilizatora napięć zasilania sterownika}
   \label{fig:model-stabilizator}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Napięcie wejściowe stabilizatorów podaje
-\uzup{model przetwornicy z~układem SN6507 i~transformatorem / idealne
-źródło $\pm\SI{20}{\volt}$}. Obciążeniem jest
-\uzup{źródło prądu ... \si{\milli\ampere} odpowiadające średniemu prądowi
-bramki / model sterownika UCC27511A z~pojemnością bramki}. Z~symulacji
+Napięcie wejściowe stabilizatorów podają idealne źródła $V_1$ i~$V_2$
+o~napięciu \SI{19,5}{\volt}. Jest to napięcie wyprostowane
+z~zależności~\eqref{eq:us-max} pomniejszone o~spadek napięcia na diodzie
+prostownika. Obciążeniem są rezystory $R_5 = \SI{480}{\ohm}$
+i~$R_{10} = \SI{200}{\ohm}$, przez które z~każdej szyny płynie prąd około
+\SI{25}{\milli\ampere}. Odpowiada on średniemu prądowi bramki
+z~zależności~\eqref{eq:ig} z~zapasem na pobór własny sterownika. Z~symulacji
 odczytuje się napięcia wyjściowe stabilizatorów i~ich zmianę przy zmianie
 obciążenia \uzup{i~napięcia wejściowego}.
 
