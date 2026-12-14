@@ -127,12 +127,15 @@ oraz czas od przekroczenia progu do pojawienia się sygnału FAULT.
 Model stabilizatora jednego kanału sterownika pokazano na
 rysunku~\ref{fig:model-stabilizator}. Odwzorowuje on stabilizatory
 napięć $+\SI{12}{\volt}$ i~$-\SI{5}{\volt}$ z~układami TL431, opisane
-w~podrozdziale~\ref{sec: Dobór sterowników bramkowych}.
+w~podrozdziale~\ref{sec: Dobór sterowników bramkowych}. Układ na rysunku
+odpowiada konfiguracji zasilania sterownika bramkowego, zastosowanej
+w~każdym z~czterech kanałów płytki sterowników. Potencjałem odniesienia
+modelu jest źródło sterowanego tranzystora.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{Pictures/5_Simulations/model_stabilizator.pdf}
-  \caption{Model stabilizatora napięć zasilania sterownika}
+  \caption{Model stabilizatora napięć zasilania sterownika bramkowego}
   \label{fig:model-stabilizator}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
