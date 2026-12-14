@@ -70,42 +70,26 @@ elektrolitycznych, dzielnik napięcia DC-link oraz wyłącznik nadnapięciowy
 (podrozdział~\ref{subsec:zab-ov}). Za wyłącznikiem dołączono kondensatory
 foliowe i~rezystor $R_{15}$, który zastępuje płytkę obwodu mocy. Oba układy
 pracują szeregowo w~tym samym torze zasilania, dlatego zamodelowano je
-razem. Rysunek podzielono na dwie części, które łączy górna szyna DC-link.
+razem.
 
-\begin{figure}[htbp]
+% Schemat szeroki: strona obrócona (pdflscape), aby etykiety były czytelne.
+\begin{landscape}
+\begin{figure}[p]
   \centering
-  \begin{subfigure}{\textwidth}
-    \centering
-    \includegraphics[width=0.95\textwidth]{Pictures/5_Simulations/model_filtr_wejsciowy_a.pdf}
-    \caption{ochrona przed odwrotną polaryzacją, kondensatory elektrolityczne i~dzielnik napięcia}
-    \label{fig:model-filtr-wejsciowy-a}
-  \end{subfigure}
-
-  \vspace{4mm}
-  \begin{subfigure}{\textwidth}
-    \centering
-    \includegraphics[width=0.95\textwidth]{Pictures/5_Simulations/model_filtr_wejsciowy_b.pdf}
-    \caption{wyłącznik nadnapięciowy i~kondensatory foliowe}
-    \label{fig:model-filtr-wejsciowy-b}
-  \end{subfigure}
+  \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_filtr_wejsciowy.pdf}
   \caption{Model filtru wejściowego}
   \label{fig:model-filtr-wejsciowy}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
+\end{landscape}
 % SPRAWDZIĆ: Q1 w modelu to BCP53-16, na schemacie płytki (Q28) MMBTA92.
 % UZUPEŁNIĆ: wymuszenia (V1, V2) i przebiegi do podrozdziału 5.2.
 
-Model układów wykrywających pokazano na rysunku~\ref{fig:model-zabezpieczenia}.
-Zawiera tory nadprądowy i~nadnapięciowy opisane
-w~podrozdziałach~\ref{subsec:zab-oc} i~\ref{subsec:zab-ov}.
+Model zabezpieczenia nadprądowego pokazano na
+rysunku~\ref{fig:model-zabezpieczenia}. Odwzorowuje on tor opisany
+w~podrozdziale~\ref{subsec:zab-oc}: wzmacniacz różnicowy, komparator okienkowy,
+funkcję OR na tranzystorach, zatrzask i~układ zerowania po włączeniu.
 
-\begin{figure}[htbp]
-  \centering
-  \rysunekdouzup{schemat modelu zabezpieczeń z~programu LTspice}
-  \caption{Model zabezpieczeń nadprądowego i~nadnapięciowego}
-  \label{fig:model-zabezpieczenia}
-  \zrodlo{opracowanie własne w~programie LTspice}
-\end{figure}
 
 Tor nadprądowy składa się z~bocznika \SI{5}{\milli\ohm}, wzmacniacza
 różnicowego z~układem OPA192, komparatorów TLV1842 i~zatrzasku. Tor
@@ -120,6 +104,17 @@ Prąd bocznika wymuszono \uzup{źródłem prądu narastającym liniowo do ...
 Napięcie DC-link wymuszono \uzup{źródłem napięcia narastającym do ...
 \si{\volt}}. Z~symulacji odczytuje się progi zadziałania obu zabezpieczeń
 oraz czas od przekroczenia progu do pojawienia się sygnału FAULT.
+
+% Schemat szeroki: strona obrócona (pdflscape), aby etykiety były czytelne.
+\begin{landscape}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_zabezpieczenie_nadpradowe.pdf}
+  \caption{Model zabezpieczenia nadprądowego}
+  \label{fig:model-zabezpieczenia}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+\end{landscape}
 
 \subsection{Stabilizator napięć zasilania sterowników}
 \label{subsec:model-stabilizator}
