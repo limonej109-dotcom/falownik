@@ -85,10 +85,20 @@ razem.
 % SPRAWDZIĆ: Q1 w modelu to BCP53-16, na schemacie płytki (Q28) MMBTA92.
 % UZUPEŁNIĆ: wymuszenia (V1, V2) i przebiegi do podrozdziału 5.2.
 
-Model zabezpieczenia nadprądowego pokazano na
-rysunku~\ref{fig:model-zabezpieczenia}. Odwzorowuje on tor opisany
-w~podrozdziale~\ref{subsec:zab-oc}: wzmacniacz różnicowy, komparator okienkowy,
-funkcję OR na tranzystorach, zatrzask i~układ zerowania po włączeniu.
+Model zabezpieczenia nadprądowego odwzorowuje tor opisany
+w~podrozdziale~\ref{subsec:zab-oc}. Wzmacniacz pomiarowy pokazano na
+rysunku~\ref{fig:model-wzmacniacz}, a~komparator okienkowy, funkcję OR na
+tranzystorach, zatrzask i~układ zerowania po włączeniu na
+rysunku~\ref{fig:model-zabezpieczenia}. Oba rysunki łączy sygnał
+\texttt{inverter\_current}, czyli napięcie wyjściowe wzmacniacza.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.55\textwidth]{Pictures/5_Simulations/model_wzmacniacz_pomiarowy.pdf}
+  \caption{Model wzmacniacza pomiarowego zabezpieczenia nadprądowego}
+  \label{fig:model-wzmacniacz}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
 
 
 Tor nadprądowy składa się z~bocznika \SI{5}{\milli\ohm}, wzmacniacza
@@ -110,7 +120,7 @@ oraz czas od przekroczenia progu do pojawienia się sygnału FAULT.
 \begin{figure}[p]
   \centering
   \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_zabezpieczenie_nadpradowe.pdf}
-  \caption{Model zabezpieczenia nadprądowego}
+  \caption{Model komparatorów i~zatrzasku zabezpieczenia nadprądowego}
   \label{fig:model-zabezpieczenia}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
