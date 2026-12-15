@@ -154,6 +154,11 @@ zasilania i~odniesienia.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
+Model nie zawiera obwodu mocy, dlatego prąd bocznika zadaje źródło
+prądu (podrozdział~\ref{subsec:sym-oc}). Z~symulacji odczytuje się progi
+zadziałania zabezpieczenia oraz czas od przekroczenia progu do zmiany
+sygnału OC.
+
 % Schemat szeroki: zawartość strony obrócona o 90° (lscape), aby etykiety były czytelne.
 \begin{landscape}
 \begin{figure}[p]
@@ -164,14 +169,6 @@ zasilania i~odniesienia.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 \end{landscape}
-
-Wzmacniacz OPA192, komparatory TLV1842 i~stabilizatory TL431D opisano
-modelami producenta. Zatrzask
-zbudowano z~modeli behawioralnych bramek SN74LVC2G00. Model nie zawiera obwodu mocy,
-dlatego prąd płynący przez bocznik zadaje źródło prądu. Jego przebiegi,
-narastanie liniowe i~skok, opisano w~podrozdziale~\ref{subsec:sym-oc}. Z~symulacji odczytuje się progi
-zadziałania zabezpieczenia oraz czas od przekroczenia progu do zmiany
-sygnału OC.
 
 \subsection{Zabezpieczenie nadnapięciowe i~ochrona przed odwrotną polaryzacją}
 \label{subsec:model-ov}
@@ -186,6 +183,23 @@ dołączono kondensatory foliowe i~rezystor $R_{15}$, który zastępuje
 płytkę obwodu mocy. Zasilacz zastępuje źródło napięcia, którego przebiegi
 opisano w~podrozdziałach~\ref{subsec:sym-ov}
 i~\ref{subsec:sym-polaryzacja}.
+
+Ochronę przed odwrotną polaryzacją zrealizowano jako idealną diodę.
+Kluczem jest tranzystor MOSFET z~kanałem typu p IXTH48P20P ($M_4$)
+w~dodatniej szynie zasilania. Steruje nim para tranzystorów pnp MMBTA92
+($Q_7$, $Q_8$) z~diodami BAS21 ($D_3$, $D_4$), połączona w~lustro prądowe,
+które porównuje napięcie przed kluczem i~za nim. Gdy napięcie zasilacza
+jest wyższe niż napięcie za kluczem, bramka jest ściągana w~dół przez
+rezystor i~tranzystor przewodzi z~małym spadkiem napięcia. Gdy napięcie
+za kluczem przewyższa napięcie zasilacza albo zasilacz podłączono
+odwrotnie, tranzystor pozostaje wyłączony, a~jego dioda wewnętrzna jest
+spolaryzowana zaporowo. Dioda Zenera EDZV12B ($D_2$) ogranicza napięcie
+bramka--źródło tranzystora do \SI{12}{\volt}.
+
+Wyłącznikiem nadnapięciowym jest drugi tranzystor IXTH48P20P ($M_2$),
+także z~diodą Zenera ograniczającą napięcie bramka--źródło ($D_1$).
+Jego bramką sterują tranzystory $Q_1$, $Q_2$ i~$Q_3$, które przenoszą
+sygnał sterujący na potencjał dodatniej szyny zasilania.
 
 % Schemat szeroki: zawartość strony obrócona o 90° (lscape), aby etykiety były czytelne.
 \begin{landscape}
@@ -206,8 +220,7 @@ wykrywającego przepięcie. Układ wykrywający zamodelowano osobno
 (rys.~\ref{fig:model-ov-detekcja}). Ma on taką samą budowę jak tor
 nadprądowy z~podrozdziału~\ref{subsec:model-zabezpieczenia}, a~zamiast
 wzmacniacza pomiarowego napięcie podaje na niego dzielnik napięcia DC-link
-(podrozdział~\ref{subsec:zab-ov}). Komparatory i~zatrzask opisano tymi
-samymi modelami co w~torze nadprądowym.
+(podrozdział~\ref{subsec:zab-ov}).
 
 \begin{figure}[htbp]
   \centering
