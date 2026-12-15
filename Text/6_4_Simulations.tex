@@ -85,28 +85,40 @@ i~pojemność równoległą dławika przyjęto
 rezonans pasożytniczy dławika, który powodowałby w~symulacji nierzeczywiste
 oscylacje.
 
+Odbiornikiem jest rezystor $R_\mathrm{o}$. W~badaniu wpływu obciążenia
+(podrozdział~\ref{subsec:sym-obciazenia}) dołączano do niego szeregowo
+indukcyjność $L_\mathrm{o}$.
+
 \begin{table}[H]
   \centering
   \caption{Parametry elementów biernych w~modelu obwodu mocy}
   \label{tab:model-pasozytnicze}
   \small
-  \begin{tabular}{@{}L{46mm} C{20mm} C{22mm} C{16mm} L{40mm}@{}}
+  \begin{tabular}{@{}L{31mm} L{33mm} C{16mm} C{20mm} C{12mm} L{31mm}@{}}
     \toprule
-    \textbf{Element} & \textbf{Wartość} & \textbf{ESR / $R_\mathrm{s}$} & \textbf{ESL} & \textbf{Uwagi} \\
+    \textbf{Element} & \textbf{Typ} & \textbf{Wartość} & \textbf{ESR / $R_\mathrm{s}$} & \textbf{ESL} & \textbf{Uwagi} \\
     \midrule
-    Kondensator elektrolityczny Nichicon LGG2C152MELB35 (3~szt.)
+    \multicolumn{6}{@{}l}{\textit{Kondensatory DC-link}} \\
+    \cmidrule{1-6}
+    Kondensator elektrolityczny (3~szt.) & Nichicon LGG2C152MELB35
       & \SI{1500}{\micro\farad} & \SI{0,13}{\ohm} & \SI{50}{\nano\henry}
       & ESR z~zależności~\eqref{eq:esr-el}, ESL przyjęta \\
-    Kondensator foliowy DC-link TDK B32774D4106 (2~szt.)
+    \cmidrule{1-6}
+    Kondensator foliowy (2~szt.) & TDK B32774D4106
       & \SI{10}{\micro\farad} & \SI{10,9}{\milli\ohm} & \SI{24}{\nano\henry}
       & z~karty katalogowej \\
-    Dławiki filtru w~jednym przewodzie, 3~$\times$ Bourns 1140-221K-RC (bipolarna)
+    \midrule
+    \multicolumn{6}{@{}l}{\textit{Filtr wyjściowy LC}} \\
+    \cmidrule{1-6}
+    Dławiki w~jednym przewodzie, modulacja bipolarna & 3~$\times$ Bourns 1140-221K-RC
       & \SI{0,66}{\milli\henry} & \SI{0,15}{\ohm} & ---
       & $R_\mathrm{p} = \SI{10}{\kilo\ohm}$, $C_\mathrm{p} = \SI{10}{\pico\farad}$ (przyjęte) \\
-    Dławik filtru w~jednym przewodzie, 1~$\times$ Bourns 1140-221K-RC (unipolarna)
+    \cmidrule{1-6}
+    Dławik w~jednym przewodzie, modulacja unipolarna & 1~$\times$ Bourns 1140-221K-RC
       & \SI{0,22}{\milli\henry} & \SI{50}{\milli\ohm} & ---
       & $R_\mathrm{p} = \SI{10}{\kilo\ohm}$, $C_\mathrm{p} = \SI{10}{\pico\farad}$ (przyjęte) \\
-    Kondensator filtru TDK B32796E2226
+    \cmidrule{1-6}
+    Kondensator & TDK B32796E2226
       & \SI{22}{\micro\farad} & \SI{3,2}{\milli\ohm} & \SI{30}{\nano\henry}
       & z~karty katalogowej \\
     \bottomrule
@@ -117,10 +129,6 @@ oscylacje.
   \zrodlo{opracowanie własne na podstawie~\cite[tab.~parametrów]{nichicon_lgg},
     \cite[s.~7]{tdk_b32774}, \cite[s.~22.4]{bourns_1140}, \cite[s.~7]{tdk_b3279x}}
 \end{table}
-
-Odbiornikiem jest rezystor $R_\mathrm{o}$. W~badaniu wpływu obciążenia
-(podrozdział~\ref{subsec:sym-obciazenia}) dołączano do niego szeregowo
-indukcyjność $L_\mathrm{o}$.
 
 \subsection{Zabezpieczenia}
 \label{subsec:model-zabezpieczenia}
