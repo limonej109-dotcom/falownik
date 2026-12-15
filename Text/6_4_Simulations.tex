@@ -14,8 +14,8 @@ sprawdzeniu elementów dobranych
 w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}. Badano trzy
 części stanowiska: obwód mocy z~filtrami, zabezpieczenia oraz stabilizator
 napięć zasilania sterowników bramkowych. Każdą część zamodelowano
-w~osobnym pliku. Układu sterowania nie
-modelowano. Sygnały bramkowe tranzystorów podają idealne źródła napięcia.
+w~osobnym pliku. Mikrokontrolera nie modelowano. Sygnały PWM wytwarza
+model modulatora zbudowany ze źródeł behawioralnych.
 
 \subsection{Obwód mocy z~filtrami}
 \label{subsec:model-obwod-mocy}
@@ -32,33 +32,93 @@ zasilacza do odbiornika.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Zasilacz zastąpiono idealnym źródłem napięcia stałego
-. DC-link tworzą
+Zasilacz zastąpiono idealnym źródłem napięcia stałego. DC-link tworzą
 kondensatory elektrolityczne o~łącznej pojemności
 $C_\mathrm{DC} = \SI{4,5}{\milli\farad}$ oraz dwa kondensatory foliowe
 \SI{10}{\micro\farad} (podrozdział~\ref{sec: Dobór kondensatorów DC-link}).
-Kondensatory opisano pojemnością, rezystancją ESR i~indukcyjnością ESL
-\uzup{wartości ESR i~ESL albo: modelowano jako idealne}.
+Kondensatory opisano pojemnością, rezystancją ESR i~indukcyjnością ESL.
+Dla kondensatorów foliowych przyjęto z~karty katalogowej
+$\mathrm{ESR} = \SI{10,9}{\milli\ohm}$ i~$\mathrm{ESL} = \SI{24}{\nano\henry}$~\cite[s.~7]{tdk_b32774}.
+Dla kondensatorów elektrolitycznych przyjęto
+$\mathrm{ESL} = \SI{50}{\nano\henry}$, tak samo jak
+w~podrozdziale~\ref{sec: Dobór kondensatorów DC-link}. Ich karta katalogowa
+nie podaje rezystancji ESR, lecz współczynnik strat
+$\operatorname{tg}\delta = 0{,}15$ przy częstotliwości
+\SI{120}{\hertz}~\cite[tab.~parametrów]{nichicon_lgg}, z~którego wyznaczono:
+\begin{equation}
+  \mathrm{ESR} = \frac{\operatorname{tg}\delta}{2\pi f C_1}
+  = \frac{0{,}15}{2\pi \cdot \SI{120}{\hertz} \cdot \SI{1500}{\micro\farad}}
+  \approx \SI{0,13}{\ohm},
+  \label{eq:esr-el}
+\end{equation}
+gdzie:
+\begin{conditions}
+  \mathrm{ESR}              & rezystancja szeregowa kondensatora, \\
+  \operatorname{tg}\delta   & współczynnik strat, \\
+  f                         & częstotliwość pomiaru współczynnika strat, \\
+  C_1                       & pojemność jednego kondensatora elektrolitycznego.
+\end{conditions}
 
-Mostek H zbudowano z~tranzystorów opisanych modelem
-\uzup{IRFP260M, model SPICE producenta / inny model}. Każdą bramkę zasila
-idealne źródło napięcia przez rezystor
-$R_\mathrm{G} = \uzup{...}~\si{\ohm}$. Źródło daje $+\SI{12}{\volt}$
-w~stanie załączenia i~$-\SI{5}{\volt}$ w~stanie wyłączenia i~jest odniesione
-do źródła swojego tranzystora. Przebiegi sygnałów bramkowych odpowiadają
-modulacji bipolarnej i~unipolarnej
-(podrozdział~\ref{sec: Metody modulacji PWM}) i~zawierają czas martwy
-$t_\mathrm{d}$. Wytworzono je
-\uzup{źródłami PULSE / źródłami behawioralnymi porównującymi sinusoidę
-z~nośną trójkątną}.
+Mostek H zbudowano z~tranzystorów opisanych modelem SPICE tranzystora
+IRFP260M. Sygnały sterujące tranzystorami wytwarza model modulatora PWM,
+zbudowany ze źródeł behawioralnych programu LTspice. Nośna trójkątna
+o~częstotliwości $f_\mathrm{s}$ i~wartościach od $-1$ do $1$ jest
+porównywana z~sinusoidalnym sygnałem odniesienia o~częstotliwości $f_1$,
+pomnożonym przez współczynnik $m_\mathrm{a}$. Przy modulacji bipolarnej
+wynik porównania steruje jednocześnie tranzystorami $Q_1$ i~$Q_4$, a~jego
+negacja tranzystorami $Q_2$ i~$Q_3$. Przy modulacji unipolarnej gałąź~a
+steruje porównanie nośnej z~sygnałem odniesienia, a~gałąź~b porównanie
+nośnej z~sygnałem odwróconym
+(podrozdział~\ref{sec: Metody modulacji PWM}).
+
+Czas martwy wytwarza opóźnienie zbocza narastającego sygnału każdego
+tranzystora. Sygnał ładuje kondensator przez rezystor, a~sygnał wyjściowy
+przechodzi w~stan wysoki dopiero wtedy, gdy napięcie kondensatora
+przekroczy połowę poziomu wysokiego. Zbocze opadające nie jest
+opóźniane. Tranzystor wyłącza się więc od razu, a~drugi tranzystor tej
+samej gałęzi załącza się z~opóźnieniem:
+\begin{equation}
+  t_\mathrm{d} = R_\mathrm{DT}\, C_\mathrm{DT} \ln 2,
+  \label{eq:td-model}
+\end{equation}
+gdzie:
+\begin{conditions}
+  t_\mathrm{d}                     & czas martwy, \\
+  R_\mathrm{DT},\ C_\mathrm{DT}     & rezystancja i~pojemność układu opóźniającego.
+\end{conditions}
+Model przyjmuje $R_\mathrm{DT} = \SI{1}{\kilo\ohm}$ i~wyznacza
+pojemność $C_\mathrm{DT}$ z~zadanego czasu martwego.
+
+Sygnały PWM o~poziomach \SI{0}{\volt} i~\SI{5}{\volt} przechodzą przez
+modele izolatorów cyfrowych, tak jak na płytce sterowników. Sterowniki
+bramkowe UCC27511A zasymulowano w~uproszczeniu. Za izolatorem każdego
+kanału źródło behawioralne podaje na bramkę napięcie $+\SI{12}{\volt}$
+w~stanie załączenia i~$-\SI{5}{\volt}$ w~stanie wyłączenia, odniesione
+do źródła sterowanego tranzystora. Uproszczony model nie uwzględnia
+opóźnień ani ograniczenia prądu wyjściowego sterownika. Rezystory
+bramkowe przyjęto takie jak na płytce sterowników:
+$R_\mathrm{G,on} = \SI{10}{\ohm}$ przy załączaniu (wyjście OUTH)
+i~$R_\mathrm{G,off} = \SI{5}{\ohm}$ przy wyłączaniu (wyjście OUTL).
 
 Filtr wyjściowy LC odwzorowano zgodnie
-z~podrozdziałem~\ref{sec: Dobór filtra wyjściowego LC}. Dławiki opisano
-indukcyjnością $L_\mathrm{f}$ i~rezystancją uzwojeń
-\uzup{... \si{\milli\ohm}}, a~kondensator pojemnością
-$C_\mathrm{f} = \SI{22}{\micro\farad}$. Odbiornikiem jest
-\uzup{rezystor $R_\mathrm{o}$ / szeregowe połączenie $R_\mathrm{o}$
-i~$L_\mathrm{o}$}.
+z~podrozdziałem~\ref{sec: Dobór filtra wyjściowego LC}. Szeregowo
+połączone dławiki w~każdym przewodzie wyjściowym zastąpiono jednym dławikiem
+o~indukcyjności $L_\mathrm{f}/2$. Jego rezystancja szeregowa jest sumą
+rezystancji uzwojeń dławików. Dla trzech dławików wynosi
+$3 \cdot \SI{50}{\milli\ohm} = \SI{0,15}{\ohm}$, a~dla jednego dławika \SI{50}{\milli\ohm}~\cite[s.~22.4]{bourns_1140}.
+Karta katalogowa dławików nie podaje strat w~rdzeniu ani pojemności
+międzyzwojowej, dlatego dla całego szeregowego połączenia dławików
+oszacowano rezystancję równoległą \SI{10}{\kilo\ohm} i~pojemność
+równoległą \SI{10}{\pico\farad}.
+Rezystancja równoległa tłumi rezonans dławika z~jego pojemnością
+międzyzwojową, który bez niej wywoływałby w~symulacji nierzeczywiste
+oscylacje. Kondensator filtru opisano pojemnością
+$C_\mathrm{f} = \SI{22}{\micro\farad}$,
+$\mathrm{ESR} = \SI{3,2}{\milli\ohm}$
+i~$\mathrm{ESL} = \SI{30}{\nano\henry}$~\cite[s.~7]{tdk_b3279x}.
+Odbiornikiem jest rezystor $R_\mathrm{o}$. W~badaniu wpływu obciążenia
+(podrozdział~\ref{subsec:sym-obciazenia}) dołączano do niego szeregowo
+indukcyjność $L_\mathrm{o}$.
 
 \subsection{Zabezpieczenia}
 \label{subsec:model-zabezpieczenia}
