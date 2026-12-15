@@ -65,16 +65,14 @@ sterujące tranzystorami.
 Model umożliwia też ustawienie czasu martwego $t_\mathrm{d}$
 (podrozdział~\ref{sec: Zasada działania falowników napięcia}).
 
-Sygnały PWM o~poziomach \SI{0}{\volt} i~\SI{5}{\volt} przechodzą przez
-modele izolatorów cyfrowych, tak jak na płytce sterowników. Sterowniki
-bramkowe UCC27511A zasymulowano w~uproszczeniu. Za izolatorem każdego
-kanału źródło behawioralne podaje na bramkę napięcie $+\SI{12}{\volt}$
-w~stanie załączenia i~$-\SI{5}{\volt}$ w~stanie wyłączenia, odniesione
-do źródła sterowanego tranzystora. Uproszczony model nie uwzględnia
-opóźnień ani ograniczenia prądu wyjściowego sterownika. Rezystory
-bramkowe przyjęto takie jak na płytce sterowników:
-$R_\mathrm{G,on} = \SI{10}{\ohm}$ przy załączaniu (wyjście OUTH)
-i~$R_\mathrm{G,off} = \SI{5}{\ohm}$ przy wyłączaniu (wyjście OUTL).
+Sygnały PWM przechodzą przez modele izolatorów cyfrowych, tak jak na
+płytce sterowników. Sterowniki bramkowe UCC27511A zamodelowano
+w~uproszczeniu. Zasila je model stabilizatora
+z~podrozdziału~\ref{subsec:model-stabilizator}, dlatego napięcie
+bramka--źródło wynosi $+\SI{12}{\volt}$ w~stanie załączenia
+i~$-\SI{5}{\volt}$ w~stanie wyłączenia. Rezystory bramkowe
+przyjęto takie jak na płytce: $R_\mathrm{G,on} = \SI{10}{\ohm}$ na
+wyjściu OUTH i~$R_\mathrm{G,off} = \SI{5}{\ohm}$ na wyjściu OUTL.
 
 Filtr wyjściowy LC odwzorowano zgodnie
 z~podrozdziałem~\ref{sec: Dobór filtra wyjściowego LC}. Szeregowo
