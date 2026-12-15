@@ -130,36 +130,19 @@ indukcyjność $L_\mathrm{o}$.
     \cite[s.~7]{tdk_b32774}, \cite[s.~22.4]{bourns_1140}, \cite[s.~7]{tdk_b3279x}}
 \end{table}
 
-\subsection{Zabezpieczenia}
+\subsection{Zabezpieczenie nadprądowe}
 \label{subsec:model-zabezpieczenia}
 
-Model filtru wejściowego pokazano na rysunku~\ref{fig:model-filtr-wejsciowy}.
-Zawiera ochronę przed odwrotną polaryzacją
-(podrozdział~\ref{subsec:zab-polaryzacja}), baterię kondensatorów
-elektrolitycznych, dzielnik napięcia DC-link oraz wyłącznik nadnapięciowy
-(podrozdział~\ref{subsec:zab-ov}). Za wyłącznikiem dołączono kondensatory
-foliowe i~rezystor $R_{15}$, który zastępuje płytkę obwodu mocy. Oba układy
-pracują szeregowo w~tym samym torze zasilania, dlatego zamodelowano je
-razem.
-
-% Schemat szeroki: zawartość strony obrócona o 90° (lscape), aby etykiety były czytelne.
-\begin{landscape}
-\begin{figure}[p]
-  \centering
-  \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_filtr_wejsciowy.pdf}
-  \caption{Model filtru wejściowego}
-  \label{fig:model-filtr-wejsciowy}
-  \zrodlo{opracowanie własne w~programie LTspice}
-\end{figure}
-\end{landscape}
-% SPRAWDZIĆ: Q1 w modelu to BCP53-16, na schemacie płytki (Q28) MMBTA92.
-
 Model zabezpieczenia nadprądowego odwzorowuje tor opisany
-w~podrozdziale~\ref{subsec:zab-oc}. Wzmacniacz pomiarowy pokazano na
-rysunku~\ref{fig:model-wzmacniacz}, a~komparator okienkowy, funkcję OR na
-tranzystorach, zatrzask i~układ zerowania po włączeniu na
-rysunku~\ref{fig:model-zabezpieczenia}. Oba rysunki łączy sygnał
-\texttt{inverter\_current}, czyli napięcie wyjściowe wzmacniacza.
+w~podrozdziale~\ref{subsec:zab-oc}. Składa się on z~bocznika
+\SI{5}{\milli\ohm}, wzmacniacza różnicowego z~układem OPA192, komparatora
+okienkowego z~dwoma komparatorami TLV1842, funkcji OR na tranzystorach
+oraz zatrzasku z~układem zerowania po włączeniu zasilania. Napięcia
+odniesienia $\pm\SI{5}{\volt}$ wytwarzają stabilizatory z~układami TL431D.
+Wzmacniacz pomiarowy pokazano na rysunku~\ref{fig:model-wzmacniacz},
+a~pozostałą część toru na rysunku~\ref{fig:model-zabezpieczenia}. Oba
+rysunki łączy sygnał \texttt{inverter\_current}, czyli napięcie wyjściowe
+wzmacniacza.
 
 \begin{figure}[htbp]
   \centering
@@ -168,22 +151,6 @@ rysunku~\ref{fig:model-zabezpieczenia}. Oba rysunki łączy sygnał
   \label{fig:model-wzmacniacz}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
-
-
-Tor nadprądowy składa się z~bocznika \SI{5}{\milli\ohm}, wzmacniacza
-różnicowego z~układem OPA192, komparatorów TLV1842 i~zatrzasku. Tor
-nadnapięciowy składa się z~dzielnika napięcia DC-link, komparatora TLV1842
-i~zatrzasku. Napięcia odniesienia $\pm\SI{5}{\volt}$ wytwarzają
-stabilizatory z~układami TL431D. Wzmacniacz, komparatory i~TL431D opisano
-modelami producenta \uzup{tak / inne}, a~zatrzask
-\uzup{modelem bramek SN74LVC2G00 / idealnymi bramkami NAND}.
-
-Prąd bocznika wymuszono źródłem prądu, a~napięcie DC-link źródłem
-napięcia zastępującym zasilacz w~modelu filtru wejściowego. Przebiegi
-wymuszeń opisano w~podrozdziałach~\ref{subsec:sym-oc}
-i~\ref{subsec:sym-ov}. Z~symulacji odczytuje się progi zadziałania obu
-zabezpieczeń oraz czas od przekroczenia progu do zmiany sygnałów OC
-i~OV.
 
 % Schemat szeroki: zawartość strony obrócona o 90° (lscape), aby etykiety były czytelne.
 \begin{landscape}
@@ -195,6 +162,42 @@ i~OV.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 \end{landscape}
+
+Wzmacniacz OPA192 i~stabilizatory TL431D opisano modelami producenta
+\uzup{tak / inne}. Komparatory TLV1842 opisano uproszczonym modelem
+behawioralnym, ponieważ model producenta zatrzymywał symulację. Zatrzask
+zbudowano z~modeli behawioralnych bramek SN74LVC2G00. Prąd bocznika
+wymusza źródło prądu, którego przebiegi opisano
+w~podrozdziale~\ref{subsec:sym-oc}. Z~symulacji odczytuje się progi
+zadziałania zabezpieczenia oraz czas od przekroczenia progu do zmiany
+sygnału OC.
+
+\subsection{Zabezpieczenie nadnapięciowe i~ochrona przed odwrotną polaryzacją}
+\label{subsec:model-ov}
+
+Oba układy pracują szeregowo w~torze zasilania, dlatego zamodelowano je
+razem w~modelu filtru wejściowego (rys.~\ref{fig:model-filtr-wejsciowy}).
+Model zawiera ochronę przed odwrotną polaryzacją
+(podrozdział~\ref{subsec:zab-polaryzacja}), baterię kondensatorów
+elektrolitycznych, dzielnik napięcia DC-link oraz wyłącznik
+nadnapięciowy (podrozdział~\ref{subsec:zab-ov}). Za wyłącznikiem
+dołączono kondensatory foliowe i~rezystor $R_{15}$, który zastępuje
+płytkę obwodu mocy. Zasilacz zastępuje źródło napięcia, którego przebiegi
+opisano w~podrozdziałach~\ref{subsec:sym-ov}
+i~\ref{subsec:sym-polaryzacja}.
+
+% Schemat szeroki: zawartość strony obrócona o 90° (lscape), aby etykiety były czytelne.
+\begin{landscape}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_filtr_wejsciowy.pdf}
+  \caption{Model filtru wejściowego z~zabezpieczeniem nadnapięciowym
+    i~ochroną przed odwrotną polaryzacją}
+  \label{fig:model-filtr-wejsciowy}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+\end{landscape}
+% SPRAWDZIĆ: Q1 w modelu to BCP53-16, na schemacie płytki (Q28) MMBTA92.
 
 \subsection{Stabilizator napięć zasilania sterowników}
 \label{subsec:model-stabilizator}
