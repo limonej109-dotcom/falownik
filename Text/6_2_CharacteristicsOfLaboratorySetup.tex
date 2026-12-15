@@ -65,6 +65,28 @@ napięć, w~kolejności \SI{48}{\volt}~/~\SI{100}{\volt}.
 Próg zabezpieczenia nadprądowego wyznacza największy prąd zmierzony na boczniku, który znajduje się na ujemnej szynie DC-linka
 (podrozdział~\ref{sec: Architektura projektowanego stanowiska}). Moc średnią i~średni prąd
 zasilacza podano dla obciążenia rezystancyjnego i~$m_\mathrm{a} = 1$.
+
+Prąd \SI{10}{\ampere} jest prądem największym, a~nie nominalnym. Jako
+nominalny przyjęto prąd wyjściowy o~wartości skutecznej \SI{5}{\ampere},
+czyli o~amplitudzie ok.~\SI{7}{\ampere}. Przy takim prądzie wartość
+szczytowa prądu dławika razem z~tętnieniami nie przekracza progu
+zabezpieczenia nadprądowego w~żadnym wariancie filtra wyjściowego
+(tabela~\ref{tab:filtr-warianty-L}), a~dławiki filtru pracują z~zapasem
+względem dopuszczalnego prądu skutecznego \SI{7,4}{\ampere}
+(podrozdział~\ref{sec: Dobór filtra wyjściowego LC}). Przy napięciu
+\SI{48}{\volt} i~$m_\mathrm{a} = 1$ prąd ten płynie przez odbiornik
+o~rezystancji:
+\begin{equation}
+  R_\mathrm{o,nom} = \frac{m_\mathrm{a}\, U_\mathrm{DC}}{\hat{I}_\mathrm{o,nom}}
+  = \frac{1 \cdot \SI{48}{\volt}}{\SI{7}{\ampere}} \approx \SI{6,8}{\ohm},
+  \label{eq:ro-nom}
+\end{equation}
+gdzie:
+\begin{conditions}
+  R_\mathrm{o,nom}         & nominalna rezystancja odbiornika, \\
+  \hat{I}_\mathrm{o,nom}   & amplituda nominalnego prądu wyjściowego, \\
+  m_\mathrm{a}             & współczynnik modulacji amplitudowej.
+\end{conditions}
 Parametry te są punktem wyjścia do doboru elementów
 w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
 % SPRAWDZIĆ: próg zabezpieczenia nadnapięciowego (120 V) i zakres t_d (0,5-2 us)
@@ -85,12 +107,16 @@ w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
                                            & $I_\mathrm{DC,max}$    & \SI{10}{\ampere} \\
     Średni prąd zasilacza (obciążenie R)   & $I_\mathrm{DC}$        & $\leq \SI{5}{\ampere}$ \\
     Szczytowa moc chwilowa                 & $p_\mathrm{max}$       & \SI{480}{\watt} / \SI{1000}{\watt} \\
-    Moc średnia (obciążenie R)             & $P$                    & \SI{240}{\watt} / \SI{500}{\watt} \\
+    Największa moc średnia (obciążenie R)  & $P$                    & \SI{240}{\watt} / \SI{500}{\watt} \\
     Próg zabezpieczenia nadnapięciowego    & $U_\mathrm{OV}$        & \SI{120}{\volt} \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Strona AC}} \\
     Wartość skuteczna napięcia wyjściowego ($m_\mathrm{a} = 1$)
                                            & $U_{\mathrm{o}(1)}$   & \SI{33,9}{\volt} / \SI{70,7}{\volt} \\
+    Nominalny prąd wyjściowy (wartość skuteczna / amplituda)
+                                           & $I_\mathrm{o,nom}$, $\hat{I}_\mathrm{o,nom}$ & \SI{5}{\ampere} / \SI{7}{\ampere} \\
+    Nominalna rezystancja odbiornika ($U_\mathrm{DC} = \SI{48}{\volt}$, $m_\mathrm{a} = 1$)
+                                           & $R_\mathrm{o,nom}$    & \SI{6,8}{\ohm} \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Sterowanie}} \\
     Metody modulacji                       & ---                    & SPWM bipolarna i~unipolarna \\
