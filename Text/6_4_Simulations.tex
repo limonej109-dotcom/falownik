@@ -143,7 +143,6 @@ razem.
 \end{figure}
 \end{landscape}
 % SPRAWDZIĆ: Q1 w modelu to BCP53-16, na schemacie płytki (Q28) MMBTA92.
-% UZUPEŁNIĆ: wymuszenia (V1, V2) i przebiegi do podrozdziału 5.2.
 
 Model zabezpieczenia nadprądowego odwzorowuje tor opisany
 w~podrozdziale~\ref{subsec:zab-oc}. Wzmacniacz pomiarowy pokazano na
@@ -169,11 +168,12 @@ stabilizatory z~układami TL431D. Wzmacniacz, komparatory i~TL431D opisano
 modelami producenta \uzup{tak / inne}, a~zatrzask
 \uzup{modelem bramek SN74LVC2G00 / idealnymi bramkami NAND}.
 
-Prąd bocznika wymuszono \uzup{źródłem prądu narastającym liniowo do ...
-\si{\ampere} / obwodem mocy z~podrozdziału~\ref{subsec:model-obwod-mocy}}.
-Napięcie DC-link wymuszono \uzup{źródłem napięcia narastającym do ...
-\si{\volt}}. Z~symulacji odczytuje się progi zadziałania obu zabezpieczeń
-oraz czas od przekroczenia progu do pojawienia się sygnału FAULT.
+Prąd bocznika wymuszono źródłem prądu, a~napięcie DC-link źródłem
+napięcia zastępującym zasilacz w~modelu filtru wejściowego. Przebiegi
+wymuszeń opisano w~podrozdziałach~\ref{subsec:sym-oc}
+i~\ref{subsec:sym-ov}. Z~symulacji odczytuje się progi zadziałania obu
+zabezpieczeń oraz czas od przekroczenia progu do zmiany sygnałów OC
+i~OV.
 
 % Schemat szeroki: zawartość strony obrócona o 90° (lscape), aby etykiety były czytelne.
 \begin{landscape}
@@ -282,12 +282,16 @@ nadnapięciowego i~ochrony przed odwrotną polaryzacją.
 \label{subsec:plan-badan}
 
 Plan badań zestawiono w~tabeli~\ref{tab:plan-badan}. Badania obwodu mocy
-prowadzono przy parametrach nominalnych stanowiska
-(tabela~\ref{tab:parametry-elektryczne}): $U_\mathrm{DC} = \SI{48}{\volt}$,
-$m_\mathrm{a} = 1$, $f_\mathrm{s} = \SI{10}{\kilo\hertz}$
-i~$t_\mathrm{d} = \SI{1}{\micro\second}$. Odbiornikiem jest rezystor
-o~rezystancji nominalnej $R_\mathrm{o,nom} = \SI{6,8}{\ohm}$, przy której
-amplituda prądu wyjściowego wynosi:
+prowadzono przy parametrach z~tabeli~\ref{tab:model-parametry}:
+$U_\mathrm{DC} = \SI{48}{\volt}$ i~$m_\mathrm{a} = 1$, tak jak
+w~tabeli~\ref{tab:parametry-elektryczne}, oraz
+$f_\mathrm{s} = \SI{10}{\kilo\hertz}$, czyli najmniejszej częstotliwości
+przełączania, dla której dobrano filtr wyjściowy. Czas martwy
+$t_\mathrm{d} = \SI{1}{\micro\second}$ leży w~środku zakresu stanowiska.
+Odbiornikiem jest rezystor o~rezystancji nominalnej
+$R_\mathrm{o,nom} = \SI{6,8}{\ohm}$
+(zależność~\eqref{eq:ro-nom}), przy której amplituda prądu wyjściowego
+wynosi:
 \begin{equation}
   \hat{I}_\mathrm{o} = \frac{m_\mathrm{a}\, U_\mathrm{DC}}{R_\mathrm{o}}
   = \frac{1 \cdot \SI{48}{\volt}}{\SI{6,8}{\ohm}} \approx \SI{7,1}{\ampere},
