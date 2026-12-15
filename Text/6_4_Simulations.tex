@@ -139,9 +139,10 @@ w~podrozdziale~\ref{subsec:zab-oc}. Prąd mierzy bocznik
 z~układem OPA192 (rys.~\ref{fig:model-wzmacniacz}). Napięcie wyjściowe
 wzmacniacza, oznaczone jako \texttt{inverter\_current}, trafia do
 komparatora okienkowego z~dwoma komparatorami TLV1842
-(rys.~\ref{fig:model-zabezpieczenia}). Progi komparatorów wyznaczają
-napięcia odniesienia $\pm\SI{5}{\volt}$ ze stabilizatorów z~układami
-TL431D. Wyjścia komparatorów łączy funkcja OR na tranzystorach, która
+(rys.~\ref{fig:model-zabezpieczenia}). Progi komparatorów
+wytwarza dzielnik rezystancyjny zasilany napięciami
+odniesienia $\pm\SI{5}{\volt}$ ze stabilizatorów z~układami TL431D
+(zależność~\eqref{eq:uoc-progi}). Wyjścia komparatorów łączy funkcja OR na tranzystorach, która
 ustawia zatrzask. Po włączeniu zasilania układ RC opóźnia działanie
 zatrzasku, aby zabezpieczenie nie zadziałało, zanim ustalą się napięcia
 zasilania i~odniesienia.
