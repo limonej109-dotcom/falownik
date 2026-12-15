@@ -173,33 +173,30 @@ sygnału OC.
 \subsection{Zabezpieczenie nadnapięciowe i~ochrona przed odwrotną polaryzacją}
 \label{subsec:model-ov}
 
-Oba układy pracują szeregowo w~torze zasilania, dlatego zamodelowano je
-razem w~modelu filtru wejściowego (rys.~\ref{fig:model-filtr-wejsciowy}).
-Model zawiera ochronę przed odwrotną polaryzacją
+Ochrona przed odwrotną polaryzacją i~wyłącznik nadnapięciowy pracują
+szeregowo w~torze zasilania, dlatego zamodelowano je razem w~modelu filtru
+wejściowego (rys.~\ref{fig:model-filtr-wejsciowy}). Od strony zasilacza
+model zawiera kolejno ochronę przed odwrotną polaryzacją
 (podrozdział~\ref{subsec:zab-polaryzacja}), baterię kondensatorów
-elektrolitycznych, dzielnik napięcia DC-link oraz wyłącznik
-nadnapięciowy (podrozdział~\ref{subsec:zab-ov}). Za wyłącznikiem
-dołączono kondensatory foliowe i~rezystor $R_{15}$, który zastępuje
-płytkę obwodu mocy. Zasilacz zastępuje źródło napięcia, którego przebiegi
-opisano w~podrozdziałach~\ref{subsec:sym-ov}
+elektrolitycznych, dzielnik napięcia DC-link, wyłącznik nadnapięciowy
+(podrozdział~\ref{subsec:zab-ov}) oraz kondensatory foliowe. Płytkę
+obwodu mocy zastępuje rezystor R15, a~zasilacz źródło napięcia, którego
+przebiegi opisano w~podrozdziałach~\ref{subsec:sym-ov}
 i~\ref{subsec:sym-polaryzacja}.
 
 Ochronę przed odwrotną polaryzacją zrealizowano jako idealną diodę.
-Kluczem jest tranzystor MOSFET z~kanałem typu p IXTH48P20P ($M_4$)
-w~dodatniej szynie zasilania. Steruje nim para tranzystorów pnp MMBTA92
-($Q_7$, $Q_8$) z~diodami BAS21 ($D_3$, $D_4$), połączona w~lustro prądowe,
-które porównuje napięcie przed kluczem i~za nim. Gdy napięcie zasilacza
-jest wyższe niż napięcie za kluczem, bramka jest ściągana w~dół przez
-rezystor i~tranzystor przewodzi z~małym spadkiem napięcia. Gdy napięcie
-za kluczem przewyższa napięcie zasilacza albo zasilacz podłączono
-odwrotnie, tranzystor pozostaje wyłączony, a~jego dioda wewnętrzna jest
-spolaryzowana zaporowo. Dioda Zenera EDZV12B ($D_2$) ogranicza napięcie
-bramka--źródło tranzystora do \SI{12}{\volt}.
+Kluczem jest tranzystor MOSFET z~kanałem typu p IXTH48P20P w~dodatniej
+szynie zasilania. Jego bramką steruje lustro prądowe z~dwóch tranzystorów
+pnp MMBTA92, które porównuje napięcie przed kluczem i~za nim. Gdy napięcie
+zasilacza jest wyższe, tranzystor przewodzi z~małym spadkiem napięcia.
+Gdy napięcie za kluczem jest wyższe albo zasilacz podłączono odwrotnie,
+tranzystor jest wyłączony, a~jego dioda wewnętrzna blokuje prąd. Dioda
+Zenera ogranicza napięcie bramka--źródło tranzystora do \SI{12}{\volt}.
 
-Wyłącznikiem nadnapięciowym jest drugi tranzystor IXTH48P20P ($M_2$),
-także z~diodą Zenera ograniczającą napięcie bramka--źródło ($D_1$).
-Jego bramką sterują tranzystory $Q_1$, $Q_2$ i~$Q_3$, które przenoszą
-sygnał sterujący na potencjał dodatniej szyny zasilania.
+Wyłącznikiem nadnapięciowym jest drugi tranzystor IXTH48P20P, także
+z~diodą Zenera między bramką a~źródłem. Jego bramką sterują tranzystory
+bipolarne, które przenoszą sygnał sterujący na potencjał dodatniej szyny
+zasilania.
 
 % Schemat szeroki: zawartość strony obrócona o 90° (lscape), aby etykiety były czytelne.
 \begin{landscape}
