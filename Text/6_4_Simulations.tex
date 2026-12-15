@@ -57,28 +57,13 @@ gdzie:
 \end{conditions}
 
 Mostek H zbudowano z~tranzystorów opisanych modelem SPICE tranzystora
-IRFP260M. Sygnały sterujące tranzystorami wytwarza model modulatora PWM,
-który realizuje modulację bipolarną i~unipolarną opisaną
-w~podrozdziale~\ref{sec: Metody modulacji PWM}. Nośną trójkątną daje
-w~nim źródło napięcia impulsowego, sygnał odniesienia o~amplitudzie
-\SI{1}{\volt} źródło napięcia sinusoidalnego, a~porównanie obu sygnałów
-i~sygnały dla poszczególnych tranzystorów wytwarzają źródła behawioralne
-programu LTspice. Czas martwy
-(podrozdział~\ref{sec: Zasada działania falowników napięcia}) uzyskano,
-opóźniając w~układzie RC zbocze narastające sygnału każdego tranzystora.
-Sygnał przechodzi w~stan wysoki, gdy napięcie kondensatora przekroczy
-połowę poziomu wysokiego, czyli po czasie:
-\begin{equation}
-  t_\mathrm{d} = R_\mathrm{DT}\, C_\mathrm{DT} \ln 2,
-  \label{eq:td-model}
-\end{equation}
-gdzie:
-\begin{conditions}
-  t_\mathrm{d}                     & czas martwy, \\
-  R_\mathrm{DT},\ C_\mathrm{DT}     & rezystancja i~pojemność układu opóźniającego.
-\end{conditions}
-Model przyjmuje $R_\mathrm{DT} = \SI{1}{\kilo\ohm}$ i~wyznacza
-pojemność $C_\mathrm{DT}$ z~zadanego czasu martwego.
+IRFP260M. Tranzystorami steruje model modulatora PWM, który realizuje
+modulację bipolarną i~unipolarną
+(podrozdział~\ref{sec: Metody modulacji PWM}). Porównuje on nośną
+trójkątną z~sinusoidalnym sygnałem odniesienia i~wytwarza sygnały
+sterujące tranzystorami.
+Model umożliwia też ustawienie czasu martwego $t_\mathrm{d}$
+(podrozdział~\ref{sec: Zasada działania falowników napięcia}).
 
 Sygnały PWM o~poziomach \SI{0}{\volt} i~\SI{5}{\volt} przechodzą przez
 modele izolatorów cyfrowych, tak jak na płytce sterowników. Sterowniki
