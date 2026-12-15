@@ -15,7 +15,7 @@ w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}. Badano trzy
 części stanowiska: obwód mocy z~filtrami, zabezpieczenia oraz stabilizator
 napięć zasilania sterowników bramkowych. Każdą część zamodelowano
 w~osobnym pliku. Mikrokontrolera nie modelowano. Sygnały PWM wytwarza
-model modulatora zbudowany ze źródeł behawioralnych.
+model modulatora, opisany w~podrozdziale~\ref{subsec:model-obwod-mocy}.
 
 \subsection{Obwód mocy z~filtrami}
 \label{subsec:model-obwod-mocy}
@@ -36,13 +36,11 @@ Zasilacz zastąpiono idealnym źródłem napięcia stałego. DC-link tworzą
 kondensatory elektrolityczne o~łącznej pojemności
 $C_\mathrm{DC} = \SI{4,5}{\milli\farad}$ oraz dwa kondensatory foliowe
 \SI{10}{\micro\farad} (podrozdział~\ref{sec: Dobór kondensatorów DC-link}).
-Kondensatory opisano pojemnością, rezystancją ESR i~indukcyjnością ESL.
-Dla kondensatorów foliowych przyjęto z~karty katalogowej
-$\mathrm{ESR} = \SI{10,9}{\milli\ohm}$ i~$\mathrm{ESL} = \SI{24}{\nano\henry}$~\cite[s.~7]{tdk_b32774}.
-Dla kondensatorów elektrolitycznych przyjęto
-$\mathrm{ESL} = \SI{50}{\nano\henry}$, tak samo jak
-w~podrozdziale~\ref{sec: Dobór kondensatorów DC-link}. Ich karta katalogowa
-nie podaje rezystancji ESR, lecz współczynnik strat
+Kondensatory i~dławiki opisano wraz z~ich elementami pasożytniczymi,
+których wartości zestawiono w~tabeli~\ref{tab:model-pasozytnicze}.
+Dla kondensatorów elektrolitycznych indukcyjność ESL przyjęto taką samą
+jak w~podrozdziale~\ref{sec: Dobór kondensatorów DC-link}. Ich karta
+katalogowa nie podaje rezystancji ESR, lecz współczynnik strat
 $\operatorname{tg}\delta = 0{,}15$ przy częstotliwości
 \SI{120}{\hertz}~\cite[tab.~parametrów]{nichicon_lgg}, z~którego wyznaczono:
 \begin{equation}
@@ -60,11 +58,13 @@ gdzie:
 \end{conditions}
 
 Mostek H zbudowano z~tranzystorów opisanych modelem SPICE tranzystora
-IRFP260M. Sygnały sterujące tranzystorami wytwarza model modulatora PWM,
-zbudowany ze źródeł behawioralnych programu LTspice. Nośna trójkątna
-o~częstotliwości $f_\mathrm{s}$ i~wartościach od $-1$ do $1$ jest
-porównywana z~sinusoidalnym sygnałem odniesienia o~częstotliwości $f_1$,
-pomnożonym przez współczynnik $m_\mathrm{a}$. Przy modulacji bipolarnej
+IRFP260M. Sygnały sterujące tranzystorami wytwarza model modulatora PWM.
+Nośną trójkątną o~częstotliwości $f_\mathrm{s}$ i~wartościach od $-1$
+do $1$ daje w~nim źródło napięcia impulsowego, a~sinusoidalny sygnał
+odniesienia o~częstotliwości $f_1$ i~amplitudzie \SI{1}{\volt}
+osobne źródło napięcia sinusoidalnego. Źródła behawioralne programu LTspice
+porównują nośną z~sygnałem odniesienia pomnożonym przez współczynnik
+$m_\mathrm{a}$ i~wytwarzają sygnały dla poszczególnych tranzystorów. Przy modulacji bipolarnej
 wynik porównania steruje jednocześnie tranzystorami $Q_1$ i~$Q_4$, a~jego
 negacja tranzystorami $Q_2$ i~$Q_3$. Przy modulacji unipolarnej gałąź~a
 steruje porównanie nośnej z~sygnałem odniesienia, a~gałąź~b porównanie
@@ -103,19 +103,47 @@ i~$R_\mathrm{G,off} = \SI{5}{\ohm}$ przy wyłączaniu (wyjście OUTL).
 Filtr wyjściowy LC odwzorowano zgodnie
 z~podrozdziałem~\ref{sec: Dobór filtra wyjściowego LC}. Szeregowo
 połączone dławiki w~każdym przewodzie wyjściowym zastąpiono jednym dławikiem
-o~indukcyjności $L_\mathrm{f}/2$. Jego rezystancja szeregowa jest sumą
-rezystancji uzwojeń dławików. Dla trzech dławików wynosi
-$3 \cdot \SI{50}{\milli\ohm} = \SI{0,15}{\ohm}$, a~dla jednego dławika \SI{50}{\milli\ohm}~\cite[s.~22.4]{bourns_1140}.
-Karta katalogowa dławików nie podaje strat w~rdzeniu ani pojemności
-międzyzwojowej, dlatego dla całego szeregowego połączenia dławików
-oszacowano rezystancję równoległą \SI{10}{\kilo\ohm} i~pojemność
-równoległą \SI{10}{\pico\farad}.
-Rezystancja równoległa tłumi rezonans dławika z~jego pojemnością
-międzyzwojową, który bez niej wywoływałby w~symulacji nierzeczywiste
-oscylacje. Kondensator filtru opisano pojemnością
-$C_\mathrm{f} = \SI{22}{\micro\farad}$,
-$\mathrm{ESR} = \SI{3,2}{\milli\ohm}$
-i~$\mathrm{ESL} = \SI{30}{\nano\henry}$~\cite[s.~7]{tdk_b3279x}.
+o~indukcyjności $L_\mathrm{f}/2$, którego rezystancja szeregowa jest sumą
+rezystancji uzwojeń dławików. Karta katalogowa dławików nie podaje strat
+w~rdzeniu ani pojemności międzyzwojowej, dlatego dla całego szeregowego
+połączenia dławików oszacowano rezystancję i~pojemność równoległą
+(tabela~\ref{tab:model-pasozytnicze}). Rezystancja równoległa tłumi
+rezonans dławika z~jego pojemnością międzyzwojową, który bez niej
+wywoływałby w~symulacji nierzeczywiste oscylacje.
+
+\begin{table}[H]
+  \centering
+  \caption{Parametry elementów biernych w~modelu obwodu mocy}
+  \label{tab:model-pasozytnicze}
+  \small
+  \begin{tabular}{@{}L{46mm} C{20mm} C{22mm} C{16mm} L{40mm}@{}}
+    \toprule
+    \textbf{Element} & \textbf{Wartość} & \textbf{ESR / $R_\mathrm{s}$} & \textbf{ESL} & \textbf{Uwagi} \\
+    \midrule
+    Kondensator elektrolityczny Nichicon LGG2C152MELB35 (3~szt.)
+      & \SI{1500}{\micro\farad} & \SI{0,13}{\ohm} & \SI{50}{\nano\henry}
+      & ESR z~zależności~\eqref{eq:esr-el}, ESL przyjęta \\
+    Kondensator foliowy DC-link TDK B32774D4106 (2~szt.)
+      & \SI{10}{\micro\farad} & \SI{10,9}{\milli\ohm} & \SI{24}{\nano\henry}
+      & z~karty katalogowej \\
+    Dławiki filtru w~jednym przewodzie, 3~$\times$ Bourns 1140-221K-RC (bipolarna)
+      & \SI{0,66}{\milli\henry} & \SI{0,15}{\ohm} & ---
+      & $R_\mathrm{p} = \SI{10}{\kilo\ohm}$, $C_\mathrm{p} = \SI{10}{\pico\farad}$ (oszacowane) \\
+    Dławik filtru w~jednym przewodzie, 1~$\times$ Bourns 1140-221K-RC (unipolarna)
+      & \SI{0,22}{\milli\henry} & \SI{50}{\milli\ohm} & ---
+      & $R_\mathrm{p} = \SI{10}{\kilo\ohm}$, $C_\mathrm{p} = \SI{10}{\pico\farad}$ (oszacowane) \\
+    Kondensator filtru TDK B32796E2226
+      & \SI{22}{\micro\farad} & \SI{3,2}{\milli\ohm} & \SI{30}{\nano\henry}
+      & z~karty katalogowej \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip\footnotesize $R_\mathrm{s}$: rezystancja szeregowa
+  (suma rezystancji uzwojeń); $R_\mathrm{p}$, $C_\mathrm{p}$: rezystancja
+  i~pojemność równoległa dławika
+  \zrodlo{opracowanie własne na podstawie~\cite[tab.~parametrów]{nichicon_lgg},
+    \cite[s.~7]{tdk_b32774}, \cite[s.~22.4]{bourns_1140}, \cite[s.~7]{tdk_b3279x}}
+\end{table}
+
 Odbiornikiem jest rezystor $R_\mathrm{o}$. W~badaniu wpływu obciążenia
 (podrozdział~\ref{subsec:sym-obciazenia}) dołączano do niego szeregowo
 indukcyjność $L_\mathrm{o}$.
