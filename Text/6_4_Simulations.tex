@@ -58,25 +58,17 @@ gdzie:
 \end{conditions}
 
 Mostek H zbudowano z~tranzystorów opisanych modelem SPICE tranzystora
-IRFP260M. Sygnały sterujące tranzystorami wytwarza model modulatora PWM.
-Nośną trójkątną o~częstotliwości $f_\mathrm{s}$ i~wartościach od $-1$
-do $1$ daje w~nim źródło napięcia impulsowego, a~sinusoidalny sygnał
-odniesienia o~częstotliwości $f_1$ i~amplitudzie \SI{1}{\volt}
-osobne źródło napięcia sinusoidalnego. Źródła behawioralne programu LTspice
-porównują nośną z~sygnałem odniesienia pomnożonym przez współczynnik
-$m_\mathrm{a}$ i~wytwarzają sygnały dla poszczególnych tranzystorów. Przy modulacji bipolarnej
-wynik porównania steruje jednocześnie tranzystorami $Q_1$ i~$Q_4$, a~jego
-negacja tranzystorami $Q_2$ i~$Q_3$. Przy modulacji unipolarnej gałąź~a
-steruje porównanie nośnej z~sygnałem odniesienia, a~gałąź~b porównanie
-nośnej z~sygnałem odwróconym
-(podrozdział~\ref{sec: Metody modulacji PWM}).
-
-Czas martwy wytwarza opóźnienie zbocza narastającego sygnału każdego
-tranzystora. Sygnał ładuje kondensator przez rezystor, a~sygnał wyjściowy
-przechodzi w~stan wysoki dopiero wtedy, gdy napięcie kondensatora
-przekroczy połowę poziomu wysokiego. Zbocze opadające nie jest
-opóźniane. Tranzystor wyłącza się więc od razu, a~drugi tranzystor tej
-samej gałęzi załącza się z~opóźnieniem:
+IRFP260M. Sygnały sterujące tranzystorami wytwarza model modulatora PWM,
+który realizuje modulację bipolarną i~unipolarną opisaną
+w~podrozdziale~\ref{sec: Metody modulacji PWM}. Nośną trójkątną daje
+w~nim źródło napięcia impulsowego, sygnał odniesienia o~amplitudzie
+\SI{1}{\volt} źródło napięcia sinusoidalnego, a~porównanie obu sygnałów
+i~sygnały dla poszczególnych tranzystorów wytwarzają źródła behawioralne
+programu LTspice. Czas martwy
+(podrozdział~\ref{sec: Zasada działania falowników napięcia}) uzyskano,
+opóźniając w~układzie RC zbocze narastające sygnału każdego tranzystora.
+Sygnał przechodzi w~stan wysoki, gdy napięcie kondensatora przekroczy
+połowę poziomu wysokiego, czyli po czasie:
 \begin{equation}
   t_\mathrm{d} = R_\mathrm{DT}\, C_\mathrm{DT} \ln 2,
   \label{eq:td-model}
@@ -526,9 +518,10 @@ zależności~\eqref{eq:tetnienia-bip} tętnienia prądu dławika powinny
 zmaleć pięciokrotnie. Wpływ czasu martwego zbadano przy
 $f_\mathrm{s} = \SI{10}{\kilo\hertz}$ dla $t_\mathrm{d} = \SI{0,5}{\micro\second}$
 i~\SI{2}{\micro\second}, czyli na granicach zakresu stanowiska
-(tabela~\ref{tab:parametry-elektryczne}). W~czasie martwym napięcie
-gałęzi zależy od kierunku prądu, dlatego czas martwy zniekształca prąd
-wyjściowy najbardziej w~pobliżu jego przejścia przez zero. Przy
+(tabela~\ref{tab:parametry-elektryczne}). Błąd napięcia wywołany czasem
+martwym zmienia znak razem z~prądem (zależność~\eqref{eq:dead-time}),
+dlatego zniekształcenie prądu wyjściowego jest największe w~pobliżu jego
+przejścia przez zero. Przy
 $m_\mathrm{a} = 1$ czas martwy skraca też najwęższe impulsy w~pobliżu
 szczytu napięcia odniesienia, a~impulsy krótsze od $t_\mathrm{d}$
 zanikają. Zebrano prąd
