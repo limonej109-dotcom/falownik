@@ -57,8 +57,8 @@ gdzie:
 \end{conditions}
 
 Mostek H zbudowano z~tranzystorów opisanych modelem SPICE tranzystora
-IRFP260M. Tranzystorami steruje model modulatora PWM, który realizuje
-modulację bipolarną i~unipolarną
+IRFP260M. Tranzystorami steruje model modulatora PWM, który
+w~zależności od potrzeb realizuje modulację bipolarną albo unipolarną
 (podrozdział~\ref{sec: Metody modulacji PWM}). Porównuje on nośną
 trójkątną z~sinusoidalnym sygnałem odniesienia i~wytwarza sygnały
 sterujące tranzystorami.
@@ -75,15 +75,15 @@ przyjęto takie jak na płytce: $R_\mathrm{G,on} = \SI{10}{\ohm}$ na
 wyjściu OUTH i~$R_\mathrm{G,off} = \SI{5}{\ohm}$ na wyjściu OUTL.
 
 Filtr wyjściowy LC odwzorowano zgodnie
-z~podrozdziałem~\ref{sec: Dobór filtra wyjściowego LC}. Szeregowo
-połączone dławiki w~każdym przewodzie wyjściowym zastąpiono jednym dławikiem
-o~indukcyjności $L_\mathrm{f}/2$, którego rezystancja szeregowa jest sumą
-rezystancji uzwojeń dławików. Karta katalogowa dławików nie podaje strat
-w~rdzeniu ani pojemności międzyzwojowej, dlatego dla całego szeregowego
-połączenia dławików oszacowano rezystancję i~pojemność równoległą
+z~podrozdziałem~\ref{sec: Dobór filtra wyjściowego LC}. W~modelu
+dławiki jednego przewodu
+zastąpiono jednym dławikiem o~indukcyjności $L_\mathrm{f}/2$
+i~rezystancji równej sumie rezystancji ich uzwojeń. Producent nie podaje
+strat w~rdzeniu ani pojemności międzyzwojowej, dlatego rezystancję
+i~pojemność równoległą dławika przyjęto
 (tabela~\ref{tab:model-pasozytnicze}). Rezystancja równoległa tłumi
-rezonans dławika z~jego pojemnością międzyzwojową, który bez niej
-wywoływałby w~symulacji nierzeczywiste oscylacje.
+rezonans pasożytniczy dławika, który powodowałby w~symulacji nierzeczywiste
+oscylacje.
 
 \begin{table}[H]
   \centering
@@ -102,10 +102,10 @@ wywoływałby w~symulacji nierzeczywiste oscylacje.
       & z~karty katalogowej \\
     Dławiki filtru w~jednym przewodzie, 3~$\times$ Bourns 1140-221K-RC (bipolarna)
       & \SI{0,66}{\milli\henry} & \SI{0,15}{\ohm} & ---
-      & $R_\mathrm{p} = \SI{10}{\kilo\ohm}$, $C_\mathrm{p} = \SI{10}{\pico\farad}$ (oszacowane) \\
+      & $R_\mathrm{p} = \SI{10}{\kilo\ohm}$, $C_\mathrm{p} = \SI{10}{\pico\farad}$ (przyjęte) \\
     Dławik filtru w~jednym przewodzie, 1~$\times$ Bourns 1140-221K-RC (unipolarna)
       & \SI{0,22}{\milli\henry} & \SI{50}{\milli\ohm} & ---
-      & $R_\mathrm{p} = \SI{10}{\kilo\ohm}$, $C_\mathrm{p} = \SI{10}{\pico\farad}$ (oszacowane) \\
+      & $R_\mathrm{p} = \SI{10}{\kilo\ohm}$, $C_\mathrm{p} = \SI{10}{\pico\farad}$ (przyjęte) \\
     Kondensator filtru TDK B32796E2226
       & \SI{22}{\micro\farad} & \SI{3,2}{\milli\ohm} & \SI{30}{\nano\henry}
       & z~karty katalogowej \\
