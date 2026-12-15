@@ -134,15 +134,17 @@ indukcyjność $L_\mathrm{o}$.
 \label{subsec:model-zabezpieczenia}
 
 Model zabezpieczenia nadprądowego odwzorowuje tor opisany
-w~podrozdziale~\ref{subsec:zab-oc}. Składa się on z~bocznika
-\SI{5}{\milli\ohm}, wzmacniacza różnicowego z~układem OPA192, komparatora
-okienkowego z~dwoma komparatorami TLV1842, funkcji OR na tranzystorach
-oraz zatrzasku z~układem zerowania po włączeniu zasilania. Napięcia
-odniesienia $\pm\SI{5}{\volt}$ wytwarzają stabilizatory z~układami TL431D.
-Wzmacniacz pomiarowy pokazano na rysunku~\ref{fig:model-wzmacniacz},
-a~pozostałą część toru na rysunku~\ref{fig:model-zabezpieczenia}. Oba
-rysunki łączy sygnał \texttt{inverter\_current}, czyli napięcie wyjściowe
-wzmacniacza.
+w~podrozdziale~\ref{subsec:zab-oc}. Prąd mierzy bocznik
+\SI{5}{\milli\ohm}, a~napięcie na nim wzmacnia wzmacniacz różnicowy
+z~układem OPA192 (rys.~\ref{fig:model-wzmacniacz}). Napięcie wyjściowe
+wzmacniacza, oznaczone jako \texttt{inverter\_current}, trafia do
+komparatora okienkowego z~dwoma komparatorami TLV1842
+(rys.~\ref{fig:model-zabezpieczenia}). Progi komparatorów wyznaczają
+napięcia odniesienia $\pm\SI{5}{\volt}$ ze stabilizatorów z~układami
+TL431D. Wyjścia komparatorów łączy funkcja OR na tranzystorach, która
+ustawia zatrzask. Po włączeniu zasilania układ RC opóźnia działanie
+zatrzasku, aby zabezpieczenie nie zadziałało, zanim ustalą się napięcia
+zasilania i~odniesienia.
 
 \begin{figure}[htbp]
   \centering
@@ -672,8 +674,8 @@ w~tabeli~\ref{tab:sym-obciazenia}.
 Zabezpieczenie nadprądowe zbadano na modelu
 z~rysunków~\ref{fig:model-wzmacniacz} i~\ref{fig:model-zabezpieczenia}.
 Prąd bocznika wymuszało źródło prądu. Każde wymuszenie rozpoczynano po
-\SI{150}{\milli\second}, czyli po zakończeniu zerowania zatrzasku po
-włączeniu zasilania. Przeprowadzono trzy próby:
+\SI{150}{\milli\second}, czyli po upływie opóźnienia działania
+zatrzasku po włączeniu zasilania. Przeprowadzono trzy próby:
 \begin{enumerate}
   \item Prąd narastający liniowo od zera do \SI{15}{\ampere}
     w~czasie \SI{15}{\milli\second}, a~w~osobnej symulacji do
@@ -685,9 +687,9 @@ włączeniu zasilania. Przeprowadzono trzy próby:
   \item Spadek prądu poniżej progu po zadziałaniu. Sygnał OC powinien
     pozostać aktywny dzięki zatrzaskowi.
 \end{enumerate}
-Ponadto sprawdzono przebieg zerowania zatrzasku po włączeniu zasilania.
+Ponadto sprawdzono opóźnienie działania zatrzasku po włączeniu zasilania.
 Zebrano prąd bocznika, napięcie wyjściowe wzmacniacza
-\texttt{inverter\_current}, wyjścia komparatorów, sygnał zerowania
+\texttt{inverter\_current}, wyjścia komparatorów, napięcie układu RC
 i~sygnał OC na wyjściu zatrzasku
 (rys.~\ref{fig:sym-oc-rampa}, \ref{fig:sym-oc-skok}
 i~\ref{fig:sym-oc-reset}).
@@ -732,8 +734,8 @@ opóźnienia wzmacniacza pomiarowego.
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{napięcie zasilania logiki, sygnał zerowania, OC po włączeniu zasilania}
-  \caption{Zerowanie zatrzasku zabezpieczenia nadprądowego po włączeniu
+  \rysunekdouzup{napięcie zasilania logiki, napięcie układu RC, OC po włączeniu zasilania}
+  \caption{Opóźnienie działania zabezpieczenia nadprądowego po włączeniu
     zasilania}
   \label{fig:sym-oc-reset}
   \zrodlo{opracowanie własne w~programie LTspice}
@@ -752,7 +754,7 @@ opóźnienia wzmacniacza pomiarowego.
     Próg dla prądu ujemnego $I_\mathrm{OC-}$   & $-\SI{10,1}{\ampere}$ & \uzup{...} \\
     Czas $t_\mathrm{OC,sym}$                   & ---                 & \uzup{...} \\
     Czas zadziałania toru $t_\mathrm{OC}$      & \SI{150}{\nano\second} & \uzup{...} \\
-    Czas zerowania po włączeniu zasilania      & ---                 & \uzup{...} \\
+    Opóźnienie działania po włączeniu zasilania & ---                 & \uzup{...} \\
     Podtrzymanie sygnału OC po spadku prądu    & tak                 & \uzup{tak / nie} \\
     \bottomrule
   \end{tabular}
