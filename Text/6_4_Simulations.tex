@@ -324,7 +324,10 @@ nadnapięciowego i~ochrony przed odwrotną polaryzacją.
 \label{subsec:plan-badan}
 
 Plan badań zestawiono w~tabeli~\ref{tab:plan-badan}. Badania obwodu mocy
-prowadzono przy parametrach z~tabeli~\ref{tab:model-parametry}:
+mają sprawdzić poprawność doboru jego elementów
+z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika}, dlatego
+odczytywane wielkości porównano z~obliczeniami z~tego rozdziału i~z~danymi
+katalogowymi elementów. Badania prowadzono przy parametrach z~tabeli~\ref{tab:model-parametry}:
 $U_\mathrm{DC} = \SI{48}{\volt}$ i~$m_\mathrm{a} = 1$, tak jak
 w~tabeli~\ref{tab:parametry-elektryczne}, oraz
 $f_\mathrm{s} = \SI{20}{\kilo\hertz}$. Czas martwy
@@ -393,16 +396,15 @@ gdzie:
   \zrodlo{opracowanie własne}
 \end{table}
 
-Przebiegi obwodu mocy analizowano po zaniku stanu nieustalonego,
-w~oknie obejmującym ostatni pełny okres napięcia wyjściowego
-($\SI{20}{\milli\second}$). Wielkości odczytywano poleceniami
-\texttt{.meas} programu LTspice, a~widma i~współczynniki zawartości
-harmonicznych poleceniem \texttt{.four}. Ponieważ LTspice domyślnie
-kompresuje zapisywane przebiegi, co zniekształca widma, kompresję
-wyłączono poleceniem \texttt{.options plotwinsize=0}.
+Wielkości odczytywano poleceniami programu LTspice: \texttt{.meas} dla
+wartości chwilowych i~skutecznych oraz \texttt{.four} dla składowej
+podstawowej i~harmonicznych. Kompresję zapisywanych przebiegów wyłączono
+poleceniem \texttt{.options plotwinsize=0}, ponieważ zniekształca ona
+widma.
 
-Współczynnik zawartości harmonicznych wyznaczano dla całego pasma, czyli
-ze wszystkich składowych przebiegu poza składową podstawową:
+Współczynnik zawartości harmonicznych wyznaczano dla napięcia
+$u_\mathrm{AB}$, napięcia $u_\mathrm{o}$ i~prądu $i_\mathrm{o}$
+z~wartości skutecznej całego przebiegu i~jego składowej podstawowej:
 \begin{equation}
   \mathrm{THD} = \frac{\sqrt{U^2 - U_{(1)}^2}}{U_{(1)}},
   \label{eq:thd}
@@ -413,24 +415,13 @@ gdzie:
   U             & wartość skuteczna całego przebiegu, \\
   U_{(1)}       & wartość skuteczna składowej podstawowej.
 \end{conditions}
-Współczynnik THD wyznaczano dla napięcia przed filtrem $u_\mathrm{AB}$,
-napięcia wyjściowego $u_\mathrm{o}$ i~prądu wyjściowego $i_\mathrm{o}$
-poleceniem \texttt{.four} dla częstotliwości $f_1 = \SI{50}{\hertz}$,
-np.~\texttt{.four 50 V(...)}. Odczytywano wartość
-\textit{Total Harmonic Distortion} z~dziennika symulacji, którą program
-LTspice liczy z~wartości skutecznej całego przebiegu, zgodnie
-z~zależnością~\eqref{eq:thd}. Analiza obejmuje ostatni okres napięcia
-wyjściowego, w~którym mieści się całkowita liczba okresów nośnej, więc
-widmo nie jest rozmyte. Polecenie \texttt{.four} podaje amplitudy
-harmonicznych, dlatego wartość skuteczną składowej podstawowej obliczano
-jako $U_{\mathrm{o}(1)} = \hat{U}_{\mathrm{o}(1)}/\sqrt{2}$.
 
-Międzyszczytowe tętnienia prądu dławika odczytywano jako różnicę wartości
+Tętnienia międzyszczytowe prądu dławika wyznaczano jako różnicę wartości
 największej i~najmniejszej prądu $i_L$ w~jednym okresie przełączania.
-Okres ten wybierano w~chwili, w~której według
-podrozdziału~\ref{sec: Metody modulacji PWM} tętnienia są największe. Przy
-modulacji bipolarnej jest to przejście napięcia wyjściowego przez zero
-(zależność~\eqref{eq:tetnienia-bip}), a~przy unipolarnej chwila, w~której
+Wybierano okres, w~którym według
+podrozdziału~\ref{sec: Metody modulacji PWM} tętnienia są największe: przy
+modulacji bipolarnej przejście napięcia wyjściowego przez zero
+(zależność~\eqref{eq:tetnienia-bip}), a~przy unipolarnej chwilę, w~której
 $u_\mathrm{o} = U_\mathrm{DC}/2$ (zależność~\eqref{eq:tetnienia-uni}).
 
 % ---------------------------------------------------------------------
@@ -439,6 +430,10 @@ $u_\mathrm{o} = U_\mathrm{DC}/2$ (zależność~\eqref{eq:tetnienia-uni}).
 
 Obie metody modulacji zbadano przy obciążeniu nominalnym $R_\mathrm{o} = \SI{7}{\ohm}$
 i~filtrze dobranym dla danej metody (tabela~\ref{tab:model-parametry}).
+Przebiegi analizowano w~ostatnim okresie napięcia wyjściowego
+(\SI{20}{\milli\second}), po zaniku stanu nieustalonego. Stan
+nieustalony po załączeniu falownika zawyżałby wartości skuteczne
+i~zniekształcał widma, co utrudniłoby porównanie z~obliczeniami.
 Zebrano następujące przebiegi:
 \begin{itemize}
   \item napięcie mostka $u_\mathrm{AB}$, napięcie wyjściowe $u_\mathrm{o}$
@@ -642,7 +637,8 @@ Przy odbiorniku RL prąd wyjściowy jest opóźniony względem napięcia, więc
 w~części każdego półokresu energia wraca z~odbiornika do DC-link,
 a~prąd $i_\mathrm{DC}$ przyjmuje wartości ujemne.
 
-Dla każdego obciążenia zebrano napięcie $u_\mathrm{o}$ i~prąd
+Dla każdego obciążenia zebrano, tak jak w~podrozdziale~\ref{subsec:sym-modulacje}
+w~stanie ustalonym, napięcie $u_\mathrm{o}$ i~prąd
 $i_\mathrm{o}$ (rys.~\ref{fig:sym-obciazenia}) oraz prąd DC-link
 $i_\mathrm{DC}$ (rys.~\ref{fig:sym-obciazenia-dc}). Kąt przesunięcia
 fazowego odczytano z~faz składowych podstawowych napięcia i~prądu podanych
