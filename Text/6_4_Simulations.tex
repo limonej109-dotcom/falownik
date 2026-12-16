@@ -281,13 +281,13 @@ z~podrozdziału~\ref{sec: Analiza przebiegów napięć i prądów}.
     Pojemność kondensatorów elektrolitycznych & $C_\mathrm{DC}$ & \SI{4,5}{\milli\farad} \\
     Pojemność kondensatorów foliowych         & ---             & $2 \times \SI{10}{\micro\farad}$ \\
     Częstotliwość podstawowa                  & $f_1$           & \SI{50}{\hertz} \\
-    Częstotliwość przełączania                & $f_\mathrm{s}$  & \SI{20}{\kilo\hertz} (także \SI{50}{\kilo\hertz}) \\
+    Częstotliwość przełączania                & $f_\mathrm{s}$  & \SI{10}{\kilo\hertz} (także \SI{50}{\kilo\hertz}) \\
     Współczynnik modulacji amplitudowej       & $m_\mathrm{a}$  & 1 \\
     Czas martwy                               & $t_\mathrm{d}$  & \SI{1}{\micro\second} (także \SI{0,5}{} i~\SI{2}{\micro\second}) \\
     Indukcyjność filtru (bipolarna)           & $L_\mathrm{f}$  & \SI{1,32}{\milli\henry} \\
     Indukcyjność filtru (unipolarna)          & $L_\mathrm{f}$  & \SI{0,44}{\milli\henry} \\
     Pojemność filtru                          & $C_\mathrm{f}$  & \SI{22}{\micro\farad} \\
-    Rezystancja odbiornika                    & $R_\mathrm{o}$  & \SI{7}{\ohm} (także \SI{4,8}{\ohm}) \\
+    Rezystancja odbiornika                    & $R_\mathrm{o}$  & \SI{4,8}{\ohm} (także \SI{7}{\ohm}) \\
     Indukcyjność odbiornika                   & $L_\mathrm{o}$  & brak (\SI{10}{\milli\henry} dla odbiornika RL) \\
     \midrule
     Czas symulacji                            & ---             & \SI{100}{\milli\second} \\
@@ -327,24 +327,24 @@ Plan badań zestawiono w~tabeli~\ref{tab:plan-badan}. Badania obwodu mocy
 mają sprawdzić poprawność doboru jego elementów
 z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika}, dlatego
 odczytywane wielkości porównano z~obliczeniami z~tego rozdziału i~z~danymi
-katalogowymi elementów. Badania prowadzono przy parametrach z~tabeli~\ref{tab:model-parametry}:
-$U_\mathrm{DC} = \SI{48}{\volt}$ i~$m_\mathrm{a} = 1$, tak jak
-w~tabeli~\ref{tab:parametry-elektryczne}, oraz
-$f_\mathrm{s} = \SI{20}{\kilo\hertz}$. Czas martwy
+katalogowymi elementów. Badania prowadzono więc w~punkcie pracy, dla
+którego dobierano elementy (zależność~\eqref{eq:punkt-pracy}):
+$U_\mathrm{DC} = \SI{48}{\volt}$, $m_\mathrm{a} = 1$
+i~$\hat{I}_\mathrm{o} = \SI{10}{\ampere}$, przy częstotliwości przełączania
+$f_\mathrm{s} = \SI{10}{\kilo\hertz}$, dla której obliczono tętnienia prądu
+dławika (tabela~\ref{tab:filtr-warianty-L}). Czas martwy
 $t_\mathrm{d} = \SI{1}{\micro\second}$ leży w~środku zakresu stanowiska.
-Odbiornikiem jest rezystor o~rezystancji nominalnej
-$R_\mathrm{o,nom} = \SI{7}{\ohm}$
-(zależność~\eqref{eq:ro-nom}), przy której amplituda prądu wyjściowego
-wynosi:
+Prąd $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$ płynie przez odbiornik
+o~rezystancji:
 \begin{equation}
-  \hat{I}_\mathrm{o} = \frac{m_\mathrm{a}\, U_\mathrm{DC}}{R_\mathrm{o}}
-  = \frac{1 \cdot \SI{48}{\volt}}{\SI{7}{\ohm}} \approx \SI{6,9}{\ampere},
+  R_\mathrm{o} = \frac{m_\mathrm{a}\, U_\mathrm{DC}}{\hat{I}_\mathrm{o}}
+  = \frac{1 \cdot \SI{48}{\volt}}{\SI{10}{\ampere}} = \SI{4,8}{\ohm},
   \label{eq:io-sym}
 \end{equation}
 gdzie:
 \begin{conditions}
-  \hat{I}_\mathrm{o} & amplituda prądu wyjściowego, \\
-  R_\mathrm{o}       & rezystancja odbiornika.
+  R_\mathrm{o}       & rezystancja odbiornika, \\
+  \hat{I}_\mathrm{o} & amplituda prądu wyjściowego.
 \end{conditions}
 
 \begin{table}[H]
@@ -360,12 +360,12 @@ gdzie:
     \cmidrule{1-4}
     Metody modulacji (\ref{subsec:sym-modulacje})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
-      & modulacja bipolarna i~unipolarna; $R_\mathrm{o} = \SI{7}{\ohm}$
+      & modulacja bipolarna i~unipolarna; $R_\mathrm{o} = \SI{4,8}{\ohm}$; $f_\mathrm{s} = \SI{10}{\kilo\hertz}$
       & $U_{\mathrm{o}(1)}$, THD, $\Delta I_{L,\mathrm{pp,max}}$, prądy kondensatorów DC-link \\
     \cmidrule{1-4}
     Częstotliwość przełączania i~czas martwy (\ref{subsec:sym-fs-td})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
-      & modulacja bipolarna; $f_\mathrm{s} = \num{20}$ i~\SI{50}{\kilo\hertz}; $t_\mathrm{d} = \num{0,5}$, \num{1} i~\SI{2}{\micro\second}
+      & modulacja bipolarna; $f_\mathrm{s} = \num{10}$ i~\SI{50}{\kilo\hertz}; $t_\mathrm{d} = \num{0,5}$, \num{1} i~\SI{2}{\micro\second}
       & $U_{\mathrm{o}(1)}$, THD, $\Delta I_{L,\mathrm{pp,max}}$, zniekształcenie prądu przy przejściu przez zero \\
     \cmidrule{1-4}
     Obciążenia (\ref{subsec:sym-obciazenia})
@@ -428,7 +428,7 @@ $u_\mathrm{o} = U_\mathrm{DC}/2$ (zależność~\eqref{eq:tetnienia-uni}).
 \subsection{Porównanie metod modulacji}
 \label{subsec:sym-modulacje}
 
-Obie metody modulacji zbadano przy obciążeniu nominalnym $R_\mathrm{o} = \SI{7}{\ohm}$
+Obie metody modulacji zbadano w~punkcie pracy z~obliczeń, przy $R_\mathrm{o} = \SI{4,8}{\ohm}$
 i~filtrze dobranym dla danej metody (tabela~\ref{tab:model-parametry}).
 Przebiegi analizowano w~ostatnim okresie napięcia wyjściowego
 (\SI{20}{\milli\second}), po zaniku stanu nieustalonego. Stan
@@ -457,7 +457,7 @@ Zebrano następujące przebiegi:
   \centering
   \rysunekdouzup{$u_\mathrm{AB}$, $u_\mathrm{o}$, $i_\mathrm{o}$; modulacja bipolarna, okres 20~ms}
   \caption{Napięcie mostka, napięcie i~prąd wyjściowy przy modulacji
-    bipolarnej; $R_\mathrm{o} = \SI{7}{\ohm}$, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$}
+    bipolarnej; $R_\mathrm{o} = \SI{4,8}{\ohm}$, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$}
   \label{fig:sym-bip-uo}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
@@ -466,7 +466,7 @@ Zebrano następujące przebiegi:
   \centering
   \rysunekdouzup{$u_\mathrm{AB}$, $u_\mathrm{o}$, $i_\mathrm{o}$; modulacja unipolarna, okres 20~ms}
   \caption{Napięcie mostka, napięcie i~prąd wyjściowy przy modulacji
-    unipolarnej; $R_\mathrm{o} = \SI{7}{\ohm}$, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$}
+    unipolarnej; $R_\mathrm{o} = \SI{4,8}{\ohm}$, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$}
   \label{fig:sym-uni-uo}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
@@ -508,9 +508,8 @@ Zebrano następujące przebiegi:
 \end{figure}
 
 Wyniki zestawiono w~tabeli~\ref{tab:sym-modulacje}. Tętnienia prądu
-dławika porównano z~wartościami obliczonymi z~zależności
-\eqref{eq:tetnienia-bip} i~\eqref{eq:tetnienia-uni}
-dla $f_\mathrm{s} = \SI{20}{\kilo\hertz}$, a~wartości skuteczne prądów
+dławika porównano z~wartościami obliczonymi
+w~tabeli~\ref{tab:filtr-warianty-L}, a~wartości skuteczne prądów
 kondensatorów z~ich dopuszczalnymi prądami tętnień
 (tabela~\ref{tab:kondensatory-dc}).
 
@@ -530,7 +529,7 @@ kondensatorów z~ich dopuszczalnymi prądami tętnień
     Częstotliwość pierwszej grupy harmonicznych $u_\mathrm{AB}$
                                                        & \uzup{...} & \uzup{...} \\
     $\Delta I_{L,\mathrm{pp,max}}$ z~symulacji         & \uzup{...} & \uzup{...} \\
-    $\Delta I_{L,\mathrm{pp,max}}$ obliczone           & \SI{0,91}{\ampere} & \SI{0,68}{\ampere} \\
+    $\Delta I_{L,\mathrm{pp,max}}$ obliczone           & \SI{1,82}{\ampere} & \SI{1,36}{\ampere} \\
     Wartość skuteczna prądu kondensatora elektrolitycznego & \uzup{...} & \uzup{...} \\
     Wartość skuteczna prądu kondensatora foliowego     & \uzup{...} & \uzup{...} \\
     \bottomrule
@@ -543,11 +542,11 @@ kondensatorów z~ich dopuszczalnymi prądami tętnień
 \label{subsec:sym-fs-td}
 
 Wpływ częstotliwości przełączania zbadano przy modulacji bipolarnej dla
-$f_\mathrm{s} = \SI{20}{\kilo\hertz}$ i~\SI{50}{\kilo\hertz}, przy
+$f_\mathrm{s} = \SI{10}{\kilo\hertz}$ i~\SI{50}{\kilo\hertz}, przy
 pozostałych parametrach bez zmian. Według
 zależności~\eqref{eq:tetnienia-bip} tętnienia prądu dławika powinny
-zmaleć 2,5-krotnie. Wpływ czasu martwego zbadano przy
-$f_\mathrm{s} = \SI{20}{\kilo\hertz}$ dla $t_\mathrm{d} = \SI{0,5}{\micro\second}$
+zmaleć pięciokrotnie. Wpływ czasu martwego zbadano przy
+$f_\mathrm{s} = \SI{10}{\kilo\hertz}$ dla $t_\mathrm{d} = \SI{0,5}{\micro\second}$
 i~\SI{2}{\micro\second}, czyli na granicach zakresu stanowiska
 (tabela~\ref{tab:parametry-elektryczne}). Błąd napięcia wywołany czasem
 martwym zmienia znak razem z~prądem (zależność~\eqref{eq:dead-time}),
@@ -565,7 +564,7 @@ w~tabeli~\ref{tab:sym-fs-td}.
   \rysunekdouzup{$i_\mathrm{o}$ wokół przejścia przez zero dla $t_\mathrm{d} = 0{,}5$ i~$2~\mu$s}
   \caption{Prąd wyjściowy w~pobliżu przejścia przez zero dla
     $t_\mathrm{d} = \SI{0,5}{\micro\second}$ i~\SI{2}{\micro\second};
-    modulacja bipolarna, $f_\mathrm{s} = \SI{20}{\kilo\hertz}$}
+    modulacja bipolarna, $f_\mathrm{s} = \SI{10}{\kilo\hertz}$}
   \label{fig:sym-czas-martwy}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
@@ -579,9 +578,9 @@ w~tabeli~\ref{tab:sym-fs-td}.
     \toprule
     $f_\mathrm{s}$ & $t_\mathrm{d}$ & $U_{\mathrm{o}(1)}$ & THD $i_\mathrm{o}$ & $\Delta I_{L,\mathrm{pp,max}}$ \\
     \midrule
-    \SI{20}{\kilo\hertz} & \SI{0,5}{\micro\second} & \uzup{...} & \uzup{...} & \uzup{...} \\
-    \SI{20}{\kilo\hertz} & \SI{1}{\micro\second}   & \uzup{...} & \uzup{...} & \uzup{...} \\
-    \SI{20}{\kilo\hertz} & \SI{2}{\micro\second}   & \uzup{...} & \uzup{...} & \uzup{...} \\
+    \SI{10}{\kilo\hertz} & \SI{0,5}{\micro\second} & \uzup{...} & \uzup{...} & \uzup{...} \\
+    \SI{10}{\kilo\hertz} & \SI{1}{\micro\second}   & \uzup{...} & \uzup{...} & \uzup{...} \\
+    \SI{10}{\kilo\hertz} & \SI{2}{\micro\second}   & \uzup{...} & \uzup{...} & \uzup{...} \\
     \SI{50}{\kilo\hertz} & \SI{1}{\micro\second}   & \uzup{...} & \uzup{...} & \uzup{...} \\
     \bottomrule
   \end{tabular}
@@ -603,8 +602,8 @@ unipolarnej nie wniosłoby nowych informacji. Zbadano cztery obciążenia:
     kondensator filtru,
   \item $R_\mathrm{o} = \SI{7}{\ohm}$, czyli obciążenie nominalne
     ($\hat{I}_\mathrm{o} \approx \SI{6,9}{\ampere}$),
-  \item $R_\mathrm{o} = \SI{4,8}{\ohm}$, czyli największe obciążenie
-    ($\hat{I}_\mathrm{o} = \SI{10}{\ampere}$),
+  \item $R_\mathrm{o} = \SI{4,8}{\ohm}$, czyli punkt pracy z~obliczeń
+    i~największe obciążenie ($\hat{I}_\mathrm{o} = \SI{10}{\ampere}$),
   \item odbiornik RL: $R_\mathrm{o} = \SI{7}{\ohm}$ szeregowo
     z~$L_\mathrm{o} = \SI{10}{\milli\henry}$.
 \end{itemize}
