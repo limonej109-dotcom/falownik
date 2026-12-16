@@ -287,8 +287,8 @@ z~podrozdziału~\ref{sec: Analiza przebiegów napięć i prądów}.
     Indukcyjność filtru (bipolarna)           & $L_\mathrm{f}$  & \SI{1,32}{\milli\henry} \\
     Indukcyjność filtru (unipolarna)          & $L_\mathrm{f}$  & \SI{0,44}{\milli\henry} \\
     Pojemność filtru                          & $C_\mathrm{f}$  & \SI{22}{\micro\farad} \\
-    Rezystancja odbiornika                    & $R_\mathrm{o}$  & \SI{4,8}{\ohm} (także \SI{7}{\ohm}) \\
-    Indukcyjność odbiornika                   & $L_\mathrm{o}$  & brak (\SI{10}{\milli\henry} dla odbiornika RL) \\
+    Rezystancja odbiornika                    & $R_\mathrm{o}$  & \SI{4,8}{\ohm} (także \SI{7}{\ohm} i~\SI{5,6}{\ohm}) \\
+    Indukcyjność odbiornika                   & $L_\mathrm{o}$  & brak (\SI{13}{\milli\henry} dla odbiornika RL) \\
     \midrule
     Czas symulacji                            & ---             & \SI{100}{\milli\second} \\
     Maksymalny krok obliczeń                  & ---             & \SI{10}{\nano\second} \\
@@ -370,7 +370,7 @@ gdzie:
     \cmidrule{1-4}
     Obciążenia (\ref{subsec:sym-obciazenia})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
-      & modulacja bipolarna; bieg jałowy, $R_\mathrm{o} = \SI{7}{\ohm}$, $R_\mathrm{o} = \SI{4,8}{\ohm}$, odbiornik RL
+      & modulacja bipolarna; bieg jałowy, $R_\mathrm{o} = \SI{7}{\ohm}$, $R_\mathrm{o} = \SI{4,8}{\ohm}$, odbiornik RL (\SI{5,6}{\ohm}, \SI{13}{\milli\henry})
       & $U_{\mathrm{o}(1)}$, $\hat{I}_\mathrm{o}$, THD, $\varphi$, prąd DC-link \\
     \midrule
     \multicolumn{4}{@{}l}{\textit{Zabezpieczenia}} \\
@@ -433,7 +433,13 @@ odbiorniku czysto rezystancyjnym $R_\mathrm{o} = \SI{4,8}{\ohm}$, każdą
 z~filtrem dobranym dla niej (tabela~\ref{tab:model-parametry}). Przy takim
 odbiorniku prąd wyjściowy jest w~fazie z~napięciem, więc różnice między
 przebiegami wynikają tylko z~metody modulacji i~filtru. Wpływ odbiornika RL
-zbadano osobno w~podrozdziale~\ref{subsec:sym-obciazenia}. Dodatkowo przeprowadzono jedną
+zbadano osobno w~podrozdziale~\ref{subsec:sym-obciazenia}. W~punkcie
+pracy z~obliczeń wartość szczytowa prądu dławika razem z~tętnieniami
+przekracza próg zabezpieczenia nadprądowego \SI{10,1}{\ampere}. Na
+stanowisku zadziałałoby więc zabezpieczenie, czego model obwodu mocy nie
+odwzorowuje. Symulacja pokazuje, o~ile próg zostaje przekroczony,
+i~potwierdza ograniczenie amplitudy prądu wyjściowego
+z~tabeli~\ref{tab:filtr-warianty-L}. Dodatkowo przeprowadzono jedną
 symulację modulacji bipolarnej z~filtrem modulacji unipolarnej
 ($L_\mathrm{f} = \SI{0,44}{\milli\henry}$). Przy wspólnym filtrze różnice
 wynikają tylko z~metody modulacji, a~tętnienia przy modulacji bipolarnej są
@@ -547,6 +553,7 @@ kondensatorów z~ich dopuszczalnymi prądami tętnień
                                                        & \uzup{...} & \uzup{...} & \uzup{...} \\
     $\Delta I_{L,\mathrm{pp,max}}$ z~symulacji         & \uzup{...} & \uzup{...} & \uzup{...} \\
     $\Delta I_{L,\mathrm{pp,max}}$ obliczone           & \SI{1,82}{\ampere} & \SI{1,36}{\ampere} & \SI{5,45}{\ampere} \\
+    Największa wartość prądu dławika $i_L$             & \uzup{...} & \uzup{...} & \uzup{...} \\
     Wartość skuteczna prądu kondensatora elektrolitycznego & \uzup{...} & \uzup{...} & \uzup{...} \\
     Wartość skuteczna prądu kondensatora foliowego     & \uzup{...} & \uzup{...} & \uzup{...} \\
     \bottomrule
@@ -621,24 +628,23 @@ unipolarnej nie wniosłoby nowych informacji. Zbadano cztery obciążenia:
   \item $R_\mathrm{o} = \SI{7}{\ohm}$, czyli obciążenie nominalne
     ($\hat{I}_\mathrm{o} \approx \SI{6,9}{\ampere}$),
   \item $R_\mathrm{o} = \SI{4,8}{\ohm}$, czyli punkt pracy z~obliczeń
-    i~największe obciążenie ($\hat{I}_\mathrm{o} = \SI{10}{\ampere}$),
-  \item odbiornik RL: $R_\mathrm{o} = \SI{7}{\ohm}$ szeregowo
-    z~$L_\mathrm{o} = \SI{10}{\milli\henry}$.
+    i~największe obciążenie ($\hat{I}_\mathrm{o} = \SI{10}{\ampere}$);
+    warunki są takie same jak w~podrozdziale~\ref{subsec:sym-modulacje},
+    dlatego wykorzystano wyniki tamtej symulacji,
+  \item odbiornik RL: $R_\mathrm{o} = \SI{5,6}{\ohm}$ szeregowo
+    z~$L_\mathrm{o} = \SI{13}{\milli\henry}$.
 \end{itemize}
-Przy obciążeniu \SI{4,8}{\ohm} wartość szczytowa prądu dławika razem
-z~tętnieniami przekracza próg zabezpieczenia nadprądowego
-\SI{10,1}{\ampere}. Na stanowisku zadziałałoby więc zabezpieczenie, czego
-model obwodu mocy nie odwzorowuje. Symulacja ma pokazać, o~ile próg zostaje
-przekroczony, i~potwierdzić ograniczenie amplitudy prądu wyjściowego
-z~tabeli~\ref{tab:filtr-warianty-L}.
-
-Dla odbiornika RL impedancja i~kąt przesunięcia fazowego wynoszą:
+Odbiornik RL dobrano tak, aby moduł jego impedancji był zbliżony do
+rezystancji nominalnej \SI{7}{\ohm}, a~współczynnik mocy wynosił około
+0,8. Prąd wyjściowy ma wtedy podobną amplitudę jak przy obciążeniu
+nominalnym, więc porównanie obu przypadków pokazuje wpływ samego
+przesunięcia fazowego. Dla odbiornika RL impedancja i~kąt przesunięcia fazowego wynoszą:
 \begin{equation}
   \begin{aligned}
     Z_\mathrm{o} &= \sqrt{R_\mathrm{o}^2 + \left(2\pi f_1 L_\mathrm{o}\right)^2}
-      = \sqrt{(\SI{7}{\ohm})^2 + (\SI{3,14}{\ohm})^2} \approx \SI{7,67}{\ohm}, \\
+      = \sqrt{(\SI{5,6}{\ohm})^2 + (\SI{4,08}{\ohm})^2} \approx \SI{6,93}{\ohm}, \\
     \varphi &= \arctan\frac{2\pi f_1 L_\mathrm{o}}{R_\mathrm{o}}
-      = \arctan\frac{\SI{3,14}{\ohm}}{\SI{7}{\ohm}} \approx \SI{24}{\degree},
+      = \arctan\frac{\SI{4,08}{\ohm}}{\SI{5,6}{\ohm}} \approx \SI{36}{\degree},
   \end{aligned}
   \label{eq:rl-sym}
 \end{equation}
@@ -649,7 +655,8 @@ gdzie:
   \varphi        & kąt przesunięcia fazowego prądu względem napięcia.
 \end{conditions}
 Amplituda prądu wynosi więc
-$\hat{I}_\mathrm{o} = \SI{48}{\volt} / \SI{7,67}{\ohm} \approx \SI{6,3}{\ampere}$.
+$\hat{I}_\mathrm{o} = \SI{48}{\volt} / \SI{6,93}{\ohm} \approx \SI{6,9}{\ampere}$, a~współczynnik mocy
+$\cos\varphi \approx 0{,}81$.
 Przy odbiorniku RL prąd wyjściowy jest opóźniony względem napięcia, więc
 w~części każdego półokresu energia wraca z~odbiornika do DC-link,
 a~prąd $i_\mathrm{DC}$ przyjmuje wartości ujemne.
@@ -692,7 +699,7 @@ w~tabeli~\ref{tab:sym-obciazenia}.
     \textbf{Wielkość} & \textbf{Bieg jałowy} & \textbf{\SI{7}{\ohm}} & \textbf{\SI{4,8}{\ohm}} & \textbf{RL} \\
     \midrule
     $U_{\mathrm{o}(1)}$                  & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
-    $\hat{I}_\mathrm{o}$ obliczona       & \SI{0,33}{\ampere} & \SI{6,9}{\ampere} & \SI{10}{\ampere} & \SI{6,3}{\ampere} \\
+    $\hat{I}_\mathrm{o}$ obliczona       & \SI{0,33}{\ampere} & \SI{6,9}{\ampere} & \SI{10}{\ampere} & \SI{6,9}{\ampere} \\
     $\hat{I}_\mathrm{o}$ z~symulacji     & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
     THD napięcia $u_\mathrm{o}$ & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
     $\varphi$                            & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
