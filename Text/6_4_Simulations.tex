@@ -336,7 +336,7 @@ Plan badań zestawiono w~tabeli~\ref{tab:plan-badan}. Badania obwodu mocy
 mają sprawdzić poprawność doboru jego elementów
 z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika}, dlatego
 odczytywane wielkości porównano z~obliczeniami z~tego rozdziału i~z~danymi
-katalogowymi elementów. Badania prowadzono więc w~punkcie pracy, dla
+katalogowymi elementów. Punktem wyjścia jest więc punkt pracy, dla
 którego dobierano elementy (zależność~\eqref{eq:punkt-pracy}):
 $U_\mathrm{DC} = \SI{48}{\volt}$, $m_\mathrm{a} = 1$
 i~$\hat{I}_\mathrm{o} = \SI{10}{\ampere}$, przy częstotliwości przełączania
@@ -355,6 +355,9 @@ gdzie:
   R_\mathrm{o}       & rezystancja odbiornika, \\
   \hat{I}_\mathrm{o} & amplituda prądu wyjściowego.
 \end{conditions}
+W~poszczególnych badaniach zmieniano jeden parametr: metodę modulacji,
+częstotliwość przełączania, czas martwy albo odbiornik. Pozostałe
+parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
 
 \begin{table}[H]
   \centering
@@ -582,7 +585,8 @@ mniejszy od obliczonego, a~przyjęte założenie daje zapas.
 
 Wpływ częstotliwości przełączania zbadano przy modulacji bipolarnej dla
 $f_\mathrm{s} = \SI{10}{\kilo\hertz}$ i~\SI{50}{\kilo\hertz}, przy
-pozostałych parametrach bez zmian. Według
+pozostałych parametrach bez zmian. Przebiegi analizowano tak jak
+w~podrozdziale~\ref{subsec:sym-modulacje}, w~stanie ustalonym. Według
 zależności~\eqref{eq:tetnienia-bip} tętnienia prądu dławika powinny
 zmaleć pięciokrotnie. Wpływ czasu martwego zbadano przy
 $f_\mathrm{s} = \SI{10}{\kilo\hertz}$ dla $t_\mathrm{d} = \SI{0,5}{\micro\second}$
@@ -676,8 +680,9 @@ Przy odbiorniku RL prąd wyjściowy jest opóźniony względem napięcia, więc
 w~części każdego półokresu energia wraca z~odbiornika do DC-link,
 a~prąd $i_\mathrm{DC}$ przyjmuje wartości ujemne.
 
-Dla każdego obciążenia zebrano, tak jak w~podrozdziale~\ref{subsec:sym-modulacje}
-w~stanie ustalonym, napięcie $u_\mathrm{o}$ i~prąd
+Przebiegi analizowano tak jak w~podrozdziale~\ref{subsec:sym-modulacje},
+w~stanie ustalonym. Dla każdego obciążenia zebrano napięcie
+$u_\mathrm{o}$ i~prąd
 $i_\mathrm{o}$ (rys.~\ref{fig:sym-obciazenia}) oraz prąd DC-link
 $i_\mathrm{DC}$ (rys.~\ref{fig:sym-obciazenia-dc}). Kąt przesunięcia
 fazowego odczytano z~faz składowych podstawowych napięcia i~prądu podanych
