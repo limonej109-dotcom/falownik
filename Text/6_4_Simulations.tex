@@ -358,17 +358,17 @@ gdzie:
     Metody modulacji (\ref{subsec:sym-modulacje})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
       & modulacja bipolarna i~unipolarna; $R_\mathrm{o} = \SI{7}{\ohm}$
-      & $U_{\mathrm{o}(1)}$, THD, $\Delta I_{L,\mathrm{pp,max}}$, prądy kondensatorów DC-link \\
+      & $U_{\mathrm{o}(1)}$, $\mathrm{THD}_{3f_\mathrm{s}}$, $\mathrm{THD}_{40}$, $\Delta I_{L,\mathrm{pp,max}}$, prądy kondensatorów DC-link \\
     \cmidrule{1-4}
     Częstotliwość przełączania i~czas martwy (\ref{subsec:sym-fs-td})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
       & modulacja bipolarna; $f_\mathrm{s} = \num{20}$ i~\SI{50}{\kilo\hertz}; $t_\mathrm{d} = \num{0,5}$, \num{1} i~\SI{2}{\micro\second}
-      & $U_{\mathrm{o}(1)}$, THD, $\Delta I_{L,\mathrm{pp,max}}$, zniekształcenie prądu przy przejściu przez zero \\
+      & $U_{\mathrm{o}(1)}$, $\mathrm{THD}_{40}$, $\Delta I_{L,\mathrm{pp,max}}$, zniekształcenie prądu przy przejściu przez zero \\
     \cmidrule{1-4}
     Obciążenia (\ref{subsec:sym-obciazenia})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
       & modulacja bipolarna; bieg jałowy, $R_\mathrm{o} = \SI{7}{\ohm}$, $R_\mathrm{o} = \SI{4,8}{\ohm}$, odbiornik RL
-      & $U_{\mathrm{o}(1)}$, $\hat{I}_\mathrm{o}$, THD, $\varphi$, prąd DC-link \\
+      & $U_{\mathrm{o}(1)}$, $\hat{I}_\mathrm{o}$, $\mathrm{THD}_{40}$, $\varphi$, prąd DC-link \\
     \midrule
     \multicolumn{4}{@{}l}{\textit{Zabezpieczenia}} \\
     \cmidrule{1-4}
@@ -401,10 +401,7 @@ harmonicznych poleceniem \texttt{.four}. Ponieważ LTspice domyślnie
 kompresuje zapisywane przebiegi, co zniekształca widma, kompresję
 wyłączono poleceniem \texttt{.options plotwinsize=0}.
 
-Wartość skuteczną składowej podstawowej $U_{\mathrm{o}(1)}$
-i~współczynnik zawartości harmonicznych odczytano poleceniem
-\texttt{.four} dla częstotliwości $f_1 = \SI{50}{\hertz}$. Współczynnik
-zawartości harmonicznych zdefiniowano jako:
+Współczynnik zawartości harmonicznych zdefiniowano jako:
 \begin{equation}
   \mathrm{THD} = \frac{\sqrt{\sum_{h=2}^{H} U_{\mathrm{o}(h)}^2}}{U_{\mathrm{o}(1)}},
   \label{eq:thd}
@@ -416,11 +413,32 @@ gdzie:
   U_{\mathrm{o}(1)}     & wartość skuteczna składowej podstawowej napięcia wyjściowego, \\
   H                     & rząd najwyższej uwzględnionej harmonicznej.
 \end{conditions}
-Przyjęto $H = 3 f_\mathrm{s}/f_1$, czyli $H = 1200$ dla
-$f_\mathrm{s} = \SI{20}{\kilo\hertz}$, aby uwzględnić pierwszą grupę
-harmonicznych obu metod modulacji. Współczynnik THD wyznaczano dla napięcia
-przed filtrem $u_\mathrm{AB}$, napięcia wyjściowego $u_\mathrm{o}$ i~prądu
-wyjściowego $i_\mathrm{o}$.
+Harmoniczne niskich rzędów, wywołane głównie czasem martwym, i~harmoniczne
+o~częstotliwościach bliskich częstotliwości przełączania wynikają z~różnych
+zjawisk. Dlatego stosowano dwa wskaźniki:
+\begin{itemize}
+  \item $\mathrm{THD}_{40}$, obejmujący harmoniczne do rzędu $H = 40$, czyli
+    do \SI{2}{\kilo\hertz}, tak jak przy ocenie jakości energii. Wyznaczano
+    go dla napięcia $u_\mathrm{o}$ i~prądu $i_\mathrm{o}$ i~używano do oceny
+    wpływu czasu martwego i~obciążenia.
+  \item $\mathrm{THD}_{3f_\mathrm{s}}$, obejmujący harmoniczne do rzędu
+    $H = 3 f_\mathrm{s}/f_1$, czyli $H = 1200$ dla
+    $f_\mathrm{s} = \SI{20}{\kilo\hertz}$. Uwzględnia on pierwsze grupy
+    harmonicznych przełączania obu metod modulacji. Wyznaczano go dla
+    napięcia przed filtrem $u_\mathrm{AB}$ i~napięcia wyjściowego
+    $u_\mathrm{o}$, aby porównać metody modulacji i~ocenić skuteczność
+    filtru.
+\end{itemize}
+Oba wskaźniki odczytano poleceniem \texttt{.four} dla częstotliwości
+$f_1 = \SI{50}{\hertz}$, odpowiednio
+\texttt{.four 50 40 1 V(...)} i~\texttt{.four 50 1200 1 V(...)}. Analiza
+obejmuje ostatni okres napięcia wyjściowego, w~którym mieści się całkowita
+liczba okresów nośnej, więc widmo nie jest rozmyte. Program LTspice podaje
+w~dzienniku symulacji dwie wartości. Wzorowi~\eqref{eq:thd} odpowiada
+wartość \textit{Partial Harmonic Distortion}, liczona tylko z~harmonicznych
+do rzędu $H$, i~tę wartość odczytywano. Polecenie \texttt{.four} podaje
+amplitudy harmonicznych, dlatego wartość skuteczną składowej podstawowej
+obliczano jako $U_{\mathrm{o}(1)} = \hat{U}_{\mathrm{o}(1)}/\sqrt{2}$.
 
 Międzyszczytowe tętnienia prądu dławika odczytywano jako różnicę wartości
 największej i~najmniejszej prądu $i_L$ w~jednym okresie przełączania.
@@ -526,9 +544,10 @@ kondensatorów z~ich dopuszczalnymi prądami tętnień
     \textbf{Wielkość} & \textbf{Bipolarna} & \textbf{Unipolarna} \\
     \midrule
     $U_{\mathrm{o}(1)}$ (obliczona: \SI{33,9}{\volt})  & \uzup{...} & \uzup{...} \\
-    THD napięcia $u_\mathrm{AB}$                       & \uzup{...} & \uzup{...} \\
-    THD napięcia $u_\mathrm{o}$                        & \uzup{...} & \uzup{...} \\
-    THD prądu $i_\mathrm{o}$                           & \uzup{...} & \uzup{...} \\
+    $\mathrm{THD}_{3f_\mathrm{s}}$ napięcia $u_\mathrm{AB}$ & \uzup{...} & \uzup{...} \\
+    $\mathrm{THD}_{3f_\mathrm{s}}$ napięcia $u_\mathrm{o}$  & \uzup{...} & \uzup{...} \\
+    $\mathrm{THD}_{40}$ napięcia $u_\mathrm{o}$             & \uzup{...} & \uzup{...} \\
+    $\mathrm{THD}_{40}$ prądu $i_\mathrm{o}$                & \uzup{...} & \uzup{...} \\
     Częstotliwość pierwszej grupy harmonicznych $u_\mathrm{AB}$
                                                        & \uzup{...} & \uzup{...} \\
     $\Delta I_{L,\mathrm{pp,max}}$ z~symulacji         & \uzup{...} & \uzup{...} \\
@@ -579,7 +598,7 @@ w~tabeli~\ref{tab:sym-fs-td}.
   \small
   \begin{tabular}{@{}C{22mm} C{22mm} C{30mm} C{30mm} C{30mm}@{}}
     \toprule
-    $f_\mathrm{s}$ & $t_\mathrm{d}$ & $U_{\mathrm{o}(1)}$ & THD $i_\mathrm{o}$ & $\Delta I_{L,\mathrm{pp,max}}$ \\
+    $f_\mathrm{s}$ & $t_\mathrm{d}$ & $U_{\mathrm{o}(1)}$ & $\mathrm{THD}_{40}$ $i_\mathrm{o}$ & $\Delta I_{L,\mathrm{pp,max}}$ \\
     \midrule
     \SI{20}{\kilo\hertz} & \SI{0,5}{\micro\second} & \uzup{...} & \uzup{...} & \uzup{...} \\
     \SI{20}{\kilo\hertz} & \SI{1}{\micro\second}   & \uzup{...} & \uzup{...} & \uzup{...} \\
@@ -677,7 +696,7 @@ w~tabeli~\ref{tab:sym-obciazenia}.
     $U_{\mathrm{o}(1)}$                  & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
     $\hat{I}_\mathrm{o}$ obliczona       & \SI{0,33}{\ampere} & \SI{6,9}{\ampere} & \SI{10}{\ampere} & \SI{6,3}{\ampere} \\
     $\hat{I}_\mathrm{o}$ z~symulacji     & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
-    THD napięcia $u_\mathrm{o}$          & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
+    $\mathrm{THD}_{40}$ napięcia $u_\mathrm{o}$ & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
     $\varphi$                            & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
     Największa wartość $i_L$             & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
     Najmniejsza wartość $i_\mathrm{DC}$  & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
