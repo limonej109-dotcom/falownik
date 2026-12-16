@@ -31,7 +31,15 @@ zasilacza do odbiornika.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Zasilacz zastąpiono idealnym źródłem napięcia stałego. DC-link tworzą
+Zasilacz zastąpiono idealnym źródłem napięcia stałego o~rezystancji
+wewnętrznej \SI{0,1}{\ohm}, połączonym z~DC-link przez indukcyjność
+\SI{1}{\micro\henry} i~idealną diodę. Rezystancja i~indukcyjność
+odwzorowują przewody zasilające i~elementy toru wejściowego, tak samo jak
+w~modelu filtru wejściowego (rys.~\ref{fig:model-filtr-wejsciowy}). Bez
+nich idealne źródło przejmowałoby cały prąd przemienny mostka, a~prądy
+kondensatorów DC-link byłyby bliskie zera. Idealna dioda zastępuje ochronę
+przed odwrotną polaryzacją i~tak jak ona nie przepuszcza prądu z~DC-link
+do zasilacza. DC-link tworzą
 kondensatory elektrolityczne o~łącznej pojemności
 $C_\mathrm{DC} = \SI{4,5}{\milli\farad}$ oraz dwa kondensatory foliowe
 \SI{10}{\micro\farad} (podrozdział~\ref{sec: Dobór kondensatorów DC-link}).
@@ -278,6 +286,7 @@ z~podrozdziału~\ref{sec: Analiza przebiegów napięć i prądów}.
     \textbf{Parametr} & \textbf{Oznaczenie} & \textbf{Wartość} \\
     \midrule
     Napięcie DC-link                         & $U_\mathrm{DC}$  & \SI{48}{\volt} \\
+    Indukcyjność i~rezystancja toru zasilania & ---             & \SI{1}{\micro\henry}, \SI{0,1}{\ohm} \\
     Pojemność kondensatorów elektrolitycznych & $C_\mathrm{DC}$ & \SI{4,5}{\milli\farad} \\
     Pojemność kondensatorów foliowych         & ---             & $2 \times \SI{10}{\micro\farad}$ \\
     Częstotliwość podstawowa                  & $f_1$           & \SI{50}{\hertz} \\
@@ -534,7 +543,11 @@ Wyniki zestawiono w~tabeli~\ref{tab:sym-modulacje}. Tętnienia prądu
 dławika porównano z~wartościami obliczonymi
 w~tabeli~\ref{tab:filtr-warianty-L}, a~wartości skuteczne prądów
 kondensatorów z~ich dopuszczalnymi prądami tętnień
-(tabela~\ref{tab:kondensatory-dc}).
+(tabela~\ref{tab:kondensatory-dc}). W~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}
+założono, że całą składową prądu o~częstotliwości $2f_1$ przejmują
+kondensatory. W~modelu jej część dostarcza zasilacz, dlatego prąd
+kondensatorów elektrolitycznych przy tej częstotliwości powinien być
+mniejszy od obliczonego, a~przyjęte założenie daje zapas.
 
 \begin{table}[H]
   \centering
