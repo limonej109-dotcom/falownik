@@ -281,13 +281,13 @@ z~podrozdziału~\ref{sec: Analiza przebiegów napięć i prądów}.
     Pojemność kondensatorów elektrolitycznych & $C_\mathrm{DC}$ & \SI{4,5}{\milli\farad} \\
     Pojemność kondensatorów foliowych         & ---             & $2 \times \SI{10}{\micro\farad}$ \\
     Częstotliwość podstawowa                  & $f_1$           & \SI{50}{\hertz} \\
-    Częstotliwość przełączania                & $f_\mathrm{s}$  & \SI{10}{\kilo\hertz} (także \SI{50}{\kilo\hertz}) \\
+    Częstotliwość przełączania                & $f_\mathrm{s}$  & \SI{20}{\kilo\hertz} (także \SI{50}{\kilo\hertz}) \\
     Współczynnik modulacji amplitudowej       & $m_\mathrm{a}$  & 1 \\
     Czas martwy                               & $t_\mathrm{d}$  & \SI{1}{\micro\second} (także \SI{0,5}{} i~\SI{2}{\micro\second}) \\
     Indukcyjność filtru (bipolarna)           & $L_\mathrm{f}$  & \SI{1,32}{\milli\henry} \\
     Indukcyjność filtru (unipolarna)          & $L_\mathrm{f}$  & \SI{0,44}{\milli\henry} \\
     Pojemność filtru                          & $C_\mathrm{f}$  & \SI{22}{\micro\farad} \\
-    Rezystancja odbiornika                    & $R_\mathrm{o}$  & \SI{6,8}{\ohm} (także \SI{4,8}{\ohm}) \\
+    Rezystancja odbiornika                    & $R_\mathrm{o}$  & \SI{7}{\ohm} (także \SI{4,8}{\ohm}) \\
     Indukcyjność odbiornika                   & $L_\mathrm{o}$  & brak (\SI{10}{\milli\henry} dla odbiornika RL) \\
     \midrule
     Czas symulacji                            & ---             & \SI{100}{\milli\second} \\
@@ -327,16 +327,15 @@ Plan badań zestawiono w~tabeli~\ref{tab:plan-badan}. Badania obwodu mocy
 prowadzono przy parametrach z~tabeli~\ref{tab:model-parametry}:
 $U_\mathrm{DC} = \SI{48}{\volt}$ i~$m_\mathrm{a} = 1$, tak jak
 w~tabeli~\ref{tab:parametry-elektryczne}, oraz
-$f_\mathrm{s} = \SI{10}{\kilo\hertz}$, czyli najmniejszej częstotliwości
-przełączania, dla której dobrano filtr wyjściowy. Czas martwy
+$f_\mathrm{s} = \SI{20}{\kilo\hertz}$. Czas martwy
 $t_\mathrm{d} = \SI{1}{\micro\second}$ leży w~środku zakresu stanowiska.
 Odbiornikiem jest rezystor o~rezystancji nominalnej
-$R_\mathrm{o,nom} = \SI{6,8}{\ohm}$
+$R_\mathrm{o,nom} = \SI{7}{\ohm}$
 (zależność~\eqref{eq:ro-nom}), przy której amplituda prądu wyjściowego
 wynosi:
 \begin{equation}
   \hat{I}_\mathrm{o} = \frac{m_\mathrm{a}\, U_\mathrm{DC}}{R_\mathrm{o}}
-  = \frac{1 \cdot \SI{48}{\volt}}{\SI{6,8}{\ohm}} \approx \SI{7,1}{\ampere},
+  = \frac{1 \cdot \SI{48}{\volt}}{\SI{7}{\ohm}} \approx \SI{6,9}{\ampere},
   \label{eq:io-sym}
 \end{equation}
 gdzie:
@@ -350,36 +349,47 @@ gdzie:
   \caption{Plan badań symulacyjnych}
   \label{tab:plan-badan}
   \small
-  \begin{tabular}{@{}L{30mm} L{24mm} L{45mm} L{46mm}@{}}
+  \begin{tabular}{@{}L{31mm} L{29mm} L{43mm} L{42mm}@{}}
     \toprule
-    \textbf{Badanie} & \textbf{Model} & \textbf{Wymuszenie} & \textbf{Odczytywane wielkości} \\
+    \textbf{Badanie} & \textbf{Model} & \textbf{Warunki i~wymuszenie} & \textbf{Odczytywane wielkości} \\
     \midrule
-    Metody modulacji
+    \multicolumn{4}{@{}l}{\textit{Obwód mocy}} \\
+    \cmidrule{1-4}
+    Metody modulacji (\ref{subsec:sym-modulacje})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
-      & modulacja bipolarna i~unipolarna, $R_\mathrm{o} = \SI{6,8}{\ohm}$
+      & modulacja bipolarna i~unipolarna; $R_\mathrm{o} = \SI{7}{\ohm}$
       & $U_{\mathrm{o}(1)}$, THD, $\Delta I_{L,\mathrm{pp,max}}$, prądy kondensatorów DC-link \\
-    Częstotliwość przełączania i~czas martwy
-      & obwód mocy
-      & $f_\mathrm{s} = \num{10}$ i~\SI{50}{\kilo\hertz}; $t_\mathrm{d} = \num{0,5}$ i~\SI{2}{\micro\second}
-      & THD, $\Delta I_{L,\mathrm{pp,max}}$, zniekształcenie prądu przy przejściu przez zero \\
-    Obciążenia
-      & obwód mocy, modulacja bipolarna
-      & bieg jałowy, $R_\mathrm{o} = \SI{6,8}{\ohm}$, $R_\mathrm{o} = \SI{4,8}{\ohm}$, odbiornik RL
+    \cmidrule{1-4}
+    Częstotliwość przełączania i~czas martwy (\ref{subsec:sym-fs-td})
+      & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
+      & modulacja bipolarna; $f_\mathrm{s} = \num{20}$ i~\SI{50}{\kilo\hertz}; $t_\mathrm{d} = \num{0,5}$, \num{1} i~\SI{2}{\micro\second}
+      & $U_{\mathrm{o}(1)}$, THD, $\Delta I_{L,\mathrm{pp,max}}$, zniekształcenie prądu przy przejściu przez zero \\
+    \cmidrule{1-4}
+    Obciążenia (\ref{subsec:sym-obciazenia})
+      & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
+      & modulacja bipolarna; bieg jałowy, $R_\mathrm{o} = \SI{7}{\ohm}$, $R_\mathrm{o} = \SI{4,8}{\ohm}$, odbiornik RL
       & $U_{\mathrm{o}(1)}$, $\hat{I}_\mathrm{o}$, THD, $\varphi$, prąd DC-link \\
-    Zabezpieczenie nadprądowe
-      & rys.~\ref{fig:model-wzmacniacz} i~\ref{fig:model-zabezpieczenia}
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{Zabezpieczenia}} \\
+    \cmidrule{1-4}
+    Zabezpieczenie nadprądowe (\ref{subsec:sym-oc})
+      & tor nadprądowy (rys.~\ref{fig:model-wzmacniacz} i~\ref{fig:model-zabezpieczenia})
       & rampa i~skok prądu bocznika w~obu kierunkach
-      & progi $I_\mathrm{OC+}$, $I_\mathrm{OC-}$, czas zadziałania, działanie zatrzasku \\
-    Zabezpieczenie nadnapięciowe
-      & rys.~\ref{fig:model-ov-detekcja} i~\ref{fig:model-filtr-wejsciowy}
-      & rampa napięcia DC-link do \SI{130}{\volt}; sterowanie wyłącznika źródłem
-      & próg $U_\mathrm{OV}$, czas zadziałania, czas rozwarcia wyłącznika \\
-    Odwrotna polaryzacja
-      & rys.~\ref{fig:model-filtr-wejsciowy}
+      & progi $I_\mathrm{OC+}$ i~$I_\mathrm{OC-}$, czas zadziałania, podtrzymanie sygnału OC \\
+    \cmidrule{1-4}
+    Zabezpieczenie nadnapięciowe (\ref{subsec:sym-ov})
+      & układ wykrywający (rys.~\ref{fig:model-ov-detekcja}), filtr wejściowy (rys.~\ref{fig:model-filtr-wejsciowy})
+      & rampa napięcia DC-link do \SI{130}{\volt}; sterowanie wyłącznika źródłem napięcia
+      & próg $U_\mathrm{OV}$, czas zadziałania, czas rozwarcia wyłącznika, podtrzymanie sygnału OV \\
+    \cmidrule{1-4}
+    Odwrotna polaryzacja (\ref{subsec:sym-polaryzacja})
+      & filtr wejściowy (rys.~\ref{fig:model-filtr-wejsciowy})
       & napięcie zasilacza $-\SI{48}{\volt}$ i~$-\SI{100}{\volt}$
-      & prąd zasilacza, napięcie kondensatorów, napięcie na elemencie ochrony \\
+      & prąd zasilacza, napięcie kondensatorów, napięcie na tranzystorze ochrony \\
     \bottomrule
   \end{tabular}
+  \par\smallskip\footnotesize W~nawiasach w~kolumnie ,,Badanie'' podano
+  numer podrozdziału z~wynikami.
   \zrodlo{opracowanie własne}
 \end{table}
 
@@ -406,8 +416,8 @@ gdzie:
   U_{\mathrm{o}(1)}     & wartość skuteczna składowej podstawowej napięcia wyjściowego, \\
   H                     & rząd najwyższej uwzględnionej harmonicznej.
 \end{conditions}
-Przyjęto $H = 3 f_\mathrm{s}/f_1$, czyli $H = 600$ dla
-$f_\mathrm{s} = \SI{10}{\kilo\hertz}$, aby uwzględnić pierwszą grupę
+Przyjęto $H = 3 f_\mathrm{s}/f_1$, czyli $H = 1200$ dla
+$f_\mathrm{s} = \SI{20}{\kilo\hertz}$, aby uwzględnić pierwszą grupę
 harmonicznych obu metod modulacji. Współczynnik THD wyznaczano dla napięcia
 przed filtrem $u_\mathrm{AB}$, napięcia wyjściowego $u_\mathrm{o}$ i~prądu
 wyjściowego $i_\mathrm{o}$.
@@ -424,7 +434,7 @@ $u_\mathrm{o} = U_\mathrm{DC}/2$ (zależność~\eqref{eq:tetnienia-uni}).
 \subsection{Porównanie metod modulacji}
 \label{subsec:sym-modulacje}
 
-Obie metody modulacji zbadano przy obciążeniu nominalnym $R_\mathrm{o} = \SI{6,8}{\ohm}$
+Obie metody modulacji zbadano przy obciążeniu nominalnym $R_\mathrm{o} = \SI{7}{\ohm}$
 i~filtrze dobranym dla danej metody (tabela~\ref{tab:model-parametry}).
 Zebrano następujące przebiegi:
 \begin{itemize}
@@ -449,7 +459,7 @@ Zebrano następujące przebiegi:
   \centering
   \rysunekdouzup{$u_\mathrm{AB}$, $u_\mathrm{o}$, $i_\mathrm{o}$; modulacja bipolarna, okres 20~ms}
   \caption{Napięcie mostka, napięcie i~prąd wyjściowy przy modulacji
-    bipolarnej; $R_\mathrm{o} = \SI{6,8}{\ohm}$, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$}
+    bipolarnej; $R_\mathrm{o} = \SI{7}{\ohm}$, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$}
   \label{fig:sym-bip-uo}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
@@ -458,7 +468,7 @@ Zebrano następujące przebiegi:
   \centering
   \rysunekdouzup{$u_\mathrm{AB}$, $u_\mathrm{o}$, $i_\mathrm{o}$; modulacja unipolarna, okres 20~ms}
   \caption{Napięcie mostka, napięcie i~prąd wyjściowy przy modulacji
-    unipolarnej; $R_\mathrm{o} = \SI{6,8}{\ohm}$, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$}
+    unipolarnej; $R_\mathrm{o} = \SI{7}{\ohm}$, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$}
   \label{fig:sym-uni-uo}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
@@ -500,8 +510,9 @@ Zebrano następujące przebiegi:
 \end{figure}
 
 Wyniki zestawiono w~tabeli~\ref{tab:sym-modulacje}. Tętnienia prądu
-dławika porównano z~wartościami obliczonymi
-w~tabeli~\ref{tab:filtr-warianty-L}, a~wartości skuteczne prądów
+dławika porównano z~wartościami obliczonymi z~zależności
+\eqref{eq:tetnienia-bip} i~\eqref{eq:tetnienia-uni}
+dla $f_\mathrm{s} = \SI{20}{\kilo\hertz}$, a~wartości skuteczne prądów
 kondensatorów z~ich dopuszczalnymi prądami tętnień
 (tabela~\ref{tab:kondensatory-dc}).
 
@@ -521,7 +532,7 @@ kondensatorów z~ich dopuszczalnymi prądami tętnień
     Częstotliwość pierwszej grupy harmonicznych $u_\mathrm{AB}$
                                                        & \uzup{...} & \uzup{...} \\
     $\Delta I_{L,\mathrm{pp,max}}$ z~symulacji         & \uzup{...} & \uzup{...} \\
-    $\Delta I_{L,\mathrm{pp,max}}$ obliczone           & \SI{1,82}{\ampere} & \SI{1,36}{\ampere} \\
+    $\Delta I_{L,\mathrm{pp,max}}$ obliczone           & \SI{0,91}{\ampere} & \SI{0,68}{\ampere} \\
     Wartość skuteczna prądu kondensatora elektrolitycznego & \uzup{...} & \uzup{...} \\
     Wartość skuteczna prądu kondensatora foliowego     & \uzup{...} & \uzup{...} \\
     \bottomrule
@@ -534,11 +545,11 @@ kondensatorów z~ich dopuszczalnymi prądami tętnień
 \label{subsec:sym-fs-td}
 
 Wpływ częstotliwości przełączania zbadano przy modulacji bipolarnej dla
-$f_\mathrm{s} = \SI{10}{\kilo\hertz}$ i~\SI{50}{\kilo\hertz}, przy
+$f_\mathrm{s} = \SI{20}{\kilo\hertz}$ i~\SI{50}{\kilo\hertz}, przy
 pozostałych parametrach bez zmian. Według
 zależności~\eqref{eq:tetnienia-bip} tętnienia prądu dławika powinny
-zmaleć pięciokrotnie. Wpływ czasu martwego zbadano przy
-$f_\mathrm{s} = \SI{10}{\kilo\hertz}$ dla $t_\mathrm{d} = \SI{0,5}{\micro\second}$
+zmaleć 2,5-krotnie. Wpływ czasu martwego zbadano przy
+$f_\mathrm{s} = \SI{20}{\kilo\hertz}$ dla $t_\mathrm{d} = \SI{0,5}{\micro\second}$
 i~\SI{2}{\micro\second}, czyli na granicach zakresu stanowiska
 (tabela~\ref{tab:parametry-elektryczne}). Błąd napięcia wywołany czasem
 martwym zmienia znak razem z~prądem (zależność~\eqref{eq:dead-time}),
@@ -556,7 +567,7 @@ w~tabeli~\ref{tab:sym-fs-td}.
   \rysunekdouzup{$i_\mathrm{o}$ wokół przejścia przez zero dla $t_\mathrm{d} = 0{,}5$ i~$2~\mu$s}
   \caption{Prąd wyjściowy w~pobliżu przejścia przez zero dla
     $t_\mathrm{d} = \SI{0,5}{\micro\second}$ i~\SI{2}{\micro\second};
-    modulacja bipolarna, $f_\mathrm{s} = \SI{10}{\kilo\hertz}$}
+    modulacja bipolarna, $f_\mathrm{s} = \SI{20}{\kilo\hertz}$}
   \label{fig:sym-czas-martwy}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
@@ -570,9 +581,9 @@ w~tabeli~\ref{tab:sym-fs-td}.
     \toprule
     $f_\mathrm{s}$ & $t_\mathrm{d}$ & $U_{\mathrm{o}(1)}$ & THD $i_\mathrm{o}$ & $\Delta I_{L,\mathrm{pp,max}}$ \\
     \midrule
-    \SI{10}{\kilo\hertz} & \SI{0,5}{\micro\second} & \uzup{...} & \uzup{...} & \uzup{...} \\
-    \SI{10}{\kilo\hertz} & \SI{1}{\micro\second}   & \uzup{...} & \uzup{...} & \uzup{...} \\
-    \SI{10}{\kilo\hertz} & \SI{2}{\micro\second}   & \uzup{...} & \uzup{...} & \uzup{...} \\
+    \SI{20}{\kilo\hertz} & \SI{0,5}{\micro\second} & \uzup{...} & \uzup{...} & \uzup{...} \\
+    \SI{20}{\kilo\hertz} & \SI{1}{\micro\second}   & \uzup{...} & \uzup{...} & \uzup{...} \\
+    \SI{20}{\kilo\hertz} & \SI{2}{\micro\second}   & \uzup{...} & \uzup{...} & \uzup{...} \\
     \SI{50}{\kilo\hertz} & \SI{1}{\micro\second}   & \uzup{...} & \uzup{...} & \uzup{...} \\
     \bottomrule
   \end{tabular}
@@ -592,11 +603,11 @@ unipolarnej nie wniosłoby nowych informacji. Zbadano cztery obciążenia:
 \begin{itemize}
   \item bieg jałowy, czyli odłączony odbiornik; prąd płynie tylko przez
     kondensator filtru,
-  \item $R_\mathrm{o} = \SI{6,8}{\ohm}$, czyli obciążenie nominalne
-    ($\hat{I}_\mathrm{o} \approx \SI{7,1}{\ampere}$),
+  \item $R_\mathrm{o} = \SI{7}{\ohm}$, czyli obciążenie nominalne
+    ($\hat{I}_\mathrm{o} \approx \SI{6,9}{\ampere}$),
   \item $R_\mathrm{o} = \SI{4,8}{\ohm}$, czyli największe obciążenie
     ($\hat{I}_\mathrm{o} = \SI{10}{\ampere}$),
-  \item odbiornik RL: $R_\mathrm{o} = \SI{6,8}{\ohm}$ szeregowo
+  \item odbiornik RL: $R_\mathrm{o} = \SI{7}{\ohm}$ szeregowo
     z~$L_\mathrm{o} = \SI{10}{\milli\henry}$.
 \end{itemize}
 Przy obciążeniu \SI{4,8}{\ohm} wartość szczytowa prądu dławika razem
@@ -610,9 +621,9 @@ Dla odbiornika RL impedancja i~kąt przesunięcia fazowego wynoszą:
 \begin{equation}
   \begin{aligned}
     Z_\mathrm{o} &= \sqrt{R_\mathrm{o}^2 + \left(2\pi f_1 L_\mathrm{o}\right)^2}
-      = \sqrt{(\SI{6,8}{\ohm})^2 + (\SI{3,14}{\ohm})^2} \approx \SI{7,49}{\ohm}, \\
+      = \sqrt{(\SI{7}{\ohm})^2 + (\SI{3,14}{\ohm})^2} \approx \SI{7,67}{\ohm}, \\
     \varphi &= \arctan\frac{2\pi f_1 L_\mathrm{o}}{R_\mathrm{o}}
-      = \arctan\frac{\SI{3,14}{\ohm}}{\SI{6,8}{\ohm}} \approx \SI{25}{\degree},
+      = \arctan\frac{\SI{3,14}{\ohm}}{\SI{7}{\ohm}} \approx \SI{24}{\degree},
   \end{aligned}
   \label{eq:rl-sym}
 \end{equation}
@@ -623,7 +634,7 @@ gdzie:
   \varphi        & kąt przesunięcia fazowego prądu względem napięcia.
 \end{conditions}
 Amplituda prądu wynosi więc
-$\hat{I}_\mathrm{o} = \SI{48}{\volt} / \SI{7,49}{\ohm} \approx \SI{6,4}{\ampere}$.
+$\hat{I}_\mathrm{o} = \SI{48}{\volt} / \SI{7,67}{\ohm} \approx \SI{6,3}{\ampere}$.
 Przy odbiorniku RL prąd wyjściowy jest opóźniony względem napięcia, więc
 w~części każdego półokresu energia wraca z~odbiornika do DC-link,
 a~prąd $i_\mathrm{DC}$ przyjmuje wartości ujemne.
@@ -637,9 +648,9 @@ w~tabeli~\ref{tab:sym-obciazenia}.
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{$u_\mathrm{o}$, $i_\mathrm{o}$; a) bieg jałowy, b) 6,8~$\Omega$, c) 4,8~$\Omega$, d) RL}
+  \rysunekdouzup{$u_\mathrm{o}$, $i_\mathrm{o}$; a) bieg jałowy, b) 7~$\Omega$, c) 4,8~$\Omega$, d) RL}
   \caption{Napięcie i~prąd wyjściowy przy różnych obciążeniach:
-    a)~bieg jałowy, b)~$R_\mathrm{o} = \SI{6,8}{\ohm}$,
+    a)~bieg jałowy, b)~$R_\mathrm{o} = \SI{7}{\ohm}$,
     c)~$R_\mathrm{o} = \SI{4,8}{\ohm}$, d)~odbiornik RL; modulacja bipolarna}
   \label{fig:sym-obciazenia}
   \zrodlo{opracowanie własne w~programie LTspice}
@@ -661,10 +672,10 @@ w~tabeli~\ref{tab:sym-obciazenia}.
   \small
   \begin{tabular}{@{}L{40mm} C{24mm} C{24mm} C{24mm} C{24mm}@{}}
     \toprule
-    \textbf{Wielkość} & \textbf{Bieg jałowy} & \textbf{\SI{6,8}{\ohm}} & \textbf{\SI{4,8}{\ohm}} & \textbf{RL} \\
+    \textbf{Wielkość} & \textbf{Bieg jałowy} & \textbf{\SI{7}{\ohm}} & \textbf{\SI{4,8}{\ohm}} & \textbf{RL} \\
     \midrule
     $U_{\mathrm{o}(1)}$                  & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
-    $\hat{I}_\mathrm{o}$ obliczona       & \SI{0,33}{\ampere} & \SI{7,1}{\ampere} & \SI{10}{\ampere} & \SI{6,4}{\ampere} \\
+    $\hat{I}_\mathrm{o}$ obliczona       & \SI{0,33}{\ampere} & \SI{6,9}{\ampere} & \SI{10}{\ampere} & \SI{6,3}{\ampere} \\
     $\hat{I}_\mathrm{o}$ z~symulacji     & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
     THD napięcia $u_\mathrm{o}$          & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
     $\varphi$                            & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
@@ -841,21 +852,21 @@ zabezpieczenie nadnapięciowe. Napięcie zasilacza narastało w~czasie
 \SI{1}{\milli\second} do $-\SI{48}{\volt}$, a~w~osobnej symulacji do
 $-\SI{100}{\volt}$, czyli do największego napięcia zasilacza. Zebrano
 prąd zasilacza, napięcie kondensatorów elektrolitycznych i~napięcie na
-elemencie ochrony (rys.~\ref{fig:sym-polaryzacja}). Ochrona działa
+tranzystorze ochrony (rys.~\ref{fig:sym-polaryzacja}). Ochrona działa
 poprawnie, jeżeli prąd zasilacza jest pomijalnie mały, napięcie
 kondensatorów pozostaje bliskie zera, a~całe napięcie zasilacza odkłada
-się na elemencie ochrony, którego napięcie wsteczne spełnia
+się na tranzystorze ochrony, którego napięcie wsteczne spełnia
 warunek~\eqref{eq:upol}.
 
 Dla porównania przeprowadzono symulację przy prawidłowej polaryzacji
 \SI{48}{\volt} i~rezystorze $R_{15}$ dobranym tak, aby z~zasilacza płynął
-prąd \SI{5}{\ampere}. Odczytano spadek napięcia na elemencie ochrony
+prąd \SI{5}{\ampere}. Odczytano spadek napięcia na tranzystorze ochrony
 i~moc w~nim traconą. Wyniki zestawiono
 w~tabeli~\ref{tab:sym-polaryzacja}.
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{prąd zasilacza, napięcie kondensatorów, napięcie na elemencie ochrony; a) $-48$~V, b) $-100$~V}
+  \rysunekdouzup{prąd zasilacza, napięcie kondensatorów, napięcie na tranzystorze ochrony; a) $-48$~V, b) $-100$~V}
   \caption{Przebiegi przy odwrotnym podłączeniu zasilacza:
     a)~$-\SI{48}{\volt}$, b)~$-\SI{100}{\volt}$}
   \label{fig:sym-polaryzacja}
@@ -873,11 +884,11 @@ w~tabeli~\ref{tab:sym-polaryzacja}.
     \midrule
     Prąd zasilacza                          & \uzup{...} & \uzup{...} \\
     Napięcie kondensatorów elektrolitycznych & \uzup{...} & \uzup{...} \\
-    Napięcie na elemencie ochrony           & \uzup{...} & \uzup{...} \\
+    Napięcie na tranzystorze ochrony           & \uzup{...} & \uzup{...} \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Prawidłowa polaryzacja, \SI{48}{\volt}, \SI{5}{\ampere}}} \\
-    Spadek napięcia na elemencie ochrony    & \multicolumn{2}{c}{\uzup{...}} \\
-    Moc tracona w~elemencie ochrony         & \multicolumn{2}{c}{\uzup{...}} \\
+    Spadek napięcia na tranzystorze ochrony    & \multicolumn{2}{c}{\uzup{...}} \\
+    Moc tracona w~tranzystorze ochrony         & \multicolumn{2}{c}{\uzup{...}} \\
     \bottomrule
   \end{tabular}
   \zrodlo{opracowanie własne}
