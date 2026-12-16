@@ -460,7 +460,8 @@ Zebrano następujące przebiegi:
   \centering
   \rysunekdouzup{$u_\mathrm{AB}$, $u_\mathrm{o}$, $i_\mathrm{o}$; modulacja bipolarna, okres 20~ms}
   \caption{Napięcie mostka, napięcie i~prąd wyjściowy przy modulacji
-    bipolarnej; $R_\mathrm{o} = \SI{4,8}{\ohm}$, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$}
+    bipolarnej; $R_\mathrm{o} = \SI{4,8}{\ohm}$, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
+    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
   \label{fig:sym-bip-uo}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
@@ -469,7 +470,8 @@ Zebrano następujące przebiegi:
   \centering
   \rysunekdouzup{$u_\mathrm{AB}$, $u_\mathrm{o}$, $i_\mathrm{o}$; modulacja unipolarna, okres 20~ms}
   \caption{Napięcie mostka, napięcie i~prąd wyjściowy przy modulacji
-    unipolarnej; $R_\mathrm{o} = \SI{4,8}{\ohm}$, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$}
+    unipolarnej; $R_\mathrm{o} = \SI{4,8}{\ohm}$, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$,
+    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
   \label{fig:sym-uni-uo}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
@@ -480,7 +482,8 @@ Zebrano następujące przebiegi:
   \caption{Tętnienia prądu dławika w~chwili ich największej wartości:
     a)~modulacja bipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
     b)~modulacja unipolarna, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$,
-    c)~modulacja unipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$}
+    c)~modulacja unipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$;
+    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
   \label{fig:sym-tetnienia}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
@@ -489,7 +492,9 @@ Zebrano następujące przebiegi:
   \centering
   \rysunekdouzup{widmo $u_\mathrm{AB}$ i~$u_\mathrm{o}$ do $3f_\mathrm{s}$; a) bipolarna, b) unipolarna}
   \caption{Widmo napięcia mostka i~napięcia wyjściowego:
-    a)~modulacja bipolarna, b)~modulacja unipolarna}
+    a)~modulacja bipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
+    b)~modulacja unipolarna, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$;
+    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
   \label{fig:sym-widma}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
@@ -506,8 +511,10 @@ Zebrano następujące przebiegi:
 \begin{figure}[htbp]
   \centering
   \rysunekdouzup{prądy kondensatorów elektrolitycznych i~foliowych; a) bipolarna, b) unipolarna}
-  \caption{Prądy kondensatorów DC-link:
-    a)~modulacja bipolarna, b)~modulacja unipolarna}
+  \caption{Prądy kondensatorów DC-link
+    ($C_\mathrm{DC} = \SI{4,5}{\milli\farad}$,
+    $2 \times \SI{10}{\micro\farad}$): a)~modulacja bipolarna,
+    b)~modulacja unipolarna}
   \label{fig:sym-dc-link}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
@@ -569,7 +576,8 @@ w~tabeli~\ref{tab:sym-fs-td}.
   \rysunekdouzup{$i_\mathrm{o}$ wokół przejścia przez zero dla $t_\mathrm{d} = 0{,}5$ i~$2~\mu$s}
   \caption{Prąd wyjściowy w~pobliżu przejścia przez zero dla
     $t_\mathrm{d} = \SI{0,5}{\micro\second}$ i~\SI{2}{\micro\second};
-    modulacja bipolarna, $f_\mathrm{s} = \SI{10}{\kilo\hertz}$}
+    modulacja bipolarna, $f_\mathrm{s} = \SI{10}{\kilo\hertz}$,
+    $L_\mathrm{f} = \SI{1,32}{\milli\henry}$, $C_\mathrm{f} = \SI{22}{\micro\farad}$}
   \label{fig:sym-czas-martwy}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
@@ -654,7 +662,8 @@ w~tabeli~\ref{tab:sym-obciazenia}.
   \rysunekdouzup{$u_\mathrm{o}$, $i_\mathrm{o}$; a) bieg jałowy, b) 7~$\Omega$, c) 4,8~$\Omega$, d) RL}
   \caption{Napięcie i~prąd wyjściowy przy różnych obciążeniach:
     a)~bieg jałowy, b)~$R_\mathrm{o} = \SI{7}{\ohm}$,
-    c)~$R_\mathrm{o} = \SI{4,8}{\ohm}$, d)~odbiornik RL; modulacja bipolarna}
+    c)~$R_\mathrm{o} = \SI{4,8}{\ohm}$, d)~odbiornik RL; modulacja bipolarna,
+    $L_\mathrm{f} = \SI{1,32}{\milli\henry}$, $C_\mathrm{f} = \SI{22}{\micro\farad}$}
   \label{fig:sym-obciazenia}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
