@@ -477,6 +477,19 @@ przebiegi:
     (rys.~\ref{fig:sym-dc-link}).
 \end{itemize}
 
+Wyniki zestawiono w~tabeli~\ref{tab:sym-modulacje}. Tętnienia prądu
+dławika porównano z~wartościami obliczonymi
+w~tabeli~\ref{tab:filtr-warianty-L}, a~wartości skuteczne prądów
+kondensatorów z~ich dopuszczalnymi prądami tętnień
+(tabela~\ref{tab:kondensatory-dc}). W~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}
+założono, że całą składową prądu o~częstotliwości $2f_1$ przejmują
+kondensatory. Idealna dioda w~torze zasilania blokuje tylko prąd płynący
+do zasilacza. Przy odbiorniku rezystancyjnym chwilowy prąd zasilacza nie
+zmienia znaku, więc dioda stale przewodzi, a~część składowej $2f_1$
+dostarcza zasilacz. Prąd kondensatorów elektrolitycznych przy tej
+częstotliwości powinien więc być mniejszy od obliczonego, a~założenie
+z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} daje zapas.
+
 \begin{figure}[htbp]
   \centering
   \rysunekdouzup{$u_\mathrm{AB}$, $u_\mathrm{o}$, $i_\mathrm{o}$; modulacja bipolarna, okres 20~ms}
@@ -540,19 +553,6 @@ przebiegi:
   \label{fig:sym-dc-link}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
-
-Wyniki zestawiono w~tabeli~\ref{tab:sym-modulacje}. Tętnienia prądu
-dławika porównano z~wartościami obliczonymi
-w~tabeli~\ref{tab:filtr-warianty-L}, a~wartości skuteczne prądów
-kondensatorów z~ich dopuszczalnymi prądami tętnień
-(tabela~\ref{tab:kondensatory-dc}). W~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}
-założono, że całą składową prądu o~częstotliwości $2f_1$ przejmują
-kondensatory. Idealna dioda w~torze zasilania blokuje tylko prąd płynący
-do zasilacza. Przy odbiorniku rezystancyjnym chwilowy prąd zasilacza nie
-zmienia znaku, więc dioda stale przewodzi, a~część składowej $2f_1$
-dostarcza zasilacz. Prąd kondensatorów elektrolitycznych przy tej
-częstotliwości powinien więc być mniejszy od obliczonego, a~założenie
-z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} daje zapas.
 
 \begin{table}[H]
   \centering
