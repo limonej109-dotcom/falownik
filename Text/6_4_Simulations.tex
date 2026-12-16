@@ -380,7 +380,7 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
     Obciążenia (\ref{subsec:sym-obciazenia})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
       & modulacja bipolarna; bieg jałowy, $R_\mathrm{o} = \SI{7}{\ohm}$, $R_\mathrm{o} = \SI{4,8}{\ohm}$, odbiornik RL (\SI{5,6}{\ohm}, \SI{13}{\milli\henry})
-      & $U_{\mathrm{o}(1)}$, $\hat{I}_\mathrm{o}$, THD, $\varphi$, prąd DC-link \\
+      & $U_{\mathrm{o}(1)}$, $\hat{I}_\mathrm{o}$, THD, $\varphi$, prąd i~napięcie DC-link \\
     \midrule
     \multicolumn{4}{@{}l}{\textit{Zabezpieczenia}} \\
     \cmidrule{1-4}
@@ -547,9 +547,12 @@ w~tabeli~\ref{tab:filtr-warianty-L}, a~wartości skuteczne prądów
 kondensatorów z~ich dopuszczalnymi prądami tętnień
 (tabela~\ref{tab:kondensatory-dc}). W~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}
 założono, że całą składową prądu o~częstotliwości $2f_1$ przejmują
-kondensatory. W~modelu jej część dostarcza zasilacz, dlatego prąd
-kondensatorów elektrolitycznych przy tej częstotliwości powinien być
-mniejszy od obliczonego, a~przyjęte założenie daje zapas.
+kondensatory. Idealna dioda w~torze zasilania blokuje tylko prąd płynący
+do zasilacza. Przy odbiorniku rezystancyjnym chwilowy prąd zasilacza nie
+zmienia znaku, więc dioda stale przewodzi, a~część składowej $2f_1$
+dostarcza zasilacz. Prąd kondensatorów elektrolitycznych przy tej
+częstotliwości powinien więc być mniejszy od obliczonego, a~założenie
+z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} daje zapas.
 
 \begin{table}[H]
   \centering
@@ -588,7 +591,8 @@ zależności~\eqref{eq:tetnienia-bip} tętnienia prądu dławika powinny
 zmaleć pięciokrotnie. Wpływ czasu martwego zbadano przy
 $f_\mathrm{s} = \SI{10}{\kilo\hertz}$ dla $t_\mathrm{d} = \SI{0,5}{\micro\second}$
 i~\SI{2}{\micro\second}, czyli na granicach zakresu stanowiska
-(tabela~\ref{tab:parametry-elektryczne}). Błąd napięcia wywołany czasem
+(tabela~\ref{tab:parametry-elektryczne}), oraz dla
+$t_\mathrm{d} = \SI{1}{\micro\second}$ z~punktu wyjścia. Błąd napięcia wywołany czasem
 martwym zmienia znak razem z~prądem (zależność~\eqref{eq:dead-time}),
 dlatego zniekształcenie prądu wyjściowego jest największe w~pobliżu jego
 przejścia przez zero. Przy
@@ -635,9 +639,8 @@ w~tabeli~\ref{tab:sym-fs-td}.
 Obciążenia zbadano tylko dla modulacji bipolarnej. Daje ona największe
 tętnienia prądu dławika i~największe składowe o~częstotliwości
 przełączania w~prądzie DC-link, więc jest najmniej korzystnym przypadkiem
-dla elementów obwodu mocy. Wpływ obciążenia na pracę filtru i~mostka nie
-zależy od metody modulacji, dlatego powtarzanie badań dla modulacji
-unipolarnej nie wniosłoby nowych informacji. Zbadano cztery obciążenia:
+dla elementów obwodu mocy. Wyniki dla tej metody wystarczają więc do
+oceny wpływu obciążenia. Zbadano cztery obciążenia:
 \begin{itemize}
   \item bieg jałowy, czyli odłączony odbiornik; prąd płynie tylko przez
     kondensator filtru,
@@ -675,13 +678,17 @@ $\hat{I}_\mathrm{o} = \SI{48}{\volt} / \SI{6,93}{\ohm} \approx \SI{6,9}{\ampere}
 $\cos\varphi \approx 0{,}81$.
 Przy odbiorniku RL prąd wyjściowy jest opóźniony względem napięcia, więc
 w~części każdego półokresu energia wraca z~odbiornika do DC-link,
-a~prąd $i_\mathrm{DC}$ przyjmuje wartości ujemne.
+a~prąd $i_\mathrm{DC}$, płynący z~DC-link do mostka, przyjmuje wartości
+ujemne. Idealna dioda w~torze zasilania nie przepuszcza tej energii do
+zasilacza, więc przejmują ją kondensatory DC-link, a~ich napięcie
+chwilowo rośnie. Dlatego dla każdego obciążenia odczytano też największe
+napięcie DC-link.
 
 Przebiegi analizowano tak jak w~podrozdziale~\ref{subsec:sym-modulacje},
 w~stanie ustalonym. Dla każdego obciążenia zebrano napięcie
 $u_\mathrm{o}$ i~prąd
-$i_\mathrm{o}$ (rys.~\ref{fig:sym-obciazenia}) oraz prąd DC-link
-$i_\mathrm{DC}$ (rys.~\ref{fig:sym-obciazenia-dc}). Kąt przesunięcia
+$i_\mathrm{o}$ (rys.~\ref{fig:sym-obciazenia}) oraz prąd $i_\mathrm{DC}$
+i~napięcie DC-link (rys.~\ref{fig:sym-obciazenia-dc}). Kąt przesunięcia
 fazowego odczytano z~faz składowych podstawowych napięcia i~prądu podanych
 przez polecenie \texttt{.four}. Wyniki zestawiono
 w~tabeli~\ref{tab:sym-obciazenia}.
@@ -699,8 +706,9 @@ w~tabeli~\ref{tab:sym-obciazenia}.
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{$i_\mathrm{DC}$ dla odbiornika R i~RL}
-  \caption{Prąd DC-link przy odbiorniku rezystancyjnym i~odbiorniku RL;
+  \rysunekdouzup{$i_\mathrm{DC}$ i~napięcie DC-link dla odbiornika R i~RL}
+  \caption{Prąd i~napięcie DC-link przy odbiorniku rezystancyjnym
+    i~odbiorniku RL;
     modulacja bipolarna}
   \label{fig:sym-obciazenia-dc}
   \zrodlo{opracowanie własne w~programie LTspice}
@@ -722,6 +730,7 @@ w~tabeli~\ref{tab:sym-obciazenia}.
     $\varphi$                            & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
     Największa wartość $i_L$             & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
     Najmniejsza wartość $i_\mathrm{DC}$  & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
+    Największe napięcie DC-link          & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize Amplitudę prądu w~biegu jałowym obliczono
@@ -888,8 +897,9 @@ wyłącznikiem. Wyniki zestawiono w~tabeli~\ref{tab:sym-ov}.
 \subsection{Ochrona przed odwrotną polaryzacją}
 \label{subsec:sym-polaryzacja}
 
-Ochronę przed odwrotną polaryzacją zbadano na tym samym modelu co
-zabezpieczenie nadnapięciowe. Napięcie zasilacza narastało w~czasie
+Ochronę przed odwrotną polaryzacją, czyli idealną diodę, zbadano na tym
+samym modelu co zabezpieczenie nadnapięciowe. Tranzystor MOSFET idealnej
+diody nazwano dalej tranzystorem ochrony. Napięcie zasilacza narastało w~czasie
 \SI{1}{\milli\second} do $-\SI{48}{\volt}$, a~w~osobnej symulacji do
 $-\SI{100}{\volt}$, czyli do największego napięcia zasilacza. Zebrano
 prąd zasilacza, napięcie kondensatorów elektrolitycznych i~napięcie na
