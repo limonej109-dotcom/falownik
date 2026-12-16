@@ -360,7 +360,7 @@ gdzie:
     \cmidrule{1-4}
     Metody modulacji (\ref{subsec:sym-modulacje})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
-      & modulacja bipolarna i~unipolarna; $R_\mathrm{o} = \SI{4,8}{\ohm}$; $f_\mathrm{s} = \SI{10}{\kilo\hertz}$
+      & modulacja bipolarna i~unipolarna z~filtrami dobranymi dla każdej metody oraz unipolarna z~filtrem \SI{1,32}{\milli\henry}; $R_\mathrm{o} = \SI{4,8}{\ohm}$; $f_\mathrm{s} = \SI{10}{\kilo\hertz}$
       & $U_{\mathrm{o}(1)}$, THD, $\Delta I_{L,\mathrm{pp,max}}$, prądy kondensatorów DC-link \\
     \cmidrule{1-4}
     Częstotliwość przełączania i~czas martwy (\ref{subsec:sym-fs-td})
@@ -434,6 +434,10 @@ Przebiegi analizowano w~ostatnim okresie napięcia wyjściowego
 (\SI{20}{\milli\second}), po zaniku stanu nieustalonego. Stan
 nieustalony po załączeniu falownika zawyżałby wartości skuteczne
 i~zniekształcał widma, co utrudniłoby porównanie z~obliczeniami.
+Filtry dobrane dla obu metod różnią się indukcyjnością, dlatego
+przeprowadzono też jedną symulację modulacji unipolarnej z~filtrem
+dobranym dla modulacji bipolarnej ($L_\mathrm{f} = \SI{1,32}{\milli\henry}$).
+Przy wspólnym filtrze różnice wynikają tylko z~metody modulacji.
 Zebrano następujące przebiegi:
 \begin{itemize}
   \item napięcie mostka $u_\mathrm{AB}$, napięcie wyjściowe $u_\mathrm{o}$
@@ -448,8 +452,7 @@ Zebrano następujące przebiegi:
     $u_\mathrm{DS}$ i~prąd drenu $i_\mathrm{D}$ tranzystorów jednej gałęzi
     w~kilku okresach przełączania, na których widać czas martwy
     (rys.~\ref{fig:sym-przelaczanie}),
-  \item prąd w~ujemnej szynie DC-link $i_\mathrm{DC}$ oraz prądy
-    kondensatorów elektrolitycznych i~foliowych
+  \item prądy kondensatorów elektrolitycznych i~foliowych DC-link
     (rys.~\ref{fig:sym-dc-link}).
 \end{itemize}
 
@@ -473,9 +476,11 @@ Zebrano następujące przebiegi:
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{$i_L$ w~kilku okresach przełączania; a) bipolarna, b) unipolarna}
+  \rysunekdouzup{$i_L$ w~kilku okresach przełączania; a) bipolarna 1,32~mH, b) unipolarna 0,44~mH, c) unipolarna 1,32~mH}
   \caption{Tętnienia prądu dławika w~chwili ich największej wartości:
-    a)~modulacja bipolarna, b)~modulacja unipolarna}
+    a)~modulacja bipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
+    b)~modulacja unipolarna, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$,
+    c)~modulacja unipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$}
   \label{fig:sym-tetnienia}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
@@ -500,8 +505,8 @@ Zebrano następujące przebiegi:
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{$i_\mathrm{DC}$, prądy kondensatorów elektrolitycznych i~foliowych; a) bipolarna, b) unipolarna}
-  \caption{Prąd DC-link i~prądy kondensatorów DC-link:
+  \rysunekdouzup{prądy kondensatorów elektrolitycznych i~foliowych; a) bipolarna, b) unipolarna}
+  \caption{Prądy kondensatorów DC-link:
     a)~modulacja bipolarna, b)~modulacja unipolarna}
   \label{fig:sym-dc-link}
   \zrodlo{opracowanie własne w~programie LTspice}
@@ -518,20 +523,20 @@ kondensatorów z~ich dopuszczalnymi prądami tętnień
   \caption{Wyniki symulacji dla obu metod modulacji}
   \label{tab:sym-modulacje}
   \small
-  \begin{tabular}{@{}L{75mm} C{33mm} C{33mm}@{}}
+  \begin{tabular}{@{}L{61mm} C{27mm} C{27mm} C{30mm}@{}}
     \toprule
-    \textbf{Wielkość} & \textbf{Bipolarna} & \textbf{Unipolarna} \\
+    \textbf{Wielkość} & \textbf{Bipolarna, \SI{1,32}{\milli\henry}} & \textbf{Unipolarna, \SI{0,44}{\milli\henry}} & \textbf{Unipolarna, \SI{1,32}{\milli\henry}} \\
     \midrule
-    $U_{\mathrm{o}(1)}$ (obliczona: \SI{33,9}{\volt})  & \uzup{...} & \uzup{...} \\
-    THD napięcia $u_\mathrm{AB}$                       & \uzup{...} & \uzup{...} \\
-    THD napięcia $u_\mathrm{o}$                        & \uzup{...} & \uzup{...} \\
-    THD prądu $i_\mathrm{o}$                           & \uzup{...} & \uzup{...} \\
+    $U_{\mathrm{o}(1)}$ (obliczona: \SI{33,9}{\volt})  & \uzup{...} & \uzup{...} & \uzup{...} \\
+    THD napięcia $u_\mathrm{AB}$                       & \uzup{...} & \uzup{...} & \uzup{...} \\
+    THD napięcia $u_\mathrm{o}$                        & \uzup{...} & \uzup{...} & \uzup{...} \\
+    THD prądu $i_\mathrm{o}$                           & \uzup{...} & \uzup{...} & \uzup{...} \\
     Częstotliwość pierwszej grupy harmonicznych $u_\mathrm{AB}$
-                                                       & \uzup{...} & \uzup{...} \\
-    $\Delta I_{L,\mathrm{pp,max}}$ z~symulacji         & \uzup{...} & \uzup{...} \\
-    $\Delta I_{L,\mathrm{pp,max}}$ obliczone           & \SI{1,82}{\ampere} & \SI{1,36}{\ampere} \\
-    Wartość skuteczna prądu kondensatora elektrolitycznego & \uzup{...} & \uzup{...} \\
-    Wartość skuteczna prądu kondensatora foliowego     & \uzup{...} & \uzup{...} \\
+                                                       & \uzup{...} & \uzup{...} & \uzup{...} \\
+    $\Delta I_{L,\mathrm{pp,max}}$ z~symulacji         & \uzup{...} & \uzup{...} & \uzup{...} \\
+    $\Delta I_{L,\mathrm{pp,max}}$ obliczone           & \SI{1,82}{\ampere} & \SI{1,36}{\ampere} & \SI{0,45}{\ampere} \\
+    Wartość skuteczna prądu kondensatora elektrolitycznego & \uzup{...} & \uzup{...} & \uzup{...} \\
+    Wartość skuteczna prądu kondensatora foliowego     & \uzup{...} & \uzup{...} & \uzup{...} \\
     \bottomrule
   \end{tabular}
   \zrodlo{opracowanie własne}
