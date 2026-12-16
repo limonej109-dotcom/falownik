@@ -1534,8 +1534,11 @@ gdzie:
   k_\mathrm{U}      & współczynnik zapasu napięciowego, \\
   U_\mathrm{zas,max} & największe napięcie zasilacza.
 \end{conditions}
-% UZUPEŁNIĆ: zastosowane rozwiązanie (dioda / tranzystor MOSFET), jego typ
-% i straty przy prądzie 5 A.
+Ochronę zrealizowano jako idealną diodę, czyli tranzystor MOSFET
+sterowany tak, aby przewodził tylko przy prawidłowej polaryzacji
+zasilacza. W~porównaniu ze zwykłą diodą ma on znacznie mniejszy spadek
+napięcia w~stanie przewodzenia, dlatego traci mniej mocy przy prądzie
+zasilacza.
 
 % ---------------------------------------------------------------------
 \subsection{Zabezpieczenie nadprądowe}

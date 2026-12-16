@@ -442,17 +442,18 @@ odbiorniku czysto rezystancyjnym $R_\mathrm{o} = \SI{4,8}{\ohm}$, każdą
 z~filtrem dobranym dla niej (tabela~\ref{tab:model-parametry}). Przy takim
 odbiorniku prąd wyjściowy jest w~fazie z~napięciem, więc różnice między
 przebiegami wynikają tylko z~metody modulacji i~filtru. Wpływ odbiornika RL
-zbadano osobno w~podrozdziale~\ref{subsec:sym-obciazenia}. W~punkcie
-pracy z~obliczeń wartość szczytowa prądu dławika razem z~tętnieniami
-przekracza próg zabezpieczenia nadprądowego \SI{10,1}{\ampere}. Na
-stanowisku zadziałałoby więc zabezpieczenie, czego model obwodu mocy nie
-odwzorowuje. Symulacja pokazuje, o~ile próg zostaje przekroczony,
-i~potwierdza ograniczenie amplitudy prądu wyjściowego
-z~tabeli~\ref{tab:filtr-warianty-L}. Dodatkowo przeprowadzono jedną
-symulację modulacji bipolarnej z~filtrem modulacji unipolarnej
-($L_\mathrm{f} = \SI{0,44}{\milli\henry}$). Przy wspólnym filtrze różnice
-wynikają tylko z~metody modulacji, a~tętnienia przy modulacji bipolarnej są
-czterokrotnie większe niż przy unipolarnej.
+zbadano osobno w~podrozdziale~\ref{subsec:sym-obciazenia}. Dodatkowo
+przeprowadzono jedną symulację modulacji bipolarnej z~filtrem modulacji
+unipolarnej ($L_\mathrm{f} = \SI{0,44}{\milli\henry}$). Przy wspólnym
+filtrze różnice wynikają tylko z~metody modulacji, a~tętnienia przy
+modulacji bipolarnej są czterokrotnie większe niż przy unipolarnej.
+
+We wszystkich trzech przypadkach wartość szczytowa prądu dławika razem
+z~tętnieniami przekracza próg zabezpieczenia nadprądowego
+\SI{10,1}{\ampere}. Na stanowisku zadziałałoby więc zabezpieczenie, czego
+model obwodu mocy nie odwzorowuje. Symulacja pokazuje, o~ile próg zostaje
+przekroczony, i~potwierdza ograniczenie amplitudy prądu wyjściowego
+z~tabeli~\ref{tab:filtr-warianty-L}.
 
 Przebiegi analizowano w~ostatnim okresie napięcia wyjściowego
 (\SI{20}{\milli\second}). Pominięto stan nieustalony po załączeniu
@@ -522,7 +523,8 @@ przebiegi:
 \begin{figure}[htbp]
   \centering
   \rysunekdouzup{$u_\mathrm{GS}$, $u_\mathrm{DS}$, $i_\mathrm{D}$ tranzystorów jednej gałęzi; widoczny czas martwy}
-  \caption{Przełączanie tranzystorów jednej gałęzi mostka;
+  \caption{Przełączanie tranzystorów jednej gałęzi mostka; modulacja
+    bipolarna, $f_\mathrm{s} = \SI{10}{\kilo\hertz}$,
     $t_\mathrm{d} = \SI{1}{\micro\second}$}
   \label{fig:sym-przelaczanie}
   \zrodlo{opracowanie własne w~programie LTspice}
@@ -551,7 +553,7 @@ mniejszy od obliczonego, a~przyjęte założenie daje zapas.
 
 \begin{table}[H]
   \centering
-  \caption{Wyniki symulacji dla obu metod modulacji}
+  \caption{Wyniki symulacji przy różnych metodach modulacji}
   \label{tab:sym-modulacje}
   \small
   \begin{tabular}{@{}L{61mm} C{27mm} C{27mm} C{30mm}@{}}
