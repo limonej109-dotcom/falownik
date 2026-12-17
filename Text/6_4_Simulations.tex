@@ -451,10 +451,17 @@ modulacji bipolarnej są czterokrotnie większe niż przy unipolarnej.
 Sprawdzono też, czy wartość szczytowa prądu dławika razem z~tętnieniami
 nie przekracza progu zabezpieczenia nadprądowego \SI{10,1}{\ampere}.
 Model obwodu mocy nie odwzorowuje działania zabezpieczenia, więc symulacja
-pokazuje tylko, czy i~o~ile próg zostaje przekroczony. Najbliżej progu jest
-przypadek modulacji bipolarnej z~filtrem \SI{0,44}{\milli\henry}, w~którym
-tętnienia są największe. Wynik porównano z~ograniczeniem amplitudy prądu
-wyjściowego z~tabeli~\ref{tab:filtr-warianty-L}.
+pokazuje tylko, czy i~o~ile próg zostaje przekroczony. Przy modulacji
+bipolarnej tętnienia są największe przy przejściu prądu przez zero, a~przy
+$m_a = 1$ w~szczycie sinusoidy praktycznie znikają. Przy odbiorniku
+rezystancyjnym szczyt prądu wypada w~szczycie napięcia, więc nawet
+z~filtrem \SI{0,44}{\milli\henry} wartość szczytowa prądu dławika jest
+bliska amplitudzie prądu wyjściowego i~próg nie zostaje przekroczony
+(tabela~\ref{tab:sym-modulacje}). Ograniczenie amplitudy prądu wyjściowego
+z~tabeli~\ref{tab:filtr-warianty-L} zakłada najgorszy przypadek, w~którym
+w~chwili szczytu prądu tętnienia są największe. Przy odbiorniku RL szczyt
+prądu jest przesunięty względem szczytu napięcia i~tętnienia w~tej chwili
+nie znikają, dlatego to ograniczenie daje zapas dla każdego odbiornika.
 
 Przebiegi analizowano w~ostatnim okresie napięcia wyjściowego
 (\SI{20}{\milli\second}). Pominięto stan nieustalony po załączeniu
@@ -467,7 +474,9 @@ przebiegi:
     (rys.~\ref{fig:sym-bip-uo} i~\ref{fig:sym-uni-uo}),
   \item prąd dławika $i_L$ w~powiększeniu obejmującym kilka okresów
     przełączania wokół chwili największych tętnień
-    (rys.~\ref{fig:sym-tetnienia}),
+    (rys.~\ref{fig:sym-tetnienia}); przy modulacji bipolarnej jest to
+    przejście prądu przez zero, a~przy unipolarnej chwila, w~której napięcie
+    odniesienia wynosi połowę amplitudy,
   \item widmo napięcia $u_\mathrm{AB}$ i~$u_\mathrm{o}$
     (rys.~\ref{fig:sym-widma}),
   \item napięcie bramka--źródło $u_\mathrm{GS}$, napięcie dren--źródło
@@ -513,7 +522,7 @@ z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} daje zapas.
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{$i_L$ w~kilku okresach przełączania; a) bipolarna 1,32~mH, b) unipolarna 0,44~mH, c) bipolarna 0,44~mH}
+  \input{Pictures/5_Simulations/rys_tetnienia}
   \caption{Tętnienia prądu dławika w~chwili ich największej wartości:
     a)~modulacja bipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
     b)~modulacja unipolarna, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$,
@@ -564,17 +573,17 @@ z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} daje zapas.
     \toprule
     \textbf{Wielkość} & \textbf{Bipolarna, \SI{1,32}{\milli\henry}} & \textbf{Unipolarna, \SI{0,44}{\milli\henry}} & \textbf{Bipolarna, \SI{0,44}{\milli\henry}} \\
     \midrule
-    $U_{\mathrm{o}(1)}$ (obliczona: \SI{33,9}{\volt})  & \SI{30,5}{\volt} & \SI{31,8}{\volt} & \uzup{...} \\
-    THD napięcia $u_\mathrm{AB}$                       & \SI{106,2}{\percent} & \SI{54,7}{\percent} & \uzup{...} \\
-    THD napięcia $u_\mathrm{o}$                        & \SI{1,49}{\percent} & \SI{1,35}{\percent} & \uzup{...} \\
-    THD prądu $i_\mathrm{o}$                           & \SI{1,49}{\percent} & \SI{1,35}{\percent} & \uzup{...} \\
+    $U_{\mathrm{o}(1)}$ (obliczona: \SI{33,9}{\volt})  & \SI{30,5}{\volt} & \SI{31,8}{\volt} & \SI{31,7}{\volt} \\
+    THD napięcia $u_\mathrm{AB}$                       & \SI{106,2}{\percent} & \SI{54,7}{\percent} & \SI{106,2}{\percent} \\
+    THD napięcia $u_\mathrm{o}$                        & \SI{1,49}{\percent} & \SI{1,35}{\percent} & \SI{2,46}{\percent} \\
+    THD prądu $i_\mathrm{o}$                           & \SI{1,49}{\percent} & \SI{1,35}{\percent} & \SI{2,46}{\percent} \\
     Częstotliwość pierwszej grupy harmonicznych $u_\mathrm{AB}$
                                                        & \uzup{...} & \uzup{...} & \uzup{...} \\
-    $\Delta I_{L,\mathrm{pp,max}}$ z~symulacji         & \SI{1,80}{\ampere} & \SI{1,35}{\ampere} & \uzup{...} \\
+    $\Delta I_{L,\mathrm{pp,max}}$ z~symulacji         & \SI{1,80}{\ampere} & \SI{1,35}{\ampere} & \SI{5,46}{\ampere} \\
     $\Delta I_{L,\mathrm{pp,max}}$ obliczone           & \SI{1,82}{\ampere} & \SI{1,36}{\ampere} & \SI{5,45}{\ampere} \\
-    Największa wartość prądu dławika $i_L$             & \SI{9,14}{\ampere} & \SI{9,49}{\ampere} & \uzup{...} \\
-    Wartość skuteczna prądu kondensatora elektrolitycznego & \SI{0,96}{\ampere} & \SI{0,69}{\ampere} & \uzup{...} \\
-    Wartość skuteczna prądu kondensatora foliowego     & \SI{0,65}{\ampere} & \SI{0,48}{\ampere} & \uzup{...} \\
+    Największa wartość prądu dławika $i_L$             & \SI{9,14}{\ampere} & \SI{9,49}{\ampere} & \SI{9,49}{\ampere} \\
+    Wartość skuteczna prądu kondensatora elektrolitycznego & \SI{0,96}{\ampere} & \SI{0,69}{\ampere} & \SI{1,03}{\ampere} \\
+    Wartość skuteczna prądu kondensatora foliowego     & \SI{0,65}{\ampere} & \SI{0,48}{\ampere} & \SI{0,69}{\ampere} \\
     \bottomrule
   \end{tabular}
   \zrodlo{opracowanie własne}
