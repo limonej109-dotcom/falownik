@@ -503,7 +503,7 @@ z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} daje zapas.
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{$u_\mathrm{AB}$, $u_\mathrm{o}$, $i_\mathrm{o}$; modulacja unipolarna, okres 20~ms}
+  \input{Pictures/5_Simulations/rys_uo_b}
   \caption{Napięcie mostka, napięcie i~prąd wyjściowy przy modulacji
     unipolarnej; $R_\mathrm{o} = \SI{4,8}{\ohm}$, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$,
     $C_\mathrm{f} = \SI{22}{\micro\farad}$}
@@ -564,17 +564,17 @@ z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} daje zapas.
     \toprule
     \textbf{Wielkość} & \textbf{Bipolarna, \SI{1,32}{\milli\henry}} & \textbf{Unipolarna, \SI{0,44}{\milli\henry}} & \textbf{Bipolarna, \SI{0,44}{\milli\henry}} \\
     \midrule
-    $U_{\mathrm{o}(1)}$ (obliczona: \SI{33,9}{\volt})  & \uzup{...} & \uzup{...} & \uzup{...} \\
-    THD napięcia $u_\mathrm{AB}$                       & \uzup{...} & \uzup{...} & \uzup{...} \\
-    THD napięcia $u_\mathrm{o}$                        & \uzup{...} & \uzup{...} & \uzup{...} \\
-    THD prądu $i_\mathrm{o}$                           & \uzup{...} & \uzup{...} & \uzup{...} \\
+    $U_{\mathrm{o}(1)}$ (obliczona: \SI{33,9}{\volt})  & \SI{30,5}{\volt} & \SI{31,8}{\volt} & \uzup{...} \\
+    THD napięcia $u_\mathrm{AB}$                       & \SI{106,2}{\percent} & \SI{54,7}{\percent} & \uzup{...} \\
+    THD napięcia $u_\mathrm{o}$                        & \SI{1,49}{\percent} & \SI{1,35}{\percent} & \uzup{...} \\
+    THD prądu $i_\mathrm{o}$                           & \SI{1,49}{\percent} & \SI{1,35}{\percent} & \uzup{...} \\
     Częstotliwość pierwszej grupy harmonicznych $u_\mathrm{AB}$
                                                        & \uzup{...} & \uzup{...} & \uzup{...} \\
-    $\Delta I_{L,\mathrm{pp,max}}$ z~symulacji         & \uzup{...} & \uzup{...} & \uzup{...} \\
+    $\Delta I_{L,\mathrm{pp,max}}$ z~symulacji         & \SI{1,80}{\ampere} & \SI{1,35}{\ampere} & \uzup{...} \\
     $\Delta I_{L,\mathrm{pp,max}}$ obliczone           & \SI{1,82}{\ampere} & \SI{1,36}{\ampere} & \SI{5,45}{\ampere} \\
-    Największa wartość prądu dławika $i_L$             & \uzup{...} & \uzup{...} & \uzup{...} \\
-    Wartość skuteczna prądu kondensatora elektrolitycznego & \uzup{...} & \uzup{...} & \uzup{...} \\
-    Wartość skuteczna prądu kondensatora foliowego     & \uzup{...} & \uzup{...} & \uzup{...} \\
+    Największa wartość prądu dławika $i_L$             & \SI{9,14}{\ampere} & \SI{9,49}{\ampere} & \uzup{...} \\
+    Wartość skuteczna prądu kondensatora elektrolitycznego & \SI{0,96}{\ampere} & \SI{0,69}{\ampere} & \uzup{...} \\
+    Wartość skuteczna prądu kondensatora foliowego     & \SI{0,65}{\ampere} & \SI{0,48}{\ampere} & \uzup{...} \\
     \bottomrule
   \end{tabular}
   \zrodlo{opracowanie własne}
