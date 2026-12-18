@@ -448,21 +448,6 @@ unipolarnej ($L_\mathrm{f} = \SI{0,44}{\milli\henry}$). Przy wspólnym
 filtrze różnice wynikają tylko z~metody modulacji, a~tętnienia przy
 modulacji bipolarnej są czterokrotnie większe niż przy unipolarnej.
 
-Sprawdzono też, czy wartość szczytowa prądu dławika razem z~tętnieniami
-nie przekracza progu zabezpieczenia nadprądowego \SI{10,1}{\ampere}.
-Model obwodu mocy nie odwzorowuje działania zabezpieczenia, więc symulacja
-pokazuje tylko, czy i~o~ile próg zostaje przekroczony. Przy modulacji
-bipolarnej tętnienia są największe przy przejściu prądu przez zero, a~przy
-$m_a = 1$ w~szczycie sinusoidy praktycznie znikają. Przy odbiorniku
-rezystancyjnym szczyt prądu wypada w~szczycie napięcia, więc nawet
-z~filtrem \SI{0,44}{\milli\henry} wartość szczytowa prądu dławika jest
-bliska amplitudzie prądu wyjściowego i~próg nie zostaje przekroczony
-(tabela~\ref{tab:sym-modulacje}). Ograniczenie amplitudy prądu wyjściowego
-z~tabeli~\ref{tab:filtr-warianty-L} zakłada najgorszy przypadek, w~którym
-w~chwili szczytu prądu tętnienia są największe. Przy odbiorniku RL szczyt
-prądu jest przesunięty względem szczytu napięcia i~tętnienia w~tej chwili
-nie znikają, dlatego to ograniczenie daje zapas dla każdego odbiornika.
-
 Przebiegi analizowano w~ostatnim okresie napięcia wyjściowego
 (\SI{20}{\milli\second}). Pominięto stan nieustalony po załączeniu
 falownika, ponieważ zwiększa on wartości skuteczne i~zniekształca widma,
@@ -491,14 +476,109 @@ Wyniki zestawiono w~tabeli~\ref{tab:sym-modulacje}. Tętnienia prądu
 dławika porównano z~wartościami obliczonymi
 w~tabeli~\ref{tab:filtr-warianty-L}, a~wartości skuteczne prądów
 kondensatorów z~ich dopuszczalnymi prądami tętnień
-(tabela~\ref{tab:kondensatory-dc}). W~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}
-założono, że całą składową prądu o~częstotliwości $2f_1$ przejmują
-kondensatory. Idealna dioda w~torze zasilania blokuje tylko prąd płynący
-do zasilacza. Przy odbiorniku rezystancyjnym chwilowy prąd zasilacza nie
-zmienia znaku, więc dioda stale przewodzi, a~część składowej $2f_1$
-dostarcza zasilacz. Prąd kondensatorów elektrolitycznych przy tej
-częstotliwości powinien więc być mniejszy od obliczonego, a~założenie
-z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} daje zapas.
+(tabela~\ref{tab:kondensatory-dc}).
+
+\begin{table}[H]
+  \centering
+  \caption{Wyniki symulacji przy różnych metodach modulacji}
+  \label{tab:sym-modulacje}
+  \small
+  \begin{tabular}{@{}L{61mm} C{27mm} C{27mm} C{30mm}@{}}
+    \toprule
+    \textbf{Wielkość} & \textbf{Bipolarna, \SI{1,32}{\milli\henry}} & \textbf{Unipolarna, \SI{0,44}{\milli\henry}} & \textbf{Bipolarna, \SI{0,44}{\milli\henry}} \\
+    \midrule
+    $U_{\mathrm{o}(1)}$ (obliczona: \SI{33,9}{\volt})  & \SI{30,5}{\volt} & \SI{31,8}{\volt} & \SI{31,7}{\volt} \\
+    THD napięcia $u_\mathrm{AB}$                       & \SI{106,2}{\percent} & \SI{54,7}{\percent} & \SI{106,2}{\percent} \\
+    THD napięcia $u_\mathrm{o}$                        & \SI{1,49}{\percent} & \SI{1,35}{\percent} & \SI{2,46}{\percent} \\
+    THD prądu $i_\mathrm{o}$                           & \SI{1,49}{\percent} & \SI{1,35}{\percent} & \SI{2,46}{\percent} \\
+    Częstotliwość pierwszej grupy harmonicznych $u_\mathrm{AB}$
+                                                       & \SI{10}{\kilo\hertz} & \SI{20}{\kilo\hertz} & \SI{10}{\kilo\hertz} \\
+    $\Delta I_{L,\mathrm{pp,max}}$ z~symulacji         & \SI{1,80}{\ampere} & \SI{1,35}{\ampere} & \SI{5,46}{\ampere} \\
+    $\Delta I_{L,\mathrm{pp,max}}$ obliczone           & \SI{1,82}{\ampere} & \SI{1,36}{\ampere} & \SI{5,45}{\ampere} \\
+    Największa wartość prądu dławika $i_L$             & \SI{9,14}{\ampere} & \SI{9,49}{\ampere} & \SI{9,49}{\ampere} \\
+    Wartość skuteczna prądu kondensatora elektrolitycznego & \SI{0,96}{\ampere} & \SI{0,69}{\ampere} & \SI{1,03}{\ampere} \\
+    Wartość skuteczna prądu kondensatora foliowego     & \SI{0,65}{\ampere} & \SI{0,48}{\ampere} & \SI{0,69}{\ampere} \\
+    \bottomrule
+  \end{tabular}
+  \zrodlo{opracowanie własne}
+\end{table}
+
+Przebiegi napięć i~prądu wyjściowego pokazano na rys.~\ref{fig:sym-bip-uo}
+i~\ref{fig:sym-uni-uo}. Przy modulacji bipolarnej napięcie mostka
+przyjmuje dwa poziomy, a~przy unipolarnej trzy. Po filtrze napięcie
+i~prąd wyjściowy są praktycznie sinusoidalne i~w~fazie, bo odbiornik jest
+rezystancyjny. Amplituda napięcia wyjściowego jest nieco mniejsza od
+obliczonej (tabela~\ref{tab:sym-modulacje}), bo część napięcia odkłada się
+na rezystancji dławików i~tranzystorów, a~część jest tracona w~czasie martwym.
+
+\begin{figure}[htbp]
+  \centering
+  \input{Pictures/5_Simulations/rys_uo_a}
+  \caption{Napięcie mostka, napięcie i~prąd wyjściowy przy modulacji
+    bipolarnej; $R_\mathrm{o} = \SI{4,8}{\ohm}$, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
+    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
+  \label{fig:sym-bip-uo}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{Pictures/5_Simulations/rys_uo_b}
+  \caption{Napięcie mostka, napięcie i~prąd wyjściowy przy modulacji
+    unipolarnej; $R_\mathrm{o} = \SI{4,8}{\ohm}$, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$,
+    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
+  \label{fig:sym-uni-uo}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+
+Tętnienia prądu dławika pokazano na rys.~\ref{fig:sym-tetnienia}.
+Wartości z~symulacji są zgodne z~obliczonymi
+(tabela~\ref{tab:sym-modulacje}).
+
+Sprawdzono też, czy wartość szczytowa prądu dławika razem z~tętnieniami
+nie przekracza progu zabezpieczenia nadprądowego \SI{10,1}{\ampere}.
+Model obwodu mocy nie odwzorowuje działania zabezpieczenia, więc symulacja
+pokazuje tylko, czy i~o~ile próg zostaje przekroczony. Przy modulacji
+bipolarnej tętnienia są największe przy przejściu prądu przez zero, a~przy
+$m_a = 1$ w~szczycie sinusoidy praktycznie znikają. Przy odbiorniku
+rezystancyjnym szczyt prądu wypada w~szczycie napięcia, więc nawet
+z~filtrem \SI{0,44}{\milli\henry} wartość szczytowa prądu dławika jest
+bliska amplitudzie prądu wyjściowego i~próg nie zostaje przekroczony
+(tabela~\ref{tab:sym-modulacje}). Ograniczenie amplitudy prądu wyjściowego
+z~tabeli~\ref{tab:filtr-warianty-L} zakłada najgorszy przypadek, w~którym
+w~chwili szczytu prądu tętnienia są największe. Przy odbiorniku RL szczyt
+prądu jest przesunięty względem szczytu napięcia i~tętnienia w~tej chwili
+nie znikają, dlatego to ograniczenie daje zapas dla każdego odbiornika.
+
+\begin{figure}[htbp]
+  \centering
+  \input{Pictures/5_Simulations/rys_tetnienia}
+  \caption{Tętnienia prądu dławika w~chwili ich największej wartości:
+    a)~modulacja bipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
+    b)~modulacja unipolarna, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$,
+    c)~modulacja bipolarna, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$;
+    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
+  \label{fig:sym-tetnienia}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+
+Widma napięć pokazano na rys.~\ref{fig:sym-widma}. Przy modulacji
+bipolarnej pierwsza grupa harmonicznych napięcia mostka leży wokół
+częstotliwości przełączania, a~przy unipolarnej wokół jej podwójnej
+wartości. Filtr tłumi te harmoniczne wielokrotnie, dlatego THD napięcia
+wyjściowego jest małe. W~widmie napięcia wyjściowego widać też
+harmoniczne niskich rzędów, które wynikają z~czasu martwego.
+
+\begin{figure}[htbp]
+  \centering
+  \input{Pictures/5_Simulations/rys_widma}
+  \caption{Widmo napięcia mostka i~napięcia wyjściowego:
+    a)~modulacja bipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
+    b)~modulacja unipolarna, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$;
+    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
+  \label{fig:sym-widma}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
 
 Na rys.~\ref{fig:sym-przelaczanie} pokazano w~powiększeniu oba
 przełączenia gałęzi~a przy prądzie obciążenia wpływającym do gałęzi. Na
@@ -532,49 +612,6 @@ napięcia wyjściowego.
 
 \begin{figure}[htbp]
   \centering
-  \input{Pictures/5_Simulations/rys_uo_a}
-  \caption{Napięcie mostka, napięcie i~prąd wyjściowy przy modulacji
-    bipolarnej; $R_\mathrm{o} = \SI{4,8}{\ohm}$, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
-    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
-  \label{fig:sym-bip-uo}
-  \zrodlo{opracowanie własne w~programie LTspice}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \input{Pictures/5_Simulations/rys_uo_b}
-  \caption{Napięcie mostka, napięcie i~prąd wyjściowy przy modulacji
-    unipolarnej; $R_\mathrm{o} = \SI{4,8}{\ohm}$, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$,
-    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
-  \label{fig:sym-uni-uo}
-  \zrodlo{opracowanie własne w~programie LTspice}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \input{Pictures/5_Simulations/rys_tetnienia}
-  \caption{Tętnienia prądu dławika w~chwili ich największej wartości:
-    a)~modulacja bipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
-    b)~modulacja unipolarna, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$,
-    c)~modulacja bipolarna, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$;
-    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
-  \label{fig:sym-tetnienia}
-  \zrodlo{opracowanie własne w~programie LTspice}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \input{Pictures/5_Simulations/rys_widma}
-  \caption{Widmo napięcia mostka i~napięcia wyjściowego:
-    a)~modulacja bipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
-    b)~modulacja unipolarna, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$;
-    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
-  \label{fig:sym-widma}
-  \zrodlo{opracowanie własne w~programie LTspice}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
   \begin{minipage}[t]{0.49\textwidth}
     \centering
     \input{Pictures/5_Simulations/rys_przelaczanie_zoom1}\\[1mm]
@@ -593,6 +630,17 @@ napięcia wyjściowego.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
+Prądy kondensatorów DC-link pokazano na rys.~\ref{fig:sym-dc-link}.
+Ich wartości skuteczne są mniejsze od dopuszczalnych prądów tętnień
+(tabela~\ref{tab:sym-modulacje} i~tabela~\ref{tab:kondensatory-dc}). W~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}
+założono, że całą składową prądu o~częstotliwości $2f_1$ przejmują
+kondensatory. Idealna dioda w~torze zasilania blokuje tylko prąd płynący
+do zasilacza. Przy odbiorniku rezystancyjnym chwilowy prąd zasilacza nie
+zmienia znaku, więc dioda stale przewodzi, a~część składowej $2f_1$
+dostarcza zasilacz. Prąd kondensatorów elektrolitycznych przy tej
+częstotliwości powinien więc być mniejszy od obliczonego, a~założenie
+z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} daje zapas.
+
 \begin{figure}[htbp]
   \centering
   \rysunekdouzup{prądy kondensatorów elektrolitycznych i~foliowych; a) bipolarna, b) unipolarna}
@@ -604,30 +652,7 @@ napięcia wyjściowego.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-\begin{table}[H]
-  \centering
-  \caption{Wyniki symulacji przy różnych metodach modulacji}
-  \label{tab:sym-modulacje}
-  \small
-  \begin{tabular}{@{}L{61mm} C{27mm} C{27mm} C{30mm}@{}}
-    \toprule
-    \textbf{Wielkość} & \textbf{Bipolarna, \SI{1,32}{\milli\henry}} & \textbf{Unipolarna, \SI{0,44}{\milli\henry}} & \textbf{Bipolarna, \SI{0,44}{\milli\henry}} \\
-    \midrule
-    $U_{\mathrm{o}(1)}$ (obliczona: \SI{33,9}{\volt})  & \SI{30,5}{\volt} & \SI{31,8}{\volt} & \SI{31,7}{\volt} \\
-    THD napięcia $u_\mathrm{AB}$                       & \SI{106,2}{\percent} & \SI{54,7}{\percent} & \SI{106,2}{\percent} \\
-    THD napięcia $u_\mathrm{o}$                        & \SI{1,49}{\percent} & \SI{1,35}{\percent} & \SI{2,46}{\percent} \\
-    THD prądu $i_\mathrm{o}$                           & \SI{1,49}{\percent} & \SI{1,35}{\percent} & \SI{2,46}{\percent} \\
-    Częstotliwość pierwszej grupy harmonicznych $u_\mathrm{AB}$
-                                                       & \SI{10}{\kilo\hertz} & \SI{20}{\kilo\hertz} & \SI{10}{\kilo\hertz} \\
-    $\Delta I_{L,\mathrm{pp,max}}$ z~symulacji         & \SI{1,80}{\ampere} & \SI{1,35}{\ampere} & \SI{5,46}{\ampere} \\
-    $\Delta I_{L,\mathrm{pp,max}}$ obliczone           & \SI{1,82}{\ampere} & \SI{1,36}{\ampere} & \SI{5,45}{\ampere} \\
-    Największa wartość prądu dławika $i_L$             & \SI{9,14}{\ampere} & \SI{9,49}{\ampere} & \SI{9,49}{\ampere} \\
-    Wartość skuteczna prądu kondensatora elektrolitycznego & \SI{0,96}{\ampere} & \SI{0,69}{\ampere} & \SI{1,03}{\ampere} \\
-    Wartość skuteczna prądu kondensatora foliowego     & \SI{0,65}{\ampere} & \SI{0,48}{\ampere} & \SI{0,69}{\ampere} \\
-    \bottomrule
-  \end{tabular}
-  \zrodlo{opracowanie własne}
-\end{table}
+\FloatBarrier
 
 % ---------------------------------------------------------------------
 \subsection{Wpływ częstotliwości przełączania i~czasu martwego}
