@@ -296,8 +296,8 @@ z~podrozdziału~\ref{sec: Analiza przebiegów napięć i prądów}.
     Indukcyjność filtru (bipolarna)           & $L_\mathrm{f}$  & \SI{1,32}{\milli\henry} \\
     Indukcyjność filtru (unipolarna)          & $L_\mathrm{f}$  & \SI{0,44}{\milli\henry} \\
     Pojemność filtru                          & $C_\mathrm{f}$  & \SI{22}{\micro\farad} \\
-    Rezystancja odbiornika                    & $R_\mathrm{o}$  & \SI{4,8}{\ohm} (także \SI{7}{\ohm} i~\SI{5,6}{\ohm}) \\
-    Indukcyjność odbiornika                   & $L_\mathrm{o}$  & brak (\SI{13}{\milli\henry} dla odbiornika RL) \\
+    Rezystancja odbiornika                    & $R_\mathrm{o}$  & \SI{4,8}{\ohm} (RL: \SI{3,84}{\ohm}; L: \SI{1}{\ohm}) \\
+    Indukcyjność odbiornika                   & $L_\mathrm{o}$  & brak (RL: \SI{7,8}{\milli\henry}; L: \SI{14}{\milli\henry}) \\
     \midrule
     Czas symulacji                            & ---             & \SI{100}{\milli\second} \\
     Maksymalny krok obliczeń                  & ---             & \SI{10}{\nano\second} \\
@@ -379,8 +379,8 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
     \cmidrule{1-4}
     Obciążenia (\ref{subsec:sym-obciazenia})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
-      & modulacja bipolarna; bieg jałowy, $R_\mathrm{o} = \SI{7}{\ohm}$, $R_\mathrm{o} = \SI{4,8}{\ohm}$, odbiornik RL (\SI{5,6}{\ohm}, \SI{13}{\milli\henry})
-      & $U_{\mathrm{o}(1)}$, $\hat{I}_\mathrm{o}$, THD, $\varphi$, prąd i~napięcie DC-link \\
+      & modulacja bipolarna; odbiorniki R, RL i~L o~module impedancji \SI{4,8}{\ohm}
+      & $\varphi$, prąd zasilacza, tętnienia napięcia DC-link, prądy kondensatorów, $i_{L,\mathrm{max}}$ \\
     \midrule
     \multicolumn{4}{@{}l}{\textit{Zabezpieczenia}} \\
     \cmidrule{1-4}
@@ -468,7 +468,8 @@ przebiegi:
     $u_\mathrm{DS}$ i~prąd drenu $i_\mathrm{D}$ tranzystorów jednej gałęzi
     w~powiększeniu obu przełączeń gałęzi, na których widać czas martwy
     (rys.~\ref{fig:sym-przelaczanie}),
-  \item prądy kondensatorów elektrolitycznych i~foliowych DC-link
+  \item prądy kondensatorów elektrolitycznych i~foliowych DC-link przy
+    odbiorniku indukcyjnym, dla którego wyznaczono wymagania w~obliczeniach
     (rys.~\ref{fig:sym-dc-link}).
 \end{itemize}
 
@@ -492,14 +493,13 @@ Wyniki zestawiono w~tabeli~\ref{tab:sym-modulacje}.
                                                        & \SI{10}{\kilo\hertz} & \SI{20}{\kilo\hertz} & \SI{10}{\kilo\hertz} & 10/20/\SI{10}{\kilo\hertz} \\
     $\Delta I_{L,\mathrm{pp,max}}$                     & \SI{1,80}{\ampere} & \SI{1,35}{\ampere} & \SI{5,46}{\ampere} & 1,82/1,36/\SI{5,45}{\ampere} \\
     Największa wartość prądu dławika $i_L$             & \SI{9,14}{\ampere} & \SI{9,49}{\ampere} & \SI{9,49}{\ampere} & $\leq \SI{10,1}{\ampere}$ \\
-    Wartość skuteczna prądu kondensatora elektrolitycznego & \SI{0,96}{\ampere} & \SI{0,69}{\ampere} & \SI{1,03}{\ampere} & $\leq \SI{2,38}{\ampere}$ \\
-    Wartość skuteczna prądu kondensatora foliowego     & \SI{0,65}{\ampere} & \SI{0,48}{\ampere} & \SI{0,69}{\ampere} & $\leq \SI{8}{\ampere}$ \\
+    Wartość skuteczna prądu kondensatora elektrolitycznego & \SI{0,96}{\ampere} & \SI{0,69}{\ampere} & \SI{1,03}{\ampere} & -- \\
+    Wartość skuteczna prądu kondensatora foliowego     & \SI{0,65}{\ampere} & \SI{0,48}{\ampere} & \SI{0,69}{\ampere} & -- \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize Ostatnia kolumna: $U_{\mathrm{o}(1)}$ z~tabeli~\ref{tab:parametry-elektryczne};
   częstotliwość pierwszej grupy harmonicznych z~tabeli~\ref{tab:porownanie-pwm};
-  tętnienia z~tabeli~\ref{tab:filtr-warianty-L}; próg zabezpieczenia nadprądowego;
-  dopuszczalne prądy tętnień jednego kondensatora z~tabeli~\ref{tab:kondensatory-dc}.
+  tętnienia z~tabeli~\ref{tab:filtr-warianty-L}; próg zabezpieczenia nadprądowego.
   Wartości dla kolejnych kolumn oddzielono ukośnikiem
   \zrodlo{opracowanie własne}
 \end{table}
@@ -626,29 +626,55 @@ napięcia wyjściowego.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Prądy kondensatorów DC-link pokazano na rys.~\ref{fig:sym-dc-link}.
-Przy częstotliwości przełączania impedancja baterii kondensatorów
-elektrolitycznych jest dużo mniejsza od impedancji kondensatorów
-foliowych, dlatego to kondensatory elektrolityczne przejmują składową
-o~częstotliwości przełączania i~składową $2f_1$. Kondensatory foliowe
-przewodzą głównie krótkie impulsy prądu w~chwilach przełączeń. W~pobliżu
-szczytu napięcia wyjściowego przełączenia zanikają, więc prąd obu
-kondensatorów na chwilę maleje.
-W~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}
-założono, że całą składową prądu o~częstotliwości $2f_1$ przejmują
-kondensatory. Idealna dioda w~torze zasilania blokuje tylko prąd płynący
-do zasilacza. Przy odbiorniku rezystancyjnym chwilowy prąd zasilacza nie
-zmienia znaku, więc dioda stale przewodzi, a~część składowej $2f_1$
-dostarcza zasilacz. Prąd kondensatorów elektrolitycznych przy tej
-częstotliwości powinien więc być mniejszy od obliczonego, a~założenie
-z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} daje zapas.
+Wymagania dla kondensatorów DC-link wyznaczono
+w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika} dla odbiornika
+biernego, przy którym zasilacz nie przejmuje składowej prądu
+o~częstotliwości $2f_1$. Przy odbiorniku rezystancyjnym większość tej
+składowej dostarcza zasilacz, więc prądy kondensatorów z~tabeli~\ref{tab:sym-modulacje}
+nie nadają się do sprawdzenia obliczeń. Dlatego prądy kondensatorów
+zebrano dodatkowo przy odbiorniku indukcyjnym: cewce
+$L_\mathrm{o} = \SI{14}{\milli\henry}$ o~rezystancji uzwojenia
+\SI{1}{\ohm} (podrozdział~\ref{subsec:sym-obciazenia})
+(rys.~\ref{fig:sym-dc-link}).
+
+Przy odbiorniku indukcyjnym wartość skuteczna prądu kondensatora
+elektrolitycznego wynosi \SI{1,85}{\ampere} przy modulacji bipolarnej
+i~\SI{1,30}{\ampere} przy unipolarnej, a~kondensatora foliowego
+\SI{0,76}{\ampere} i~\SI{0,57}{\ampere}. Wszystkie są mniejsze od
+dopuszczalnych prądów tętnień (tabela~\ref{tab:kondensatory-dc}).
+Składowa prądu o~częstotliwości $2f_1$ jest przy obu modulacjach podobna,
+bo wynika z~pulsacji mocy odbiornika (zależność~\eqref{eq:Id2}). Mniejszy
+prąd przy modulacji unipolarnej wynika z~mniejszej składowej
+o~częstotliwości przełączania: w~stanach zerowych prąd obciążenia zamyka
+się przez tranzystory mostka z~pominięciem DC-link. Kondensatory
+przejmują około trzech czwartych składowej $2f_1$, a~resztę zasilacz, bo
+w~chwilach najmniejszego napięcia DC-link dioda w~torze zasilania
+przewodzi. Dlatego prąd kondensatora elektrolitycznego przy modulacji
+bipolarnej jest mniejszy od obliczonego (\SI{2,27}{\ampere} na
+kondensator), a~obliczenia
+z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} dają zapas.
+Kondensatory foliowe przewodzą głównie krótkie impulsy w~chwilach
+przełączeń, bo przy częstotliwości przełączania impedancja baterii
+kondensatorów elektrolitycznych jest dużo mniejsza od ich impedancji.
+Wymaganie dla kondensatorów foliowych, wyznaczone przy założeniu, że
+przejmują całą składową o~częstotliwości przełączania, jest więc mocno
+zawyżone.
+Amplituda impulsów na rys.~\ref{fig:sym-dc-link} zmienia się tak jak
+wartość bezwzględna prądu dławika, przesuniętego względem napięcia
+wyjściowego o~kąt $\varphi$. W~otoczeniu szczytów napięcia wyjściowego
+impulsy zanikają, bo przy $m_a = 1$ tranzystory przestają się przełączać.
+Przy modulacji unipolarnej impulsy są około dwa razy mniejsze, bo prąd
+pobierany z~DC-link zmienia się między $i_L$ a~zerem, a~nie między $i_L$
+a~$-i_L$.
 
 \begin{figure}[htbp]
   \centering
   \input{Pictures/5_Simulations/rys_dc_link}
   \caption{Prąd jednego kondensatora elektrolitycznego (\SI{1500}{\micro\farad})
-    i~jednego foliowego (\SI{10}{\micro\farad}) DC-link: a)~modulacja bipolarna,
-    b)~modulacja unipolarna}
+    i~jednego foliowego (\SI{10}{\micro\farad}) DC-link przy odbiorniku
+    indukcyjnym ($L_\mathrm{o} = \SI{14}{\milli\henry}$, \SI{1}{\ohm}):
+    a)~modulacja bipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
+    b)~modulacja unipolarna, $L_\mathrm{f} = \SI{0,44}{\milli\henry}$}
   \label{fig:sym-dc-link}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
@@ -660,9 +686,9 @@ dobór indukcyjności filtru. Wartość skuteczna składowej podstawowej
 napięcia wyjściowego jest mniejsza od obliczonej, bo obliczenia pomijają
 spadki napięcia na rezystancji dławików i~tranzystorów oraz błąd napięcia
 wywołany czasem martwym. Największa wartość prądu dławika nie przekracza
-progu zabezpieczenia nadprądowego, a~wartości skuteczne prądów
-kondensatorów są co najmniej dwukrotnie mniejsze od dopuszczalnych. Elementy obwodu
-mocy dobrano więc poprawnie dla punktu pracy z~obliczeń.
+progu zabezpieczenia nadprądowego, a~prądy kondensatorów DC-link przy
+odbiorniku indukcyjnym są mniejsze od dopuszczalnych. Elementy obwodu mocy
+dobrano więc poprawnie dla punktu pracy z~obliczeń.
 
 \FloatBarrier
 
@@ -723,79 +749,85 @@ w~tabeli~\ref{tab:sym-fs-td}.
 \subsection{Praca przy różnych obciążeniach}
 \label{subsec:sym-obciazenia}
 
-Obciążenia zbadano tylko dla modulacji bipolarnej. Daje ona największe
-tętnienia prądu dławika i~największe składowe o~częstotliwości
-przełączania w~prądzie DC-link, więc jest najmniej korzystnym przypadkiem
-dla elementów obwodu mocy. Wyniki dla tej metody wystarczają więc do
-oceny wpływu obciążenia. Zbadano cztery obciążenia:
+W~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika} prąd
+pobierany przez mostek z~DC-link i~wymagania dla kondensatorów wyznaczono
+dla amplitudy prądu wyjściowego \SI{10}{\ampere} i~dowolnego kąta $\varphi$
+(zależności~\eqref{eq:id-sr} i~\eqref{eq:Id2}). Najmniej korzystnym
+przypadkiem był odbiornik czysto bierny. Zasilacz dostarcza wtedy tylko
+straty, a~składową prądu o~częstotliwości $2f_1$ przejmują kondensatory.
+Aby sprawdzić te obliczenia, zbadano trzy odbiorniki o~tym samym module
+impedancji, czyli o~tej samej amplitudzie prądu, różniące się kątem
+$\varphi$:
 \begin{itemize}
-  \item bieg jałowy, czyli odłączony odbiornik; prąd płynie tylko przez
-    kondensator filtru,
-  \item $R_\mathrm{o} = \SI{7}{\ohm}$, czyli obciążenie nominalne
-    ($\hat{I}_\mathrm{o} \approx \SI{6,9}{\ampere}$),
-  \item $R_\mathrm{o} = \SI{4,8}{\ohm}$, czyli punkt pracy z~obliczeń
-    i~największe obciążenie ($\hat{I}_\mathrm{o} = \SI{10}{\ampere}$);
-    warunki są takie same jak w~podrozdziale~\ref{subsec:sym-modulacje},
-    dlatego wykorzystano wyniki tamtej symulacji,
-  \item odbiornik RL: $R_\mathrm{o} = \SI{5,6}{\ohm}$ szeregowo
-    z~$L_\mathrm{o} = \SI{13}{\milli\henry}$.
+  \item odbiornik R: $R_\mathrm{o} = \SI{4,8}{\ohm}$; warunki są takie
+    same jak w~podrozdziale~\ref{subsec:sym-modulacje},
+  \item odbiornik RL: $R_\mathrm{o} = \SI{3,84}{\ohm}$ szeregowo
+    z~$L_\mathrm{o} = \SI{7,8}{\milli\henry}$, współczynnik mocy około 0,8,
+  \item odbiornik L: cewka $L_\mathrm{o} = \SI{14}{\milli\henry}$
+    o~rezystancji uzwojenia \SI{1}{\ohm}, współczynnik mocy około 0,22.
 \end{itemize}
-Odbiornik RL dobrano tak, aby moduł jego impedancji był zbliżony do
-rezystancji nominalnej \SI{7}{\ohm}, a~współczynnik mocy wynosił około
-0,8. Prąd wyjściowy ma wtedy podobną amplitudę jak przy obciążeniu
-nominalnym, więc porównanie obu przypadków pokazuje wpływ samego
-przesunięcia fazowego. Dla odbiornika RL impedancja i~kąt przesunięcia fazowego wynoszą:
+Indukcyjności dobrano tak, aby razem z~dławikami filtru moduł impedancji
+widziany przez mostek wynosił \SI{4,8}{\ohm}, tak jak w~punkcie pracy
+z~obliczeń (zależność~\eqref{eq:io-sym}). Dla odbiornika RL:
 \begin{equation}
   \begin{aligned}
-    Z_\mathrm{o} &= \sqrt{R_\mathrm{o}^2 + \left(2\pi f_1 L_\mathrm{o}\right)^2}
-      = \sqrt{(\SI{5,6}{\ohm})^2 + (\SI{4,08}{\ohm})^2} \approx \SI{6,93}{\ohm}, \\
-    \varphi &= \arctan\frac{2\pi f_1 L_\mathrm{o}}{R_\mathrm{o}}
-      = \arctan\frac{\SI{4,08}{\ohm}}{\SI{5,6}{\ohm}} \approx \SI{36}{\degree},
+    R_\mathrm{o} &= Z_\mathrm{o}\cos\varphi
+      = \SI{4,8}{\ohm} \cdot 0{,}8 = \SI{3,84}{\ohm}, \\
+    L_\mathrm{o} &= \frac{Z_\mathrm{o}\sin\varphi}{2\pi f_1} - L_\mathrm{f}
+      = \frac{\SI{4,8}{\ohm} \cdot 0{,}6}{2\pi \cdot \SI{50}{\hertz}} - \SI{1,32}{\milli\henry}
+      \approx \SI{7,8}{\milli\henry},
   \end{aligned}
   \label{eq:rl-sym}
 \end{equation}
 gdzie:
 \begin{conditions}
-  Z_\mathrm{o}   & moduł impedancji odbiornika, \\
+  Z_\mathrm{o}   & moduł impedancji widzianej przez mostek, \\
   L_\mathrm{o}   & indukcyjność odbiornika, \\
   \varphi        & kąt przesunięcia fazowego prądu względem napięcia.
 \end{conditions}
-Amplituda prądu wynosi więc
-$\hat{I}_\mathrm{o} = \SI{48}{\volt} / \SI{6,93}{\ohm} \approx \SI{6,9}{\ampere}$, a~współczynnik mocy
-$\cos\varphi \approx 0{,}81$.
-Przy odbiorniku RL prąd wyjściowy jest opóźniony względem napięcia, więc
-w~części każdego półokresu energia wraca z~odbiornika do DC-link,
-a~prąd $i_\mathrm{DC}$, płynący z~DC-link do mostka, przyjmuje wartości
-ujemne. Idealna dioda w~torze zasilania nie przepuszcza tej energii do
-zasilacza, więc przejmują ją kondensatory DC-link, a~ich napięcie
-chwilowo rośnie. Dlatego dla każdego obciążenia odczytano też największe
-napięcie DC-link.
+Indukcyjność odbiornika L wyznaczono tak samo dla $\sin\varphi \approx 1$:
+$L_\mathrm{o} \approx \SI{4,8}{\ohm} / (2\pi \cdot \SI{50}{\hertz}) - \SI{1,32}{\milli\henry} \approx \SI{14}{\milli\henry}$.
 
-Przebiegi analizowano tak jak w~podrozdziale~\ref{subsec:sym-modulacje},
-w~stanie ustalonym. Dla każdego obciążenia zebrano napięcie
-$u_\mathrm{o}$ i~prąd
-$i_\mathrm{o}$ (rys.~\ref{fig:sym-obciazenia}) oraz prąd $i_\mathrm{DC}$
-i~napięcie DC-link (rys.~\ref{fig:sym-obciazenia-dc}). Kąt przesunięcia
-fazowego odczytano z~faz składowych podstawowych napięcia i~prądu podanych
-przez polecenie \texttt{.four}. Wyniki zestawiono
-w~tabeli~\ref{tab:sym-obciazenia}.
+Odbiornik czysto indukcyjny zastąpiono cewką o~rezystancji \SI{1}{\ohm}.
+Przy pomijalnej rezystancji składowa stała prądu, która powstaje po
+włączeniu, zanika bardzo wolno. Energia oddawana przez odbiornik podnosi
+wtedy napięcie DC-link, a~idealna dioda w~torze zasilania nie pozwala go
+obniżyć. Rezystancja \SI{1}{\ohm} odpowiada rzeczywistej cewce, a~obliczone
+wartości zmieniają się przy niej o~około \SI{1}{\percent}. Aby nie wzbudzić
+rezonansu filtru z~odbiornikiem, amplitudę napięcia odniesienia zwiększano
+liniowo przez pierwszy okres, a~przebiegi analizowano po \SI{220}{\milli\second},
+w~stanie ustalonym. Podobne zjawisko może wystąpić na stanowisku: włączenie
+falownika od razu z~pełną amplitudą przy odbiorniku indukcyjnym może
+podnieść napięcie DC-link.
+
+Badanie przeprowadzono dla modulacji bipolarnej z~filtrem
+\SI{1,32}{\milli\henry}. Daje ona największe składowe o~częstotliwości
+przełączania w~prądzie DC-link, więc jest najmniej korzystnym przypadkiem
+dla kondensatorów. Zebrano napięcie $u_\mathrm{o}$ i~prąd $i_\mathrm{o}$
+(rys.~\ref{fig:sym-obciazenia}), napięcie DC-link, prąd zasilacza i~prąd
+baterii kondensatorów uśrednione w~okresie przełączania
+(rys.~\ref{fig:sym-obciazenia-dc}). Przebiegi chwilowe prądów kondensatorów
+przy odbiorniku L pokazano na rys.~\ref{fig:sym-dc-link}a. Wartości obliczone
+w~tabeli~\ref{tab:sym-obciazenia} wyznaczono z~zależności
+z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} dla amplitudy
+prądu i~kąta $\varphi$ odczytanych z~symulacji. Różnice wynikają więc tylko
+z~uproszczeń przyjętych w~obliczeniach.
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{$u_\mathrm{o}$, $i_\mathrm{o}$; a) bieg jałowy, b) 7~$\Omega$, c) 4,8~$\Omega$, d) RL}
-  \caption{Napięcie i~prąd wyjściowy przy różnych obciążeniach:
-    a)~bieg jałowy, b)~$R_\mathrm{o} = \SI{7}{\ohm}$,
-    c)~$R_\mathrm{o} = \SI{4,8}{\ohm}$, d)~odbiornik RL; modulacja bipolarna,
-    $L_\mathrm{f} = \SI{1,32}{\milli\henry}$, $C_\mathrm{f} = \SI{22}{\micro\farad}$}
+  \rysunekdouzup{$u_\mathrm{o}$, $i_\mathrm{o}$; odbiorniki R, RL, L}
+  \caption{Napięcie i~prąd wyjściowy przy odbiornikach R, RL i~L;
+    modulacja bipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
+    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
   \label{fig:sym-obciazenia}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{$i_\mathrm{DC}$ i~napięcie DC-link dla odbiornika R i~RL}
-  \caption{Prąd i~napięcie DC-link przy odbiorniku rezystancyjnym
-    i~odbiorniku RL;
+  \rysunekdouzup{$\bar{u}_\mathrm{DC}$, $\bar{i}_\mathrm{zas}$, $\bar{i}_\mathrm{C}$; odbiorniki R, RL, L}
+  \caption{Napięcie DC-link, prąd zasilacza i~prąd baterii kondensatorów
+    uśrednione w~okresie przełączania przy odbiornikach R, RL i~L;
     modulacja bipolarna}
   \label{fig:sym-obciazenia-dc}
   \zrodlo{opracowanie własne w~programie LTspice}
@@ -803,28 +835,56 @@ w~tabeli~\ref{tab:sym-obciazenia}.
 
 \begin{table}[H]
   \centering
-  \caption{Wyniki symulacji przy różnych obciążeniach; modulacja bipolarna}
+  \caption{Wyniki symulacji przy różnych obciążeniach w~porównaniu z~obliczeniami; modulacja bipolarna}
   \label{tab:sym-obciazenia}
   \small
-  \begin{tabular}{@{}L{40mm} C{24mm} C{24mm} C{24mm} C{24mm}@{}}
+  \begin{tabular}{@{}L{62mm} C{24mm} C{24mm} C{24mm}@{}}
     \toprule
-    \textbf{Wielkość} & \textbf{Bieg jałowy} & \textbf{\SI{7}{\ohm}} & \textbf{\SI{4,8}{\ohm}} & \textbf{RL} \\
+    \textbf{Wielkość} & \textbf{R} & \textbf{RL} & \textbf{L} \\
     \midrule
-    $U_{\mathrm{o}(1)}$                  & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
-    $\hat{I}_\mathrm{o}$ obliczona       & \SI{0,33}{\ampere} & \SI{6,9}{\ampere} & \SI{10}{\ampere} & \SI{6,9}{\ampere} \\
-    $\hat{I}_\mathrm{o}$ z~symulacji     & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
-    THD napięcia $u_\mathrm{o}$ & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
-    $\varphi$                            & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
-    Największa wartość $i_L$             & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
-    Najmniejsza wartość $i_\mathrm{DC}$  & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
-    Największe napięcie DC-link          & \uzup{...} & \uzup{...} & \uzup{...} & \uzup{...} \\
+    $\hat{U}_{\mathrm{AB}(1)}$ obliczona ($m_\mathrm{a} U_\mathrm{DC}$) & \uzup{...} & \uzup{...} & \SI{48,6}{\volt} \\
+    $\hat{U}_{\mathrm{AB}(1)}$ z~symulacji                           & \uzup{...} & \uzup{...} & \SI{48,8}{\volt} \\
+    $\hat{I}_\mathrm{o}$ z~symulacji                                  & \uzup{...} & \uzup{...} & \SI{9,81}{\ampere} \\
+    $\varphi$ obliczony                                               & \SI{0}{\degree} & \uzup{...} & \SI{77,2}{\degree} \\
+    $\varphi$ z~symulacji                                             & \uzup{...} & \uzup{...} & \SI{77,2}{\degree} \\
+    Składowa stała prądu zasilacza $I_\mathrm{DC}$ obliczona          & \uzup{...} & \uzup{...} & \SI{1,28}{\ampere} \\
+    Składowa stała prądu zasilacza z~symulacji                        & \uzup{...} & \uzup{...} & \SI{1,40}{\ampere} \\
+    Amplituda składowej $2f_1$ prądu kondensatorów obliczona ($\hat{I}_{\mathrm{DC}2}$) & \uzup{...} & \uzup{...} & \SI{4,93}{\ampere} \\
+    Amplituda składowej $2f_1$ prądu kondensatorów z~symulacji       & \uzup{...} & \uzup{...} & \SI{3,56}{\ampere} \\
+    Tętnienia napięcia DC-link $\Delta U_\mathrm{DC}$ obliczone       & \uzup{...} & \uzup{...} & \SI{3,47}{\volt} \\
+    Tętnienia napięcia DC-link o~częstotliwości $2f_1$ z~symulacji    & \uzup{...} & \uzup{...} & \SI{2,54}{\volt} \\
+    Wartość skuteczna prądu kondensatorów $I_\mathrm{C}$ obliczona     & \uzup{...} & \uzup{...} & \SI{6,82}{\ampere} \\
+    Wartość skuteczna prądu kondensatorów z~symulacji                 & \uzup{...} & \uzup{...} & \SI{5,69}{\ampere} \\
+    Wartość skuteczna prądu kondensatora elektrolitycznego (dop. \SI{2,38}{\ampere}) & \uzup{...} & \uzup{...} & \SI{1,85}{\ampere} \\
+    Wartość skuteczna prądu kondensatora foliowego (dop. \SI{8}{\ampere}) & \uzup{...} & \uzup{...} & \SI{0,76}{\ampere} \\
+    Największa wartość prądu dławika $i_L$ obliczona                  & \uzup{...} & \uzup{...} & \SI{10,4}{\ampere} \\
+    Największa wartość prądu dławika $i_L$ z~symulacji (próg \SI{10,1}{\ampere}) & \uzup{...} & \uzup{...} & \SI{10,35}{\ampere} \\
     \bottomrule
   \end{tabular}
-  \par\smallskip\footnotesize Amplitudę prądu w~biegu jałowym obliczono
-  jako prąd kondensatora filtru:
-  $\SI{48}{\volt} \cdot 2\pi \cdot \SI{50}{\hertz} \cdot \SI{22}{\micro\farad}$
+  \par\smallskip\footnotesize Wartości obliczone wyznaczono dla amplitudy
+  prądu, kąta $\varphi$ i~napięcia DC-link z~symulacji: $I_\mathrm{DC}$
+  z~zależności~\eqref{eq:id-sr}, $\hat{I}_{\mathrm{DC}2}$
+  z~zależności~\eqref{eq:Id2}, $\Delta U_\mathrm{DC}$
+  z~zależności~\eqref{eq:dUdc}, $I_\mathrm{C}$ z~zależności~\eqref{eq:Ic}
+  po odjęciu składowej stałej $I_\mathrm{DC}$; prąd kondensatorów to suma
+  prądów wszystkich kondensatorów DC-link
   \zrodlo{opracowanie własne}
 \end{table}
+
+Przy odbiorniku L kondensatory przejmują około trzech czwartych składowej
+prądu o~częstotliwości $2f_1$, a~resztę zasilacz. Napięcie DC-link tętni,
+a~w~chwilach jego najmniejszej wartości dioda w~torze zasilania przewodzi
+i~zasilacz przejmuje część prądu. Dlatego tętnienia napięcia i~wartość
+skuteczna prądu kondensatorów są mniejsze od obliczonych, a~obliczenia
+z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} dają zapas
+(por. rys.~\ref{fig:sym-dc-link}). Największa wartość prądu dławika przy odbiorniku L
+przekracza próg zabezpieczenia nadprądowego, bo szczyt prądu przypada na
+przejście napięcia przez zero, gdzie tętnienia są największe. Zgadza się to
+z~ograniczeniem amplitudy prądu
+z~tabeli~\ref{tab:filtr-warianty-L}: przy filtrze \SI{1,32}{\milli\henry}
+amplituda prądu odbiornika biernego nie powinna przekraczać
+\SI{9,1}{\ampere}.
+% TODO: dopisać porównanie dla odbiorników R i RL po symulacjach
 
 % ---------------------------------------------------------------------
 \subsection{Zabezpieczenie nadprądowe}
