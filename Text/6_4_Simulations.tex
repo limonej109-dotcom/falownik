@@ -481,8 +481,7 @@ przebiegi:
     (rys.~\ref{fig:sym-widma}),
   \item napięcie bramka--źródło $u_\mathrm{GS}$, napięcie dren--źródło
     $u_\mathrm{DS}$ i~prąd drenu $i_\mathrm{D}$ tranzystorów jednej gałęzi
-    w~jednym impulsie obejmującym oba przełączenia gałęzi, na których widać
-    czas martwy
+    w~powiększeniu obu przełączeń gałęzi, na których widać czas martwy
     (rys.~\ref{fig:sym-przelaczanie}),
   \item prądy kondensatorów elektrolitycznych i~foliowych DC-link
     (rys.~\ref{fig:sym-dc-link}).
@@ -500,6 +499,42 @@ zmienia znaku, więc dioda stale przewodzi, a~część składowej $2f_1$
 dostarcza zasilacz. Prąd kondensatorów elektrolitycznych przy tej
 częstotliwości powinien więc być mniejszy od obliczonego, a~założenie
 z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} daje zapas.
+
+Na rys.~\ref{fig:sym-przelaczanie} pokazano w~powiększeniu oba
+przełączenia gałęzi A. W~obu przypadkach prąd obciążenia wpływa do
+gałęzi. Na rys.~\ref{fig:sym-przelaczanie}a przewodzi tranzystor dolny M4.
+Po jego wyłączeniu napięcie bramki zatrzymuje się na około
+\SI{2,5}{\volt}, czyli na plateau Millera, a~napięcie $u_\mathrm{DS}$
+tranzystora M4 rośnie do napięcia zasilania. Prąd przejmuje dioda zwrotna
+tranzystora M3, dlatego jego prąd drenu jest ujemny, a~napięcie
+$u_\mathrm{DS}$ wynosi około \SI{-0,75}{\volt}. Po czasie martwym
+tranzystor M3 załącza się przy napięciu bliskim zeru, czyli miękko. Prąd
+przechodzi wtedy z~diody do kanału, a~napięcie $u_\mathrm{DS}$ maleje do
+około \SI{-0,2}{\volt}. Na bramce M3 nie ma plateau Millera, bo jego
+napięcie $u_\mathrm{DS}$ w~chwili załączenia się nie zmienia.
+
+Na rys.~\ref{fig:sym-przelaczanie}b wyłączenie tranzystora M3 nie zmienia
+napięcia gałęzi, bo prąd przechodzi tylko z~kanału do diody zwrotnej.
+Napięcie gałęzi zmienia się dopiero po załączeniu tranzystora M4, które
+jest przełączaniem twardym. Tranzystor M4 przejmuje prąd obciążenia
+i~przeładowuje pojemność wyjściową M3, dlatego jego prąd drenu na chwilę
+osiąga około \SI{8,5}{\ampere} przy prądzie obciążenia około
+\SI{5,7}{\ampere}, a~na bramce widać plateau Millera przy około
+\SI{5}{\volt}. Szybki wzrost napięcia $u_\mathrm{DS}$ tranzystora M3
+podnosi przez pojemność bramka--dren napięcie jego bramki z~\SI{-5}{\volt}
+do około \SI{-3,6}{\volt}. Przy wyłączaniu napięciem \SI{0}{\volt} ten
+skok zbliżyłby napięcie bramki do napięcia progowego, dlatego tranzystory
+wyłącza się napięciem \SI{-5}{\volt}. Po każdym przełączeniu napięcie
+$u_\mathrm{DS}$ wyłączonego tranzystora oscyluje z~częstotliwością około
+\SI{27}{\mega\hertz} i~chwilowo osiąga około \SI{64}{\volt}, czyli
+znacznie mniej niż dopuszczalne napięcie tranzystora.
+
+Przy prądzie wypływającym z~gałęzi role tranzystorów się zamieniają:
+twardo załącza się tranzystor górny, a~dolny miękko. W~czasie martwym
+napięcie gałęzi zależy więc od kierunku prądu, a~nie od sygnału
+sterującego. Z~tego wynika błąd napięcia opisany
+zależnością~\eqref{eq:dead-time} i~harmoniczne niskich rzędów w~widmie
+napięcia wyjściowego.
 
 \begin{figure}[htbp]
   \centering
@@ -546,9 +581,19 @@ z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} daje zapas.
 
 \begin{figure}[htbp]
   \centering
-  \input{Pictures/5_Simulations/rys_przelaczanie}
-  \caption{Przełączanie tranzystorów jednej gałęzi mostka; modulacja
-    bipolarna, $f_\mathrm{s} = \SI{10}{\kilo\hertz}$,
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \input{Pictures/5_Simulations/rys_przelaczanie_zoom1}\\[1mm]
+    {\small a)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \input{Pictures/5_Simulations/rys_przelaczanie_zoom2}\\[1mm]
+    {\small b)}
+  \end{minipage}
+  \caption{Przełączanie tranzystorów gałęzi A mostka: a)~wyłączenie M4
+    i~załączenie M3, b)~wyłączenie M3 i~załączenie M4; modulacja bipolarna,
+    $f_\mathrm{s} = \SI{10}{\kilo\hertz}$,
     $t_\mathrm{d} = \SI{1}{\micro\second}$}
   \label{fig:sym-przelaczanie}
   \zrodlo{opracowanie własne w~programie LTspice}
