@@ -381,6 +381,11 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
       & modulacja bipolarna; odbiorniki R, RL i~L o~module impedancji \SI{4,8}{\ohm}
       & $\varphi$, prąd zasilacza, tętnienia napięcia DC-link, prądy kondensatorów, $i_{L,\mathrm{max}}$ \\
+    \cmidrule{1-4}
+    Wyłączenie mostka sygnałem FAULT (\ref{subsec:sym-fault})
+      & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
+      & modulacja bipolarna; odbiornik L; sygnał FAULT w~pobliżu szczytu prądu
+      & $i_L$, $u_\mathrm{AB}$, wzrost napięcia DC-link, prąd zasilacza \\
     \midrule
     \multicolumn{4}{@{}l}{\textit{Zabezpieczenia}} \\
     \cmidrule{1-4}
@@ -1025,6 +1030,110 @@ z~tabeli~\ref{tab:filtr-warianty-L}. Pełną amplitudę można uzyskać przy
 odbiorniku o~współczynniku mocy bliskim jedności, bo wtedy szczyt prądu
 wypada tam, gdzie tętnienia są najmniejsze
 (podrozdział~\ref{subsec:sym-modulacje}).
+
+% ---------------------------------------------------------------------
+\subsection{Wyłączenie mostka sygnałem FAULT}
+\label{subsec:sym-fault}
+
+Po zadziałaniu zabezpieczenia sygnał FAULT wyłącza jednocześnie wszystkie
+tranzystory mostka (podrozdział~\ref{subsec:zab-fault}). Prąd odbiornika
+indukcyjnego nie może zaniknąć natychmiast, więc płynie dalej przez diody
+zwrotne tranzystorów do DC-link. Zasilacz nie może pobierać prądu, dlatego
+energia zgromadzona w~indukcyjnościach ładuje kondensatory DC-link
+i~podnosi ich napięcie. Wzrost napięcia oszacowano w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}
+zależnością~\eqref{eq:energia-zwrot}, na której oparto dobór napięcia
+znamionowego kondensatorów.
+
+Badanie przeprowadzono na modelu z~odbiornikiem L z~podrozdziału~\ref{subsec:sym-obciazenia}
+($L_\mathrm{o} = \SI{14}{\milli\henry}$, \SI{1}{\ohm}), przy modulacji
+bipolarnej i~konfiguracji K1 baterii kondensatorów. Sygnał FAULT
+wymuszono zmianą sygnału OC na wejściu izolatora cyfrowego w~stanie
+ustalonym, w~pobliżu szczytu prądu dławika. Sygnał przechodzi przez cały
+tor z~modelu (izolator, tranzystor sumujący sygnały OC i~OV, izolatory
+kanałów, wejścia IN$-$ sterowników). Przebiegi pokazano na rys.~\ref{fig:sym-fault}, a~wyniki zestawiono
+w~tabeli~\ref{tab:sym-fault}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{Pictures/5_Simulations/rys_fault}
+  \caption{Wyłączenie mostka sygnałem FAULT: a)~prąd dławika, odbiornika
+    i~kondensatora filtru, b)~napięcie na odbiorniku i~kondensatorze filtru
+    na tle napięcia DC-link (uśrednionego w~okresie przełączania),
+    c)~napięcie dren--źródło tranzystorów gałęzi~a; odbiornik
+    $L_\mathrm{o} = \SI{14}{\milli\henry}$, \SI{1}{\ohm}; sygnał FAULT
+    w~chwili $t = \SI{1}{\milli\second}$; modulacja bipolarna,
+    konfiguracja K1}
+  \label{fig:sym-fault}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Wyłączenie mostka sygnałem FAULT w~porównaniu z~obliczeniami}
+  \label{tab:sym-fault}
+  \small
+  \begin{tabular}{@{}L{80mm} C{30mm} C{30mm}@{}}
+    \toprule
+    \textbf{Wielkość} & \textbf{Obliczenia} & \textbf{Symulacja} \\
+    \midrule
+    Prąd dławika w~chwili FAULT                  & --                  & \SI{9,39}{\ampere} \\
+    Napięcie DC-link w~chwili FAULT              & --                  & \SI{47,35}{\volt} \\
+    Największe napięcie DC-link po wyłączeniu    & \SI{50,41}{\volt}   & \SI{50,28}{\volt} \\
+    Prąd zasilacza po wyłączeniu                 & \SI{0}{\ampere}     & \SI{0,00}{\ampere} \\
+    Największe napięcie na odbiorniku i~kondensatorze filtru (dop. \SI{630}{\volt}) & -- & \SI{99,6}{\volt} \\
+    Największy prąd dławika po wyłączeniu (prąd nasycenia \SI{14}{\ampere}) & -- & \SI{13,0}{\ampere} \\
+    Największe napięcie dren--źródło tranzystora po wyłączeniu (dop. \SI{200}{\volt}) & -- & \SI{51,0}{\volt} \\
+    Czas przewodzenia diod po FAULT              & --                  & \SI{2,1}{\milli\second} \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip\footnotesize Obliczenia z~zależności~\eqref{eq:energia-zwrot}
+  dla napięcia i~prądu w~chwili FAULT z~symulacji,
+  $L = L_\mathrm{f} + L_\mathrm{o} = \SI{15,32}{\milli\henry}$
+  i~$C_\mathrm{DC} = \SI{4,52}{\milli\farad}$ (kondensatory elektrolityczne
+  i~foliowe)
+  \zrodlo{opracowanie własne}
+\end{table}
+
+Po sygnale FAULT tranzystory przestają się przełączać i~nie załączają
+się ponownie, co widać na przebiegach napięcia dren--źródło
+(rys.~\ref{fig:sym-fault}c). Prąd dławików filtru płynie dalej przez
+diody zwrotne do DC-link. W~gałęzi~a przewodzi dioda tranzystora $Q_1$,
+a~tranzystor $Q_2$ blokuje pełne napięcie DC-link. Największe napięcie
+dren--źródło po wyłączeniu wynosi \SI{51,0}{\volt}, czyli tyle co napięcie
+DC-link, i~jest dużo mniejsze od napięcia przebicia \SI{200}{\volt}.
+
+Prąd cewki odbiornika nie może zmienić się szybko, więc po wyłączeniu
+płynie dalej przez kondensator filtru i~przeładowuje go
+(rys.~\ref{fig:sym-fault}a). Dopóki diody przewodzą, kondensator filtru
+jest dołączony przez dławiki do napięcia DC-link i~tworzy z~nimi obwód
+rezonansowy o~częstotliwości
+$1/\bigl(2\pi\sqrt{L_\mathrm{f} C_\mathrm{f}}\bigr) \approx \SI{930}{\hertz}$.
+Napięcie na odbiorniku i~na kondensatorze filtru drga wokół napięcia
+DC-link i~dochodzi do \SI{99,6}{\volt}, czyli prawie dwukrotności
+$U_\mathrm{DC}$ (rys.~\ref{fig:sym-fault}b). W~tym czasie prąd dławika
+chwilowo rośnie do \SI{13,0}{\ampere}, ale pozostaje mniejszy od prądu
+nasycenia dławika. Prąd dławika płynie przez cały ten czas w~tym samym
+kierunku i~ładuje kondensatory DC-link, a~zasilacz od chwili wyłączenia
+nie dostarcza prądu, bo dioda w~torze
+zasilania nie przewodzi. Po \SI{2,1}{\milli\second} diody przestają
+przewodzić i~mostek zostaje odcięty. Pozostała energia oscyluje między
+cewką odbiornika a~kondensatorem filtru z~częstotliwością
+$1/\bigl(2\pi\sqrt{L_\mathrm{o} C_\mathrm{f}}\bigr) \approx \SI{290}{\hertz}$
+i~zanika w~rezystancji odbiornika. Napięcie na odbiorniku po wyłączeniu
+mostka może więc osiągnąć prawie $2U_\mathrm{DC}$, czyli około
+\SI{200}{\volt} przy pracy z~napięciem \SI{100}{\volt}. Kondensator
+filtru (\SI{630}{\volt}) ma duży zapas, ale odbiornik i~przyrządy
+pomiarowe dołączone do wyjścia muszą wytrzymać takie napięcie.
+
+Napięcie DC-link wzrosło z~\SI{47,35}{\volt} do \SI{50,28}{\volt},
+a~z~zależności~\eqref{eq:energia-zwrot} wynika \SI{50,41}{\volt}. Do
+kondensatorów wróciło około \SI{96}{\percent} energii zgromadzonej
+w~indukcyjnościach, a~resztę pochłonęły rezystancje odbiornika
+i~dławików. Zależność~\eqref{eq:energia-zwrot}, która pomija te straty,
+daje więc oszacowanie z~niewielkim zapasem. Dobór napięcia znamionowego
+kondensatorów na jej podstawie jest poprawny.
+
+\FloatBarrier
 
 % ---------------------------------------------------------------------
 \subsection{Zabezpieczenie nadprądowe}
