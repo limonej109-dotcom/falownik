@@ -631,7 +631,14 @@ napięcia wyjściowego.
 \end{figure}
 
 Prądy kondensatorów DC-link pokazano na rys.~\ref{fig:sym-dc-link}.
-Ich wartości skuteczne są mniejsze od dopuszczalnych prądów tętnień
+Przy częstotliwości przełączania impedancja baterii kondensatorów
+elektrolitycznych jest dużo mniejsza od impedancji kondensatorów
+foliowych, dlatego to kondensatory elektrolityczne przejmują składową
+o~częstotliwości przełączania i~składową $2f_1$. Kondensatory foliowe
+przewodzą głównie krótkie impulsy prądu w~chwilach przełączeń. W~pobliżu
+szczytu napięcia wyjściowego przełączenia zanikają, więc prąd obu
+kondensatorów na chwilę maleje.
+Wartości skuteczne prądów obu kondensatorów są mniejsze od dopuszczalnych prądów tętnień
 (tabela~\ref{tab:sym-modulacje} i~tabela~\ref{tab:kondensatory-dc}). W~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}
 założono, że całą składową prądu o~częstotliwości $2f_1$ przejmują
 kondensatory. Idealna dioda w~torze zasilania blokuje tylko prąd płynący
@@ -643,10 +650,9 @@ z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} daje zapas.
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{prądy kondensatorów elektrolitycznych i~foliowych; a) bipolarna, b) unipolarna}
-  \caption{Prądy kondensatorów DC-link
-    ($C_\mathrm{DC} = \SI{4,5}{\milli\farad}$,
-    $2 \times \SI{10}{\micro\farad}$): a)~modulacja bipolarna,
+  \input{Pictures/5_Simulations/rys_dc_link}
+  \caption{Prąd jednego kondensatora elektrolitycznego (\SI{1500}{\micro\farad})
+    i~jednego foliowego (\SI{10}{\micro\farad}) DC-link: a)~modulacja bipolarna,
     b)~modulacja unipolarna}
   \label{fig:sym-dc-link}
   \zrodlo{opracowanie własne w~programie LTspice}
