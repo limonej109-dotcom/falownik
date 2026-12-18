@@ -6,7 +6,8 @@
       tick label style={font=\footnotesize}, label style={font=\small},
       grid=major, grid style={gray!25}, /pgf/number format/use comma,
       title style={font=\small, at={(0,1)}, anchor=south west},
-      legend style={font=\footnotesize, at={(1,1)}, anchor=south east, legend columns=-1, draw=none, fill=none}]
+      legend style={font=\footnotesize, at={(1,1)}, anchor=south east, legend columns=-1, draw=none, fill=none},
+      legend image code/.code={\draw[#1, sharp plot, line width=1pt] plot coordinates {(0cm,0cm) (0.6cm,0cm)};}]
     \nextgroupplot[ylabel={$i_L$ [A]}, title={a) modulacja bipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$}, xmin=9.8, xmax=10.2, xlabel={$t$ [ms]}, ymin=-4.14, ymax=3.45]
       \addplot[koliL, line width=1.0pt, forget plot] coordinates {
         (9.8,-0.84325) (9.8003,-0.85362) (9.8003,-0.85357) (9.8007,-0.86457) (9.8007,-0.86452) (9.801,-0.87489) (9.801,-0.87548) (9.8013,-0.88584) 
