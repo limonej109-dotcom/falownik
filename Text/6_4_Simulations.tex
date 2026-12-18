@@ -290,9 +290,9 @@ z~podrozdziału~\ref{sec: Analiza przebiegów napięć i prądów}.
     Pojemność kondensatorów elektrolitycznych & $C_\mathrm{DC}$ & \SI{4,5}{\milli\farad} \\
     Pojemność kondensatorów foliowych         & ---             & $2 \times \SI{10}{\micro\farad}$ \\
     Częstotliwość podstawowa                  & $f_1$           & \SI{50}{\hertz} \\
-    Częstotliwość przełączania                & $f_\mathrm{s}$  & \SI{10}{\kilo\hertz} (także \SI{50}{\kilo\hertz}) \\
+    Częstotliwość przełączania                & $f_\mathrm{s}$  & \SI{10}{\kilo\hertz} (także \SI{50}{} i~\SI{100}{\kilo\hertz}) \\
     Współczynnik modulacji amplitudowej       & $m_\mathrm{a}$  & 1 \\
-    Czas martwy                               & $t_\mathrm{d}$  & \SI{1}{\micro\second} (także \SI{0,5}{} i~\SI{2}{\micro\second}) \\
+    Czas martwy                               & $t_\mathrm{d}$  & \SI{1}{\micro\second} (także \SI{2}{\micro\second}) \\
     Indukcyjność filtru (bipolarna)           & $L_\mathrm{f}$  & \SI{1,32}{\milli\henry} \\
     Indukcyjność filtru (unipolarna)          & $L_\mathrm{f}$  & \SI{0,44}{\milli\henry} \\
     Pojemność filtru                          & $C_\mathrm{f}$  & \SI{22}{\micro\farad} \\
@@ -374,7 +374,7 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
     \cmidrule{1-4}
     Częstotliwość przełączania i~czas martwy (\ref{subsec:sym-fs-td})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
-      & modulacja bipolarna; $f_\mathrm{s} = \num{10}$ i~\SI{50}{\kilo\hertz}; $t_\mathrm{d} = \num{0,5}$, \num{1} i~\SI{2}{\micro\second}
+      & modulacja bipolarna; $f_\mathrm{s} = \num{10}$, \num{50} i~\SI{100}{\kilo\hertz}; $t_\mathrm{d} = \num{1}$ i~\SI{2}{\micro\second}
       & $U_{\mathrm{o}(1)}$, THD, $\Delta I_{L,\mathrm{pp,max}}$, zniekształcenie prądu przy przejściu przez zero \\
     \cmidrule{1-4}
     Obciążenia (\ref{subsec:sym-obciazenia})
@@ -766,37 +766,37 @@ dobrano więc poprawnie dla punktu pracy z~obliczeń.
 \label{subsec:sym-fs-td}
 
 Wpływ częstotliwości przełączania zbadano przy modulacji bipolarnej dla
-$f_\mathrm{s} = \SI{10}{\kilo\hertz}$ i~\SI{50}{\kilo\hertz}, przy
-pozostałych parametrach bez zmian. Przebiegi analizowano tak jak
+$f_\mathrm{s} = \num{10}$, \num{50} i~\SI{100}{\kilo\hertz}, czyli do
+górnej granicy zakresu stanowiska (tabela~\ref{tab:parametry-elektryczne}),
+przy pozostałych parametrach bez zmian. Przebiegi analizowano tak jak
 w~podrozdziale~\ref{subsec:sym-modulacje}, w~stanie ustalonym. Według
-zależności~\eqref{eq:tetnienia-bip} tętnienia prądu dławika powinny
-zmaleć pięciokrotnie. Wpływ czasu martwego zbadano przy
-$f_\mathrm{s} = \SI{10}{\kilo\hertz}$ dla $t_\mathrm{d} = \SI{0,5}{\micro\second}$
-i~\SI{2}{\micro\second}, czyli na granicach zakresu stanowiska
-(tabela~\ref{tab:parametry-elektryczne}), oraz dla
-$t_\mathrm{d} = \SI{1}{\micro\second}$ z~punktu wyjścia. Błąd napięcia wywołany czasem
-martwym zmienia znak razem z~prądem (zależność~\eqref{eq:dead-time}),
-dlatego zniekształcenie prądu wyjściowego jest największe w~pobliżu jego
-przejścia przez zero. Przy
-$m_\mathrm{a} = 1$ czas martwy skraca też najwęższe impulsy w~pobliżu
-szczytu napięcia odniesienia, a~impulsy krótsze od $t_\mathrm{d}$
-zanikają. Zebrano prąd
-$i_\mathrm{o}$ w~powiększeniu wokół przejścia przez zero
+zależności~\eqref{eq:tetnienia-bip} tętnienia prądu dławika maleją
+odwrotnie proporcjonalnie do $f_\mathrm{s}$. Wpływ czasu martwego zbadano
+przy $f_\mathrm{s} = \SI{10}{\kilo\hertz}$ dla
+$t_\mathrm{d} = \SI{1}{\micro\second}$ z~punktu wyjścia
+i~\SI{2}{\micro\second}, czyli górnej granicy zakresu stanowiska.
+Błąd napięcia wywołany czasem martwym zmienia znak razem z~prądem
+(zależność~\eqref{eq:dead-time}), dlatego zniekształcenie prądu
+wyjściowego jest największe w~pobliżu jego przejścia przez zero. Błąd ten
+jest proporcjonalny do iloczynu $t_\mathrm{d} f_\mathrm{s}$, więc rośnie
+tak samo przy wydłużaniu czasu martwego, jak przy zwiększaniu częstotliwości
+przełączania. Przy $m_\mathrm{a} = 1$ czas martwy skraca też najwęższe
+impulsy w~pobliżu szczytu napięcia odniesienia, a~impulsy krótsze od
+$t_\mathrm{d}$ zanikają. Przy dużej częstotliwości przełączania dzieje się
+to w~szerszym zakresie kąta, bo okres przełączania jest krótszy. Zebrano
+prąd $i_\mathrm{o}$ w~powiększeniu wokół przejścia przez zero
 (rys.~\ref{fig:sym-czas-martwy}). Wyniki zestawiono
 w~tabeli~\ref{tab:sym-fs-td} razem z~wartościami obliczonymi:
 $U_{\mathrm{o}(1)}$ z~zależności~\eqref{eq:uo1-sym}
 i~$\Delta I_{L,\mathrm{pp,max}}$ z~zależności~\eqref{eq:tetnienia-bip}.
-Błąd napięcia wywołany czasem martwym jest proporcjonalny do iloczynu
-$t_\mathrm{d} f_\mathrm{s}$, dlatego przy \SI{50}{\kilo\hertz} jest
-pięciokrotnie większy niż przy \SI{10}{\kilo\hertz}.
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{$i_\mathrm{o}$ wokół przejścia przez zero dla $t_\mathrm{d} = 0{,}5$ i~$2~\mu$s}
-  \caption{Prąd wyjściowy w~pobliżu przejścia przez zero dla
-    $t_\mathrm{d} = \SI{0,5}{\micro\second}$ i~\SI{2}{\micro\second};
-    modulacja bipolarna, $f_\mathrm{s} = \SI{10}{\kilo\hertz}$,
-    $L_\mathrm{f} = \SI{1,32}{\milli\henry}$, $C_\mathrm{f} = \SI{22}{\micro\farad}$}
+  \rysunekdouzup{$i_\mathrm{o}$ i~$i_\mathrm{o} - i_{\mathrm{o}(1)}$ wokół przejścia przez zero; 10~kHz/1~$\mu$s, 10~kHz/2~$\mu$s, 50~kHz/1~$\mu$s, 100~kHz/1~$\mu$s}
+  \caption{Prąd wyjściowy w~pobliżu przejścia przez zero: a)~prąd
+    $i_\mathrm{o}$, b)~odchylenie prądu od jego składowej podstawowej;
+    modulacja bipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
+    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
   \label{fig:sym-czas-martwy}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
@@ -814,14 +814,17 @@ pięciokrotnie większy niż przy \SI{10}{\kilo\hertz}.
     \cmidrule(lr){3-4}\cmidrule(l){6-7}
       & & symulacja & obliczenia & & symulacja & obliczenia \\
     \midrule
-    \SI{10}{\kilo\hertz} & \SI{0,5}{\micro\second} & \uzup{...} & \SI{31,0}{\volt} & \uzup{...} & \uzup{...} & \SI{1,82}{\ampere} \\
     \SI{10}{\kilo\hertz} & \SI{1}{\micro\second}   & \SI{30,5}{\volt} & \SI{30,6}{\volt} & \SI{1,49}{\percent} & \SI{1,80}{\ampere} & \SI{1,82}{\ampere} \\
     \SI{10}{\kilo\hertz} & \SI{2}{\micro\second}   & \uzup{...} & \SI{29,8}{\volt} & \uzup{...} & \uzup{...} & \SI{1,82}{\ampere} \\
     \SI{50}{\kilo\hertz} & \SI{1}{\micro\second}   & \uzup{...} & \SI{27,4}{\volt} & \uzup{...} & \uzup{...} & \SI{0,36}{\ampere} \\
+    \SI{100}{\kilo\hertz} & \SI{1}{\micro\second}  & \uzup{...} & \SI{23,4}{\volt} & \uzup{...} & \uzup{...} & \SI{0,18}{\ampere} \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize Wiersz $f_\mathrm{s} = \SI{10}{\kilo\hertz}$,
-  $t_\mathrm{d} = \SI{1}{\micro\second}$ z~tabeli~\ref{tab:sym-modulacje}
+  $t_\mathrm{d} = \SI{1}{\micro\second}$ z~tabeli~\ref{tab:sym-modulacje};
+  zależność~\eqref{eq:uo1-sym} pomija zanikanie impulsów w~pobliżu szczytu
+  napięcia odniesienia, które przy dużej częstotliwości przełączania
+  obejmuje szerszy zakres kąta
   \zrodlo{opracowanie własne}
 \end{table}
 
