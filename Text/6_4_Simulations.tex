@@ -501,33 +501,27 @@ częstotliwości powinien więc być mniejszy od obliczonego, a~założenie
 z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} daje zapas.
 
 Na rys.~\ref{fig:sym-przelaczanie} pokazano w~powiększeniu oba
-przełączenia gałęzi A. W~obu przypadkach prąd obciążenia wpływa do
-gałęzi. Na rys.~\ref{fig:sym-przelaczanie}a przewodzi tranzystor dolny M4.
-Po jego wyłączeniu napięcie bramki zatrzymuje się na około
-\SI{2,5}{\volt}, czyli na plateau Millera, a~napięcie $u_\mathrm{DS}$
-tranzystora M4 rośnie do napięcia zasilania. Prąd przejmuje dioda zwrotna
-tranzystora M3, dlatego jego prąd drenu jest ujemny, a~napięcie
-$u_\mathrm{DS}$ wynosi około \SI{-0,75}{\volt}. Po czasie martwym
-tranzystor M3 załącza się przy napięciu bliskim zeru, czyli miękko. Prąd
-przechodzi wtedy z~diody do kanału, a~napięcie $u_\mathrm{DS}$ maleje do
-około \SI{-0,2}{\volt}. Na bramce M3 nie ma plateau Millera, bo jego
-napięcie $u_\mathrm{DS}$ w~chwili załączenia się nie zmienia.
+przełączenia gałęzi~a przy prądzie obciążenia wpływającym do gałęzi. Na
+rys.~\ref{fig:sym-przelaczanie}a wyłącza się tranzystor dolny $Q_2$. Napięcie
+jego bramki zatrzymuje się na chwilę na plateau Millera, a~napięcie
+$u_\mathrm{DS}$ rośnie do napięcia zasilania. Prąd przejmuje dioda zwrotna $D_1$
+tranzystora $Q_1$, dlatego jego prąd drenu jest ujemny. Po czasie martwym
+tranzystor $Q_1$ załącza się przy napięciu bliskim zeru, czyli miękko, a~prąd
+przechodzi z~diody do kanału. Plateau Millera na bramce $Q_1$ nie występuje,
+bo jego napięcie $u_\mathrm{DS}$ się nie zmienia.
 
-Na rys.~\ref{fig:sym-przelaczanie}b wyłączenie tranzystora M3 nie zmienia
-napięcia gałęzi, bo prąd przechodzi tylko z~kanału do diody zwrotnej.
-Napięcie gałęzi zmienia się dopiero po załączeniu tranzystora M4, które
-jest przełączaniem twardym. Tranzystor M4 przejmuje prąd obciążenia
-i~przeładowuje pojemność wyjściową M3, dlatego jego prąd drenu na chwilę
-osiąga około \SI{8,5}{\ampere} przy prądzie obciążenia około
-\SI{5,7}{\ampere}, a~na bramce widać plateau Millera przy około
-\SI{5}{\volt}. Szybki wzrost napięcia $u_\mathrm{DS}$ tranzystora M3
-podnosi przez pojemność bramka--dren napięcie jego bramki z~\SI{-5}{\volt}
-do około \SI{-3,6}{\volt}. Przy wyłączaniu napięciem \SI{0}{\volt} ten
-skok zbliżyłby napięcie bramki do napięcia progowego, dlatego tranzystory
-wyłącza się napięciem \SI{-5}{\volt}. Po każdym przełączeniu napięcie
-$u_\mathrm{DS}$ wyłączonego tranzystora oscyluje z~częstotliwością około
-\SI{27}{\mega\hertz} i~chwilowo osiąga około \SI{64}{\volt}, czyli
-znacznie mniej niż dopuszczalne napięcie tranzystora.
+Na rys.~\ref{fig:sym-przelaczanie}b wyłączenie tranzystora $Q_1$ nie zmienia
+napięcia gałęzi, bo prąd przechodzi tylko z~kanału do diody zwrotnej $D_1$.
+Napięcie gałęzi zmienia się dopiero po załączeniu tranzystora $Q_2$, które
+jest przełączaniem twardym. Tranzystor $Q_2$ przejmuje prąd obciążenia
+i~przeładowuje pojemność wyjściową $Q_1$, dlatego jego prąd drenu na chwilę
+przekracza prąd obciążenia, a~na bramce widać plateau Millera. Szybki
+wzrost napięcia $u_\mathrm{DS}$ tranzystora $Q_1$ podnosi przez pojemność
+bramka--dren napięcie jego bramki. Ujemne napięcie wyłączające chroni
+tranzystor przed przypadkowym załączeniem. Po każdym przełączeniu napięcie
+$u_\mathrm{DS}$ wyłączonego tranzystora oscyluje i~chwilowo przekracza
+napięcie zasilania, ale pozostaje znacznie mniejsze od dopuszczalnego
+napięcia tranzystora.
 
 Przy prądzie wypływającym z~gałęzi role tranzystorów się zamieniają:
 twardo załącza się tranzystor górny, a~dolny miękko. W~czasie martwym
@@ -591,8 +585,8 @@ napięcia wyjściowego.
     \input{Pictures/5_Simulations/rys_przelaczanie_zoom2}\\[1mm]
     {\small b)}
   \end{minipage}
-  \caption{Przełączanie tranzystorów gałęzi A mostka: a)~wyłączenie M4
-    i~załączenie M3, b)~wyłączenie M3 i~załączenie M4; modulacja bipolarna,
+  \caption{Przełączanie tranzystorów gałęzi~a mostka: a)~wyłączenie $Q_2$
+    i~załączenie $Q_1$, b)~wyłączenie $Q_1$ i~załączenie $Q_2$; modulacja bipolarna,
     $f_\mathrm{s} = \SI{10}{\kilo\hertz}$,
     $t_\mathrm{d} = \SI{1}{\micro\second}$}
   \label{fig:sym-przelaczanie}
