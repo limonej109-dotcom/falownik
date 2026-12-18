@@ -472,34 +472,35 @@ przebiegi:
     (rys.~\ref{fig:sym-dc-link}).
 \end{itemize}
 
-Wyniki zestawiono w~tabeli~\ref{tab:sym-modulacje}. Tętnienia prądu
-dławika porównano z~wartościami obliczonymi
-w~tabeli~\ref{tab:filtr-warianty-L}, a~wartości skuteczne prądów
-kondensatorów z~ich dopuszczalnymi prądami tętnień
-(tabela~\ref{tab:kondensatory-dc}).
+Wyniki zestawiono w~tabeli~\ref{tab:sym-modulacje}.
 
 \begin{table}[H]
   \centering
-  \caption{Wyniki symulacji przy różnych metodach modulacji}
+  \caption{Wyniki symulacji przy różnych metodach modulacji w~porównaniu z~obliczeniami}
   \label{tab:sym-modulacje}
   \small
-  \begin{tabular}{@{}L{61mm} C{27mm} C{27mm} C{30mm}@{}}
+  \begin{tabular}{@{}L{42mm} C{23mm} C{23mm} C{23mm} C{32mm}@{}}
     \toprule
-    \textbf{Wielkość} & \textbf{Bipolarna, \SI{1,32}{\milli\henry}} & \textbf{Unipolarna, \SI{0,44}{\milli\henry}} & \textbf{Bipolarna, \SI{0,44}{\milli\henry}} \\
+    \textbf{Wielkość} & \textbf{Bipolarna, \SI{1,32}{\milli\henry}} & \textbf{Unipolarna, \SI{0,44}{\milli\henry}} & \textbf{Bipolarna, \SI{0,44}{\milli\henry}}
+      & \textbf{Obliczenia lub wartość dopuszczalna} \\
     \midrule
-    $U_{\mathrm{o}(1)}$ (obliczona: \SI{33,9}{\volt})  & \SI{30,5}{\volt} & \SI{31,8}{\volt} & \SI{31,7}{\volt} \\
-    THD napięcia $u_\mathrm{AB}$                       & \SI{106,2}{\percent} & \SI{54,7}{\percent} & \SI{106,2}{\percent} \\
-    THD napięcia $u_\mathrm{o}$                        & \SI{1,49}{\percent} & \SI{1,35}{\percent} & \SI{2,46}{\percent} \\
-    THD prądu $i_\mathrm{o}$                           & \SI{1,49}{\percent} & \SI{1,35}{\percent} & \SI{2,46}{\percent} \\
+    $U_{\mathrm{o}(1)}$                                 & \SI{30,5}{\volt} & \SI{31,8}{\volt} & \SI{31,7}{\volt} & \SI{33,9}{\volt} \\
+    THD napięcia $u_\mathrm{AB}$                       & \SI{106,2}{\percent} & \SI{54,7}{\percent} & \SI{106,2}{\percent} & -- \\
+    THD napięcia $u_\mathrm{o}$                        & \SI{1,49}{\percent} & \SI{1,35}{\percent} & \SI{2,46}{\percent} & -- \\
+    THD prądu $i_\mathrm{o}$                           & \SI{1,49}{\percent} & \SI{1,35}{\percent} & \SI{2,46}{\percent} & -- \\
     Częstotliwość pierwszej grupy harmonicznych $u_\mathrm{AB}$
-                                                       & \SI{10}{\kilo\hertz} & \SI{20}{\kilo\hertz} & \SI{10}{\kilo\hertz} \\
-    $\Delta I_{L,\mathrm{pp,max}}$ z~symulacji         & \SI{1,80}{\ampere} & \SI{1,35}{\ampere} & \SI{5,46}{\ampere} \\
-    $\Delta I_{L,\mathrm{pp,max}}$ obliczone           & \SI{1,82}{\ampere} & \SI{1,36}{\ampere} & \SI{5,45}{\ampere} \\
-    Największa wartość prądu dławika $i_L$             & \SI{9,14}{\ampere} & \SI{9,49}{\ampere} & \SI{9,49}{\ampere} \\
-    Wartość skuteczna prądu kondensatora elektrolitycznego & \SI{0,96}{\ampere} & \SI{0,69}{\ampere} & \SI{1,03}{\ampere} \\
-    Wartość skuteczna prądu kondensatora foliowego     & \SI{0,65}{\ampere} & \SI{0,48}{\ampere} & \SI{0,69}{\ampere} \\
+                                                       & \SI{10}{\kilo\hertz} & \SI{20}{\kilo\hertz} & \SI{10}{\kilo\hertz} & 10/20/\SI{10}{\kilo\hertz} \\
+    $\Delta I_{L,\mathrm{pp,max}}$                     & \SI{1,80}{\ampere} & \SI{1,35}{\ampere} & \SI{5,46}{\ampere} & 1,82/1,36/\SI{5,45}{\ampere} \\
+    Największa wartość prądu dławika $i_L$             & \SI{9,14}{\ampere} & \SI{9,49}{\ampere} & \SI{9,49}{\ampere} & $\leq \SI{10,1}{\ampere}$ \\
+    Wartość skuteczna prądu kondensatora elektrolitycznego & \SI{0,96}{\ampere} & \SI{0,69}{\ampere} & \SI{1,03}{\ampere} & $\leq \SI{2,38}{\ampere}$ \\
+    Wartość skuteczna prądu kondensatora foliowego     & \SI{0,65}{\ampere} & \SI{0,48}{\ampere} & \SI{0,69}{\ampere} & $\leq \SI{8}{\ampere}$ \\
     \bottomrule
   \end{tabular}
+  \par\smallskip\footnotesize Ostatnia kolumna: $U_{\mathrm{o}(1)}$ z~tabeli~\ref{tab:parametry-elektryczne};
+  częstotliwość pierwszej grupy harmonicznych z~tabeli~\ref{tab:porownanie-pwm};
+  tętnienia z~tabeli~\ref{tab:filtr-warianty-L}; próg zabezpieczenia nadprądowego;
+  dopuszczalne prądy tętnień jednego kondensatora z~tabeli~\ref{tab:kondensatory-dc}.
+  Wartości dla kolejnych kolumn oddzielono ukośnikiem
   \zrodlo{opracowanie własne}
 \end{table}
 
@@ -507,9 +508,7 @@ Przebiegi napięć i~prądu wyjściowego pokazano na rys.~\ref{fig:sym-bip-uo}
 i~\ref{fig:sym-uni-uo}. Przy modulacji bipolarnej napięcie mostka
 przyjmuje dwa poziomy, a~przy unipolarnej trzy. Po filtrze napięcie
 i~prąd wyjściowy są praktycznie sinusoidalne i~w~fazie, bo odbiornik jest
-rezystancyjny. Amplituda napięcia wyjściowego jest nieco mniejsza od
-obliczonej (tabela~\ref{tab:sym-modulacje}), bo część napięcia odkłada się
-na rezystancji dławików i~tranzystorów, a~część jest tracona w~czasie martwym.
+rezystancyjny.
 
 \begin{figure}[htbp]
   \centering
@@ -532,9 +531,6 @@ na rezystancji dławików i~tranzystorów, a~część jest tracona w~czasie mart
 \end{figure}
 
 Tętnienia prądu dławika pokazano na rys.~\ref{fig:sym-tetnienia}.
-Wartości z~symulacji są zgodne z~obliczonymi
-(tabela~\ref{tab:sym-modulacje}).
-
 Sprawdzono też, czy wartość szczytowa prądu dławika razem z~tętnieniami
 nie przekracza progu zabezpieczenia nadprądowego \SI{10,1}{\ampere}.
 Model obwodu mocy nie odwzorowuje działania zabezpieczenia, więc symulacja
@@ -638,8 +634,7 @@ o~częstotliwości przełączania i~składową $2f_1$. Kondensatory foliowe
 przewodzą głównie krótkie impulsy prądu w~chwilach przełączeń. W~pobliżu
 szczytu napięcia wyjściowego przełączenia zanikają, więc prąd obu
 kondensatorów na chwilę maleje.
-Wartości skuteczne prądów obu kondensatorów są mniejsze od dopuszczalnych prądów tętnień
-(tabela~\ref{tab:sym-modulacje} i~tabela~\ref{tab:kondensatory-dc}). W~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}
+W~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}
 założono, że całą składową prądu o~częstotliwości $2f_1$ przejmują
 kondensatory. Idealna dioda w~torze zasilania blokuje tylko prąd płynący
 do zasilacza. Przy odbiorniku rezystancyjnym chwilowy prąd zasilacza nie
@@ -657,6 +652,17 @@ z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} daje zapas.
   \label{fig:sym-dc-link}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
+
+Wyniki symulacji porównano z~obliczeniami (tabela~\ref{tab:sym-modulacje}).
+Tętnienia prądu dławika i~częstotliwości pierwszej grupy harmonicznych
+zgadzają się z~obliczonymi dla wszystkich trzech przypadków, co potwierdza
+dobór indukcyjności filtru. Wartość skuteczna składowej podstawowej
+napięcia wyjściowego jest mniejsza od obliczonej, bo obliczenia pomijają
+spadki napięcia na rezystancji dławików i~tranzystorów oraz błąd napięcia
+wywołany czasem martwym. Największa wartość prądu dławika nie przekracza
+progu zabezpieczenia nadprądowego, a~wartości skuteczne prądów
+kondensatorów są co najmniej dwukrotnie mniejsze od dopuszczalnych. Elementy obwodu
+mocy dobrano więc poprawnie dla punktu pracy z~obliczeń.
 
 \FloatBarrier
 
@@ -1027,5 +1033,3 @@ w~tabeli~\ref{tab:sym-polaryzacja}.
 \end{table}
 
 
-\section{Weryfikacja poprawności doboru komponentów falownika}
-\label{sec: Weryfikacja poprawności doboru komponentów falownika}
