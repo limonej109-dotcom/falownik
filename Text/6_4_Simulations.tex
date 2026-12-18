@@ -493,8 +493,6 @@ Wyniki zestawiono w~tabeli~\ref{tab:sym-modulacje}.
                                                        & \SI{10}{\kilo\hertz} & \SI{20}{\kilo\hertz} & \SI{10}{\kilo\hertz} & 10/20/\SI{10}{\kilo\hertz} \\
     $\Delta I_{L,\mathrm{pp,max}}$                     & \SI{1,80}{\ampere} & \SI{1,35}{\ampere} & \SI{5,46}{\ampere} & 1,82/1,36/\SI{5,45}{\ampere} \\
     Największa wartość prądu dławika $i_L$             & \SI{9,14}{\ampere} & \SI{9,49}{\ampere} & \SI{9,49}{\ampere} & $\leq \SI{10,1}{\ampere}$ \\
-    Wartość skuteczna prądu kondensatora elektrolitycznego & \SI{0,96}{\ampere} & \SI{0,69}{\ampere} & \SI{1,03}{\ampere} & -- \\
-    Wartość skuteczna prądu kondensatora foliowego     & \SI{0,65}{\ampere} & \SI{0,48}{\ampere} & \SI{0,69}{\ampere} & -- \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize Ostatnia kolumna: $U_{\mathrm{o}(1)}$ z~tabeli~\ref{tab:parametry-elektryczne};
@@ -630,18 +628,44 @@ Wymagania dla kondensatorów DC-link wyznaczono
 w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika} dla odbiornika
 biernego, przy którym zasilacz nie przejmuje składowej prądu
 o~częstotliwości $2f_1$. Przy odbiorniku rezystancyjnym większość tej
-składowej dostarcza zasilacz, więc prądy kondensatorów z~tabeli~\ref{tab:sym-modulacje}
+składowej dostarcza zasilacz, więc prądy kondensatorów przy tym odbiorniku
 nie nadają się do sprawdzenia obliczeń. Dlatego prądy kondensatorów
 zebrano dodatkowo przy odbiorniku indukcyjnym: cewce
 $L_\mathrm{o} = \SI{14}{\milli\henry}$ o~rezystancji uzwojenia
 \SI{1}{\ohm} (podrozdział~\ref{subsec:sym-obciazenia})
-(rys.~\ref{fig:sym-dc-link}).
+(rys.~\ref{fig:sym-dc-link}). Wyniki zestawiono z~obliczeniami
+w~tabeli~\ref{tab:sym-dc-link}.
 
-Przy odbiorniku indukcyjnym wartość skuteczna prądu kondensatora
-elektrolitycznego wynosi \SI{1,85}{\ampere} przy modulacji bipolarnej
-i~\SI{1,30}{\ampere} przy unipolarnej, a~kondensatora foliowego
-\SI{0,76}{\ampere} i~\SI{0,57}{\ampere}. Wszystkie są mniejsze od
-dopuszczalnych prądów tętnień (tabela~\ref{tab:kondensatory-dc}).
+\begin{table}[H]
+  \centering
+  \caption{Prądy kondensatorów DC-link przy odbiorniku indukcyjnym
+    w~porównaniu z~obliczeniami}
+  \label{tab:sym-dc-link}
+  \small
+  \begin{tabular}{@{}L{47mm} C{23mm} C{23mm} C{21mm} C{26mm}@{}}
+    \toprule
+    \textbf{Wielkość} & \textbf{Bipolarna, \SI{1,32}{\milli\henry}} & \textbf{Unipolarna, \SI{0,44}{\milli\henry}}
+      & \textbf{Obliczenia} & \textbf{Wartość \mbox{dopuszczalna}} \\
+    \midrule
+    Amplituda składowej $2f_1$ prądu baterii kondensatorów & \SI{3,56}{\ampere} & \SI{3,76}{\ampere} & 4,93/\SI{5,28}{\ampere} & -- \\
+    Tętnienia napięcia DC-link (międzyszczytowe)            & \SI{2,54}{\volt} & \SI{2,68}{\volt} & 3,47/\SI{3,72}{\volt} & -- \\
+    Wartość skuteczna prądu baterii kondensatorów          & \SI{5,69}{\ampere} & \SI{4,01}{\ampere} & \SI{6,82}{\ampere} & -- \\
+    Wartość skuteczna prądu kondensatora elektrolitycznego & \SI{1,85}{\ampere} & \SI{1,30}{\ampere} & \SI{2,27}{\ampere} & \SI{2,38}{\ampere} \\
+    Wartość skuteczna prądu kondensatora foliowego         & \SI{0,76}{\ampere} & \SI{0,57}{\ampere} & \SI{6,12}{\ampere} & \SI{8}{\ampere} \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip\footnotesize Obliczenia: amplituda składowej $2f_1$
+  z~zależności~\eqref{eq:Id2} dla $\hat{U}_{\mathrm{AB}(1)}$ i~$\hat{I}_\mathrm{o}$
+  z~symulacji (bipolarna/unipolarna), tętnienia napięcia
+  z~zależności~\eqref{eq:dUdc}, prądy skuteczne dla modulacji bipolarnej
+  z~podrozdziału~\ref{sec: Dobór kondensatorów DC-link}; dla kondensatora
+  foliowego wymaganie z~zależności~\eqref{eq:Ic-hf}. Wartości dopuszczalne
+  z~tabeli~\ref{tab:kondensatory-dc}
+  \zrodlo{opracowanie własne}
+\end{table}
+
+Prądy wszystkich kondensatorów są mniejsze od dopuszczalnych prądów
+tętnień.
 Składowa prądu o~częstotliwości $2f_1$ jest przy obu modulacjach podobna,
 bo wynika z~pulsacji mocy odbiornika (zależność~\eqref{eq:Id2}). Mniejszy
 prąd przy modulacji unipolarnej wynika z~mniejszej składowej
