@@ -938,7 +938,7 @@ z~uproszczeń przyjętych w~obliczeniach.
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{$\bar{u}_\mathrm{DC}$, $\bar{i}_\mathrm{zas}$, $\bar{i}_\mathrm{C}$; odbiorniki R, RL, L}
+  \input{Pictures/5_Simulations/rys_obciazenia_dc}
   \caption{Napięcie DC-link, prąd zasilacza i~prąd baterii kondensatorów
     uśrednione w~okresie przełączania przy odbiornikach R, RL i~L;
     modulacja bipolarna}
@@ -994,12 +994,13 @@ w~tranzystorach i~dławikach. Amplituda składowej prądu mostka
 o~częstotliwości $2f_1$ prawie nie zależy od kąta $\varphi$
 (zależność~\eqref{eq:Id2}), ale jej podział między kondensatory
 a~zasilacz zależy od tego, czy dioda w~torze zasilania przewodzi przez
-cały okres. Przy odbiornikach R i~RL składowa stała jest na tyle duża, że
-prąd zasilacza nie spada do zera. Składowa $2f_1$ dzieli się wtedy według
-impedancji toru zasilania i~kondensatorów, a~kondensatory przejmują około
-\SI{30}{\percent}. Przy odbiorniku L składowa stała jest mała, dioda
-w~części okresu nie przewodzi i~kondensatory przejmują około trzech
-czwartych składowej $2f_1$ (rys.~\ref{fig:sym-obciazenia-dc}). Prąd
+cały okres (rys.~\ref{fig:sym-obciazenia-dc}). Przy odbiorniku R prąd
+zasilacza nie spada do zera, a~przy RL spada do zera tylko na krótko,
+łącznie na około \SI{3}{\milli\second} w~okresie. Składowa $2f_1$ dzieli
+się wtedy głównie według impedancji toru zasilania i~kondensatorów,
+a~kondensatory przejmują około \SI{30}{\percent}. Przy odbiorniku L
+składowa stała jest mała, prąd zasilacza jest równy zeru przez około połowę
+okresu i~kondensatory przejmują około trzech czwartych składowej $2f_1$. Prąd
 kondensatorów jest więc największy przy odbiorniku biernym, co potwierdza
 założenie z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika}.
 We wszystkich przypadkach tętnienia napięcia DC-link i~prądy kondensatorów
