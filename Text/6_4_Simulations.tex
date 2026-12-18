@@ -492,7 +492,7 @@ Wyniki zestawiono w~tabeli~\ref{tab:sym-modulacje}.
     Częstotliwość pierwszej grupy harmonicznych $u_\mathrm{AB}$
                                                        & \SI{10}{\kilo\hertz} & \SI{20}{\kilo\hertz} & \SI{10}{\kilo\hertz} & 10/20/\SI{10}{\kilo\hertz} \\
     Tłumienie pierwszej grupy harmonicznych przez filtr
-                                                       & \SI{-41,2}{\deci\bel} & \SI{-43,6}{\deci\bel} & \uzup{...} & $-41$/$-44$/\SI{-31}{\deci\bel} \\
+                                                       & \SI{-41,2}{\deci\bel} & \SI{-43,6}{\deci\bel} & \SI{-31,5}{\deci\bel} & $-41$/$-44$/\SI{-31}{\deci\bel} \\
     $\Delta I_{L,\mathrm{pp,max}}$                     & \SI{1,80}{\ampere} & \SI{1,35}{\ampere} & \SI{5,46}{\ampere} & 1,82/1,36/\SI{5,45}{\ampere} \\
     Największa wartość prądu dławika $i_L$             & \SI{9,14}{\ampere} & \SI{9,49}{\ampere} & \SI{9,49}{\ampere} & $\leq \SI{10,1}{\ampere}$ \\
     \bottomrule
@@ -815,9 +815,9 @@ i~$\Delta I_{L,\mathrm{pp,max}}$ z~zależności~\eqref{eq:tetnienia-bip}.
       & & symulacja & obliczenia & & symulacja & obliczenia \\
     \midrule
     \SI{10}{\kilo\hertz} & \SI{1}{\micro\second}   & \SI{30,5}{\volt} & \SI{30,6}{\volt} & \SI{1,49}{\percent} & \SI{1,80}{\ampere} & \SI{1,82}{\ampere} \\
-    \SI{10}{\kilo\hertz} & \SI{2}{\micro\second}   & \SI{30,1}{\volt} & \SI{29,8}{\volt} & \SI{3,15}{\percent} & \uzup{...} & \SI{1,82}{\ampere} \\
-    \SI{50}{\kilo\hertz} & \SI{1}{\micro\second}   & \SI{29,6}{\volt} & \SI{27,4}{\volt} & \SI{8,04}{\percent} & \uzup{...} & \SI{0,36}{\ampere} \\
-    \SI{100}{\kilo\hertz} & \SI{1}{\micro\second}  & \SI{29,7}{\volt} & \SI{23,4}{\volt} & \SI{12,3}{\percent} & \uzup{...} & \SI{0,18}{\ampere} \\
+    \SI{10}{\kilo\hertz} & \SI{2}{\micro\second}   & \SI{30,1}{\volt} & \SI{29,8}{\volt} & \SI{3,15}{\percent} & \SI{1,79}{\ampere} & \SI{1,82}{\ampere} \\
+    \SI{50}{\kilo\hertz} & \SI{1}{\micro\second}   & \SI{29,6}{\volt} & \SI{27,4}{\volt} & \SI{8,04}{\percent} & \SI{0,36}{\ampere} & \SI{0,36}{\ampere} \\
+    \SI{100}{\kilo\hertz} & \SI{1}{\micro\second}  & \SI{29,7}{\volt} & \SI{23,4}{\volt} & \SI{12,3}{\percent} & \SI{0,17}{\ampere} & \SI{0,18}{\ampere} \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize Wiersz $f_\mathrm{s} = \SI{10}{\kilo\hertz}$,
@@ -828,7 +828,10 @@ i~$\Delta I_{L,\mathrm{pp,max}}$ z~zależności~\eqref{eq:tetnienia-bip}.
   \zrodlo{opracowanie własne}
 \end{table}
 
-Przy $f_\mathrm{s} = \SI{10}{\kilo\hertz}$ zniekształcenie prądu
+Tętnienia prądu dławika zgadzają się z~obliczonymi i~maleją odwrotnie
+proporcjonalnie do częstotliwości przełączania, a~czas martwy praktycznie
+na nie nie wpływa (tabela~\ref{tab:sym-fs-td}). Przy
+$f_\mathrm{s} = \SI{10}{\kilo\hertz}$ zniekształcenie prądu
 wyjściowego jest małe dla obu czasów martwych
 (rys.~\ref{fig:sym-czas-martwy}), a~THD prądu rośnie z~\SI{1,49}{\percent}
 do \SI{3,15}{\percent} po wydłużeniu $t_\mathrm{d}$ do
