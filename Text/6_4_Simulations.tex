@@ -299,8 +299,8 @@ z~podrozdziału~\ref{sec: Analiza przebiegów napięć i prądów}.
     Rezystancja odbiornika                    & $R_\mathrm{o}$  & \SI{4,8}{\ohm} (RL: \SI{3,84}{\ohm}; L: \SI{1}{\ohm}) \\
     Indukcyjność odbiornika                   & $L_\mathrm{o}$  & brak (RL: \SI{7,8}{\milli\henry}; L: \SI{14}{\milli\henry}) \\
     \midrule
-    Czas symulacji                            & ---             & \SI{100}{\milli\second} \\
-    Maksymalny krok obliczeń                  & ---             & \SI{10}{\nano\second} \\
+    Czas symulacji                            & ---             & \SI{100}{\milli\second} (L: \SI{300}{\milli\second}) \\
+    Maksymalny krok obliczeń                  & ---             & \SI{10}{\nano\second} (L: \SI{100}{\nano\second}) \\
     \bottomrule
   \end{tabular}
   \zrodlo{opracowanie własne}
@@ -369,8 +369,8 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
     \cmidrule{1-4}
     Metody modulacji (\ref{subsec:sym-modulacje})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
-      & modulacja bipolarna i~unipolarna z~filtrami dobranymi dla każdej metody oraz bipolarna z~filtrem \SI{0,44}{\milli\henry}; odbiornik rezystancyjny $R_\mathrm{o} = \SI{4,8}{\ohm}$; $f_\mathrm{s} = \SI{10}{\kilo\hertz}$
-      & $U_{\mathrm{o}(1)}$, THD, $\Delta I_{L,\mathrm{pp,max}}$, prądy kondensatorów DC-link \\
+      & modulacja bipolarna i~unipolarna z~filtrami dobranymi dla każdej metody oraz bipolarna z~filtrem \SI{0,44}{\milli\henry}; odbiornik rezystancyjny $R_\mathrm{o} = \SI{4,8}{\ohm}$, a~dla prądów kondensatorów odbiornik L; $f_\mathrm{s} = \SI{10}{\kilo\hertz}$
+      & $U_{\mathrm{o}(1)}$, THD, $\Delta I_{L,\mathrm{pp,max}}$, tłumienie filtru, prądy kondensatorów DC-link \\
     \cmidrule{1-4}
     Częstotliwość przełączania i~czas martwy (\ref{subsec:sym-fs-td})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
@@ -441,8 +441,8 @@ Obie metody modulacji zbadano w~punkcie pracy z~obliczeń, przy
 odbiorniku czysto rezystancyjnym $R_\mathrm{o} = \SI{4,8}{\ohm}$, każdą
 z~filtrem dobranym dla niej (tabela~\ref{tab:model-parametry}). Przy takim
 odbiorniku prąd wyjściowy jest w~fazie z~napięciem, więc różnice między
-przebiegami wynikają tylko z~metody modulacji i~filtru. Wpływ odbiornika RL
-zbadano osobno w~podrozdziale~\ref{subsec:sym-obciazenia}. Dodatkowo
+przebiegami wynikają tylko z~metody modulacji i~filtru. Wpływ odbiorników RL
+i~L zbadano osobno w~podrozdziale~\ref{subsec:sym-obciazenia}. Dodatkowo
 przeprowadzono jedną symulację modulacji bipolarnej z~filtrem modulacji
 unipolarnej ($L_\mathrm{f} = \SI{0,44}{\milli\henry}$). Przy wspólnym
 filtrze różnice wynikają tylko z~metody modulacji, a~tętnienia przy
@@ -485,18 +485,22 @@ Wyniki zestawiono w~tabeli~\ref{tab:sym-modulacje}.
     \textbf{Wielkość} & \textbf{Bipolarna, \SI{1,32}{\milli\henry}} & \textbf{Unipolarna, \SI{0,44}{\milli\henry}} & \textbf{Bipolarna, \SI{0,44}{\milli\henry}}
       & \textbf{Obliczenia lub wartość dopuszczalna} \\
     \midrule
-    $U_{\mathrm{o}(1)}$                                 & \SI{30,5}{\volt} & \SI{31,8}{\volt} & \SI{31,7}{\volt} & \SI{33,9}{\volt} \\
+    $U_{\mathrm{o}(1)}$                                 & \SI{30,5}{\volt} & \SI{31,8}{\volt} & \SI{31,7}{\volt} & \SI{33,9}{\volt}; 30,6/31,9/\SI{31,9}{\volt} \\
     THD napięcia $u_\mathrm{AB}$                       & \SI{106,2}{\percent} & \SI{54,7}{\percent} & \SI{106,2}{\percent} & -- \\
     THD napięcia $u_\mathrm{o}$                        & \SI{1,49}{\percent} & \SI{1,35}{\percent} & \SI{2,46}{\percent} & -- \\
     THD prądu $i_\mathrm{o}$                           & \SI{1,49}{\percent} & \SI{1,35}{\percent} & \SI{2,46}{\percent} & -- \\
     Częstotliwość pierwszej grupy harmonicznych $u_\mathrm{AB}$
                                                        & \SI{10}{\kilo\hertz} & \SI{20}{\kilo\hertz} & \SI{10}{\kilo\hertz} & 10/20/\SI{10}{\kilo\hertz} \\
+    Tłumienie pierwszej grupy harmonicznych przez filtr
+                                                       & \SI{-41,2}{\deci\bel} & \SI{-43,6}{\deci\bel} & \uzup{...} & $-41$/$-44$/\SI{-31}{\deci\bel} \\
     $\Delta I_{L,\mathrm{pp,max}}$                     & \SI{1,80}{\ampere} & \SI{1,35}{\ampere} & \SI{5,46}{\ampere} & 1,82/1,36/\SI{5,45}{\ampere} \\
     Największa wartość prądu dławika $i_L$             & \SI{9,14}{\ampere} & \SI{9,49}{\ampere} & \SI{9,49}{\ampere} & $\leq \SI{10,1}{\ampere}$ \\
     \bottomrule
   \end{tabular}
-  \par\smallskip\footnotesize Ostatnia kolumna: $U_{\mathrm{o}(1)}$ z~tabeli~\ref{tab:parametry-elektryczne};
+  \par\smallskip\footnotesize Ostatnia kolumna: $U_{\mathrm{o}(1)}$ z~tabeli~\ref{tab:parametry-elektryczne}
+  oraz z~zależności~\eqref{eq:uo1-sym};
   częstotliwość pierwszej grupy harmonicznych z~tabeli~\ref{tab:porownanie-pwm};
+  tłumienie dla nieobciążonego filtru z~tabeli~\ref{tab:filtr-warianty-C};
   tętnienia z~tabeli~\ref{tab:filtr-warianty-L}; próg zabezpieczenia nadprądowego.
   Wartości dla kolejnych kolumn oddzielono ukośnikiem
   \zrodlo{opracowanie własne}
@@ -507,6 +511,39 @@ i~\ref{fig:sym-uni-uo}. Przy modulacji bipolarnej napięcie mostka
 przyjmuje dwa poziomy, a~przy unipolarnej trzy. Po filtrze napięcie
 i~prąd wyjściowy są praktycznie sinusoidalne i~w~fazie, bo odbiornik jest
 rezystancyjny.
+
+Wartość skuteczna składowej podstawowej napięcia wyjściowego jest
+o~6--\SI{10}{\percent} mniejsza od obliczonej dla idealnego falownika
+($m_\mathrm{a} U_\mathrm{DC}/\sqrt{2} = \SI{33,9}{\volt}$). Czas martwy
+zmniejsza napięcie mostka o~wartość z~zależności~\eqref{eq:dead-time}. Ma
+ona przebieg prostokątny w~fazie z~prądem, więc przy odbiorniku
+rezystancyjnym zmniejsza bezpośrednio składową podstawową. Pozostała część
+różnicy to spadek napięcia na rezystancji dławików i~tranzystorów oraz na
+reaktancji dławików:
+\begin{equation}
+  \begin{aligned}
+  U_{\mathrm{o}(1)} &\approx \left(\frac{m_\mathrm{a} U_\mathrm{DC}}{\sqrt{2}}
+    - \frac{2\sqrt{2}}{\pi}\, 2 t_\mathrm{d} f_\mathrm{s} U_\mathrm{DC}\right)
+    \frac{R_\mathrm{o}}{\left|R_\mathrm{o} + R_\mathrm{s} + 2R_\mathrm{DS(on)} + \mathrm{j}\omega_1 L_\mathrm{f}\right|} \\
+  &= \left(\SI{33,94}{\volt} - \SI{0,86}{\volt}\right)
+    \frac{\SI{4,8}{\ohm}}{\left|\SI{5,18}{\ohm} + \mathrm{j}\,\SI{0,41}{\ohm}\right|}
+  \approx \SI{30,6}{\volt},
+  \end{aligned}
+  \label{eq:uo1-sym}
+\end{equation}
+gdzie:
+\begin{conditions}
+  R_\mathrm{s}        & rezystancja uzwojeń dławików filtru w~obu przewodach
+                         (tabela~\ref{tab:model-pasozytnicze}), \\
+  R_\mathrm{DS(on)}   & rezystancja przewodzenia tranzystora
+                         (tabela~\ref{tab:mosfet}), \\
+  \omega_1            & pulsacja składowej podstawowej.
+\end{conditions}
+Podstawiono wartości dla modulacji bipolarnej z~filtrem
+\SI{1,32}{\milli\henry}. Dla filtru \SI{0,44}{\milli\henry} wynik wynosi
+\SI{31,9}{\volt}. Prąd kondensatora filtru pominięto. Obliczone wartości
+różnią się od wyników symulacji o~mniej niż \SI{1}{\percent}
+(tabela~\ref{tab:sym-modulacje}).
 
 \begin{figure}[htbp]
   \centering
@@ -530,7 +567,8 @@ rezystancyjny.
 
 Tętnienia prądu dławika pokazano na rys.~\ref{fig:sym-tetnienia}.
 Sprawdzono też, czy wartość szczytowa prądu dławika razem z~tętnieniami
-nie przekracza progu zabezpieczenia nadprądowego \SI{10,1}{\ampere}.
+nie przekracza progu zabezpieczenia nadprądowego \SI{10,1}{\ampere}
+(podrozdział~\ref{subsec:zab-oc}).
 Model obwodu mocy nie odwzorowuje działania zabezpieczenia, więc symulacja
 pokazuje tylko, czy i~o~ile próg zostaje przekroczony. Przy modulacji
 bipolarnej tętnienia są największe przy przejściu prądu przez zero, a~przy
@@ -560,8 +598,15 @@ Widma napięć pokazano na rys.~\ref{fig:sym-widma}. Przy modulacji
 bipolarnej pierwsza grupa harmonicznych napięcia mostka leży wokół
 częstotliwości przełączania, a~przy unipolarnej wokół jej podwójnej
 wartości. Filtr tłumi te harmoniczne wielokrotnie, dlatego THD napięcia
-wyjściowego jest małe. W~widmie napięcia wyjściowego widać też
-harmoniczne niskich rzędów, które wynikają z~czasu martwego.
+wyjściowego jest małe. Tłumienie najsilniejszej harmonicznej tej grupy
+wynosi \SI{-41,2}{\deci\bel} przy modulacji bipolarnej
+i~\SI{-43,6}{\deci\bel} przy unipolarnej. Zgadza się to z~tłumieniem
+obliczonym dla nieobciążonego filtru (tabela~\ref{tab:filtr-warianty-C}),
+co potwierdza dobór kondensatora filtru. W~widmie napięcia wyjściowego
+widać też harmoniczne niskich rzędów, które wynikają z~czasu martwego. Na
+stanowisku THD napięcia wyjściowego będzie większe niż w~symulacji, bo
+model nie odwzorowuje wszystkich zjawisk pasożytniczych i~nieliniowości
+rzeczywistych elementów, np. zależności indukcyjności dławików od prądu.
 
 \begin{figure}[htbp]
   \centering
@@ -706,10 +751,10 @@ a~$-i_L$.
 Wyniki symulacji porównano z~obliczeniami (tabela~\ref{tab:sym-modulacje}).
 Tętnienia prądu dławika i~częstotliwości pierwszej grupy harmonicznych
 zgadzają się z~obliczonymi dla wszystkich trzech przypadków, co potwierdza
-dobór indukcyjności filtru. Wartość skuteczna składowej podstawowej
-napięcia wyjściowego jest mniejsza od obliczonej, bo obliczenia pomijają
-spadki napięcia na rezystancji dławików i~tranzystorów oraz błąd napięcia
-wywołany czasem martwym. Największa wartość prądu dławika nie przekracza
+dobór indukcyjności filtru, a~tłumienie harmonicznych potwierdza dobór
+kondensatora filtru. Wartość skuteczna składowej podstawowej napięcia
+wyjściowego zgadza się z~obliczoną po uwzględnieniu czasu martwego
+i~spadków napięcia (zależność~\eqref{eq:uo1-sym}). Największa wartość prądu dławika nie przekracza
 progu zabezpieczenia nadprądowego, a~prądy kondensatorów DC-link przy
 odbiorniku indukcyjnym są mniejsze od dopuszczalnych. Elementy obwodu mocy
 dobrano więc poprawnie dla punktu pracy z~obliczeń.
@@ -738,7 +783,12 @@ szczytu napięcia odniesienia, a~impulsy krótsze od $t_\mathrm{d}$
 zanikają. Zebrano prąd
 $i_\mathrm{o}$ w~powiększeniu wokół przejścia przez zero
 (rys.~\ref{fig:sym-czas-martwy}). Wyniki zestawiono
-w~tabeli~\ref{tab:sym-fs-td}.
+w~tabeli~\ref{tab:sym-fs-td} razem z~wartościami obliczonymi:
+$U_{\mathrm{o}(1)}$ z~zależności~\eqref{eq:uo1-sym}
+i~$\Delta I_{L,\mathrm{pp,max}}$ z~zależności~\eqref{eq:tetnienia-bip}.
+Błąd napięcia wywołany czasem martwym jest proporcjonalny do iloczynu
+$t_\mathrm{d} f_\mathrm{s}$, dlatego przy \SI{50}{\kilo\hertz} jest
+pięciokrotnie większy niż przy \SI{10}{\kilo\hertz}.
 
 \begin{figure}[htbp]
   \centering
@@ -756,16 +806,22 @@ w~tabeli~\ref{tab:sym-fs-td}.
   \caption{Wpływ częstotliwości przełączania i~czasu martwego; modulacja bipolarna}
   \label{tab:sym-fs-td}
   \small
-  \begin{tabular}{@{}C{22mm} C{22mm} C{30mm} C{30mm} C{30mm}@{}}
+  \begin{tabular}{@{}C{15mm} C{15mm} C{20mm} C{20mm} C{17mm} C{20mm} C{20mm}@{}}
     \toprule
-    $f_\mathrm{s}$ & $t_\mathrm{d}$ & $U_{\mathrm{o}(1)}$ & THD $i_\mathrm{o}$ & $\Delta I_{L,\mathrm{pp,max}}$ \\
+    \multirow{2}{*}{$f_\mathrm{s}$} & \multirow{2}{*}{$t_\mathrm{d}$}
+      & \multicolumn{2}{c}{$U_{\mathrm{o}(1)}$} & \multirow{2}{*}{THD $i_\mathrm{o}$}
+      & \multicolumn{2}{c}{$\Delta I_{L,\mathrm{pp,max}}$} \\
+    \cmidrule(lr){3-4}\cmidrule(l){6-7}
+      & & symulacja & obliczenia & & symulacja & obliczenia \\
     \midrule
-    \SI{10}{\kilo\hertz} & \SI{0,5}{\micro\second} & \uzup{...} & \uzup{...} & \uzup{...} \\
-    \SI{10}{\kilo\hertz} & \SI{1}{\micro\second}   & \uzup{...} & \uzup{...} & \uzup{...} \\
-    \SI{10}{\kilo\hertz} & \SI{2}{\micro\second}   & \uzup{...} & \uzup{...} & \uzup{...} \\
-    \SI{50}{\kilo\hertz} & \SI{1}{\micro\second}   & \uzup{...} & \uzup{...} & \uzup{...} \\
+    \SI{10}{\kilo\hertz} & \SI{0,5}{\micro\second} & \uzup{...} & \SI{31,0}{\volt} & \uzup{...} & \uzup{...} & \SI{1,82}{\ampere} \\
+    \SI{10}{\kilo\hertz} & \SI{1}{\micro\second}   & \SI{30,5}{\volt} & \SI{30,6}{\volt} & \SI{1,49}{\percent} & \SI{1,80}{\ampere} & \SI{1,82}{\ampere} \\
+    \SI{10}{\kilo\hertz} & \SI{2}{\micro\second}   & \uzup{...} & \SI{29,8}{\volt} & \uzup{...} & \uzup{...} & \SI{1,82}{\ampere} \\
+    \SI{50}{\kilo\hertz} & \SI{1}{\micro\second}   & \uzup{...} & \SI{27,4}{\volt} & \uzup{...} & \uzup{...} & \SI{0,36}{\ampere} \\
     \bottomrule
   \end{tabular}
+  \par\smallskip\footnotesize Wiersz $f_\mathrm{s} = \SI{10}{\kilo\hertz}$,
+  $t_\mathrm{d} = \SI{1}{\micro\second}$ z~tabeli~\ref{tab:sym-modulacje}
   \zrodlo{opracowanie własne}
 \end{table}
 
@@ -895,19 +951,25 @@ z~uproszczeń przyjętych w~obliczeniach.
   \zrodlo{opracowanie własne}
 \end{table}
 
-Przy odbiorniku L kondensatory przejmują około trzech czwartych składowej
-prądu o~częstotliwości $2f_1$, a~resztę zasilacz. Napięcie DC-link tętni,
-a~w~chwilach jego najmniejszej wartości dioda w~torze zasilania przewodzi
-i~zasilacz przejmuje część prądu. Dlatego tętnienia napięcia i~wartość
-skuteczna prądu kondensatorów są mniejsze od obliczonych, a~obliczenia
-z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} dają zapas
-(por. rys.~\ref{fig:sym-dc-link}). Największa wartość prądu dławika przy odbiorniku L
-przekracza próg zabezpieczenia nadprądowego, bo szczyt prądu przypada na
-przejście napięcia przez zero, gdzie tętnienia są największe. Zgadza się to
-z~ograniczeniem amplitudy prądu
+Przy odbiorniku L tętnienia napięcia DC-link i~prąd kondensatorów są
+mniejsze od obliczonych, bo część składowej o~częstotliwości $2f_1$
+przejmuje zasilacz (podrozdział~\ref{subsec:sym-modulacje},
+tabela~\ref{tab:sym-dc-link}). Największa wartość prądu dławika przy
+odbiorniku L przekracza próg zabezpieczenia nadprądowego, bo szczyt prądu
+przypada na przejście napięcia przez zero, gdzie tętnienia są największe.
+Zgadza się to z~ograniczeniem amplitudy prądu
 z~tabeli~\ref{tab:filtr-warianty-L}: przy filtrze \SI{1,32}{\milli\henry}
 amplituda prądu odbiornika biernego nie powinna przekraczać
-\SI{9,1}{\ampere}.
+\SI{9,1}{\ampere}. Przy modulacji unipolarnej z~filtrem
+\SI{0,44}{\milli\henry} próg również zostaje przekroczony
+(\SI{10,8}{\ampere}). W~punkcie pracy z~obliczeń, czyli przy amplitudzie
+prądu \SI{10}{\ampere}, zabezpieczenie nadprądowe zadziała więc przy
+odbiorniku biernym dla obu filtrów. Przy takim odbiorniku amplitudę prądu
+wyjściowego trzeba ograniczyć do wartości $\hat{I}_\mathrm{o,dop}$
+z~tabeli~\ref{tab:filtr-warianty-L}. Pełną amplitudę można uzyskać przy
+odbiorniku o~współczynniku mocy bliskim jedności, bo wtedy szczyt prądu
+wypada tam, gdzie tętnienia są najmniejsze
+(podrozdział~\ref{subsec:sym-modulacje}).
 % TODO: dopisać porównanie dla odbiorników R i RL po symulacjach
 
 % ---------------------------------------------------------------------
