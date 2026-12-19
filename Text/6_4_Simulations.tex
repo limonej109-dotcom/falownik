@@ -719,24 +719,27 @@ rys.~\ref{fig:sym-dc-link} i~w~tabeli~\ref{tab:sym-dc-link}.
 \end{figure}
 
 Prądy wszystkich kondensatorów są mniejsze od obliczonych i~od
-dopuszczalnych. Kondensatory przejmują około trzech czwartych składowej
-$2f_1$, a~resztę zasilacz (podrozdział~\ref{subsec:sym-obciazenia}),
-dlatego prąd kondensatora elektrolitycznego przy modulacji bipolarnej
-(\SI{1,85}{\ampere}) jest mniejszy od obliczonego (\SI{2,27}{\ampere}).
+dopuszczalnych (tabela~\ref{tab:sym-dc-link}). Kondensatory przejmują
+większość składowej $2f_1$, a~resztę zasilacz
+(podrozdział~\ref{subsec:sym-obciazenia}), dlatego prąd kondensatora
+elektrolitycznego przy modulacji bipolarnej jest mniejszy od obliczonego.
+
 Składowa $2f_1$ jest przy obu modulacjach podobna, bo wynika z~pulsacji
 mocy odbiornika. Mniejszy prąd przy modulacji unipolarnej wynika
 z~mniejszej składowej o~częstotliwości przełączania: w~stanach zerowych
-prąd obciążenia nie płynie przez DC-link. Kondensatory foliowe przewodzą
-głównie krótkie impulsy w~chwilach przełączeń, bo przy częstotliwości
-przełączania bateria kondensatorów elektrolitycznych ma znacznie mniejszą
-impedancję. Wymaganie dla nich, wyznaczone przy założeniu, że przejmują
-całą składową o~częstotliwości przełączania, jest więc mocno zawyżone
-(\SI{0,76}{\ampere} wobec \SI{6,12}{\ampere}). Amplituda impulsów zmienia
-się jak wartość bezwzględna prądu dławika, a~w~otoczeniu szczytów
-napięcia wyjściowego impulsy zanikają, bo przy $m_\mathrm{a} = 1$
-tranzystory przestają się przełączać. Przy modulacji unipolarnej impulsy
-są około dwa razy mniejsze, bo prąd pobierany z~DC-link zmienia się
-między $i_L$ a~zerem, a~nie między $i_L$ a~$-i_L$.
+prąd obciążenia nie płynie przez DC-link.
+
+Kondensatory foliowe przewodzą głównie krótkie impulsy w~chwilach
+przełączeń, bo przy częstotliwości przełączania bateria kondensatorów
+elektrolitycznych ma znacznie mniejszą impedancję. Wymaganie dla nich,
+wyznaczone przy założeniu, że przejmują całą składową o~częstotliwości
+przełączania, jest więc mocno zawyżone.
+
+Amplituda impulsów (rys.~\ref{fig:sym-dc-link}) zmienia się jak wartość
+bezwzględna prądu dławika, a~w~otoczeniu szczytów napięcia wyjściowego
+impulsy zanikają, bo tranzystory przestają się przełączać. Przy modulacji
+unipolarnej impulsy są około dwa razy mniejsze, bo prąd pobierany
+z~DC-link zmienia się między $i_L$ a~zerem, a~nie między $i_L$ a~$-i_L$.
 
 \subsubsection*{Wnioski}
 
