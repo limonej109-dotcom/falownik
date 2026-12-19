@@ -1219,7 +1219,7 @@ opóźnienia wzmacniacza pomiarowego.
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{rampa prądu bocznika 0--15~A: $i_\mathrm{sh}$, \texttt{inverter\_current}, wyjścia komparatorów, OC}
+  \input{Pictures/5_Simulations/rys_oc_rampa}
   \caption{Zadziałanie zabezpieczenia nadprądowego przy wolno narastającym
     prądzie: a)~prąd dodatni, b)~prąd ujemny}
   \label{fig:sym-oc-rampa}
@@ -1253,12 +1253,12 @@ opóźnienia wzmacniacza pomiarowego.
     \toprule
     \textbf{Wielkość} & \textbf{Obliczenia} & \textbf{Symulacja} \\
     \midrule
-    Próg dla prądu dodatniego $I_\mathrm{OC+}$ & \SI{10,1}{\ampere}  & \uzup{...} \\
+    Próg dla prądu dodatniego $I_\mathrm{OC+}$ & \SI{10,1}{\ampere}  & \SI{10,0}{\ampere} \\
     Próg dla prądu ujemnego $I_\mathrm{OC-}$   & $-\SI{10,1}{\ampere}$ & \uzup{...} \\
     Czas $t_\mathrm{OC,sym}$                   & ---                 & \uzup{...} \\
     Czas zadziałania toru $t_\mathrm{OC}$      & \SI{150}{\nano\second} & \uzup{...} \\
-    Opóźnienie działania po włączeniu zasilania & ---                 & \uzup{...} \\
-    Podtrzymanie sygnału OC po spadku prądu    & tak                 & \uzup{tak / nie} \\
+    Opóźnienie działania po włączeniu zasilania & ---                 & \SI{125}{\milli\second} \\
+    Podtrzymanie sygnału OC po spadku prądu    & tak                 & tak \\
     \bottomrule
   \end{tabular}
   \zrodlo{opracowanie własne}
