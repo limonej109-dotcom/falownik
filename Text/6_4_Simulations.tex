@@ -470,29 +470,9 @@ modulacji bipolarnej są czterokrotnie większe niż przy unipolarnej.
 Przebiegi analizowano w~ostatnim okresie napięcia wyjściowego
 (\SI{20}{\milli\second}). Pominięto stan nieustalony po załączeniu
 falownika, ponieważ zwiększa on wartości skuteczne i~zniekształca widma,
-przez co wyniki nie byłyby porównywalne z~obliczeniami. Zebrano następujące
-przebiegi:
-\begin{itemize}
-  \item napięcie mostka $u_\mathrm{AB}$, napięcie wyjściowe $u_\mathrm{o}$
-    i~prąd wyjściowy $i_\mathrm{o}$ w~jednym okresie składowej podstawowej
-    (rys.~\ref{fig:sym-bip-uo} i~\ref{fig:sym-uni-uo}),
-  \item prąd dławika $i_L$ w~powiększeniu obejmującym kilka okresów
-    przełączania wokół chwili największych tętnień
-    (rys.~\ref{fig:sym-tetnienia}); przy modulacji bipolarnej jest to
-    przejście napięcia wyjściowego przez zero, a~przy unipolarnej chwila, w~której napięcie
-    odniesienia wynosi połowę amplitudy,
-  \item widmo napięcia $u_\mathrm{AB}$ i~$u_\mathrm{o}$
-    (rys.~\ref{fig:sym-widma}),
-  \item napięcie bramka--źródło $u_\mathrm{GS}$, napięcie dren--źródło
-    $u_\mathrm{DS}$ i~prąd drenu $i_\mathrm{D}$ tranzystorów jednej gałęzi
-    w~powiększeniu obu przełączeń gałęzi, na których widać czas martwy
-    (rys.~\ref{fig:sym-przelaczanie}),
-  \item prądy kondensatorów elektrolitycznych i~foliowych DC-link przy
-    odbiorniku indukcyjnym, dla którego wyznaczono wymagania w~obliczeniach
-    (rys.~\ref{fig:sym-dc-link}).
-\end{itemize}
-
-Wyniki zestawiono w~tabeli~\ref{tab:sym-modulacje}.
+przez co wyniki nie byłyby porównywalne z~obliczeniami. Wyniki zestawiono
+w~tabeli~\ref{tab:sym-modulacje}, a~poszczególne przebiegi omówiono
+poniżej.
 
 \begin{table}[H]
   \centering
@@ -525,8 +505,11 @@ Wyniki zestawiono w~tabeli~\ref{tab:sym-modulacje}.
   \zrodlo{opracowanie własne}
 \end{table}
 
-Przebiegi napięć i~prądu wyjściowego pokazano na rys.~\ref{fig:sym-bip-uo}
-i~\ref{fig:sym-uni-uo}. Po filtrze napięcie
+\subsubsection*{Napięcie i~prąd wyjściowy}
+
+Napięcie mostka $u_\mathrm{AB}$, napięcie wyjściowe $u_\mathrm{o}$ i~prąd
+wyjściowy $i_\mathrm{o}$ w~jednym okresie składowej podstawowej pokazano
+na rys.~\ref{fig:sym-bip-uo} i~\ref{fig:sym-uni-uo}. Po filtrze napięcie
 i~prąd wyjściowy są praktycznie sinusoidalne i~w~fazie, bo odbiornik jest
 rezystancyjny.
 
@@ -582,7 +565,15 @@ różnią się od wyników symulacji o~mniej niż \SI{1}{\percent}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Tętnienia prądu dławika pokazano na rys.~\ref{fig:sym-tetnienia}.
+\subsubsection*{Tętnienia prądu dławika}
+
+Prąd dławika $i_L$ w~powiększeniu obejmującym kilka okresów przełączania
+wokół chwili największych tętnień pokazano na rys.~\ref{fig:sym-tetnienia}.
+Przy modulacji bipolarnej jest to przejście napięcia wyjściowego przez
+zero, a~przy unipolarnej chwila, w~której napięcie odniesienia wynosi
+połowę amplitudy. Tętnienia z~symulacji zgadzają się z~obliczonymi
+dla wszystkich trzech przypadków (tabela~\ref{tab:sym-modulacje}), co
+potwierdza dobór indukcyjności filtru.
 Sprawdzono też, czy wartość szczytowa prądu dławika razem z~tętnieniami
 nie przekracza progu zabezpieczenia nadprądowego \SI{10,1}{\ampere}
 (podrozdział~\ref{subsec:zab-oc}).
@@ -611,7 +602,10 @@ nie znikają, dlatego to ograniczenie daje zapas dla każdego odbiornika.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Widma napięć pokazano na rys.~\ref{fig:sym-widma}. Położenie pierwszej
+\subsubsection*{Widma napięć}
+
+Widma napięcia mostka $u_\mathrm{AB}$ i~napięcia wyjściowego $u_\mathrm{o}$
+pokazano na rys.~\ref{fig:sym-widma}. Położenie pierwszej
 grupy harmonicznych napięcia mostka zgadza się
 z~tabelą~\ref{tab:porownanie-pwm}. Filtr tłumi te harmoniczne wielokrotnie, dlatego THD napięcia
 wyjściowego jest małe. Tłumienie najsilniejszej harmonicznej tej grupy
@@ -635,8 +629,12 @@ rzeczywistych elementów, np. zależności indukcyjności dławików od prądu.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Na rys.~\ref{fig:sym-przelaczanie} pokazano w~powiększeniu oba
-przełączenia gałęzi~a przy prądzie obciążenia wpływającym do gałęzi. Na
+\subsubsection*{Przełączanie tranzystorów}
+
+Na rys.~\ref{fig:sym-przelaczanie} pokazano napięcie bramka--źródło
+$u_\mathrm{GS}$, napięcie dren--źródło $u_\mathrm{DS}$ i~prąd drenu
+$i_\mathrm{D}$ tranzystorów gałęzi~a w~powiększeniu obu jej przełączeń
+przy prądzie obciążenia wpływającym do gałęzi. Na
 rys.~\ref{fig:sym-przelaczanie}a wyłącza się tranzystor dolny $Q_2$. Napięcie
 jego bramki zatrzymuje się na chwilę na plateau Millera, a~napięcie
 $u_\mathrm{DS}$ rośnie do napięcia zasilania. Prąd przejmuje dioda zwrotna $D_1$
@@ -683,6 +681,8 @@ w~podrozdziale~\ref{sec: Zasada działania falowników napięcia}
   \label{fig:sym-przelaczanie}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
+
+\subsubsection*{Prądy kondensatorów DC-link}
 
 Wymagania dla kondensatorów DC-link wyznaczono
 w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika} dla odbiornika
@@ -763,7 +763,8 @@ a~$-i_L$.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Wyniki symulacji porównano z~obliczeniami (tabela~\ref{tab:sym-modulacje}).
+\subsubsection*{Wnioski}
+
 Tętnienia prądu dławika i~częstotliwości pierwszej grupy harmonicznych
 zgadzają się z~obliczonymi dla wszystkich trzech przypadków, co potwierdza
 dobór indukcyjności filtru, a~tłumienie harmonicznych potwierdza dobór
