@@ -1072,25 +1072,34 @@ w~tabeli~\ref{tab:sym-fault}.
   \caption{Wyłączenie mostka sygnałem FAULT w~porównaniu z~obliczeniami}
   \label{tab:sym-fault}
   \small
-  \begin{tabular}{@{}L{80mm} C{30mm} C{30mm}@{}}
+  \begin{tabular}{@{}L{54mm} C{22mm} C{22mm} C{46mm}@{}}
     \toprule
-    \textbf{Wielkość} & \textbf{Obliczenia} & \textbf{Symulacja} \\
+    \textbf{Wielkość} & \textbf{Symulacja} & \textbf{Obliczenia}
+      & \textbf{Rozdział~\ref{chap: Dobór elementów obwodu mocy falownika}: najgorszy przypadek / dopuszczalne} \\
     \midrule
-    Prąd dławika w~chwili FAULT                  & --                  & \SI{9,39}{\ampere} \\
-    Napięcie DC-link w~chwili FAULT              & --                  & \SI{47,35}{\volt} \\
-    Największe napięcie DC-link po wyłączeniu    & \SI{50,41}{\volt}   & \SI{50,28}{\volt} \\
-    Prąd zasilacza po wyłączeniu                 & \SI{0}{\ampere}     & \SI{0,00}{\ampere} \\
-    Największe napięcie na odbiorniku i~kondensatorze filtru (dop. \SI{630}{\volt}) & -- & \SI{99,6}{\volt} \\
-    Największy prąd dławika po wyłączeniu (prąd nasycenia \SI{14}{\ampere}) & -- & \SI{13,0}{\ampere} \\
-    Największe napięcie dren--źródło tranzystora po wyłączeniu (dop. \SI{200}{\volt}) & -- & \SI{51,0}{\volt} \\
-    Czas przewodzenia diod po FAULT              & --                  & \SI{2,1}{\milli\second} \\
+    \multicolumn{4}{@{}l}{\textit{Stan w~chwili FAULT: $i_L = \SI{-8,53}{\ampere}$, $i_\mathrm{o} = \SI{-9,76}{\ampere}$, $U_\mathrm{DC} = \SI{47,35}{\volt}$, $u_\mathrm{o} = \SI{-9,0}{\volt}$}} \\
+    \midrule
+    Największe napięcie DC-link              & \SI{50,28}{\volt} & \SI{50,64}{\volt} & \SI{129}{\volt} / \SI{160}{\volt} \\
+    Największe napięcie dren--źródło tranzystora & \SI{51,0}{\volt} & \SI{50,6}{\volt} & \SI{159}{\volt} / \SI{200}{\volt} \\
+    Największe napięcie na odbiorniku i~kondensatorze filtru & \SI{99,6}{\volt} & \SI{104}{\volt} & -- / \SI{630}{\volt} \\
+    Największy prąd dławika                  & \SI{13,0}{\ampere} & ${\leq}\,\SI{17,1}{\ampere}$ & -- / \SI{14}{\ampere} (nasycenie) \\
+    Częstotliwość drgań $L_\mathrm{f}$--$C_\mathrm{f}$ & \SI{937}{\hertz} & \SI{934}{\hertz} & \SI{934}{\hertz} \\
+    Częstotliwość drgań $L_\mathrm{o}$--$C_\mathrm{f}$ & \SI{287}{\hertz} & \SI{287}{\hertz} & -- \\
+    Prąd zasilacza po wyłączeniu             & \SI{0,00}{\ampere} & \SI{0}{\ampere} & \SI{0}{\ampere} \\
+    Czas przewodzenia diod po FAULT          & \SI{2,1}{\milli\second} & -- & -- \\
     \bottomrule
   \end{tabular}
-  \par\smallskip\footnotesize Obliczenia z~zależności~\eqref{eq:energia-zwrot}
-  dla napięcia i~prądu w~chwili FAULT z~symulacji,
-  $L = L_\mathrm{f} + L_\mathrm{o} = \SI{15,32}{\milli\henry}$
-  i~$C_\mathrm{DC} = \SI{4,52}{\milli\farad}$ (kondensatory elektrolityczne
-  i~foliowe)
+  \par\smallskip\footnotesize Obliczenia dla warunków symulacji: napięcie DC-link
+  i~dren--źródło z~zależności~\eqref{eq:energia-zwrot} dla
+  $L = L_\mathrm{f} + L_\mathrm{o} = \SI{15,32}{\milli\henry}$,
+  $C_\mathrm{DC} = \SI{4,52}{\milli\farad}$ i~prądu odbiornika w~chwili FAULT;
+  napięcie na odbiorniku i~prąd dławika z~zależności~\eqref{eq:fault-uo};
+  częstotliwości $1/\bigl(2\pi\sqrt{LC_\mathrm{f}}\bigr)$. Ostatnia kolumna:
+  napięcie DC-link z~zależności~\eqref{eq:energia-zwrot} dla
+  $U_\mathrm{OV} = \SI{120}{\volt}$, $L_\mathrm{o} = \SI{100}{\milli\henry}$
+  i~\SI{10}{\ampere} (tabela~\ref{tab:konfiguracje-dc}), napięcie
+  dren--źródło z~przepięciem na indukcyjności pętli komutacyjnej,
+  częstotliwość $f_0$ z~tabeli~\ref{tab:filtr-warianty-C}
   \zrodlo{opracowanie własne}
 \end{table}
 
@@ -1109,10 +1118,31 @@ jest dołączony przez dławiki do napięcia DC-link i~tworzy z~nimi obwód
 rezonansowy o~częstotliwości
 $1/\bigl(2\pi\sqrt{L_\mathrm{f} C_\mathrm{f}}\bigr) \approx \SI{930}{\hertz}$.
 Napięcie na odbiorniku i~na kondensatorze filtru drga wokół napięcia
-DC-link i~dochodzi do \SI{99,6}{\volt}, czyli prawie dwukrotności
-$U_\mathrm{DC}$ (rys.~\ref{fig:sym-fault}b). W~tym czasie prąd dławika
+DC-link (rys.~\ref{fig:sym-fault}b). Przy pominięciu tłumienia
+i~zmian prądu odbiornika amplituda tych drgań wynika z~różnicy napięć
+i~prądów w~chwili wyłączenia:
+\begin{equation}
+  \begin{aligned}
+  u_\mathrm{o,max} &\approx U_\mathrm{DC} + \sqrt{\bigl(U_\mathrm{DC} - u_\mathrm{o}(0)\bigr)^2
+      + \frac{L_\mathrm{f}}{C_\mathrm{f}}\bigl(i_L(0) - i_\mathrm{o}(0)\bigr)^2} \\
+    &= \SI{47,35}{\volt} + \sqrt{\left(\SI{56,4}{\volt}\right)^2
+      + \left(\SI{7,75}{\ohm} \cdot \SI{1,2}{\ampere}\right)^2}
+    \approx \SI{104}{\volt},
+  \end{aligned}
+  \label{eq:fault-uo}
+\end{equation}
+gdzie:
+\begin{conditions}
+  u_\mathrm{o}(0), i_L(0), i_\mathrm{o}(0) & napięcie na odbiorniku, prąd dławika
+                                            i~prąd odbiornika w~chwili FAULT, \\
+  \sqrt{L_\mathrm{f}/C_\mathrm{f}}           & impedancja charakterystyczna filtru.
+\end{conditions}
+W~symulacji napięcie dochodzi do \SI{99,6}{\volt}, czyli prawie
+dwukrotności $U_\mathrm{DC}$. W~tym czasie prąd dławika
 chwilowo rośnie do \SI{13,0}{\ampere}, ale pozostaje mniejszy od prądu
-nasycenia dławika. Prąd dławika płynie przez cały ten czas w~tym samym
+nasycenia dławika. Oszacowanie przy stałym prądzie odbiornika
+(\SI{17,1}{\ampere}) jest zawyżone, bo prąd cewki odbiornika maleje pod
+wpływem przepięcia. Prąd dławika płynie przez cały ten czas w~tym samym
 kierunku i~ładuje kondensatory DC-link, a~zasilacz od chwili wyłączenia
 nie dostarcza prądu, bo dioda w~torze
 zasilania nie przewodzi. Po \SI{2,1}{\milli\second} diody przestają
@@ -1126,12 +1156,17 @@ filtru (\SI{630}{\volt}) ma duży zapas, ale odbiornik i~przyrządy
 pomiarowe dołączone do wyjścia muszą wytrzymać takie napięcie.
 
 Napięcie DC-link wzrosło z~\SI{47,35}{\volt} do \SI{50,28}{\volt},
-a~z~zależności~\eqref{eq:energia-zwrot} wynika \SI{50,41}{\volt}. Do
-kondensatorów wróciło około \SI{96}{\percent} energii zgromadzonej
-w~indukcyjnościach, a~resztę pochłonęły rezystancje odbiornika
-i~dławików. Zależność~\eqref{eq:energia-zwrot}, która pomija te straty,
-daje więc oszacowanie z~niewielkim zapasem. Dobór napięcia znamionowego
-kondensatorów na jej podstawie jest poprawny.
+a~z~zależności~\eqref{eq:energia-zwrot} wynika \SI{50,64}{\volt}. Do
+kondensatorów wróciło około \SI{90}{\percent} energii zgromadzonej
+w~indukcyjnościach. Resztę pochłonęły rezystancje odbiornika i~dławików
+albo pozostała w~drganiach cewki odbiornika z~kondensatorem filtru. Zależność~\eqref{eq:energia-zwrot}, która
+pomija te straty, daje więc oszacowanie z~zapasem. Wartości wyznaczone
+z~niej w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika} dla
+najgorszego przypadku (\SI{129}{\volt} na kondensatorach i~\SI{159}{\volt}
+na tranzystorach razem z~przepięciem) są więc górnymi oszacowaniami
+i~pozostają mniejsze od napięć dopuszczalnych \SI{160}{\volt}
+i~\SI{200}{\volt} (tabela~\ref{tab:sym-fault}). Dobór napięcia
+znamionowego kondensatorów i~tranzystorów jest poprawny.
 
 \FloatBarrier
 
