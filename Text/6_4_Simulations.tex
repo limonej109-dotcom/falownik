@@ -625,11 +625,6 @@ rzeczywistych elementów, np. zależności indukcyjności dławików od prądu.
 
 \subsubsection*{Przełączanie tranzystorów}
 
-Na rys.~\ref{fig:sym-przelaczanie} pokazano napięcie bramka--źródło
-$u_\mathrm{GS}$, napięcie dren--źródło $u_\mathrm{DS}$ i~prąd drenu
-$i_\mathrm{D}$ tranzystorów gałęzi~a w~powiększeniu obu jej przełączeń,
-przy prądzie obciążenia wpływającym do gałęzi.
-
 \begin{figure}[H]
   \centering
   \begin{minipage}[t]{0.49\textwidth}
@@ -650,11 +645,17 @@ przy prądzie obciążenia wpływającym do gałęzi.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
+Na rys.~\ref{fig:sym-przelaczanie} pokazano napięcie bramka--źródło
+$u_\mathrm{GS}$, napięcie dren--źródło $u_\mathrm{DS}$ i~prąd drenu
+$i_\mathrm{D}$ tranzystorów gałęzi~a w~powiększeniu obu jej przełączeń,
+przy prądzie obciążenia wpływającym do gałęzi.
+
 Na rys.~\ref{fig:sym-przelaczanie}a wyłącza się tranzystor $Q_2$. Prąd
-obciążenia przechodzi do diody zwrotnej $D_1$, a~napięcie $u_\mathrm{DS}$
-tranzystora $Q_2$ rośnie do napięcia zasilania. Po czasie martwym
-tranzystor $Q_1$ załącza się przy napięciu bliskim zeru, czyli miękko,
-dlatego na jego bramce nie ma plateau Millera.
+obciążenia przechodzi do diody zwrotnej $D_1$
+(rys.~\ref{fig:mostek-stany}d), a~napięcie $u_\mathrm{DS}$ tranzystora
+$Q_2$ rośnie do napięcia zasilania. Po czasie martwym tranzystor $Q_1$
+załącza się przy napięciu bliskim zeru, czyli miękko, dlatego na jego
+bramce nie ma plateau Millera.
 
 Na rys.~\ref{fig:sym-przelaczanie}b wyłącza się tranzystor $Q_1$, ale
 napięcie gałęzi się nie zmienia, bo prąd przechodzi tylko z~kanału do
@@ -662,12 +663,13 @@ diody $D_1$. Po czasie martwym tranzystor $Q_2$ załącza się przy pełnym
 napięciu i~odbiera prąd diodzie, czyli twardo. Widać to jako krótki
 szczyt prądu drenu ponad prąd obciążenia i~plateau Millera na bramce.
 Napięcie bramki wyłączonego tranzystora $Q_1$ podnosi się wtedy na
-chwilę przez pojemność bramka--dren, ale ujemne napięcie wyłączające nie
-pozwala mu się załączyć. Po każdym przełączeniu napięcie $u_\mathrm{DS}$
-wyłączonego tranzystora oscyluje i~chwilowo przekracza napięcie
-zasilania, ale pozostaje znacznie mniejsze od dopuszczalnego. Przy
-prądzie wypływającym z~gałęzi role tranzystorów się zamieniają: twardo
-załącza się tranzystor górny, a~miękko dolny.
+chwilę, ale ujemne napięcie wyłączające nie pozwala mu się załączyć. Po
+każdym przełączeniu napięcie $u_\mathrm{DS}$ wyłączonego tranzystora
+oscyluje i~chwilowo przekracza napięcie zasilania, ale pozostaje
+znacznie mniejsze od dopuszczalnego. Przy prądzie wypływającym z~gałęzi
+(rys.~\ref{fig:mostek-stany}a i~\ref{fig:mostek-stany}c) role
+tranzystorów się zamieniają: twardo załącza się tranzystor górny,
+a~miękko dolny.
 
 \subsubsection*{Prądy kondensatorów DC-link}
 
