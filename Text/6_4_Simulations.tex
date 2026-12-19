@@ -674,16 +674,13 @@ a~miękko dolny.
 \subsubsection*{Prądy kondensatorów DC-link}
 
 Wymagania dla kondensatorów DC-link wyznaczono
-w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika} dla odbiornika
-biernego, przy którym zasilacz nie przejmuje składowej prądu
-o~częstotliwości $2f_1$. Przy odbiorniku rezystancyjnym większość tej
-składowej dostarcza zasilacz, więc prądy kondensatorów przy tym odbiorniku
-nie nadają się do sprawdzenia obliczeń. Dlatego prądy kondensatorów
-zebrano dodatkowo przy odbiorniku indukcyjnym: cewce
-$L_\mathrm{o} = \SI{14}{\milli\henry}$ o~rezystancji uzwojenia
-\SI{1}{\ohm} (podrozdział~\ref{subsec:sym-obciazenia})
-(rys.~\ref{fig:sym-dc-link}). Wyniki zestawiono z~obliczeniami
-w~tabeli~\ref{tab:sym-dc-link}.
+w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika} dla
+odbiornika biernego, bo przy odbiorniku rezystancyjnym większość składowej
+prądu o~częstotliwości $2f_1$ dostarcza zasilacz
+(podrozdział~\ref{subsec:sym-obciazenia}). Dlatego prądy kondensatorów
+zebrano przy odbiorniku indukcyjnym: cewce
+$L_\mathrm{o} = \SI{14}{\milli\henry}$ o~rezystancji \SI{1}{\ohm}
+(rys.~\ref{fig:sym-dc-link}, tabela~\ref{tab:sym-dc-link}).
 
 \begin{table}[H]
   \centering
@@ -713,33 +710,6 @@ w~tabeli~\ref{tab:sym-dc-link}.
   \zrodlo{opracowanie własne}
 \end{table}
 
-Prądy wszystkich kondensatorów są mniejsze od dopuszczalnych prądów
-tętnień.
-Składowa prądu o~częstotliwości $2f_1$ jest przy obu modulacjach podobna,
-bo wynika z~pulsacji mocy odbiornika (zależność~\eqref{eq:Id2}). Mniejszy
-prąd przy modulacji unipolarnej wynika z~mniejszej składowej
-o~częstotliwości przełączania: w~stanach zerowych prąd obciążenia zamyka
-się przez tranzystory mostka z~pominięciem DC-link. Kondensatory
-przejmują około trzech czwartych składowej $2f_1$, a~resztę zasilacz, bo
-w~chwilach najmniejszego napięcia DC-link dioda w~torze zasilania
-przewodzi. Dlatego prąd kondensatora elektrolitycznego przy modulacji
-bipolarnej jest mniejszy od obliczonego (\SI{2,27}{\ampere} na
-kondensator), a~obliczenia
-z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} dają zapas.
-Kondensatory foliowe przewodzą głównie krótkie impulsy w~chwilach
-przełączeń, bo przy częstotliwości przełączania impedancja baterii
-kondensatorów elektrolitycznych jest dużo mniejsza od ich impedancji.
-Wymaganie dla kondensatorów foliowych, wyznaczone przy założeniu, że
-przejmują całą składową o~częstotliwości przełączania, jest więc mocno
-zawyżone.
-Amplituda impulsów na rys.~\ref{fig:sym-dc-link} zmienia się tak jak
-wartość bezwzględna prądu dławika, przesuniętego względem napięcia
-wyjściowego o~kąt $\varphi$. W~otoczeniu szczytów napięcia wyjściowego
-impulsy zanikają, bo przy $m_a = 1$ tranzystory przestają się przełączać.
-Przy modulacji unipolarnej impulsy są około dwa razy mniejsze, bo prąd
-pobierany z~DC-link zmienia się między $i_L$ a~zerem, a~nie między $i_L$
-a~$-i_L$.
-
 \begin{figure}[H]
   \centering
   \input{Pictures/5_Simulations/rys_dc_link}
@@ -751,6 +721,26 @@ a~$-i_L$.
   \label{fig:sym-dc-link}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
+
+Prądy wszystkich kondensatorów są mniejsze od obliczonych i~od
+dopuszczalnych. Kondensatory przejmują około trzech czwartych składowej
+$2f_1$, a~resztę zasilacz (podrozdział~\ref{subsec:sym-obciazenia}),
+dlatego prąd kondensatora elektrolitycznego przy modulacji bipolarnej
+(\SI{1,85}{\ampere}) jest mniejszy od obliczonego (\SI{2,27}{\ampere}).
+Składowa $2f_1$ jest przy obu modulacjach podobna, bo wynika z~pulsacji
+mocy odbiornika. Mniejszy prąd przy modulacji unipolarnej wynika
+z~mniejszej składowej o~częstotliwości przełączania: w~stanach zerowych
+prąd obciążenia nie płynie przez DC-link. Kondensatory foliowe przewodzą
+głównie krótkie impulsy w~chwilach przełączeń, bo przy częstotliwości
+przełączania bateria kondensatorów elektrolitycznych ma znacznie mniejszą
+impedancję. Wymaganie dla nich, wyznaczone przy założeniu, że przejmują
+całą składową o~częstotliwości przełączania, jest więc mocno zawyżone
+(\SI{0,76}{\ampere} wobec \SI{6,12}{\ampere}). Amplituda impulsów zmienia
+się jak wartość bezwzględna prądu dławika, a~w~otoczeniu szczytów
+napięcia wyjściowego impulsy zanikają, bo przy $m_\mathrm{a} = 1$
+tranzystory przestają się przełączać. Przy modulacji unipolarnej impulsy
+są około dwa razy mniejsze, bo prąd pobierany z~DC-link zmienia się
+między $i_L$ a~zerem, a~nie między $i_L$ a~$-i_L$.
 
 \subsubsection*{Wnioski}
 
