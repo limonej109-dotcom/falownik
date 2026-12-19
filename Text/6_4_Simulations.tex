@@ -526,17 +526,16 @@ Wyniki zestawiono w~tabeli~\ref{tab:sym-modulacje}.
 \end{table}
 
 Przebiegi napięć i~prądu wyjściowego pokazano na rys.~\ref{fig:sym-bip-uo}
-i~\ref{fig:sym-uni-uo}. Przy modulacji bipolarnej napięcie mostka
-przyjmuje dwa poziomy, a~przy unipolarnej trzy. Po filtrze napięcie
+i~\ref{fig:sym-uni-uo}. Po filtrze napięcie
 i~prąd wyjściowy są praktycznie sinusoidalne i~w~fazie, bo odbiornik jest
 rezystancyjny.
 
 Wartość skuteczna składowej podstawowej napięcia wyjściowego jest
 o~6--\SI{10}{\percent} mniejsza od obliczonej dla idealnego falownika
-($m_\mathrm{a} U_\mathrm{DC}/\sqrt{2} = \SI{33,9}{\volt}$). Czas martwy
-zmniejsza napięcie mostka o~wartość z~zależności~\eqref{eq:dead-time}. Ma
-ona przebieg prostokątny w~fazie z~prądem, więc przy odbiorniku
-rezystancyjnym zmniejsza bezpośrednio składową podstawową. Pozostała część
+($m_\mathrm{a} U_\mathrm{DC}/\sqrt{2} = \SI{33,9}{\volt}$). Część
+różnicy wynika z~czasu martwego (zależność~\eqref{eq:dead-time}). Przy
+odbiorniku rezystancyjnym ten błąd napięcia jest w~fazie z~napięciem,
+więc bezpośrednio zmniejsza składową podstawową. Pozostała część
 różnicy to spadek napięcia na rezystancji dławików i~tranzystorów oraz na
 reaktancji dławików:
 \begin{equation}
@@ -589,10 +588,10 @@ Sprawdzono też, czy wartość szczytowa prądu dławika razem z~tętnieniami
 nie przekracza progu zabezpieczenia nadprądowego \SI{10,1}{\ampere}
 (podrozdział~\ref{subsec:zab-oc}).
 Model obwodu mocy nie odwzorowuje działania zabezpieczenia, więc symulacja
-pokazuje tylko, czy i~o~ile próg zostaje przekroczony. Przy modulacji
-bipolarnej tętnienia są największe przy przejściu prądu przez zero, a~przy
-$m_a = 1$ w~szczycie sinusoidy praktycznie znikają. Przy odbiorniku
-rezystancyjnym szczyt prądu wypada w~szczycie napięcia, więc nawet
+pokazuje tylko, czy i~o~ile próg zostaje przekroczony. Przy odbiorniku
+rezystancyjnym szczyt prądu wypada w~szczycie napięcia, gdzie przy
+modulacji bipolarnej tętnienia praktycznie znikają
+(zależność~\eqref{eq:tetnienia-bip}), więc nawet
 z~filtrem \SI{0,44}{\milli\henry} wartość szczytowa prądu dławika jest
 bliska amplitudzie prądu wyjściowego i~próg nie zostaje przekroczony
 (tabela~\ref{tab:sym-modulacje}). Ograniczenie amplitudy prądu wyjściowego
@@ -613,10 +612,9 @@ nie znikają, dlatego to ograniczenie daje zapas dla każdego odbiornika.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Widma napięć pokazano na rys.~\ref{fig:sym-widma}. Przy modulacji
-bipolarnej pierwsza grupa harmonicznych napięcia mostka leży wokół
-częstotliwości przełączania, a~przy unipolarnej wokół jej podwójnej
-wartości. Filtr tłumi te harmoniczne wielokrotnie, dlatego THD napięcia
+Widma napięć pokazano na rys.~\ref{fig:sym-widma}. Położenie pierwszej
+grupy harmonicznych napięcia mostka zgadza się
+z~tabelą~\ref{tab:porownanie-pwm}. Filtr tłumi te harmoniczne wielokrotnie, dlatego THD napięcia
 wyjściowego jest małe. Tłumienie najsilniejszej harmonicznej tej grupy
 wynosi \SI{-41,2}{\deci\bel} przy modulacji bipolarnej
 i~\SI{-43,6}{\deci\bel} przy unipolarnej. Zgadza się to z~tłumieniem
@@ -662,11 +660,10 @@ napięcie zasilania, ale pozostaje znacznie mniejsze od dopuszczalnego
 napięcia tranzystora.
 
 Przy prądzie wypływającym z~gałęzi role tranzystorów się zamieniają:
-twardo załącza się tranzystor górny, a~dolny miękko. W~czasie martwym
-napięcie gałęzi zależy więc od kierunku prądu, a~nie od sygnału
-sterującego. Z~tego wynika błąd napięcia opisany
-zależnością~\eqref{eq:dead-time} i~harmoniczne niskich rzędów w~widmie
-napięcia wyjściowego.
+twardo załącza się tranzystor górny, a~dolny miękko. Wynikający z~tego
+błąd napięcia i~harmoniczne niskich rzędów opisano
+w~podrozdziale~\ref{sec: Zasada działania falowników napięcia}
+(zależność~\eqref{eq:dead-time}).
 
 \begin{figure}[htbp]
   \centering
@@ -794,12 +791,9 @@ odwrotnie proporcjonalnie do $f_\mathrm{s}$. Wpływ czasu martwego zbadano
 przy $f_\mathrm{s} = \SI{10}{\kilo\hertz}$ dla
 $t_\mathrm{d} = \SI{1}{\micro\second}$ z~punktu wyjścia
 i~\SI{2}{\micro\second}, czyli górnej granicy zakresu stanowiska.
-Błąd napięcia wywołany czasem martwym zmienia znak razem z~prądem
-(zależność~\eqref{eq:dead-time}), dlatego zniekształcenie prądu
-wyjściowego jest największe w~pobliżu jego przejścia przez zero. Błąd ten
-jest proporcjonalny do iloczynu $t_\mathrm{d} f_\mathrm{s}$, więc rośnie
-tak samo przy wydłużaniu czasu martwego, jak przy zwiększaniu częstotliwości
-przełączania. Przy $m_\mathrm{a} = 1$ czas martwy skraca też najwęższe
+Błąd napięcia od czasu martwego (zależność~\eqref{eq:dead-time}) zależy
+od iloczynu $t_\mathrm{d} f_\mathrm{s}$, dlatego oba parametry zbadano
+razem. Przy $m_\mathrm{a} = 1$ czas martwy skraca też najwęższe
 impulsy w~pobliżu szczytu napięcia odniesienia, a~impulsy krótsze od
 $t_\mathrm{d}$ zanikają. Przy dużej częstotliwości przełączania dzieje się
 to w~szerszym zakresie kąta, bo okres przełączania jest krótszy. Zebrano
