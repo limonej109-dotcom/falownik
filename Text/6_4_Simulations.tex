@@ -14,7 +14,7 @@ sprawdzeniu elementów dobranych
 w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}. Badano trzy
 części stanowiska: obwód mocy z~filtrami, zabezpieczenia oraz stabilizator
 napięć zasilania sterowników bramkowych. Każdą część zamodelowano
-w~osobnym pliku. w~podrozdziale~\ref{subsec:model-obwod-mocy}.
+w~osobnym pliku, a~modele opisano w~kolejnych podrozdziałach.
 
 \subsection{Obwód mocy z~filtrami}
 \label{subsec:model-obwod-mocy}
@@ -32,8 +32,8 @@ zasilacza do odbiornika.
 \end{figure}
 
 Zasilacz zastąpiono idealnym źródłem napięcia stałego o~rezystancji
-wewnętrznej \SI{0,1}{\ohm}, połączonym z~DC-link przez indukcyjność
-\SI{1}{\micro\henry} i~idealną diodę. Rezystancja i~indukcyjność
+wewnętrznej \SI{50}{\milli\ohm}, połączonym z~DC-link przez indukcyjność
+\SI{1}{\micro\henry} o~rezystancji \SI{50}{\milli\ohm} i~idealną diodę. Rezystancja i~indukcyjność
 odwzorowują przewody zasilające i~elementy toru wejściowego, tak samo jak
 w~modelu filtru wejściowego (rys.~\ref{fig:model-filtr-wejsciowy}). Bez
 nich idealne źródło przejmowałoby cały prąd przemienny mostka, a~prądy
@@ -147,10 +147,15 @@ w~podrozdziale~\ref{subsec:zab-oc}. Prąd mierzy bocznik
 z~układem OPA192 (rys.~\ref{fig:model-wzmacniacz}). Napięcie wyjściowe
 wzmacniacza, oznaczone jako \texttt{inverter\_current}, trafia do
 komparatora okienkowego z~dwoma komparatorami TLV1842
-(rys.~\ref{fig:model-zabezpieczenia}). Progi komparatorów
+(rys.~\ref{fig:model-zabezpieczenia}). W~modelu użyto dwóch
+jednokanałowych komparatorów TLV1841 z~tej samej rodziny, o~takich samych
+parametrach. Progi komparatorów
 wytwarza dzielnik rezystancyjny zasilany napięciami
-odniesienia $\pm\SI{5}{\volt}$ ze stabilizatorów z~układami TL431D
-~\eqref{eq:uoc-progi}. Wyjścia komparatorów łączy funkcja OR na tranzystorach, która
+odniesienia $\pm\SI{5}{\volt}$. Na płytce dają je stabilizatory
+z~układami TL431D, a~w~modelu zastąpiono je idealnymi źródłami napięcia.
+Próg w~modelu wynosi więc \SI{10,0}{\ampere}, a~nie \SI{10,1}{\ampere}
+jak w~zależności~\eqref{eq:uoc-progi}, w~której przyjęto napięcie
+\SI{5,03}{\volt}. Wyjścia komparatorów łączy funkcja OR na tranzystorach, która
 ustawia zatrzask. Po włączeniu zasilania układ RC opóźnia działanie
 zatrzasku, aby zabezpieczenie nie zadziałało, zanim ustalą się napięcia
 zasilania i~odniesienia.
@@ -255,11 +260,11 @@ modelu jest źródło sterowanego tranzystora.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Napięcie wejściowe stabilizatorów podają idealne źródła $V_1$ i~$V_2$
+Napięcie wejściowe stabilizatorów podają idealne źródła V1 i~V2
 o~napięciu \SI{19,5}{\volt}. Jest to napięcie wyprostowane
 z~zależności~\eqref{eq:us-max} pomniejszone o~spadek napięcia na diodzie
-prostownika. Obciążeniem są rezystory $R_5 = \SI{480}{\ohm}$
-i~$R_{10} = \SI{200}{\ohm}$, przez które z~każdej szyny płynie prąd około
+prostownika. Obciążeniem są rezystory R5 = \SI{480}{\ohm}
+i~R10 = \SI{200}{\ohm}, przez które z~każdej szyny płynie prąd około
 \SI{25}{\milli\ampere}. Odpowiada on średniemu prądowi bramki
 z~zależności~\eqref{eq:ig} z~zapasem na pobór własny sterownika. Z~symulacji
 odczytuje się napięcia wyjściowe stabilizatorów i~ich zmianę przy zmianie
@@ -286,7 +291,7 @@ z~podrozdziału~\ref{sec: Analiza przebiegów napięć i prądów}.
     \textbf{Parametr} & \textbf{Oznaczenie} & \textbf{Wartość} \\
     \midrule
     Napięcie DC-link                         & $U_\mathrm{DC}$  & \SI{48}{\volt} \\
-    Indukcyjność i~rezystancja toru zasilania & ---             & \SI{1}{\micro\henry}, \SI{0,1}{\ohm} \\
+    Indukcyjność i~rezystancja toru zasilania & ---             & \SI{1}{\micro\henry}, $2 \times \SI{50}{\milli\ohm}$ \\
     Pojemność kondensatorów elektrolitycznych & $C_\mathrm{DC}$ & \SI{4,5}{\milli\farad} \\
     Pojemność kondensatorów foliowych         & ---             & $2 \times \SI{10}{\micro\farad}$ \\
     Częstotliwość podstawowa                  & $f_1$           & \SI{50}{\hertz} \\
@@ -299,8 +304,8 @@ z~podrozdziału~\ref{sec: Analiza przebiegów napięć i prądów}.
     Rezystancja odbiornika                    & $R_\mathrm{o}$  & \SI{4,8}{\ohm} (RL: \SI{3,84}{\ohm}; L: \SI{1}{\ohm}) \\
     Indukcyjność odbiornika                   & $L_\mathrm{o}$  & brak (RL: \SI{7,8}{\milli\henry}; L: \SI{14}{\milli\henry}) \\
     \midrule
-    Czas symulacji                            & ---             & \SI{100}{\milli\second} (L: \SI{300}{\milli\second}) \\
-    Maksymalny krok obliczeń                  & ---             & \SI{10}{\nano\second} (L: \SI{100}{\nano\second}) \\
+    Czas symulacji                            & ---             & \SI{100}{\milli\second} (\ref{subsec:sym-obciazenia} i~\ref{subsec:sym-fault}: \SI{300}{\milli\second}) \\
+    Maksymalny krok obliczeń                  & ---             & \SI{10}{\nano\second} (\ref{subsec:sym-obciazenia} i~\ref{subsec:sym-fault}: \SI{100}{\nano\second}) \\
     \bottomrule
   \end{tabular}
   \zrodlo{opracowanie własne}
@@ -309,7 +314,16 @@ z~podrozdziału~\ref{sec: Analiza przebiegów napięć i prądów}.
 Maksymalny krok obliczeń ograniczono do \SI{10}{\nano\second}, czyli znacznie mniej
 niż okres przełączania i~czas martwy. Przy dłuższym kroku program pomijałby
 zbocza sygnałów bramkowych. Symulację prowadzono przez
-5~okresów napięcia wyjściowego.
+5~okresów napięcia wyjściowego, a~przebiegi analizowano w~ostatnim z~nich.
+Wyjątkiem są badania obciążeń i~wyłączenia sygnałem FAULT
+(podrozdziały~\ref{subsec:sym-obciazenia} i~\ref{subsec:sym-fault}).
+Przy odbiornikach z~indukcyjnością stan nieustalony po włączeniu trwa
+dłużej, dlatego symulowano \SI{300}{\milli\second}, a~przebiegi analizowano
+po \SI{220}{\milli\second}. Aby skrócić czas obliczeń, krok maksymalny
+zwiększono wtedy do \SI{100}{\nano\second}. Jest to tylko górne ograniczenie,
+bo przy zboczach program sam zmniejsza krok. W~tych badaniach odczytywano
+składową o~częstotliwości $2f_1$, wartości skuteczne prądów i~przebiegi
+po wyłączeniu mostka, na które to ograniczenie nie wpływa istotnie.
 
 \section{Analiza przebiegów napięć i prądów}
 \label{sec: Analiza przebiegów napięć i prądów}
@@ -384,15 +398,15 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
     \cmidrule{1-4}
     Wyłączenie mostka sygnałem FAULT (\ref{subsec:sym-fault})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
-      & modulacja bipolarna; odbiornik L; sygnał FAULT w~pobliżu szczytu prądu
-      & $i_L$, $u_\mathrm{AB}$, wzrost napięcia DC-link, prąd zasilacza \\
+      & modulacja bipolarna; odbiornik L; sygnał FAULT w~pobliżu szczytu prądu dławika
+      & $i_L$, $i_\mathrm{o}$, $u_\mathrm{o}$, $u_\mathrm{DS}$, wzrost napięcia DC-link, częstotliwości drgań, prąd zasilacza \\
     \midrule
     \multicolumn{4}{@{}l}{\textit{Zabezpieczenia}} \\
     \cmidrule{1-4}
     Zabezpieczenie nadprądowe (\ref{subsec:sym-oc})
       & tor nadprądowy (rys.~\ref{fig:model-wzmacniacz} i~\ref{fig:model-zabezpieczenia})
-      & rampa i~skok prądu bocznika w~obu kierunkach
-      & progi $I_\mathrm{OC+}$ i~$I_\mathrm{OC-}$, czas zadziałania, podtrzymanie sygnału OC \\
+      & rampa prądu bocznika w~obu kierunkach; skok prądu \SIrange{5}{20}{\ampere} poprzedzony przeciążeniem w~czasie opóźnienia po włączeniu
+      & progi $I_\mathrm{OC+}$ i~$I_\mathrm{OC-}$, czas zadziałania, podtrzymanie sygnału OC, opóźnienie po włączeniu \\
     \cmidrule{1-4}
     Zabezpieczenie nadnapięciowe (\ref{subsec:sym-ov})
       & układ wykrywający (rys.~\ref{fig:model-ov-detekcja}), filtr wejściowy (rys.~\ref{fig:model-filtr-wejsciowy})
@@ -465,7 +479,7 @@ przebiegi:
   \item prąd dławika $i_L$ w~powiększeniu obejmującym kilka okresów
     przełączania wokół chwili największych tętnień
     (rys.~\ref{fig:sym-tetnienia}); przy modulacji bipolarnej jest to
-    przejście prądu przez zero, a~przy unipolarnej chwila, w~której napięcie
+    przejście napięcia wyjściowego przez zero, a~przy unipolarnej chwila, w~której napięcie
     odniesienia wynosi połowę amplitudy,
   \item widmo napięcia $u_\mathrm{AB}$ i~$u_\mathrm{o}$
     (rys.~\ref{fig:sym-widma}),
@@ -910,8 +924,10 @@ Odbiornik czysto indukcyjny zastąpiono cewką o~rezystancji \SI{1}{\ohm}.
 Przy pomijalnej rezystancji składowa stała prądu, która powstaje po
 włączeniu, zanika bardzo wolno. Energia oddawana przez odbiornik podnosi
 wtedy napięcie DC-link, a~idealna dioda w~torze zasilania nie pozwala go
-obniżyć. Rezystancja \SI{1}{\ohm} odpowiada rzeczywistej cewce, a~obliczone
-wartości zmieniają się przy niej o~około \SI{1}{\percent}. Aby nie wzbudzić
+obniżyć. Rezystancja \SI{1}{\ohm} odpowiada rzeczywistej cewce. Razem
+z~rezystancją dławików i~tranzystorów zwiększa ona moduł impedancji
+o~około \SI{3}{\percent}, więc amplituda prądu zmienia się
+nieznacznie. Aby nie wzbudzić
 rezonansu filtru z~odbiornikiem, amplitudę napięcia odniesienia zwiększano
 liniowo przez pierwszy okres, a~przebiegi analizowano po \SI{220}{\milli\second},
 w~stanie ustalonym. Podobne zjawisko może wystąpić na stanowisku: włączenie
@@ -1176,28 +1192,34 @@ znamionowego kondensatorów i~tranzystorów jest poprawny.
 
 Zabezpieczenie nadprądowe zbadano na modelu
 z~rysunków~\ref{fig:model-wzmacniacz} i~\ref{fig:model-zabezpieczenia}.
-Prąd bocznika wymuszało źródło prądu. Każde wymuszenie rozpoczynano po
-\SI{150}{\milli\second}, czyli po upływie opóźnienia działania
-zatrzasku po włączeniu zasilania. Przeprowadzono trzy próby:
+Prąd bocznika wymuszało źródło prądu. Przeprowadzono dwie próby:
 \begin{enumerate}
   \item Prąd narastający liniowo od zera do \SI{15}{\ampere}
     w~czasie \SI{15}{\milli\second}, a~w~osobnej symulacji do
-    $-\SI{15}{\ampere}$. Narastanie jest wolne w~porównaniu z~opóźnieniem
-    toru, więc prąd w~chwili zmiany sygnału OC jest progiem zadziałania.
+    $-\SI{15}{\ampere}$, po czym spadający do zera. Narastanie zaczynało
+    się po \SI{150}{\milli\second}, czyli po zakończeniu opóźnienia
+    działania zatrzasku po włączeniu zasilania. Narastanie jest wolne
+    w~porównaniu z~opóźnieniem toru, więc prąd w~chwili zmiany sygnału OC
+    jest progiem zadziałania. Po spadku prądu poniżej progu sygnał OC
+    powinien pozostać aktywny dzięki zatrzaskowi.
   \item Skok prądu od \SI{5}{\ampere} do \SI{20}{\ampere} w~czasie
-    \SI{1}{\micro\second}, który odpowiada zwarciu wyjścia. Z~tej próby
-    odczytuje się czas zadziałania.
-  \item Spadek prądu poniżej progu po zadziałaniu. Sygnał OC powinien
-    pozostać aktywny dzięki zatrzaskowi.
+    \SI{1}{\micro\second}, z~którego odczytuje się czas zadziałania.
+    Tak szybki wzrost prądu występuje przy zwarciu na zaciskach mostka,
+    przed filtrem wyjściowym, gdzie prąd ogranicza tylko indukcyjność
+    przewodów. Przy zwarciu za filtrem prąd narasta wolno, z~szybkością
+    około $U_\mathrm{DC}/L_\mathrm{f} = \SI{36}{\ampere\per\milli\second}$,
+    tak jak w~pierwszej próbie. W~tej samej symulacji, przed skokiem,
+    w~czasie opóźnienia po włączeniu zasilania wymuszono przeciążenie
+    \SI{15}{\ampere} trwające \SI{10}{\milli\second}, aby sprawdzić, od
+    kiedy zabezpieczenie działa.
 \end{enumerate}
-Ponadto sprawdzono opóźnienie działania zatrzasku po włączeniu zasilania.
 Zebrano prąd bocznika, napięcie wyjściowe wzmacniacza
 \texttt{inverter\_current}, wyjście funkcji OR i~sygnał OC na wyjściu
 zatrzasku (rys.~\ref{fig:sym-oc-rampa} i~\ref{fig:sym-oc-skok}).
 
 Czas zadziałania w~symulacji $t_\mathrm{OC,sym}$ mierzono od chwili,
-w~której prąd bocznika przekracza próg \SI{10,1}{\ampere}
-(zależność~\eqref{eq:uoc-progi}), do chwili, w~której sygnał OC spada do
+w~której prąd bocznika przekracza próg modelu \SI{10,0}{\ampere}
+(podrozdział~\ref{subsec:model-zabezpieczenia}), do chwili, w~której sygnał OC spada do
 połowy napięcia zasilania logiki. Model nie obejmuje izolatorów
 cyfrowych i~sterowników bramkowych, dlatego czas zadziałania całego toru
 wyznaczono jako:
@@ -1330,7 +1352,7 @@ się na tranzystorze ochrony, którego napięcie wsteczne spełnia
 warunek~\eqref{eq:upol}.
 
 Dla porównania przeprowadzono symulację przy prawidłowej polaryzacji
-\SI{48}{\volt} i~rezystorze $R_{15}$ dobranym tak, aby z~zasilacza płynął
+\SI{48}{\volt} i~rezystorze R15 dobranym tak, aby z~zasilacza płynął
 prąd \SI{5}{\ampere}. Odczytano spadek napięcia na tranzystorze ochrony
 i~moc w~nim traconą. Wyniki zestawiono
 w~tabeli~\ref{tab:sym-polaryzacja}.
