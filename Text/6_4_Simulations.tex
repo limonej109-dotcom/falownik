@@ -281,7 +281,7 @@ liczbę dławików (tabela~\ref{tab:filtr-warianty-L}). Wartości podane
 w~tabeli w~nawiasach stosowano tylko w~wybranych badaniach
 z~podrozdziału~\ref{sec: Analiza przebiegów napięć i prądów}.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{Parametry modelu obwodu mocy}
   \label{tab:model-parametry}
@@ -545,7 +545,7 @@ Podstawiono wartości dla modulacji bipolarnej z~filtrem
 różnią się od wyników symulacji o~mniej niż \SI{1}{\percent}
 (tabela~\ref{tab:sym-modulacje}).
 
-\begin{figure}[p]
+\begin{figure}[H]
   \centering
   \input{Pictures/5_Simulations/rys_uo_a}
   \caption{Napięcie mostka, napięcie i~prąd wyjściowy przy modulacji
@@ -584,7 +584,7 @@ najgorszego przypadku, czyli odbiornika czysto biernego
 (podrozdział~\ref{subsec:sym-obciazenia}), więc jest ono spełnione dla
 każdego odbiornika.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Pictures/5_Simulations/rys_tetnienia}
   \caption{Tętnienia prądu dławika w~chwili ich największej wartości:
@@ -612,7 +612,7 @@ stanowisku THD napięcia wyjściowego będzie większe niż w~symulacji, bo
 model nie odwzorowuje wszystkich zjawisk pasożytniczych i~nieliniowości
 rzeczywistych elementów, np. zależności indukcyjności dławików od prądu.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Pictures/5_Simulations/rys_widma}
   \caption{Widmo napięcia mostka i~napięcia wyjściowego:
@@ -656,7 +656,7 @@ błąd napięcia i~harmoniczne niskich rzędów opisano
 w~podrozdziale~\ref{sec: Zasada działania falowników napięcia}
 (zależność~\eqref{eq:dead-time}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{minipage}[t]{0.49\textwidth}
     \centering
@@ -745,7 +745,7 @@ Przy modulacji unipolarnej impulsy są około dwa razy mniejsze, bo prąd
 pobierany z~DC-link zmienia się między $i_L$ a~zerem, a~nie między $i_L$
 a~$-i_L$.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Pictures/5_Simulations/rys_dc_link}
   \caption{Prąd jednego kondensatora elektrolitycznego (\SI{1500}{\micro\farad})
@@ -797,7 +797,7 @@ w~tabeli~\ref{tab:sym-fs-td} razem z~wartościami obliczonymi:
 $U_{\mathrm{o}(1)}$ z~zależności~\eqref{eq:uo1-sym}
 i~$\Delta I_{L,\mathrm{pp,max}}$ z~zależności~\eqref{eq:tetnienia-bip}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Pictures/5_Simulations/rys_czas_martwy}
   \caption{Prąd wyjściowy w~pobliżu przejścia przez zero: a)~prąd
@@ -925,35 +925,10 @@ podnieść napięcie DC-link.
 Badanie przeprowadzono dla modulacji bipolarnej z~filtrem
 \SI{1,32}{\milli\henry}. Daje ona największe składowe o~częstotliwości
 przełączania w~prądzie DC-link, więc jest najmniej korzystnym przypadkiem
-dla kondensatorów. Zebrano napięcie $u_\mathrm{o}$ i~prąd $i_\mathrm{o}$
-(rys.~\ref{fig:sym-obciazenia}), napięcie DC-link, prąd zasilacza i~prąd
-baterii kondensatorów uśrednione w~okresie przełączania
-(rys.~\ref{fig:sym-obciazenia-dc}). Przebiegi chwilowe prądów kondensatorów
-przy odbiorniku L pokazano na rys.~\ref{fig:sym-dc-link}a. Wartości obliczone
-w~tabeli~\ref{tab:sym-obciazenia} wyznaczono z~zależności
-z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} dla amplitudy
-prądu i~kąta $\varphi$ odczytanych z~symulacji. Różnice wynikają więc tylko
-z~uproszczeń przyjętych w~obliczeniach.
-
-\begin{figure}[htbp]
-  \centering
-  \input{Pictures/5_Simulations/rys_obciazenia}
-  \caption{Napięcie i~prąd wyjściowy przy odbiornikach R, RL i~L;
-    modulacja bipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
-    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
-  \label{fig:sym-obciazenia}
-  \zrodlo{opracowanie własne w~programie LTspice}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \input{Pictures/5_Simulations/rys_obciazenia_dc}
-  \caption{Napięcie DC-link, prąd zasilacza i~prąd baterii kondensatorów
-    uśrednione w~okresie przełączania przy odbiornikach R, RL i~L;
-    modulacja bipolarna}
-  \label{fig:sym-obciazenia-dc}
-  \zrodlo{opracowanie własne w~programie LTspice}
-\end{figure}
+dla kondensatorów. Wartości obliczone w~tabeli~\ref{tab:sym-obciazenia}
+wyznaczono z~zależności z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika}
+dla amplitudy prądu i~kąta $\varphi$ odczytanych z~symulacji. Różnice
+wynikają więc tylko z~uproszczeń przyjętych w~obliczeniach.
 
 \begin{table}[H]
   \centering
@@ -996,8 +971,42 @@ z~uproszczeń przyjętych w~obliczeniach.
   \zrodlo{opracowanie własne}
 \end{table}
 
-Kąt $\varphi$ i~składowa stała prądu zasilacza zgadzają się
-z~obliczeniami dla wszystkich odbiorników. Składowa stała z~symulacji jest
+\subsubsection*{Napięcie i~prąd wyjściowy}
+
+Napięcie $u_\mathrm{o}$ i~prąd $i_\mathrm{o}$ przy trzech odbiornikach
+pokazano na rys.~\ref{fig:sym-obciazenia}. Kąt $\varphi$ z~symulacji
+zgadza się z~obliczonym dla wszystkich odbiorników
+(tabela~\ref{tab:sym-obciazenia}).
+
+\begin{figure}[H]
+  \centering
+  \input{Pictures/5_Simulations/rys_obciazenia}
+  \caption{Napięcie i~prąd wyjściowy przy odbiornikach R, RL i~L;
+    modulacja bipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
+    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
+  \label{fig:sym-obciazenia}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+
+\subsubsection*{Prąd zasilacza i~kondensatorów DC-link}
+
+Napięcie DC-link, prąd zasilacza i~prąd baterii kondensatorów uśrednione
+w~okresie przełączania pokazano na rys.~\ref{fig:sym-obciazenia-dc}.
+Przebiegi chwilowe prądów kondensatorów przy odbiorniku L pokazano na
+rys.~\ref{fig:sym-dc-link}a.
+
+\begin{figure}[H]
+  \centering
+  \input{Pictures/5_Simulations/rys_obciazenia_dc}
+  \caption{Napięcie DC-link, prąd zasilacza i~prąd baterii kondensatorów
+    uśrednione w~okresie przełączania przy odbiornikach R, RL i~L;
+    modulacja bipolarna}
+  \label{fig:sym-obciazenia-dc}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+
+Składowa stała prądu zasilacza zgadza się z~obliczeniami dla wszystkich
+odbiorników. Składowa stała z~symulacji jest
 o~2--\SI{9}{\percent} większa od obliczonej, bo obejmuje straty
 w~tranzystorach i~dławikach. Amplituda składowej prądu mostka
 o~częstotliwości $2f_1$ prawie nie zależy od kąta $\varphi$
@@ -1015,6 +1024,8 @@ założenie z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika}.
 We wszystkich przypadkach tętnienia napięcia DC-link i~prądy kondensatorów
 są mniejsze od obliczonych, a~prądy kondensatorów mniejsze od
 dopuszczalnych.
+
+\subsubsection*{Prąd dławika a~próg zabezpieczenia nadprądowego}
 
 Przy odbiornikach R i~RL największa wartość prądu dławika nie przekracza
 progu zabezpieczenia nadprądowego, a~obliczona wartość zgadza się
@@ -1057,7 +1068,7 @@ tor z~modelu (izolator, tranzystor sumujący sygnały OC i~OV, izolatory
 kanałów, wejścia IN$-$ sterowników). Przebiegi pokazano na rys.~\ref{fig:sym-fault}, a~wyniki zestawiono
 w~tabeli~\ref{tab:sym-fault}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Pictures/5_Simulations/rys_fault}
   \caption{Wyłączenie mostka sygnałem FAULT: a)~prąd dławika, odbiornika
@@ -1070,42 +1081,6 @@ w~tabeli~\ref{tab:sym-fault}.
   \label{fig:sym-fault}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
-
-\begin{table}[htbp]
-  \centering
-  \caption{Wyłączenie mostka sygnałem FAULT w~porównaniu z~obliczeniami}
-  \label{tab:sym-fault}
-  \small
-  \begin{tabular}{@{}L{54mm} C{22mm} C{22mm} C{46mm}@{}}
-    \toprule
-    \textbf{Wielkość} & \textbf{Symulacja} & \textbf{Obliczenia}
-      & \textbf{Rozdział~\ref{chap: Dobór elementów obwodu mocy falownika}: najgorszy przypadek / dopuszczalne} \\
-    \midrule
-    \multicolumn{4}{@{}l}{\textit{Stan w~chwili FAULT: $i_L = \SI{-8,53}{\ampere}$, $i_\mathrm{o} = \SI{-9,76}{\ampere}$, $U_\mathrm{DC} = \SI{47,35}{\volt}$, $u_\mathrm{o} = \SI{-9,0}{\volt}$}} \\
-    \midrule
-    Największe napięcie DC-link              & \SI{50,28}{\volt} & \SI{50,64}{\volt} & \SI{129}{\volt} / \SI{160}{\volt} \\
-    Największe napięcie dren--źródło tranzystora & \SI{51,0}{\volt} & \SI{50,6}{\volt} & \SI{159}{\volt} / \SI{200}{\volt} \\
-    Największe napięcie na odbiorniku i~kondensatorze filtru & \SI{99,6}{\volt} & \SI{104}{\volt} & -- / \SI{630}{\volt} \\
-    Największy prąd dławika                  & \SI{13,0}{\ampere} & ${\leq}\,\SI{17,1}{\ampere}$ & -- / \SI{14}{\ampere} (nasycenie) \\
-    Częstotliwość drgań $L_\mathrm{f}$--$C_\mathrm{f}$ & \SI{937}{\hertz} & \SI{934}{\hertz} & \SI{934}{\hertz} \\
-    Częstotliwość drgań $L_\mathrm{o}$--$C_\mathrm{f}$ & \SI{287}{\hertz} & \SI{287}{\hertz} & -- \\
-    Prąd zasilacza po wyłączeniu             & \SI{0,00}{\ampere} & \SI{0}{\ampere} & \SI{0}{\ampere} \\
-    Czas przewodzenia diod po FAULT          & \SI{2,1}{\milli\second} & -- & -- \\
-    \bottomrule
-  \end{tabular}
-  \par\smallskip\footnotesize Obliczenia dla warunków symulacji: napięcie DC-link
-  i~dren--źródło z~zależności~\eqref{eq:energia-zwrot} dla
-  $L = L_\mathrm{f} + L_\mathrm{o} = \SI{15,32}{\milli\henry}$,
-  $C_\mathrm{DC} = \SI{4,52}{\milli\farad}$ i~prądu odbiornika w~chwili FAULT;
-  napięcie na odbiorniku i~prąd dławika z~zależności~\eqref{eq:fault-uo};
-  częstotliwości $1/\bigl(2\pi\sqrt{LC_\mathrm{f}}\bigr)$. Ostatnia kolumna:
-  napięcie DC-link z~zależności~\eqref{eq:energia-zwrot} dla
-  $U_\mathrm{OV} = \SI{120}{\volt}$, $L_\mathrm{o} = \SI{100}{\milli\henry}$
-  i~\SI{10}{\ampere} (tabela~\ref{tab:konfiguracje-dc}), napięcie
-  dren--źródło z~przepięciem na indukcyjności pętli komutacyjnej,
-  częstotliwość $f_0$ z~tabeli~\ref{tab:filtr-warianty-C}
-  \zrodlo{opracowanie własne}
-\end{table}
 
 Po sygnale FAULT tranzystory przestają się przełączać i~nie załączają
 się ponownie, co widać na przebiegach napięcia dren--źródło
@@ -1159,6 +1134,42 @@ mostka może więc osiągnąć prawie $2U_\mathrm{DC}$, czyli około
 filtru (\SI{630}{\volt}) ma duży zapas, ale odbiornik i~przyrządy
 pomiarowe dołączone do wyjścia muszą wytrzymać takie napięcie.
 
+\begin{table}[H]
+  \centering
+  \caption{Wyłączenie mostka sygnałem FAULT w~porównaniu z~obliczeniami}
+  \label{tab:sym-fault}
+  \small
+  \begin{tabular}{@{}L{54mm} C{22mm} C{22mm} C{46mm}@{}}
+    \toprule
+    \textbf{Wielkość} & \textbf{Symulacja} & \textbf{Obliczenia}
+      & \textbf{Rozdział~\ref{chap: Dobór elementów obwodu mocy falownika}: najgorszy przypadek / dopuszczalne} \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{Stan w~chwili FAULT: $i_L = \SI{-8,53}{\ampere}$, $i_\mathrm{o} = \SI{-9,76}{\ampere}$, $U_\mathrm{DC} = \SI{47,35}{\volt}$, $u_\mathrm{o} = \SI{-9,0}{\volt}$}} \\
+    \midrule
+    Największe napięcie DC-link              & \SI{50,28}{\volt} & \SI{50,64}{\volt} & \SI{129}{\volt} / \SI{160}{\volt} \\
+    Największe napięcie dren--źródło tranzystora & \SI{51,0}{\volt} & \SI{50,6}{\volt} & \SI{159}{\volt} / \SI{200}{\volt} \\
+    Największe napięcie na odbiorniku i~kondensatorze filtru & \SI{99,6}{\volt} & \SI{104}{\volt} & -- / \SI{630}{\volt} \\
+    Największy prąd dławika                  & \SI{13,0}{\ampere} & ${\leq}\,\SI{17,1}{\ampere}$ & -- / \SI{14}{\ampere} (nasycenie) \\
+    Częstotliwość drgań $L_\mathrm{f}$--$C_\mathrm{f}$ & \SI{937}{\hertz} & \SI{934}{\hertz} & \SI{934}{\hertz} \\
+    Częstotliwość drgań $L_\mathrm{o}$--$C_\mathrm{f}$ & \SI{287}{\hertz} & \SI{287}{\hertz} & -- \\
+    Prąd zasilacza po wyłączeniu             & \SI{0,00}{\ampere} & \SI{0}{\ampere} & \SI{0}{\ampere} \\
+    Czas przewodzenia diod po FAULT          & \SI{2,1}{\milli\second} & -- & -- \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip\footnotesize Obliczenia dla warunków symulacji: napięcie DC-link
+  i~dren--źródło z~zależności~\eqref{eq:energia-zwrot} dla
+  $L = L_\mathrm{f} + L_\mathrm{o} = \SI{15,32}{\milli\henry}$,
+  $C_\mathrm{DC} = \SI{4,52}{\milli\farad}$ i~prądu odbiornika w~chwili FAULT;
+  napięcie na odbiorniku i~prąd dławika z~zależności~\eqref{eq:fault-uo};
+  częstotliwości $1/\bigl(2\pi\sqrt{LC_\mathrm{f}}\bigr)$. Ostatnia kolumna:
+  napięcie DC-link z~zależności~\eqref{eq:energia-zwrot} dla
+  $U_\mathrm{OV} = \SI{120}{\volt}$, $L_\mathrm{o} = \SI{100}{\milli\henry}$
+  i~\SI{10}{\ampere} (tabela~\ref{tab:konfiguracje-dc}), napięcie
+  dren--źródło z~przepięciem na indukcyjności pętli komutacyjnej,
+  częstotliwość $f_0$ z~tabeli~\ref{tab:filtr-warianty-C}
+  \zrodlo{opracowanie własne}
+\end{table}
+
 Napięcie DC-link wzrosło z~\SI{47,35}{\volt} do \SI{50,28}{\volt},
 a~z~zależności~\eqref{eq:energia-zwrot} wynika \SI{50,64}{\volt}. Do
 kondensatorów wróciło około \SI{90}{\percent} energii zgromadzonej
@@ -1180,68 +1191,10 @@ znamionowego kondensatorów i~tranzystorów jest poprawny.
 
 Zabezpieczenie nadprądowe zbadano na modelu
 z~rysunków~\ref{fig:model-wzmacniacz} i~\ref{fig:model-zabezpieczenia}.
-Prąd bocznika wymuszało źródło prądu. Przeprowadzono dwie próby:
-\begin{enumerate}
-  \item Prąd narastający liniowo od zera do \SI{15}{\ampere}
-    w~czasie \SI{15}{\milli\second}, a~w~osobnej symulacji do
-    $-\SI{15}{\ampere}$, po czym spadający do zera. Narastanie zaczynało
-    się po \SI{150}{\milli\second}, czyli po zakończeniu opóźnienia
-    działania zatrzasku po włączeniu zasilania. Narastanie jest wolne
-    w~porównaniu z~opóźnieniem toru, więc prąd w~chwili zmiany sygnału OC
-    jest progiem zadziałania. Po spadku prądu poniżej progu sygnał OC
-    powinien pozostać aktywny dzięki zatrzaskowi.
-  \item Skok prądu od \SI{5}{\ampere} do \SI{20}{\ampere} w~czasie
-    \SI{1}{\micro\second}, z~którego odczytuje się czas zadziałania.
-    Tak szybki wzrost prądu występuje przy zwarciu na zaciskach mostka,
-    przed filtrem wyjściowym, gdzie prąd ogranicza tylko indukcyjność
-    przewodów. Przy zwarciu za filtrem prąd narasta wolno, z~szybkością
-    około $U_\mathrm{DC}/L_\mathrm{f} = \SI{36}{\ampere\per\milli\second}$,
-    tak jak w~pierwszej próbie. W~tej samej symulacji, przed skokiem,
-    w~czasie opóźnienia po włączeniu zasilania wymuszono przeciążenie
-    \SI{15}{\ampere} trwające \SI{10}{\milli\second}, aby sprawdzić, od
-    kiedy zabezpieczenie działa.
-\end{enumerate}
-Zebrano prąd bocznika, napięcie wyjściowe wzmacniacza
-\texttt{inverter\_current}, wyjście funkcji OR i~sygnał OC na wyjściu
-zatrzasku (rys.~\ref{fig:sym-oc-rampa} i~\ref{fig:sym-oc-skok}).
-
-Czas zadziałania w~symulacji $t_\mathrm{OC,sym}$ mierzono od chwili,
-w~której prąd bocznika przekracza próg modelu \SI{10,0}{\ampere}
-(podrozdział~\ref{subsec:model-zabezpieczenia}), do chwili, w~której sygnał OC spada do
-połowy napięcia zasilania logiki. Model nie obejmuje izolatorów
-cyfrowych i~sterowników bramkowych, dlatego czas zadziałania całego toru
-wyznaczono jako:
-\begin{equation}
-  t_\mathrm{OC} = t_\mathrm{OC,sym} + t_\mathrm{ISO} + t_\mathrm{UCC},
-  \label{eq:t-oc-sym}
-\end{equation}
-gdzie:
-\begin{conditions}
-  t_\mathrm{OC,sym} & czas od przekroczenia progu do zmiany sygnału OC
-    odczytany z~symulacji, \\
-  t_\mathrm{ISO}, t_\mathrm{UCC} & opóźnienia izolatora cyfrowego
-    i~sterownika bramkowego z~zależności~\eqref{eq:t-oc}.
-\end{conditions}
-Wynik porównano z~szacunkiem~\eqref{eq:t-oc}, który nie uwzględniał
-opóźnienia wzmacniacza pomiarowego.
-
-\begin{figure}[htbp]
-  \centering
-  \input{Pictures/5_Simulations/rys_oc_rampa}
-  \caption{Zadziałanie zabezpieczenia nadprądowego przy wolno narastającym
-    prądzie: a)~prąd dodatni, b)~prąd ujemny}
-  \label{fig:sym-oc-rampa}
-  \zrodlo{opracowanie własne w~programie LTspice}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \input{Pictures/5_Simulations/rys_oc_skok}
-  \caption{Reakcja zabezpieczenia nadprądowego na gwałtowny wzrost prądu:
-    prąd bocznika na tle progu zadziałania (u~góry) i~sygnał OC (u~dołu)}
-  \label{fig:sym-oc-skok}
-  \zrodlo{opracowanie własne w~programie LTspice}
-\end{figure}
+Prąd bocznika wymuszało źródło prądu. Przeprowadzono dwie próby: wolną
+rampę prądu, z~której odczytano progi zadziałania i~podtrzymanie sygnału
+OC, oraz skok prądu, z~którego odczytano czas zadziałania. Wyniki
+zestawiono w~tabeli~\ref{tab:sym-oc}.
 
 \begin{table}[H]
   \centering
@@ -1262,6 +1215,84 @@ opóźnienia wzmacniacza pomiarowego.
   \end{tabular}
   \zrodlo{opracowanie własne}
 \end{table}
+
+\subsubsection*{Próg zadziałania i~podtrzymanie sygnału OC}
+
+Prąd narastał liniowo od zera do \SI{15}{\ampere} w~czasie
+\SI{15}{\milli\second}, a~w~osobnej symulacji do $-\SI{15}{\ampere}$,
+po czym spadał do zera. Narastanie zaczynało się po
+\SI{150}{\milli\second}, czyli po zakończeniu opóźnienia działania
+zatrzasku po włączeniu zasilania. Narastanie jest wolne w~porównaniu
+z~opóźnieniem toru, więc prąd w~chwili zmiany sygnału OC jest progiem
+zadziałania. Na rys.~\ref{fig:sym-oc-rampa} pokazano napięcie wyjściowe
+wzmacniacza $u_\mathrm{wzm}$ na tle progów komparatorów oraz wyjście
+funkcji OR i~sygnał OC.
+
+\begin{figure}[H]
+  \centering
+  \input{Pictures/5_Simulations/rys_oc_rampa}
+  \caption{Zadziałanie zabezpieczenia nadprądowego przy wolno narastającym
+    prądzie: a)~prąd dodatni, b)~prąd ujemny}
+  \label{fig:sym-oc-rampa}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+
+Zabezpieczenie zadziałało przy \SI{10,0}{\ampere} i~$-\SI{10,0}{\ampere}$,
+gdy napięcie wzmacniacza osiągnęło próg komparatora $\pm\SI{1,0}{\volt}$.
+Po spadku prądu poniżej progu wyjście funkcji OR wróciło do stanu
+wysokiego, a~sygnał OC pozostał w~stanie zadziałania, więc zatrzask
+podtrzymuje wyłączenie.
+
+\subsubsection*{Czas zadziałania}
+
+Prąd skoczył od \SI{5}{\ampere} do \SI{20}{\ampere} w~czasie
+\SI{1}{\micro\second}. Tak szybki wzrost prądu występuje przy zwarciu na
+zaciskach mostka, przed filtrem wyjściowym, gdzie prąd ogranicza tylko
+indukcyjność przewodów. Przy zwarciu za filtrem prąd narasta wolno,
+z~szybkością około
+$U_\mathrm{DC}/L_\mathrm{f} = \SI{36}{\ampere\per\milli\second}$, tak
+jak przy rampie. W~tej samej symulacji, przed skokiem, w~czasie
+opóźnienia po włączeniu zasilania wymuszono przeciążenie
+\SI{15}{\ampere} trwające \SI{10}{\milli\second}, aby sprawdzić, od
+kiedy zabezpieczenie działa.
+
+Czas zadziałania w~symulacji $t_\mathrm{OC,sym}$ mierzono od chwili,
+w~której prąd bocznika przekracza próg modelu \SI{10,0}{\ampere}
+(podrozdział~\ref{subsec:model-zabezpieczenia}), do chwili, w~której sygnał OC spada do
+połowy napięcia zasilania logiki. Model nie obejmuje izolatorów
+cyfrowych i~sterowników bramkowych, dlatego czas zadziałania całego toru
+wyznaczono jako:
+\begin{equation}
+  t_\mathrm{OC} = t_\mathrm{OC,sym} + t_\mathrm{ISO} + t_\mathrm{UCC},
+  \label{eq:t-oc-sym}
+\end{equation}
+gdzie:
+\begin{conditions}
+  t_\mathrm{OC,sym} & czas od przekroczenia progu do zmiany sygnału OC
+    odczytany z~symulacji, \\
+  t_\mathrm{ISO}, t_\mathrm{UCC} & opóźnienia izolatora cyfrowego
+    i~sterownika bramkowego z~zależności~\eqref{eq:t-oc}.
+\end{conditions}
+Wynik porównano z~szacunkiem~\eqref{eq:t-oc}, który nie uwzględniał
+opóźnienia wzmacniacza pomiarowego. Prąd bocznika i~sygnał OC w~chwili
+skoku pokazano na rys.~\ref{fig:sym-oc-skok}.
+
+\begin{figure}[H]
+  \centering
+  \input{Pictures/5_Simulations/rys_oc_skok}
+  \caption{Reakcja zabezpieczenia nadprądowego na gwałtowny wzrost prądu:
+    prąd bocznika na tle progu zadziałania (u~góry) i~sygnał OC (u~dołu)}
+  \label{fig:sym-oc-skok}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+
+Sygnał OC zmienił stan \SI{1,85}{\micro\second} po przekroczeniu progu,
+więc czas zadziałania całego toru wynosi \SI{1,89}{\micro\second}.
+Większą część tego czasu, \SI{1,66}{\micro\second}, zajmuje wzmacniacz
+pomiarowy, a~komparator, funkcja OR i~zatrzask około
+\SI{0,2}{\micro\second}. Przeciążenie \SI{15}{\ampere} w~czasie
+opóźnienia po włączeniu nie wywołało zadziałania. Zabezpieczenie zaczęło
+działać \SI{125}{\milli\second} po włączeniu zasilania.
 
 % ---------------------------------------------------------------------
 \subsection{Zabezpieczenie nadnapięciowe}
@@ -1287,7 +1318,7 @@ za wyłącznikiem i~prąd zasilacza (rys.~\ref{fig:sym-ov-wylacznik}).
 Odczytano czas od zmiany napięcia sterującego do spadku napięcia za
 wyłącznikiem. Wyniki zestawiono w~tabeli~\ref{tab:sym-ov}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \rysunekdouzup{napięcie DC-link, wyjście dzielnika, wyjścia komparatorów, OV}
   \caption{Zadziałanie układu wykrywającego przepięcie przy narastającym
@@ -1296,7 +1327,7 @@ wyłącznikiem. Wyniki zestawiono w~tabeli~\ref{tab:sym-ov}.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \rysunekdouzup{napięcie sterujące, $u_\mathrm{GS}$ wyłącznika, napięcie za wyłącznikiem, prąd zasilacza}
   \caption{Rozwarcie wyłącznika nadnapięciowego}
@@ -1345,7 +1376,7 @@ prąd \SI{5}{\ampere}. Odczytano spadek napięcia na tranzystorze ochrony
 i~moc w~nim traconą. Wyniki zestawiono
 w~tabeli~\ref{tab:sym-polaryzacja}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \rysunekdouzup{prąd zasilacza, napięcie kondensatorów, napięcie na tranzystorze ochrony; a) $-48$~V, b) $-100$~V}
   \caption{Przebiegi przy odwrotnym podłączeniu zasilacza:
