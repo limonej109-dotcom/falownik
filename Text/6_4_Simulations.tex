@@ -566,31 +566,22 @@ różnią się od wyników symulacji o~mniej niż \SI{1}{\percent}
 
 \subsubsection*{Tętnienia prądu dławika}
 
-Prąd dławika $i_L$ w~powiększeniu obejmującym kilka okresów przełączania
-wokół chwili największych tętnień pokazano na rys.~\ref{fig:sym-tetnienia}.
-Przy modulacji bipolarnej jest to przejście napięcia wyjściowego przez
-zero, a~przy unipolarnej chwila, w~której
-$u_\mathrm{o} = U_\mathrm{DC}/2$. Tętnienia z~symulacji zgadzają się z~obliczonymi
-dla wszystkich trzech przypadków (tabela~\ref{tab:sym-modulacje}), co
-potwierdza dobór indukcyjności filtru.
-Sprawdzono też, czy wartość szczytowa prądu dławika razem z~tętnieniami
-nie przekracza progu zabezpieczenia nadprądowego \SI{10,1}{\ampere}
-(podrozdział~\ref{subsec:zab-oc}).
-Model obwodu mocy nie zawiera toru pomiarowego zabezpieczenia
-nadprądowego, więc symulacja pokazuje tylko, czy i~o~ile próg zostaje
-przekroczony. Przy odbiorniku
-rezystancyjnym szczyt prądu wypada w~szczycie napięcia, gdzie przy
-modulacji bipolarnej tętnienia praktycznie znikają
-(zależność~\eqref{eq:tetnienia-bip}), więc nawet
-z~filtrem \SI{0,44}{\milli\henry} wartość szczytowa prądu dławika jest
-bliska amplitudzie prądu wyjściowego i~próg nie zostaje przekroczony
-(tabela~\ref{tab:sym-modulacje}). Ograniczenie amplitudy prądu wyjściowego
-z~tabeli~\ref{tab:filtr-warianty-L} zakłada najgorszy przypadek, w~którym
-szczyt prądu wypada w~chwili największych tętnień, czyli odbiornik czysto
-bierny (podrozdział~\ref{subsec:sym-obciazenia}). Przy odbiorniku RL szczyt
-prądu jest przesunięty względem szczytu napięcia, więc tętnienia w~tej
-chwili są większe niż przy odbiorniku R, ale mniejsze niż w~najgorszym
-przypadku. Ograniczenie jest więc spełnione dla każdego odbiornika.
+Prąd dławika $i_L$ w~chwili największych tętnień pokazano
+na rys.~\ref{fig:sym-tetnienia}. Przy modulacji bipolarnej jest to
+przejście napięcia wyjściowego przez zero, a~przy unipolarnej chwila,
+w~której $u_\mathrm{o} = U_\mathrm{DC}/2$. Tętnienia zgadzają się
+z~obliczonymi (tabela~\ref{tab:sym-modulacje}), co potwierdza dobór
+indukcyjności filtru. Model nie zawiera toru pomiarowego zabezpieczenia
+nadprądowego, dlatego sprawdzono tylko, czy szczyt prądu dławika
+przekracza próg \SI{10,1}{\ampere} (podrozdział~\ref{subsec:zab-oc}).
+Przy odbiorniku rezystancyjnym szczyt prądu wypada w~szczycie napięcia,
+gdzie przy modulacji bipolarnej tętnienia praktycznie znikają
+(zależność~\eqref{eq:tetnienia-bip}), więc nawet z~filtrem
+\SI{0,44}{\milli\henry} próg nie zostaje przekroczony. Ograniczenie
+amplitudy prądu z~tabeli~\ref{tab:filtr-warianty-L} wyznaczono dla
+najgorszego przypadku, czyli odbiornika czysto biernego
+(podrozdział~\ref{subsec:sym-obciazenia}), więc jest ono spełnione dla
+każdego odbiornika.
 
 \begin{figure}[htbp]
   \centering
