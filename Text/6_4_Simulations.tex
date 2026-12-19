@@ -1303,7 +1303,7 @@ w~tabeli~\ref{tab:sym-ov}.
     Próg dla napięcia dodatniego $U_\mathrm{OV+}$ & \SIrange{119,2}{119,7}{\volt} & \SI{118,6}{\volt} \\
     Próg dla napięcia ujemnego $U_\mathrm{OV-}$   & \SIrange{-119,7}{-119,2}{\volt} & $-\SI{118,6}{\volt}$ \\
     Czas od przekroczenia progu do zmiany sygnału OV & ---            & \SI{0,20}{\micro\second} \\
-    Czas rozwarcia wyłącznika                & ---                    & \uzup{...} \\
+    Czas rozwarcia wyłącznika                & ---                    & \SI{4,5}{\micro\second} \\
     Opóźnienie działania po włączeniu zasilania & ---                 & \SI{125}{\milli\second} \\
     Podtrzymanie sygnału OV po spadku napięcia & tak                  & tak \\
     \bottomrule
@@ -1371,19 +1371,32 @@ znaczenia.
 
 \subsubsection*{Rozwarcie wyłącznika}
 
-Na modelu filtru wejściowego, przy napięciu zasilacza \SI{48}{\volt},
-źródło sterujące rozwierało wyłącznik. Zebrano napięcie sterujące,
-napięcie bramka--źródło wyłącznika, napięcie za wyłącznikiem i~prąd
-zasilacza (rys.~\ref{fig:sym-ov-wylacznik}). Odczytano czas od zmiany
-napięcia sterującego do spadku napięcia za wyłącznikiem.
+Na modelu filtru wejściowego napięcie zasilacza wynosiło
+\SI{48}{\volt}, a~płytkę obwodu mocy zastępował rezystor R15
+o~rezystancji \SI{4,8}{\ohm}, przez który płynął prąd bliski
+$I_\mathrm{DC,max}$. Źródło sterujące, które odpowiada sygnałowi OV,
+zmieniało napięcie z~\SI{5}{\volt} na \SI{0}{\volt}. Czas rozwarcia
+mierzono od chwili, w~której napięcie sterujące spada do połowy, do
+chwili, w~której prąd drenu wyłącznika spada do \SI{10}{\percent}
+wartości początkowej. Na rys.~\ref{fig:sym-ov-wylacznik} pokazano
+napięcie sterujące, napięcie bramka--źródło wyłącznika i~prąd drenu.
 
 \begin{figure}[H]
   \centering
-  \rysunekdouzup{napięcie sterujące, $u_\mathrm{GS}$ wyłącznika, napięcie za wyłącznikiem, prąd zasilacza}
-  \caption{Rozwarcie wyłącznika nadnapięciowego}
+  \input{Pictures/5_Simulations/rys_ov_wylacznik}
+  \caption{Rozwarcie wyłącznika nadnapięciowego: napięcie sterujące
+    i~napięcie bramka--źródło (u~góry) oraz prąd drenu (u~dołu)}
   \label{fig:sym-ov-wylacznik}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
+
+Wyłącznik przerwał prąd \SI{4,5}{\micro\second} po zmianie napięcia
+sterującego. Większą część tego czasu zajmuje wyłączanie tranzystorów
+bipolarnych układu sterowania, a~dopiero potem rozładowanie bramki.
+W~stanie załączenia dioda Zenera ogranicza napięcie bramka--źródło do
+\SI{-11,9}{\volt}, a~po rozwarciu napięcie to spada do zera, więc
+tranzystor jest w~pełni wyłączony.
+
 
 % ---------------------------------------------------------------------
 \subsection{Ochrona przed odwrotną polaryzacją}
