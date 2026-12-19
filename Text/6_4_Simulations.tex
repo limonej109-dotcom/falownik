@@ -1192,10 +1192,8 @@ zatrzasku po włączeniu zasilania. Przeprowadzono trzy próby:
 \end{enumerate}
 Ponadto sprawdzono opóźnienie działania zatrzasku po włączeniu zasilania.
 Zebrano prąd bocznika, napięcie wyjściowe wzmacniacza
-\texttt{inverter\_current}, wyjścia komparatorów, napięcie układu RC
-i~sygnał OC na wyjściu zatrzasku
-(rys.~\ref{fig:sym-oc-rampa}, \ref{fig:sym-oc-skok}
-i~\ref{fig:sym-oc-reset}).
+\texttt{inverter\_current}, wyjście funkcji OR i~sygnał OC na wyjściu
+zatrzasku (rys.~\ref{fig:sym-oc-rampa} i~\ref{fig:sym-oc-skok}).
 
 Czas zadziałania w~symulacji $t_\mathrm{OC,sym}$ mierzono od chwili,
 w~której prąd bocznika przekracza próg \SI{10,1}{\ampere}
@@ -1228,19 +1226,10 @@ opóźnienia wzmacniacza pomiarowego.
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{skok prądu 5--20~A, powiększenie wokół zadziałania; zaznaczony $t_\mathrm{OC,sym}$}
-  \caption{Zadziałanie zabezpieczenia nadprądowego przy skoku prądu
-    odpowiadającym zwarciu}
+  \input{Pictures/5_Simulations/rys_oc_skok}
+  \caption{Reakcja zabezpieczenia nadprądowego na gwałtowny wzrost prądu:
+    prąd bocznika na tle progu zadziałania (u~góry) i~sygnał OC (u~dołu)}
   \label{fig:sym-oc-skok}
-  \zrodlo{opracowanie własne w~programie LTspice}
-\end{figure}
-
-\begin{figure}[htbp]
-  \centering
-  \rysunekdouzup{napięcie zasilania logiki, napięcie układu RC, OC po włączeniu zasilania}
-  \caption{Opóźnienie działania zabezpieczenia nadprądowego po włączeniu
-    zasilania}
-  \label{fig:sym-oc-reset}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
@@ -1255,8 +1244,8 @@ opóźnienia wzmacniacza pomiarowego.
     \midrule
     Próg dla prądu dodatniego $I_\mathrm{OC+}$ & \SI{10,1}{\ampere}  & \SI{10,0}{\ampere} \\
     Próg dla prądu ujemnego $I_\mathrm{OC-}$   & $-\SI{10,1}{\ampere}$ & $-\SI{10,0}{\ampere}$ \\
-    Czas $t_\mathrm{OC,sym}$                   & ---                 & \uzup{...} \\
-    Czas zadziałania toru $t_\mathrm{OC}$      & \SI{150}{\nano\second} & \uzup{...} \\
+    Czas $t_\mathrm{OC,sym}$                   & ---                 & \SI{1,85}{\micro\second} \\
+    Czas zadziałania toru $t_\mathrm{OC}$      & \SI{150}{\nano\second} & \SI{1,89}{\micro\second} \\
     Opóźnienie działania po włączeniu zasilania & ---                 & \SI{125}{\milli\second} \\
     Podtrzymanie sygnału OC po spadku prądu    & tak                 & tak \\
     \bottomrule
