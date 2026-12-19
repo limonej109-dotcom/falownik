@@ -1282,42 +1282,14 @@ działać \SI{125}{\milli\second} po włączeniu zasilania.
 \subsection{Zabezpieczenie nadnapięciowe}
 \label{subsec:sym-ov}
 
-Zabezpieczenie nadnapięciowe zbadano w~dwóch krokach. Najpierw na modelu
-układu wykrywającego (rys.~\ref{fig:model-ov-detekcja}) sprawdzono próg
-zadziałania i~działanie zatrzasku. Napięcie DC-link narastało od
-\SI{48}{\volt} do \SI{130}{\volt} z~szybkością
-\SI{100}{\volt\per\second}, czyli o~\SI{0,1}{\volt} w~\SI{1}{\milli\second},
-więc opóźnienie toru nie zmienia odczytanego progu. Następnie napięcie
-obniżano do \SI{48}{\volt}, aby sprawdzić, czy zatrzask podtrzymuje
-sygnał OV. Zebrano napięcie DC-link, napięcie na wyjściu dzielnika,
-wyjścia komparatorów i~sygnał OV (rys.~\ref{fig:sym-ov}). Próg odczytano
-jako napięcie DC-link w~chwili zmiany sygnału OV. Sprawdzono też
-opóźnienie działania zabezpieczenia po włączeniu zasilania.
-
-Następnie na modelu filtru wejściowego
-(rys.~\ref{fig:model-filtr-wejsciowy}) sprawdzono pracę wyłącznika. Przy
-napięciu zasilacza \SI{48}{\volt} źródło sterujące rozwierało wyłącznik.
-Zebrano napięcie sterujące, napięcie bramka--źródło wyłącznika, napięcie
-za wyłącznikiem i~prąd zasilacza (rys.~\ref{fig:sym-ov-wylacznik}).
-Odczytano czas od zmiany napięcia sterującego do spadku napięcia za
-wyłącznikiem. Wyniki zestawiono w~tabeli~\ref{tab:sym-ov}.
-
-\begin{figure}[H]
-  \centering
-  \rysunekdouzup{napięcie DC-link, wyjście dzielnika, wyjścia komparatorów, OV}
-  \caption{Zadziałanie układu wykrywającego przepięcie przy narastającym
-    napięciu DC-link}
-  \label{fig:sym-ov}
-  \zrodlo{opracowanie własne w~programie LTspice}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \rysunekdouzup{napięcie sterujące, $u_\mathrm{GS}$ wyłącznika, napięcie za wyłącznikiem, prąd zasilacza}
-  \caption{Rozwarcie wyłącznika nadnapięciowego}
-  \label{fig:sym-ov-wylacznik}
-  \zrodlo{opracowanie własne w~programie LTspice}
-\end{figure}
+Zabezpieczenie nadnapięciowe zbadano w~dwóch krokach. Na modelu układu
+wykrywającego (rys.~\ref{fig:model-ov-detekcja}) napięcie DC-link
+wymuszało źródło napięcia. Przeprowadzono na nim dwie próby: wolną rampę
+napięcia, z~której odczytano progi zadziałania i~podtrzymanie sygnału
+OV, oraz skok napięcia, z~którego odczytano czas zadziałania. Następnie
+na modelu filtru wejściowego (rys.~\ref{fig:model-filtr-wejsciowy})
+sprawdzono pracę wyłącznika. Wyniki zestawiono
+w~tabeli~\ref{tab:sym-ov}.
 
 \begin{table}[H]
   \centering
@@ -1328,15 +1300,90 @@ wyłącznikiem. Wyniki zestawiono w~tabeli~\ref{tab:sym-ov}.
     \toprule
     \textbf{Wielkość} & \textbf{Obliczenia} & \textbf{Symulacja} \\
     \midrule
-    Próg zadziałania $U_\mathrm{OV}$         & \SIrange{119,2}{119,7}{\volt} & \uzup{...} \\
-    Czas od przekroczenia progu do zmiany sygnału OV & ---             & \uzup{...} \\
+    Próg dla napięcia dodatniego $U_\mathrm{OV+}$ & \SIrange{119,2}{119,7}{\volt} & \SI{118,6}{\volt} \\
+    Próg dla napięcia ujemnego $U_\mathrm{OV-}$   & \SIrange{-119,7}{-119,2}{\volt} & $-\SI{118,6}{\volt}$ \\
+    Czas od przekroczenia progu do zmiany sygnału OV & ---            & \SI{0,20}{\micro\second} \\
     Czas rozwarcia wyłącznika                & ---                    & \uzup{...} \\
-    Opóźnienie działania po włączeniu zasilania & \uzup{...}          & \uzup{...} \\
-    Podtrzymanie sygnału OV po spadku napięcia & tak                  & \uzup{tak / nie} \\
+    Opóźnienie działania po włączeniu zasilania & ---                 & \SI{125}{\milli\second} \\
+    Podtrzymanie sygnału OV po spadku napięcia & tak                  & tak \\
     \bottomrule
   \end{tabular}
   \zrodlo{opracowanie własne}
 \end{table}
+
+\subsubsection*{Próg zadziałania i~podtrzymanie sygnału OV}
+
+Napięcie DC-link wynosiło \SI{48}{\volt}, a~po
+\SI{200}{\milli\second}, czyli po zakończeniu opóźnienia działania
+zatrzasku po włączeniu zasilania, narastało do \SI{130}{\volt}
+z~szybkością \SI{100}{\volt\per\second}. Następnie spadało
+do \SI{48}{\volt}. W~osobnej symulacji powtórzono próbę dla napięcia
+ujemnego. Narastanie jest wolne w~porównaniu z~opóźnieniem toru, więc
+napięcie DC-link w~chwili zmiany sygnału OV jest progiem zadziałania.
+Na rys.~\ref{fig:sym-ov} pokazano napięcie wyjściowe dzielnika
+$u_\mathrm{dz}$ na tle progów komparatorów oraz wyjście funkcji OR
+i~sygnał OV.
+
+\begin{figure}[H]
+  \centering
+  \input{Pictures/5_Simulations/rys_ov_rampa}
+  \caption{Zadziałanie zabezpieczenia nadnapięciowego przy wolno
+    narastającym napięciu DC-link: a)~napięcie dodatnie, b)~napięcie
+    ujemne}
+  \label{fig:sym-ov}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+
+Zabezpieczenie zadziałało przy napięciu DC-link \SI{118,6}{\volt}
+i~$-\SI{118,6}{\volt}$, gdy napięcie dzielnika osiągnęło próg
+komparatora. Próg jest niższy od obliczonego, bo w~modelu napięcia
+zasilania komparatorów wynoszą dokładnie \SI{5}{\volt}, a~w~obliczeniach
+przyjęto \SI{5,03}{\volt} (zależność~\eqref{eq:uov-wynik}). Po spadku
+napięcia poniżej progu wyjście funkcji OR wróciło do stanu wysokiego,
+a~sygnał OV pozostał w~stanie zadziałania, więc zatrzask podtrzymuje
+wyłączenie.
+
+\subsubsection*{Czas zadziałania}
+
+Napięcie DC-link skoczyło od \SI{100}{\volt} do \SI{130}{\volt}
+w~czasie \SI{1}{\micro\second}. Aby skrócić symulację, pojemność
+kondensatora opóźnienia zmniejszono tysiąckrotnie, co nie wpływa na
+czas reakcji toru. Napięcie DC-link i~sygnał OV w~chwili skoku pokazano
+na rys.~\ref{fig:sym-ov-skok}.
+
+\begin{figure}[H]
+  \centering
+  \input{Pictures/5_Simulations/rys_ov_skok}
+  \caption{Reakcja zabezpieczenia nadnapięciowego na gwałtowny wzrost
+    napięcia: napięcie DC-link na tle progu zadziałania (u~góry) i~sygnał
+    OV (u~dołu)}
+  \label{fig:sym-ov-skok}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+
+Sygnał OV zmienił stan \SI{0,20}{\micro\second} po
+przekroczeniu progu przez napięcie dzielnika. Tor nie ma wzmacniacza,
+więc czas ten jest równy czasowi komparatora, funkcji OR i~zatrzasku
+w~zabezpieczeniu nadprądowym (podrozdział~\ref{subsec:sym-oc}).
+Napięcie DC-link narasta znacznie wolniej, bo ogranicza je pojemność
+baterii kondensatorów, więc czas zadziałania nie ma praktycznego
+znaczenia.
+
+\subsubsection*{Rozwarcie wyłącznika}
+
+Na modelu filtru wejściowego, przy napięciu zasilacza \SI{48}{\volt},
+źródło sterujące rozwierało wyłącznik. Zebrano napięcie sterujące,
+napięcie bramka--źródło wyłącznika, napięcie za wyłącznikiem i~prąd
+zasilacza (rys.~\ref{fig:sym-ov-wylacznik}). Odczytano czas od zmiany
+napięcia sterującego do spadku napięcia za wyłącznikiem.
+
+\begin{figure}[H]
+  \centering
+  \rysunekdouzup{napięcie sterujące, $u_\mathrm{GS}$ wyłącznika, napięcie za wyłącznikiem, prąd zasilacza}
+  \caption{Rozwarcie wyłącznika nadnapięciowego}
+  \label{fig:sym-ov-wylacznik}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
 
 % ---------------------------------------------------------------------
 \subsection{Ochrona przed odwrotną polaryzacją}
