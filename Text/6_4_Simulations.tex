@@ -1448,27 +1448,32 @@ zgromadzoną w~indukcyjności.
 
 Ochronę przed odwrotną polaryzacją, czyli idealną diodę, zbadano na tym
 samym modelu co zabezpieczenie nadnapięciowe. Tranzystor MOSFET idealnej
-diody nazwano dalej tranzystorem ochrony. Napięcie zasilacza narastało w~czasie
-\SI{1}{\milli\second} do $-\SI{48}{\volt}$, a~w~osobnej symulacji do
-$-\SI{100}{\volt}$, czyli do największego napięcia zasilacza. Zebrano
-prąd zasilacza, napięcie kondensatorów elektrolitycznych i~napięcie na
-tranzystorze ochrony (rys.~\ref{fig:sym-polaryzacja}). Ochrona działa
-poprawnie, jeżeli prąd zasilacza jest pomijalnie mały, napięcie
-kondensatorów pozostaje bliskie zera, a~całe napięcie zasilacza odkłada
-się na tranzystorze ochrony, którego napięcie wsteczne spełnia
-warunek~\eqref{eq:upol}.
+diody nazwano dalej tranzystorem ochrony. Wyłącznik nadnapięciowy był
+zamknięty, a~rezystor R15 dobrano tak, aby przy prawidłowej polaryzacji
+z~zasilacza płynął prąd około \SI{5}{\ampere}.
 
-Dla porównania przeprowadzono symulację przy prawidłowej polaryzacji
-\SI{48}{\volt} i~rezystorze R15 dobranym tak, aby z~zasilacza płynął
-prąd \SI{5}{\ampere}. Odczytano spadek napięcia na tranzystorze ochrony
-i~moc w~nim traconą. Wyniki zestawiono
-w~tabeli~\ref{tab:sym-polaryzacja}.
+Przeprowadzono jedną próbę, w~której zasilacz najpierw podłączono
+odwrotnie, a~potem prawidłowo. Napięcie zasilacza narastało w~czasie
+\SI{1}{\milli\second} do $-\SI{100}{\volt}$, czyli do największego
+napięcia zasilacza, i~utrzymywało się przez \SI{19}{\milli\second}.
+Następnie spadało do zera i~narastało w~czasie \SI{50}{\milli\second}
+do \SI{48}{\volt}, aby prąd ładowania kondensatorów elektrolitycznych nie
+był zbyt duży. W~osobnej symulacji sprawdzono odwrotne podłączenie przy
+$-\SI{48}{\volt}$. Ochrona działa poprawnie, jeżeli przy odwrotnej
+polaryzacji prąd zasilacza jest pomijalnie mały, napięcie kondensatorów
+pozostaje bliskie zera, a~całe napięcie zasilacza odkłada się na
+tranzystorze ochrony, którego napięcie wsteczne spełnia
+warunek~\eqref{eq:upol}. Na rys.~\ref{fig:sym-polaryzacja} pokazano
+napięcie zasilacza i~kondensatorów elektrolitycznych, napięcie
+bramka--źródło tranzystora ochrony i~prąd zasilacza.
 
 \begin{figure}[H]
   \centering
-  \rysunekdouzup{prąd zasilacza, napięcie kondensatorów, napięcie na tranzystorze ochrony; a) $-48$~V, b) $-100$~V}
-  \caption{Przebiegi przy odwrotnym podłączeniu zasilacza:
-    a)~$-\SI{48}{\volt}$, b)~$-\SI{100}{\volt}$}
+  \input{Pictures/5_Simulations/rys_pol}
+  \caption{Odwrotne, a~następnie prawidłowe podłączenie zasilacza:
+    napięcie zasilacza i~kondensatorów elektrolitycznych (u~góry),
+    napięcie bramka--źródło tranzystora ochrony (w~środku) i~prąd
+    zasilacza (u~dołu)}
   \label{fig:sym-polaryzacja}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
@@ -1482,16 +1487,30 @@ w~tabeli~\ref{tab:sym-polaryzacja}.
     \toprule
     \textbf{Wielkość} & \textbf{$-\SI{48}{\volt}$} & \textbf{$-\SI{100}{\volt}$} \\
     \midrule
-    Prąd zasilacza                          & \uzup{...} & \uzup{...} \\
-    Napięcie kondensatorów elektrolitycznych & \uzup{...} & \uzup{...} \\
-    Napięcie na tranzystorze ochrony           & \uzup{...} & \uzup{...} \\
+    Prąd zasilacza                          & \SI{1,7}{\nano\ampere} & \SI{1,6}{\nano\ampere} \\
+    Napięcie kondensatorów elektrolitycznych & \SI{2,9}{\milli\volt} & \SI{2,9}{\milli\volt} \\
+    Napięcie na tranzystorze ochrony           & $-\SI{48,0}{\volt}$ & $-\SI{100,0}{\volt}$ \\
     \midrule
-    \multicolumn{3}{@{}l}{\textit{Prawidłowa polaryzacja, \SI{48}{\volt}, \SI{5}{\ampere}}} \\
-    Spadek napięcia na tranzystorze ochrony    & \multicolumn{2}{c}{\uzup{...}} \\
-    Moc tracona w~tranzystorze ochrony         & \multicolumn{2}{c}{\uzup{...}} \\
+    \multicolumn{3}{@{}l}{\textit{Prawidłowa polaryzacja, \SI{48}{\volt}, \SI{4,85}{\ampere}}} \\
+    Spadek napięcia na tranzystorze ochrony    & \multicolumn{2}{c}{\SI{0,35}{\volt}} \\
+    Moc tracona w~tranzystorze ochrony         & \multicolumn{2}{c}{\SI{1,7}{\watt}} \\
     \bottomrule
   \end{tabular}
   \zrodlo{opracowanie własne}
 \end{table}
+
+Przy odwrotnej polaryzacji tranzystor ochrony pozostaje wyłączony,
+a~jego napięcie bramka--źródło jest bliskie zera. Całe napięcie
+zasilacza odkłada się na tranzystorze, a~kondensatory elektrolityczne
+pozostają nienaładowane. Napięcie wsteczne \SI{100}{\volt} jest
+mniejsze od napięcia przebicia tranzystora \SI{200}{\volt}, więc
+warunek~\eqref{eq:upol} jest spełniony.
+
+Po prawidłowym podłączeniu tranzystor ochrony załącza się, a~dioda
+Zenera ogranicza jego napięcie bramka--źródło do około
+$-\SI{12}{\volt}$. Kondensatory elektrolityczne ładują się prądem
+o~wartości szczytowej około \SI{9}{\ampere}. W~stanie ustalonym spadek
+napięcia na tranzystorze ochrony jest kilka razy mniejszy niż na diodzie
+krzemowej, a~moc w~nim tracona jest mała.
 
 
