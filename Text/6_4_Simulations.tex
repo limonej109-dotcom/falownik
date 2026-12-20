@@ -1288,7 +1288,8 @@ wymuszało źródło napięcia. Przeprowadzono na nim dwie próby: wolną rampę
 napięcia, z~której odczytano progi zadziałania i~podtrzymanie sygnału
 OV, oraz skok napięcia, z~którego odczytano czas zadziałania. Następnie
 na modelu filtru wejściowego (rys.~\ref{fig:model-filtr-wejsciowy})
-sprawdzono pracę wyłącznika. Wyniki zestawiono
+sprawdzono rozwarcie wyłącznika oraz przewodzenie jego diody wewnętrznej
+przy zwrocie energii z~obciążenia. Wyniki zestawiono
 w~tabeli~\ref{tab:sym-ov}.
 
 \begin{table}[H]
@@ -1397,6 +1398,47 @@ W~stanie załączenia dioda Zenera ogranicza napięcie bramka--źródło do
 \SI{-11,9}{\volt}, a~po rozwarciu napięcie to spada do zera, więc
 tranzystor jest w~pełni wyłączony.
 
+\subsubsection*{Zwrot energii przez diodę wewnętrzną wyłącznika}
+
+Po rozwarciu wyłącznika energia zwracana z~obciążenia płynie do
+kondensatorów elektrolitycznych przez diodę wewnętrzną tranzystora
+(podrozdział~\ref{subsec:zab-ov}). Aby to sprawdzić, w~modelu filtru
+wejściowego zastąpiono rezystor R15 rezystorem \SI{1}{\kilo\ohm}
+i~dołączono równolegle do niego źródło prądu, które od chwili
+\SI{0,9}{\milli\second} wymuszało prąd \SI{10}{\ampere} płynący
+z~płytki obwodu mocy w~stronę zasilacza. Wyłącznik rozwierano
+w~chwili \SI{1}{\milli\second}, czyli w~czasie zwrotu energii.
+Na rys.~\ref{fig:sym-ov-dioda} pokazano napięcie kondensatorów
+elektrolitycznych $u_\mathrm{el}$ oraz napięcie źródło--dren
+i~prąd drenu wyłącznika.
+
+\begin{figure}[H]
+  \centering
+  \input{Pictures/5_Simulations/rys_ov_dioda}
+  \caption{Zwrot energii z~obciążenia przy zamkniętym i~rozwartym
+    wyłączniku nadnapięciowym: napięcie kondensatorów elektrolitycznych
+    (u~góry) oraz napięcie źródło--dren i~prąd drenu wyłącznika
+    (u~dołu)}
+  \label{fig:sym-ov-dioda}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+
+Przy zamkniętym wyłączniku prąd zwrotny płynie przez kanał tranzystora
+ze spadkiem napięcia \SI{0,57}{\volt}. Po rozwarciu przejmuje go dioda
+wewnętrzna, a~spadek napięcia rośnie do \SI{0,69}{\volt}. Rozwarcie
+wyłącznika w~czasie zwrotu energii nie wywołuje więc przepięcia za
+wyłącznikiem.
+
+Energia trafia do kondensatorów elektrolitycznych, których napięcie
+rośnie, bo ochrona przed odwrotną polaryzacją blokuje prąd w~stronę
+zasilacza. Ochrona ta wyłączyła się około \SI{15}{\micro\second} po
+pojawieniu się prądu zwrotnego, co widać jako niewielki skok napięcia
+$u_\mathrm{el}$. Powtórzono też próbę z~obciążeniem indukcyjnym
+\SI{14}{\milli\henry} o~rezystancji \SI{1}{\ohm} i~prądzie
+początkowym \SI{10}{\ampere} zamiast źródła prądu. Prąd zwrotny zanikł
+po około \SI{2,5}{\milli\second}, a~napięcie kondensatorów
+elektrolitycznych wzrosło o~około \SI{2,7}{\volt}, zgodnie z~energią
+zgromadzoną w~indukcyjności.
 
 % ---------------------------------------------------------------------
 \subsection{Ochrona przed odwrotną polaryzacją}
