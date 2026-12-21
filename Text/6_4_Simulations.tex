@@ -748,8 +748,9 @@ zgadzają się z~obliczonymi dla wszystkich trzech przypadków, co potwierdza
 dobór indukcyjności filtru, a~tłumienie harmonicznych potwierdza dobór
 kondensatora filtru. Wartość skuteczna składowej podstawowej napięcia
 wyjściowego zgadza się z~obliczoną po uwzględnieniu czasu martwego
-i~spadków napięcia (zależność~\eqref{eq:uo1-sym}). Największa wartość prądu dławika nie przekracza
-progu zabezpieczenia nadprądowego, a~prądy kondensatorów DC-link przy
+i~spadków napięcia (zależność~\eqref{eq:uo1-sym}). Największa wartość prądu dławika przy
+odbiorniku rezystancyjnym nie przekracza progu zabezpieczenia
+nadprądowego, a~prądy kondensatorów DC-link przy
 odbiorniku indukcyjnym są mniejsze od dopuszczalnych. Elementy obwodu mocy
 dobrano więc poprawnie dla punktu pracy z~obliczeń.
 
@@ -983,21 +984,19 @@ dopuszczalnego (tabela~\ref{tab:sym-obciazenia}).
 \subsubsection*{Prąd dławika a~próg zabezpieczenia nadprądowego}
 
 Obliczona największa wartość prądu dławika zgadza się z~symulacją dla
-wszystkich odbiorników. Przy odbiornikach R i~RL nie przekracza ona progu
-zabezpieczenia nadprądowego, a~przy odbiorniku L go przekracza, bo szczyt
-prądu przypada na przejście napięcia przez zero, gdzie tętnienia są
-największe. Zgadza się to z~ograniczeniem amplitudy prądu
-z~tabeli~\ref{tab:filtr-warianty-L}: przy filtrze \SI{1,32}{\milli\henry}
-amplituda prądu odbiornika biernego nie powinna przekraczać
-\SI{9,1}{\ampere}, a~w~symulacji wynosiła \SI{9,81}{\ampere}. Przy modulacji unipolarnej z~filtrem
-\SI{0,44}{\milli\henry} próg również zostaje przekroczony
-(\SI{10,8}{\ampere}). W~punkcie pracy z~obliczeń, czyli przy amplitudzie
-prądu \SI{10}{\ampere}, zabezpieczenie nadprądowe zadziała więc przy
-odbiorniku biernym dla obu filtrów. Przy takim odbiorniku i~modulacji
-bipolarnej amplitudę prądu wyjściowego trzeba ograniczyć do wartości
-$\hat{I}_\mathrm{o,dop}$ z~tabeli~\ref{tab:filtr-warianty-L}. Pełną amplitudę można uzyskać przy
-odbiorniku o~współczynniku mocy bliskim jedności, bo wtedy szczyt prądu
-wypada tam, gdzie tętnienia są najmniejsze
+wszystkich odbiorników (tabela~\ref{tab:sym-obciazenia}). Przy odbiornikach
+R i~RL nie przekracza ona progu zabezpieczenia nadprądowego. Przy
+odbiorniku L próg zostaje przekroczony, bo amplituda prądu wyjściowego jest
+większa od dopuszczalnej z~tabeli~\ref{tab:filtr-warianty-L}. Szczyt prądu
+wypada wtedy w~pobliżu przejścia napięcia przez zero, gdzie przy modulacji
+bipolarnej tętnienia są największe.
+
+Przy modulacji unipolarnej z~filtrem \SI{0,44}{\milli\henry} tętnienia są
+mniejsze, ale próg również zostaje przekroczony (\SI{10,8}{\ampere}). Przy
+odbiorniku biernym i~amplitudzie prądu \SI{10}{\ampere} zabezpieczenie
+zadziała więc dla obu filtrów, dlatego prąd trzeba ograniczyć. Amplitudę
+bliską \SI{10}{\ampere} można uzyskać tylko przy współczynniku mocy bliskim
+jedności, bo wtedy szczyt prądu wypada tam, gdzie tętnienia są najmniejsze
 (podrozdział~\ref{subsec:sym-modulacje}).
 
 % ---------------------------------------------------------------------
