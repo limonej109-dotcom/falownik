@@ -759,24 +759,13 @@ dobrano więc poprawnie dla punktu pracy z~obliczeń.
 \subsection{Wpływ częstotliwości przełączania i~czasu martwego}
 \label{subsec:sym-fs-td}
 
-Wpływ częstotliwości przełączania zbadano przy modulacji bipolarnej dla
-$f_\mathrm{s} = \num{10}$, \num{50} i~\SI{100}{\kilo\hertz}, czyli do
-górnej granicy zakresu stanowiska (tabela~\ref{tab:parametry-elektryczne}),
-przy pozostałych parametrach bez zmian. Przebiegi analizowano tak jak
-w~podrozdziale~\ref{subsec:sym-modulacje}, w~stanie ustalonym. Według
-zależności~\eqref{eq:tetnienia-bip} tętnienia prądu dławika maleją
-odwrotnie proporcjonalnie do $f_\mathrm{s}$. Wpływ czasu martwego zbadano
-przy $f_\mathrm{s} = \SI{10}{\kilo\hertz}$ dla
-$t_\mathrm{d} = \SI{1}{\micro\second}$ z~punktu wyjścia
-i~\SI{2}{\micro\second}, czyli górnej granicy zakresu stanowiska.
-Błąd napięcia od czasu martwego (zależność~\eqref{eq:dead-time}) zależy
-od iloczynu $t_\mathrm{d} f_\mathrm{s}$, dlatego oba parametry zbadano
-razem. Przy $m_\mathrm{a} = 1$ czas martwy skraca też najwęższe
-impulsy w~pobliżu szczytu napięcia odniesienia, a~impulsy krótsze od
-$t_\mathrm{d}$ zanikają. Przy dużej częstotliwości przełączania dzieje się
-to w~szerszym zakresie kąta, bo okres przełączania jest krótszy. Zebrano
-prąd $i_\mathrm{o}$ w~powiększeniu wokół przejścia przez zero
-(rys.~\ref{fig:sym-czas-martwy}). Wyniki zestawiono
+Częstotliwość przełączania i~czas martwy zbadano razem, ponieważ błąd
+napięcia od czasu martwego zależy od iloczynu $t_\mathrm{d} f_\mathrm{s}$
+(zależność~\eqref{eq:dead-time}). Badanie przeprowadzono przy modulacji
+bipolarnej, a~oba parametry zmieniano do górnej granicy zakresu stanowiska
+(tabela~\ref{tab:parametry-elektryczne}). Pozostałe parametry były takie
+jak w~punkcie wyjścia. Na rys.~\ref{fig:sym-czas-martwy} pokazano prąd
+$i_\mathrm{o}$ w~pobliżu przejścia przez zero. Wyniki zestawiono
 w~tabeli~\ref{tab:sym-fs-td} razem z~wartościami obliczonymi:
 $U_{\mathrm{o}(1)}$ z~zależności~\eqref{eq:uo1-sym}
 i~$\Delta I_{L,\mathrm{pp,max}}$ z~zależności~\eqref{eq:tetnienia-bip}.
@@ -786,6 +775,8 @@ i~$\Delta I_{L,\mathrm{pp,max}}$ z~zależności~\eqref{eq:tetnienia-bip}.
   \input{Pictures/5_Simulations/rys_czas_martwy}
   \caption{Prąd wyjściowy w~pobliżu przejścia przez zero: a)~prąd
     $i_\mathrm{o}$, b)~odchylenie prądu od jego składowej podstawowej;
+    $f_\mathrm{s} = \num{10}$, \num{50} i~\SI{100}{\kilo\hertz},
+    $t_\mathrm{d} = \num{1}$ i~\SI{2}{\micro\second};
     modulacja bipolarna, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
     $C_\mathrm{f} = \SI{22}{\micro\farad}$}
   \label{fig:sym-czas-martwy}
@@ -825,11 +816,10 @@ wyjściowego jest małe dla obu czasów martwych
 do \SI{3,15}{\percent} po wydłużeniu $t_\mathrm{d}$ do
 \SI{2}{\micro\second}. Przy \num{50} i~\SI{100}{\kilo\hertz} prąd
 w~pobliżu przejścia przez zero pozostaje przez pewien czas bliski zeru.
-Napięcie odniesienia jest tam mniejsze od błędu napięcia
-z~zależności~\eqref{eq:dead-time}, więc na wyjściu praktycznie nie ma
-napięcia. Dzieje się tak, dopóki
-$m_\mathrm{a} U_\mathrm{DC} \left|\sin\theta\right| < 2 t_\mathrm{d} f_\mathrm{s} U_\mathrm{DC}$,
-czyli w~zakresie około $\pm\SI{5,7}{\degree}$ ($\pm\SI{0,32}{\milli\second}$)
+Zadane napięcie wyjściowe jest tam mniejsze od błędu napięcia
+z~zależności~\eqref{eq:dead-time}, czyli
+$m_\mathrm{a} U_\mathrm{DC} \left|\sin\omega_1 t\right| < 2 t_\mathrm{d} f_\mathrm{s} U_\mathrm{DC}$,
+więc na wyjściu praktycznie nie ma napięcia. Dzieje się tak w~zakresie około $\pm\SI{5,7}{\degree}$ ($\pm\SI{0,32}{\milli\second}$)
 przy \SI{50}{\kilo\hertz} i~$\pm\SI{11,5}{\degree}$
 ($\pm\SI{0,64}{\milli\second}$) przy \SI{100}{\kilo\hertz}, co zgadza
 się z~rys.~\ref{fig:sym-czas-martwy}a. THD prądu rośnie wtedy do
@@ -839,10 +829,14 @@ i~5.~harmoniczną.
 Wartość skuteczna składowej podstawowej napięcia wyjściowego prawie się
 nie zmienia. Zależność~\eqref{eq:uo1-sym} zgadza się z~symulacją przy
 \SI{10}{\kilo\hertz}, ale przy \num{50} i~\SI{100}{\kilo\hertz} zawyża
-spadek napięcia, bo pomija zanikanie impulsów w~pobliżu szczytu napięcia
-odniesienia. W~tym zakresie mostek daje stale napięcie $U_\mathrm{DC}$, co
-podnosi składową podstawową i~równoważy w~niej błąd czasu martwego. Kształt
-przebiegu pozostaje jednak zniekształcony. Zwiększenie częstotliwości
+spadek napięcia. Przy $m_\mathrm{a} = 1$ czas martwy skraca najwęższe
+impulsy w~pobliżu szczytu napięcia odniesienia, a~impulsy krótsze od
+$t_\mathrm{d}$ zanikają. Mostek daje tam stale napięcie $U_\mathrm{DC}$,
+co podnosi składową podstawową i~równoważy w~niej błąd czasu martwego.
+Przy dużej częstotliwości przełączania okres przełączania jest krótszy,
+więc impulsy zanikają w~szerszym zakresie kąta, czego
+zależność~\eqref{eq:uo1-sym} nie uwzględnia. Kształt przebiegu pozostaje
+jednak zniekształcony. Zwiększenie częstotliwości
 przełączania zmniejsza więc tętnienia prądu dławika, ale przy stałym
 czasie martwym zwiększa zniekształcenie prądu wyjściowego.
 
