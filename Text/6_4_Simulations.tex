@@ -682,27 +682,22 @@ rys.~\ref{fig:sym-dc-link} i~w~tabeli~\ref{tab:sym-dc-link}.
     w~porównaniu z~obliczeniami}
   \label{tab:sym-dc-link}
   \small
-  \begin{tabular}{@{}L{47mm} C{23mm} C{23mm} C{21mm} C{26mm}@{}}
+  \begin{tabular}{@{}L{70mm} C{25mm} C{25mm} C{25mm}@{}}
     \toprule
     \textbf{Wielkość} & \textbf{Bipolarna, \SI{1,32}{\milli\henry}} & \textbf{Unipolarna, \SI{0,44}{\milli\henry}}
-      & \textbf{Obliczenia} & \textbf{Wartość \mbox{dopuszczalna}} \\
+      & \textbf{Obliczenia} \\
     \midrule
-    Amplituda składowej $2f_1$ prądu baterii kondensatorów & \SI{3,56}{\ampere} & \SI{3,76}{\ampere} & 4,93/\SI{5,28}{\ampere} & -- \\
-    Tętnienia napięcia DC-link (międzyszczytowe)            & \SI{2,54}{\volt} & \SI{2,68}{\volt} & 3,47/\SI{3,72}{\volt} & -- \\
-    Wartość skuteczna prądu baterii kondensatorów          & \SI{5,69}{\ampere} & \SI{4,01}{\ampere} & \SI{6,82}{\ampere} & -- \\
-    Wartość skuteczna prądu kondensatora elektrolitycznego & \SI{1,85}{\ampere} & \SI{1,30}{\ampere} & \SI{2,27}{\ampere} & \SI{2,38}{\ampere} \\
-    Wartość skuteczna prądu kondensatora foliowego         & \SI{0,76}{\ampere} & \SI{0,57}{\ampere} & \SI{6,12}{\ampere} & \SI{8}{\ampere} \\
+    Amplituda składowej $2f_1$ prądu baterii kondensatorów & \SI{3,56}{\ampere} & \SI{3,76}{\ampere} & \SI{5}{\ampere} \\
+    Tętnienia napięcia DC-link (międzyszczytowe)            & \SI{2,54}{\volt} & \SI{2,68}{\volt} & \SI{3,5}{\volt} \\
+    Wartość skuteczna prądu baterii kondensatorów          & \SI{5,69}{\ampere} & \SI{4,01}{\ampere} & \SI{7,07}{\ampere} \\
+    Wartość skuteczna prądu kondensatora elektrolitycznego & \SI{1,85}{\ampere} & \SI{1,30}{\ampere} & \SI{2,36}{\ampere} \\
+    Wartość skuteczna prądu kondensatora foliowego         & \SI{0,76}{\ampere} & \SI{0,57}{\ampere} & \SI{6,12}{\ampere} \\
     \bottomrule
   \end{tabular}
-  \par\smallskip\footnotesize Obliczenia: amplituda składowej $2f_1$
-  z~zależności~\eqref{eq:Id2} dla $\hat{U}_{\mathrm{AB}(1)}$ i~$\hat{I}_\mathrm{o}$
-  z~symulacji (bipolarna/unipolarna), tętnienia napięcia
-  z~zależności~\eqref{eq:dUdc}, prąd skuteczny baterii dla modulacji bipolarnej
-  z~zależności~\eqref{eq:Ic} dla $\hat{I}_\mathrm{o}$ z~symulacji, po odjęciu
-  składowej stałej $I_\mathrm{DC}$, a~prąd kondensatora elektrolitycznego to
-  jedna trzecia tej wartości; dla kondensatora foliowego wymaganie
-  z~zależności~\eqref{eq:Ic-hf} dla $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$. Wartości dopuszczalne
-  z~tabeli~\ref{tab:kondensatory-dc}
+  \par\smallskip\footnotesize Obliczenia: wartości
+  z~podrozdziału~\ref{sec: Dobór kondensatorów DC-link} dla
+  $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$ i~modulacji bipolarnej; prąd
+  kondensatora elektrolitycznego to jedna trzecia prądu baterii
   \zrodlo{opracowanie własne}
 \end{table}
 
@@ -718,8 +713,9 @@ rys.~\ref{fig:sym-dc-link} i~w~tabeli~\ref{tab:sym-dc-link}.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Prądy wszystkich kondensatorów są mniejsze od obliczonych i~od
-dopuszczalnych (tabela~\ref{tab:sym-dc-link}). Kondensatory przejmują
+Prądy wszystkich kondensatorów są mniejsze od obliczonych
+(tabela~\ref{tab:sym-dc-link}) i~od dopuszczalnych
+(tabela~\ref{tab:kondensatory-dc}). Kondensatory przejmują
 większość składowej $2f_1$, a~resztę zasilacz
 (podrozdział~\ref{subsec:sym-obciazenia}), dlatego prąd kondensatora
 elektrolitycznego przy modulacji bipolarnej jest mniejszy od obliczonego.
