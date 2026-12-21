@@ -836,32 +836,25 @@ przy stałym czasie martwym zwiększa zniekształcenie prądu wyjściowego.
 W~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika} prąd
 pobierany przez mostek z~DC-link i~wymagania dla kondensatorów wyznaczono
 dla amplitudy prądu wyjściowego \SI{10}{\ampere} i~dowolnego kąta $\varphi$
-(zależności~\eqref{eq:id-sr} i~\eqref{eq:Id2}). Najmniej korzystnym
-przypadkiem był odbiornik czysto bierny. Zasilacz dostarcza wtedy tylko
-straty, a~składową prądu o~częstotliwości $2f_1$ przejmują kondensatory.
-Aby sprawdzić te obliczenia, zbadano trzy odbiorniki o~tym samym module
-impedancji, czyli o~zbliżonej amplitudzie prądu, różniące się kątem
-$\varphi$:
+(zależności~\eqref{eq:id-sr} i~\eqref{eq:Id2}). Najmniej korzystny jest
+odbiornik czysto bierny, bo zasilacz dostarcza wtedy tylko straty,
+a~składową prądu o~częstotliwości $2f_1$ przejmują kondensatory. Aby to
+sprawdzić, zbadano trzy odbiorniki różniące się kątem $\varphi$:
 \begin{itemize}
-  \item odbiornik R: $R_\mathrm{o} = \SI{4,8}{\ohm}$; warunki są takie
-    same jak w~podrozdziale~\ref{subsec:sym-modulacje},
+  \item odbiornik R: $R_\mathrm{o} = \SI{4,8}{\ohm}$, jak
+    w~podrozdziale~\ref{subsec:sym-modulacje},
   \item odbiornik RL: $R_\mathrm{o} = \SI{3,84}{\ohm}$ szeregowo
-    z~$L_\mathrm{o} = \SI{7,8}{\milli\henry}$,
+    z~$L_\mathrm{o} = \SI{7,8}{\milli\henry}$ ($\cos\varphi = 0{,}8$),
   \item odbiornik L: cewka $L_\mathrm{o} = \SI{14}{\milli\henry}$
-    o~rezystancji uzwojenia \SI{1}{\ohm}.
+    o~rezystancji \SI{1}{\ohm} ($\sin\varphi \approx 1$).
 \end{itemize}
-Indukcyjności dobrano tak, aby razem z~dławikami filtru moduł impedancji
-widziany przez mostek wynosił \SI{4,8}{\ohm}, tak jak w~punkcie pracy
-z~obliczeń (zależność~\eqref{eq:io-sym}). Dla odbiornika RL przyjęto
-$\cos\varphi = 0{,}8$:
+Moduł impedancji widzianej przez mostek, razem z~dławikami filtru, wynosi
+dla każdego odbiornika \SI{4,8}{\ohm}, tak jak w~punkcie pracy
+(zależność~\eqref{eq:io-sym}). Rezystancję i~indukcyjność odbiorników
+wyznaczono z~zależności:
 \begin{equation}
-  \begin{aligned}
-    R_\mathrm{o} &= Z_\mathrm{o}\cos\varphi
-      = \SI{4,8}{\ohm} \cdot 0{,}8 = \SI{3,84}{\ohm}, \\
-    L_\mathrm{o} &= \frac{Z_\mathrm{o}\sin\varphi}{2\pi f_1} - L_\mathrm{f}
-      = \frac{\SI{4,8}{\ohm} \cdot 0{,}6}{2\pi \cdot \SI{50}{\hertz}} - \SI{1,32}{\milli\henry}
-      \approx \SI{7,8}{\milli\henry},
-  \end{aligned}
+  R_\mathrm{o} = Z_\mathrm{o}\cos\varphi, \qquad
+  L_\mathrm{o} = \frac{Z_\mathrm{o}\sin\varphi}{2\pi f_1} - L_\mathrm{f},
   \label{eq:rl-sym}
 \end{equation}
 gdzie:
@@ -871,30 +864,24 @@ gdzie:
   \varphi        & kąt przesunięcia fazowego prądu $i_\mathrm{o}$ względem
                    napięcia $u_{\mathrm{AB}(1)}$.
 \end{conditions}
-Indukcyjność odbiornika L wyznaczono tak samo dla $\sin\varphi \approx 1$:
-$L_\mathrm{o} \approx \SI{4,8}{\ohm} / (2\pi \cdot \SI{50}{\hertz}) - \SI{1,32}{\milli\henry} \approx \SI{14}{\milli\henry}$.
 
-Odbiornik czysto indukcyjny zastąpiono cewką o~rezystancji \SI{1}{\ohm},
-co odpowiada rzeczywistej cewce. Przy pomijalnej rezystancji składowa
-stała prądu, która powstaje po włączeniu, zanika bardzo wolno. Energia
-oddawana przez odbiornik podnosi wtedy napięcie DC-link, a~idealna dioda
-w~torze zasilania nie pozwala go obniżyć. Podobne zjawisko może wystąpić
-na stanowisku: włączenie falownika od razu z~pełną amplitudą przy
-odbiorniku indukcyjnym może podnieść napięcie DC-link. Rezystancja
-\SI{1}{\ohm} razem z~rezystancją dławików i~tranzystorów zwiększa moduł
-impedancji o~około \SI{3}{\percent}, więc amplituda prądu zmienia się
-nieznacznie. Aby nie wzbudzić rezonansu filtru z~odbiornikiem, amplitudę
-napięcia odniesienia zwiększano liniowo przez pierwszy okres, a~przebiegi
-analizowano w~stanie ustalonym (podrozdział~\ref{subsec:model-parametry}).
+Cewka odbiornika L ma rezystancję \SI{1}{\ohm}, jak rzeczywista cewka.
+Bez niej składowa stała prądu, która powstaje po włączeniu, zanikałaby
+bardzo wolno, a~energia oddawana przez odbiornik podnosiłaby napięcie
+DC-link, bo idealna dioda w~torze zasilania nie pozwala go obniżyć. To
+samo może się zdarzyć na stanowisku przy włączeniu falownika od razu
+z~pełną amplitudą. Aby nie wzbudzić rezonansu filtru z~odbiornikiem,
+amplitudę napięcia odniesienia zwiększano liniowo przez pierwszy okres,
+a~przebiegi analizowano w~stanie ustalonym
+(podrozdział~\ref{subsec:model-parametry}).
 
 Badanie przeprowadzono dla modulacji bipolarnej z~filtrem
-\SI{1,32}{\milli\henry}. Daje ona największe składowe o~częstotliwości
-przełączania w~prądzie DC-link, więc jest najmniej korzystnym przypadkiem
-dla kondensatorów. Wartości obliczone w~tabeli~\ref{tab:sym-obciazenia}
+\SI{1,32}{\milli\henry}, która daje największe składowe o~częstotliwości
+przełączania w~prądzie DC-link i~jest najmniej korzystna dla
+kondensatorów. Wartości obliczone w~tabeli~\ref{tab:sym-obciazenia}
 wyznaczono z~zależności z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika}
-dla amplitudy prądu, napięcia DC-link i~kąta $\varphi$ odczytanych
-z~symulacji. Różnice wynikają więc tylko z~uproszczeń przyjętych
-w~obliczeniach.
+dla amplitudy prądu, napięcia DC-link i~kąta $\varphi$ z~symulacji, więc
+różnice wynikają tylko z~uproszczeń przyjętych w~obliczeniach.
 
 \begin{table}[H]
   \centering
