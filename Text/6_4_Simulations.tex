@@ -888,38 +888,36 @@ różnice wynikają tylko z~uproszczeń przyjętych w~obliczeniach.
   \caption{Wyniki symulacji przy różnych obciążeniach w~porównaniu z~obliczeniami; modulacja bipolarna}
   \label{tab:sym-obciazenia}
   \small
-  \begin{tabular}{@{}L{62mm} C{24mm} C{24mm} C{24mm}@{}}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}L{55mm} *{6}{C{13mm}}@{}}
     \toprule
-    \textbf{Wielkość} & \textbf{R} & \textbf{RL} & \textbf{L} \\
+    \multirow{2}{*}{\textbf{Wielkość}} & \multicolumn{2}{c}{\textbf{R}} & \multicolumn{2}{c}{\textbf{RL}} & \multicolumn{2}{c}{\textbf{L}} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+      & sym. & obl. & sym. & obl. & sym. & obl. \\
     \midrule
-    $\hat{U}_{\mathrm{AB}(1)}$ obliczona ($m_\mathrm{a} U_\mathrm{DC}$) & \SI{47,5}{\volt} & \SI{47,6}{\volt} & \SI{48,6}{\volt} \\
-    $\hat{U}_{\mathrm{AB}(1)}$ z~symulacji                           & \SI{45,8}{\volt} & \SI{46,3}{\volt} & \SI{48,8}{\volt} \\
-    $\hat{I}_\mathrm{o}$ z~symulacji                                  & \SI{8,98}{\ampere} & \SI{9,21}{\ampere} & \SI{9,81}{\ampere} \\
-    $\varphi_\mathrm{o}$ obliczony                                    & \SI{0}{\degree} & \SI{32,5}{\degree} & \SI{77,2}{\degree} \\
-    $\varphi_\mathrm{o}$ z~symulacji                                  & \SI{0,0}{\degree} & \SI{32,5}{\degree} & \SI{77,2}{\degree} \\
-    Składowa stała prądu zasilacza $I_\mathrm{DC}$ obliczona          & \SI{4,32}{\ampere} & \SI{3,67}{\ampere} & \SI{1,28}{\ampere} \\
-    Składowa stała prądu zasilacza z~symulacji                        & \SI{4,42}{\ampere} & \SI{3,78}{\ampere} & \SI{1,40}{\ampere} \\
-    Amplituda składowej $2f_1$ prądu kondensatorów obliczona ($\hat{I}_{\mathrm{DC}2}$) & \SI{4,33}{\ampere} & \SI{4,47}{\ampere} & \SI{4,93}{\ampere} \\
-    Amplituda składowej $2f_1$ prądu kondensatorów z~symulacji       & \SI{1,30}{\ampere} & \SI{1,40}{\ampere} & \SI{3,56}{\ampere} \\
-    Tętnienia napięcia DC-link $\Delta U_\mathrm{DC}$ obliczone       & \SI{3,05}{\volt} & \SI{3,15}{\volt} & \SI{3,47}{\volt} \\
-    Tętnienia napięcia DC-link o~częstotliwości $2f_1$ z~symulacji    & \SI{0,93}{\volt} & \SI{1,00}{\volt} & \SI{2,54}{\volt} \\
-    Wartość skuteczna prądu kondensatorów $I_\mathrm{C}$ obliczona     & \SI{4,66}{\ampere} & \SI{5,38}{\ampere} & \SI{6,82}{\ampere} \\
-    Wartość skuteczna prądu kondensatorów z~symulacji                 & \SI{3,05}{\ampere} & \SI{3,68}{\ampere} & \SI{5,69}{\ampere} \\
-    Wartość skuteczna prądu kondensatora elektrolitycznego (dop. \SI{2,38}{\ampere}) & \SI{0,96}{\ampere} & \SI{1,17}{\ampere} & \SI{1,85}{\ampere} \\
-    Wartość skuteczna prądu kondensatora foliowego (dop. \SI{8}{\ampere}) & \SI{0,65}{\ampere} & \SI{0,68}{\ampere} & \SI{0,76}{\ampere} \\
-    Największa wartość prądu dławika $i_L$ obliczona                  & \SI{9,0}{\ampere} & \SI{9,3}{\ampere} & \SI{10,4}{\ampere} \\
-    Największa wartość prądu dławika $i_L$ z~symulacji (próg \SI{10,1}{\ampere}) & \SI{9,14}{\ampere} & \SI{9,40}{\ampere} & \SI{10,35}{\ampere} \\
+    $\hat{U}_{\mathrm{AB}(1)}$ [V]                         & 45,8 & 47,5 & 46,3 & 47,6 & 48,8 & 48,6 \\
+    $\hat{I}_\mathrm{o}$ [A]                               & 8,98 & --   & 9,21 & --   & 9,81 & --   \\
+    $\varphi_\mathrm{o}$ [\si{\degree}]                    & 0,0  & 0    & 32,5 & 32,5 & 77,2 & 77,2 \\
+    Składowa stała prądu zasilacza $I_\mathrm{DC}$ [A]     & 4,42 & 4,32 & 3,78 & 3,67 & 1,40 & 1,28 \\
+    Amplituda składowej $2f_1$ prądu kondensatorów [A]     & 1,30 & 4,33 & 1,40 & 4,47 & 3,56 & 4,93 \\
+    Tętnienia napięcia DC-link $\Delta U_\mathrm{DC}$ [V]  & 0,93 & 3,05 & 1,00 & 3,15 & 2,54 & 3,47 \\
+    Wartość skuteczna prądu kondensatorów $I_\mathrm{C}$ [A] & 3,05 & 4,66 & 3,68 & 5,38 & 5,69 & 6,82 \\
+    Wartość skuteczna prądu kondensatora elektrolitycznego [A] (dop.~2,38) & 0,96 & -- & 1,17 & -- & 1,85 & -- \\
+    Wartość skuteczna prądu kondensatora foliowego [A] (dop.~8) & 0,65 & -- & 0,68 & -- & 0,76 & -- \\
+    Największa wartość prądu dławika $i_L$ [A] (próg~10,1) & 9,14 & 9,0 & 9,40 & 9,3 & 10,35 & 10,4 \\
     \bottomrule
   \end{tabular}
-  \par\smallskip\footnotesize $\varphi_\mathrm{o}$: kąt odbiornika między $u_\mathrm{o}$
-  i~$i_\mathrm{o}$, obliczony z~$\operatorname{arctg}(\omega_1 L_\mathrm{o}/R_\mathrm{o})$.
-  Kąt $\varphi$ z~symulacji: \SI{4,8}{\degree}, \SI{34,8}{\degree}
-  i~\SI{75,0}{\degree}. $I_\mathrm{DC}$
-  z~zależności~\eqref{eq:id-sr}, $\hat{I}_{\mathrm{DC}2}$
-  z~zależności~\eqref{eq:Id2}, $\Delta U_\mathrm{DC}$
+  \par\smallskip\footnotesize sym.: symulacja, obl.: obliczenia; $\hat{U}_{\mathrm{AB}(1)} = m_\mathrm{a} U_\mathrm{DC}$;
+  $\varphi_\mathrm{o}$ (kąt odbiornika między $u_\mathrm{o}$ i~$i_\mathrm{o}$)
+  z~$\operatorname{arctg}(\omega_1 L_\mathrm{o}/R_\mathrm{o})$;
+  pozostałe dla amplitudy prądu, napięcia DC-link i~kąta $\varphi$
+  z~symulacji (\SI{4,8}{\degree}, \SI{34,8}{\degree} i~\SI{75,0}{\degree}):
+  $I_\mathrm{DC}$ z~zależności~\eqref{eq:id-sr}, amplituda składowej $2f_1$
+  ($\hat{I}_{\mathrm{DC}2}$) z~zależności~\eqref{eq:Id2}, $\Delta U_\mathrm{DC}$
   z~zależności~\eqref{eq:dUdc}, $I_\mathrm{C}$ z~zależności~\eqref{eq:Ic}
-  po odjęciu składowej stałej $I_\mathrm{DC}$; prąd kondensatorów to suma
-  prądów wszystkich kondensatorów DC-link
+  po odjęciu składowej stałej $I_\mathrm{DC}$. W~symulacji $\Delta U_\mathrm{DC}$
+  to tętnienia o~częstotliwości $2f_1$; prąd kondensatorów to suma prądów
+  wszystkich kondensatorów DC-link
   \zrodlo{opracowanie własne}
 \end{table}
 
