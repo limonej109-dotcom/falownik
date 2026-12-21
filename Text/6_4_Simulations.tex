@@ -840,7 +840,7 @@ dla amplitudy prądu wyjściowego \SI{10}{\ampere} i~dowolnego kąta $\varphi$
 przypadkiem był odbiornik czysto bierny. Zasilacz dostarcza wtedy tylko
 straty, a~składową prądu o~częstotliwości $2f_1$ przejmują kondensatory.
 Aby sprawdzić te obliczenia, zbadano trzy odbiorniki o~tym samym module
-impedancji, czyli o~tej samej amplitudzie prądu, różniące się kątem
+impedancji, czyli o~zbliżonej amplitudzie prądu, różniące się kątem
 $\varphi$:
 \begin{itemize}
   \item odbiornik R: $R_\mathrm{o} = \SI{4,8}{\ohm}$; warunki są takie
@@ -874,27 +874,27 @@ gdzie:
 Indukcyjność odbiornika L wyznaczono tak samo dla $\sin\varphi \approx 1$:
 $L_\mathrm{o} \approx \SI{4,8}{\ohm} / (2\pi \cdot \SI{50}{\hertz}) - \SI{1,32}{\milli\henry} \approx \SI{14}{\milli\henry}$.
 
-Odbiornik czysto indukcyjny zastąpiono cewką o~rezystancji \SI{1}{\ohm}.
-Przy pomijalnej rezystancji składowa stała prądu, która powstaje po
-włączeniu, zanika bardzo wolno. Energia oddawana przez odbiornik podnosi
-wtedy napięcie DC-link, a~idealna dioda w~torze zasilania nie pozwala go
-obniżyć. Rezystancja \SI{1}{\ohm} odpowiada rzeczywistej cewce. Razem
-z~rezystancją dławików i~tranzystorów zwiększa ona moduł impedancji
-o~około \SI{3}{\percent}, więc amplituda prądu zmienia się
-nieznacznie. Aby nie wzbudzić
-rezonansu filtru z~odbiornikiem, amplitudę napięcia odniesienia zwiększano
-liniowo przez pierwszy okres, a~przebiegi analizowano w~stanie ustalonym
-(podrozdział~\ref{subsec:model-parametry}). Podobne zjawisko może wystąpić na stanowisku: włączenie
-falownika od razu z~pełną amplitudą przy odbiorniku indukcyjnym może
-podnieść napięcie DC-link.
+Odbiornik czysto indukcyjny zastąpiono cewką o~rezystancji \SI{1}{\ohm},
+co odpowiada rzeczywistej cewce. Przy pomijalnej rezystancji składowa
+stała prądu, która powstaje po włączeniu, zanika bardzo wolno. Energia
+oddawana przez odbiornik podnosi wtedy napięcie DC-link, a~idealna dioda
+w~torze zasilania nie pozwala go obniżyć. Podobne zjawisko może wystąpić
+na stanowisku: włączenie falownika od razu z~pełną amplitudą przy
+odbiorniku indukcyjnym może podnieść napięcie DC-link. Rezystancja
+\SI{1}{\ohm} razem z~rezystancją dławików i~tranzystorów zwiększa moduł
+impedancji o~około \SI{3}{\percent}, więc amplituda prądu zmienia się
+nieznacznie. Aby nie wzbudzić rezonansu filtru z~odbiornikiem, amplitudę
+napięcia odniesienia zwiększano liniowo przez pierwszy okres, a~przebiegi
+analizowano w~stanie ustalonym (podrozdział~\ref{subsec:model-parametry}).
 
 Badanie przeprowadzono dla modulacji bipolarnej z~filtrem
 \SI{1,32}{\milli\henry}. Daje ona największe składowe o~częstotliwości
 przełączania w~prądzie DC-link, więc jest najmniej korzystnym przypadkiem
 dla kondensatorów. Wartości obliczone w~tabeli~\ref{tab:sym-obciazenia}
 wyznaczono z~zależności z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika}
-dla amplitudy prądu i~kąta $\varphi$ odczytanych z~symulacji. Różnice
-wynikają więc tylko z~uproszczeń przyjętych w~obliczeniach.
+dla amplitudy prądu, napięcia DC-link i~kąta $\varphi$ odczytanych
+z~symulacji. Różnice wynikają więc tylko z~uproszczeń przyjętych
+w~obliczeniach.
 
 \begin{table}[H]
   \centering
@@ -926,8 +926,8 @@ wynikają więc tylko z~uproszczeń przyjętych w~obliczeniach.
   \end{tabular}
   \par\smallskip\footnotesize $\varphi_\mathrm{o}$: kąt odbiornika między $u_\mathrm{o}$
   i~$i_\mathrm{o}$, obliczony z~$\operatorname{arctg}(\omega_1 L_\mathrm{o}/R_\mathrm{o})$.
-  Pozostałe wartości obliczone wyznaczono dla amplitudy prądu, napięcia
-  DC-link i~kąta $\varphi$ z~symulacji (\SI{4,8}{\degree}, \SI{34,8}{\degree} i~\SI{75,0}{\degree}): $I_\mathrm{DC}$
+  Kąt $\varphi$ z~symulacji: \SI{4,8}{\degree}, \SI{34,8}{\degree}
+  i~\SI{75,0}{\degree}. $I_\mathrm{DC}$
   z~zależności~\eqref{eq:id-sr}, $\hat{I}_{\mathrm{DC}2}$
   z~zależności~\eqref{eq:Id2}, $\Delta U_\mathrm{DC}$
   z~zależności~\eqref{eq:dUdc}, $I_\mathrm{C}$ z~zależności~\eqref{eq:Ic}
@@ -941,7 +941,10 @@ wynikają więc tylko z~uproszczeń przyjętych w~obliczeniach.
 Napięcie $u_\mathrm{o}$ i~prąd $i_\mathrm{o}$ przy trzech odbiornikach
 pokazano na rys.~\ref{fig:sym-obciazenia}. Kąt $\varphi_\mathrm{o}$ z~symulacji
 zgadza się z~obliczonym dla wszystkich odbiorników
-(tabela~\ref{tab:sym-obciazenia}).
+(tabela~\ref{tab:sym-obciazenia}). Amplituda prądu jest nieco mniejsza
+od \SI{10}{\ampere} z~punktu pracy, bo napięcie DC-link jest mniejsze od
+\SI{48}{\volt}, a~czas martwy i~spadki napięcia zmniejszają napięcie
+mostka (podrozdział~\ref{subsec:sym-modulacje}).
 
 \begin{figure}[H]
   \centering
@@ -970,8 +973,7 @@ rys.~\ref{fig:sym-dc-link}a.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Składowa stała prądu zasilacza zgadza się z~obliczeniami dla wszystkich
-odbiorników. Składowa stała z~symulacji jest
+Składowa stała prądu zasilacza z~symulacji jest
 o~2--\SI{9}{\percent} większa od obliczonej, bo obejmuje straty
 w~tranzystorach i~dławikach. Amplituda składowej prądu mostka
 o~częstotliwości $2f_1$ prawie nie zależy od kąta $\varphi$
@@ -987,26 +989,25 @@ okresu i~kondensatory przejmują około trzech czwartych składowej $2f_1$. Prą
 kondensatorów jest więc największy przy odbiorniku biernym, co potwierdza
 założenie z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika}.
 We wszystkich przypadkach tętnienia napięcia DC-link i~prądy kondensatorów
-są mniejsze od obliczonych, a~prądy kondensatorów mniejsze od
-dopuszczalnych.
+są mniejsze od obliczonych, a~prąd każdego kondensatora jest mniejszy od
+dopuszczalnego.
 
 \subsubsection*{Prąd dławika a~próg zabezpieczenia nadprądowego}
 
-Przy odbiornikach R i~RL największa wartość prądu dławika nie przekracza
-progu zabezpieczenia nadprądowego, a~obliczona wartość zgadza się
-z~symulacją. Największa wartość prądu dławika przy
-odbiorniku L przekracza próg zabezpieczenia nadprądowego, bo szczyt prądu
-przypada na przejście napięcia przez zero, gdzie tętnienia są największe.
-Zgadza się to z~ograniczeniem amplitudy prądu
+Obliczona największa wartość prądu dławika zgadza się z~symulacją dla
+wszystkich odbiorników. Przy odbiornikach R i~RL nie przekracza ona progu
+zabezpieczenia nadprądowego, a~przy odbiorniku L go przekracza, bo szczyt
+prądu przypada na przejście napięcia przez zero, gdzie tętnienia są
+największe. Zgadza się to z~ograniczeniem amplitudy prądu
 z~tabeli~\ref{tab:filtr-warianty-L}: przy filtrze \SI{1,32}{\milli\henry}
 amplituda prądu odbiornika biernego nie powinna przekraczać
-\SI{9,1}{\ampere}. Przy modulacji unipolarnej z~filtrem
+\SI{9,1}{\ampere}, a~w~symulacji wynosiła \SI{9,81}{\ampere}. Przy modulacji unipolarnej z~filtrem
 \SI{0,44}{\milli\henry} próg również zostaje przekroczony
 (\SI{10,8}{\ampere}). W~punkcie pracy z~obliczeń, czyli przy amplitudzie
 prądu \SI{10}{\ampere}, zabezpieczenie nadprądowe zadziała więc przy
-odbiorniku biernym dla obu filtrów. Przy takim odbiorniku amplitudę prądu
-wyjściowego trzeba ograniczyć do wartości $\hat{I}_\mathrm{o,dop}$
-z~tabeli~\ref{tab:filtr-warianty-L}. Pełną amplitudę można uzyskać przy
+odbiorniku biernym dla obu filtrów. Przy takim odbiorniku i~modulacji
+bipolarnej amplitudę prądu wyjściowego trzeba ograniczyć do wartości
+$\hat{I}_\mathrm{o,dop}$ z~tabeli~\ref{tab:filtr-warianty-L}. Pełną amplitudę można uzyskać przy
 odbiorniku o~współczynniku mocy bliskim jedności, bo wtedy szczyt prądu
 wypada tam, gdzie tętnienia są najmniejsze
 (podrozdział~\ref{subsec:sym-modulacje}).
