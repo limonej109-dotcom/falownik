@@ -810,35 +810,24 @@ i~$\Delta I_{L,\mathrm{pp,max}}$ z~zależności~\eqref{eq:tetnienia-bip}.
 Tętnienia prądu dławika zgadzają się z~obliczonymi i~maleją odwrotnie
 proporcjonalnie do częstotliwości przełączania, a~czas martwy praktycznie
 na nie nie wpływa (tabela~\ref{tab:sym-fs-td}). Przy
-$f_\mathrm{s} = \SI{10}{\kilo\hertz}$ zniekształcenie prądu
-wyjściowego jest małe dla obu czasów martwych
-(rys.~\ref{fig:sym-czas-martwy}), a~THD prądu rośnie z~\SI{1,49}{\percent}
-do \SI{3,15}{\percent} po wydłużeniu $t_\mathrm{d}$ do
-\SI{2}{\micro\second}. Przy \num{50} i~\SI{100}{\kilo\hertz} prąd
-w~pobliżu przejścia przez zero pozostaje przez pewien czas bliski zeru.
-Zadane napięcie wyjściowe jest tam mniejsze od błędu napięcia
-z~zależności~\eqref{eq:dead-time}, czyli
-$m_\mathrm{a} U_\mathrm{DC} \left|\sin\omega_1 t\right| < 2 t_\mathrm{d} f_\mathrm{s} U_\mathrm{DC}$,
-więc na wyjściu praktycznie nie ma napięcia. Dzieje się tak w~zakresie około $\pm\SI{5,7}{\degree}$ ($\pm\SI{0,32}{\milli\second}$)
-przy \SI{50}{\kilo\hertz} i~$\pm\SI{11,5}{\degree}$
-($\pm\SI{0,64}{\milli\second}$) przy \SI{100}{\kilo\hertz}, co zgadza
-się z~rys.~\ref{fig:sym-czas-martwy}a. THD prądu rośnie wtedy do
-\SI{8,04}{\percent} i~\SI{12,3}{\percent}, głównie przez 3.
-i~5.~harmoniczną.
+$f_\mathrm{s} = \SI{10}{\kilo\hertz}$ zniekształcenie prądu wyjściowego
+jest małe, a~wydłużenie czasu martwego zwiększa THD prądu około
+dwukrotnie. Przy \num{50} i~\SI{100}{\kilo\hertz} prąd w~pobliżu
+przejścia przez zero pozostaje przez pewien czas bliski zeru
+(rys.~\ref{fig:sym-czas-martwy}a), bo zadane napięcie wyjściowe jest tam
+mniejsze od błędu napięcia z~zależności~\eqref{eq:dead-time}. Zakres ten
+rośnie z~częstotliwością przełączania, a~THD prądu rośnie kilkukrotnie,
+głównie przez 3. i~5.~harmoniczną.
 
-Wartość skuteczna składowej podstawowej napięcia wyjściowego prawie się
-nie zmienia. Zależność~\eqref{eq:uo1-sym} zgadza się z~symulacją przy
-\SI{10}{\kilo\hertz}, ale przy \num{50} i~\SI{100}{\kilo\hertz} zawyża
-spadek napięcia. Przy $m_\mathrm{a} = 1$ czas martwy skraca najwęższe
-impulsy w~pobliżu szczytu napięcia odniesienia, a~impulsy krótsze od
-$t_\mathrm{d}$ zanikają. Mostek daje tam stale napięcie $U_\mathrm{DC}$,
-co podnosi składową podstawową i~równoważy w~niej błąd czasu martwego.
-Przy dużej częstotliwości przełączania okres przełączania jest krótszy,
-więc impulsy zanikają w~szerszym zakresie kąta, czego
-zależność~\eqref{eq:uo1-sym} nie uwzględnia. Kształt przebiegu pozostaje
-jednak zniekształcony. Zwiększenie częstotliwości
-przełączania zmniejsza więc tętnienia prądu dławika, ale przy stałym
-czasie martwym zwiększa zniekształcenie prądu wyjściowego.
+Składowa podstawowa napięcia wyjściowego prawie się nie zmienia.
+Zależność~\eqref{eq:uo1-sym} zgadza się z~symulacją przy
+\SI{10}{\kilo\hertz}, ale przy większych częstotliwościach zawyża spadek
+napięcia. Pomija ona zanikanie impulsów krótszych od $t_\mathrm{d}$
+w~pobliżu szczytu napięcia odniesienia. Mostek daje tam stale napięcie
+$U_\mathrm{DC}$, co równoważy błąd czasu martwego, a~przy krótszym okresie
+przełączania dzieje się to w~szerszym zakresie kąta. Zwiększenie
+częstotliwości przełączania zmniejsza więc tętnienia prądu dławika, ale
+przy stałym czasie martwym zwiększa zniekształcenie prądu wyjściowego.
 
 % ---------------------------------------------------------------------
 \subsection{Praca przy różnych obciążeniach}
