@@ -845,8 +845,8 @@ sprawdzić, zbadano trzy odbiorniki różniące się kątem $\varphi$:
     w~podrozdziale~\ref{subsec:sym-modulacje},
   \item odbiornik RL: $R_\mathrm{o} = \SI{3,84}{\ohm}$ szeregowo
     z~$L_\mathrm{o} = \SI{7,8}{\milli\henry}$ ($\cos\varphi = 0{,}8$),
-  \item odbiornik L: cewka $L_\mathrm{o} = \SI{14}{\milli\henry}$
-    o~rezystancji \SI{1}{\ohm} ($\sin\varphi \approx 1$).
+  \item odbiornik L: $R_\mathrm{o} = \SI{1}{\ohm}$ szeregowo
+    z~$L_\mathrm{o} = \SI{14}{\milli\henry}$ ($\sin\varphi \approx 1$).
 \end{itemize}
 Moduł impedancji widzianej przez mostek, razem z~dławikami filtru, wynosi
 dla każdego odbiornika \SI{4,8}{\ohm}, tak jak w~punkcie pracy
@@ -865,20 +865,13 @@ gdzie:
                    napięcia $u_{\mathrm{AB}(1)}$.
 \end{conditions}
 
-Cewka odbiornika L ma rezystancję \SI{1}{\ohm}, jak rzeczywista cewka.
-Bez niej składowa stała prądu, która powstaje po włączeniu, zanikałaby
-bardzo wolno, a~energia oddawana przez odbiornik podnosiłaby napięcie
-DC-link, bo idealna dioda w~torze zasilania nie pozwala go obniżyć. To
-samo może się zdarzyć na stanowisku przy włączeniu falownika od razu
-z~pełną amplitudą. Aby nie wzbudzić rezonansu filtru z~odbiornikiem,
-amplitudę napięcia odniesienia zwiększano liniowo przez pierwszy okres,
-a~przebiegi analizowano w~stanie ustalonym
-(podrozdział~\ref{subsec:model-parametry}).
-
 Badanie przeprowadzono dla modulacji bipolarnej z~filtrem
 \SI{1,32}{\milli\henry}, która daje największe składowe o~częstotliwości
 przełączania w~prądzie DC-link i~jest najmniej korzystna dla
-kondensatorów. Wartości obliczone w~tabeli~\ref{tab:sym-obciazenia}
+kondensatorów. Aby nie wzbudzić rezonansu filtru z~odbiornikiem,
+amplitudę napięcia odniesienia zwiększano liniowo przez pierwszy okres,
+a~przebiegi analizowano w~stanie ustalonym
+(podrozdział~\ref{subsec:model-parametry}). Wartości obliczone w~tabeli~\ref{tab:sym-obciazenia}
 wyznaczono z~zależności z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika}
 dla amplitudy prądu, napięcia DC-link i~kąta $\varphi$ z~symulacji, więc
 różnice wynikają tylko z~uproszczeń przyjętych w~obliczeniach.
