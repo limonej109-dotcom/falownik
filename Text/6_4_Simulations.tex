@@ -949,18 +949,21 @@ w~okresie przełączania pokazano na rys.~\ref{fig:sym-obciazenia-dc}.
 \end{figure}
 
 Składowa stała prądu zasilacza z~symulacji jest o~2--\SI{9}{\percent}
-większa od obliczonej, bo obejmuje straty w~tranzystorach i~dławikach.
+większa od obliczonej (tabela~\ref{tab:sym-obciazenia}), bo obejmuje
+straty w~tranzystorach i~dławikach.
 Amplituda składowej o~częstotliwości $2f_1$ prądu pobieranego przez mostek
 prawie nie zależy od kąta $\varphi$ (zależność~\eqref{eq:Id2}), jej
 podział między zasilacz a~kondensatory zależy od diody w~torze zasilania.
 Dopóki prąd zasilacza jest większy od zera, dioda przewodzi, a~składowa
 $2f_1$ dzieli się między zasilacz a~kondensatory według impedancji obu
 torów. Gdy prąd zasilacza spada do zera, dioda przestaje przewodzić
-i~całą składową przejmują kondensatory (rys.~\ref{fig:sym-obciazenia-dc}).
+i~całą składową przejmują kondensatory. Przebiegi prądu zasilacza
+pokazano na rys.~\ref{fig:sym-obciazenia-dc}, a~amplitudy składowej
+$2f_1$ zestawiono w~tabeli~\ref{tab:sym-obciazenia}.
 
 Przy odbiorniku R prąd zasilacza nie spada do zera, więc dioda przewodzi
-przez cały okres napięcia wyjściowego, a~kondensatory przejmują około
-\SI{30}{\percent} składowej $2f_1$.
+przez cały okres napięcia wyjściowego. Kondensatory przejmują około
+\SI{30}{\percent} składowej $2f_1$ prądu pobieranego przez mostek.
 
 Przy odbiorniku RL prąd zasilacza spada do zera tylko na krótko, łącznie
 na około \SI{3}{\milli\second} w~okresie, więc kondensatory przejmują
