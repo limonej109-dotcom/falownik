@@ -13,8 +13,8 @@ LTspice w~wersji 26.0.1~\cite{ltspice}. Symulacje służą
 sprawdzeniu elementów dobranych
 w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}. Badano trzy
 części stanowiska: obwód mocy z~filtrami, zabezpieczenia oraz stabilizator
-napięć zasilania sterowników bramkowych. Każdą część zamodelowano
-w~osobnym pliku, a~modele opisano w~kolejnych podrozdziałach.
+napięć zasilania sterowników bramkowych. Każdy układ zamodelowano
+osobno, a~modele opisano w~kolejnych podrozdziałach.
 
 \subsection{Obwód mocy z~filtrami}
 \label{subsec:model-obwod-mocy}
@@ -146,7 +146,7 @@ w~podrozdziale~\ref{subsec:zab-oc}. Prąd mierzy bocznik
 \SI{5}{\milli\ohm}, a~napięcie na nim wzmacnia wzmacniacz różnicowy
 z~układem OPA192 (rys.~\ref{fig:model-wzmacniacz}). Napięcie wyjściowe
 wzmacniacza, oznaczone jako \texttt{inverter\_current}, trafia do
-komparatora okienkowego z~dwoma komparatorami TLV1842
+komparatora okienkowego z~podwójnym komparatorem TLV1842
 (rys.~\ref{fig:model-zabezpieczenia}). W~modelu użyto dwóch
 jednokanałowych komparatorów TLV1841 z~tej samej rodziny, o~takich samych
 parametrach. Progi komparatorów
@@ -410,13 +410,13 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
     \cmidrule{1-4}
     Zabezpieczenie nadnapięciowe (\ref{subsec:sym-ov})
       & układ wykrywający (rys.~\ref{fig:model-ov-detekcja}), filtr wejściowy (rys.~\ref{fig:model-filtr-wejsciowy})
-      & rampa napięcia DC-link do \SI{130}{\volt}; sterowanie wyłącznika źródłem napięcia
-      & próg $U_\mathrm{OV}$, czas zadziałania, czas rozwarcia wyłącznika, podtrzymanie sygnału OV \\
+      & rampa napięcia DC-link do \SI{130}{\volt}; skok napięcia od \SI{100}{\volt} do \SI{130}{\volt}; sterowanie wyłącznika źródłem napięcia; prąd zwrotny \SI{10}{\ampere} z~płytki obwodu mocy
+      & próg $U_\mathrm{OV}$, czas zadziałania, czas rozwarcia wyłącznika, podtrzymanie sygnału OV, spadek napięcia na wyłączniku przy zwrocie energii \\
     \cmidrule{1-4}
     Odwrotna polaryzacja (\ref{subsec:sym-polaryzacja})
       & filtr wejściowy (rys.~\ref{fig:model-filtr-wejsciowy})
-      & napięcie zasilacza $-\SI{48}{\volt}$ i~$-\SI{100}{\volt}$
-      & prąd zasilacza, napięcie kondensatorów, napięcie na tranzystorze ochrony \\
+      & napięcie zasilacza $-\SI{48}{\volt}$ oraz kolejno $-\SI{100}{\volt}$, zero i~\SI{48}{\volt}
+      & prąd zasilacza, napięcie kondensatorów, napięcie na tranzystorze ochrony, spadek napięcia i~moc tracona przy prawidłowej polaryzacji \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize W~nawiasach w~kolumnie ,,Badanie'' podano
@@ -812,10 +812,7 @@ i~$\Delta I_{L,\mathrm{pp,max}}$ z~zależności~\eqref{eq:tetnienia-bip}.
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize Wiersz $f_\mathrm{s} = \SI{10}{\kilo\hertz}$,
-  $t_\mathrm{d} = \SI{1}{\micro\second}$ z~tabeli~\ref{tab:sym-modulacje};
-  zależność~\eqref{eq:uo1-sym} pomija zanikanie impulsów w~pobliżu szczytu
-  napięcia odniesienia, które przy dużej częstotliwości przełączania
-  obejmuje szerszy zakres kąta
+  $t_\mathrm{d} = \SI{1}{\micro\second}$ z~tabeli~\ref{tab:sym-modulacje}
   \zrodlo{opracowanie własne}
 \end{table}
 
@@ -866,13 +863,14 @@ $\varphi$:
   \item odbiornik R: $R_\mathrm{o} = \SI{4,8}{\ohm}$; warunki są takie
     same jak w~podrozdziale~\ref{subsec:sym-modulacje},
   \item odbiornik RL: $R_\mathrm{o} = \SI{3,84}{\ohm}$ szeregowo
-    z~$L_\mathrm{o} = \SI{7,8}{\milli\henry}$, współczynnik mocy około 0,8,
+    z~$L_\mathrm{o} = \SI{7,8}{\milli\henry}$,
   \item odbiornik L: cewka $L_\mathrm{o} = \SI{14}{\milli\henry}$
-    o~rezystancji uzwojenia \SI{1}{\ohm}, współczynnik mocy około 0,22.
+    o~rezystancji uzwojenia \SI{1}{\ohm}.
 \end{itemize}
 Indukcyjności dobrano tak, aby razem z~dławikami filtru moduł impedancji
 widziany przez mostek wynosił \SI{4,8}{\ohm}, tak jak w~punkcie pracy
-z~obliczeń (zależność~\eqref{eq:io-sym}). Dla odbiornika RL:
+z~obliczeń (zależność~\eqref{eq:io-sym}). Dla odbiornika RL przyjęto
+$\cos\varphi = 0{,}8$:
 \begin{equation}
   \begin{aligned}
     R_\mathrm{o} &= Z_\mathrm{o}\cos\varphi
@@ -887,7 +885,8 @@ gdzie:
 \begin{conditions}
   Z_\mathrm{o}   & moduł impedancji widzianej przez mostek, \\
   L_\mathrm{o}   & indukcyjność odbiornika, \\
-  \varphi        & kąt przesunięcia fazowego prądu względem napięcia.
+  \varphi        & kąt przesunięcia fazowego prądu $i_\mathrm{o}$ względem
+                   napięcia $u_{\mathrm{AB}(1)}$.
 \end{conditions}
 Indukcyjność odbiornika L wyznaczono tak samo dla $\sin\varphi \approx 1$:
 $L_\mathrm{o} \approx \SI{4,8}{\ohm} / (2\pi \cdot \SI{50}{\hertz}) - \SI{1,32}{\milli\henry} \approx \SI{14}{\milli\henry}$.
@@ -901,8 +900,8 @@ z~rezystancją dławików i~tranzystorów zwiększa ona moduł impedancji
 o~około \SI{3}{\percent}, więc amplituda prądu zmienia się
 nieznacznie. Aby nie wzbudzić
 rezonansu filtru z~odbiornikiem, amplitudę napięcia odniesienia zwiększano
-liniowo przez pierwszy okres, a~przebiegi analizowano po \SI{220}{\milli\second},
-w~stanie ustalonym. Podobne zjawisko może wystąpić na stanowisku: włączenie
+liniowo przez pierwszy okres, a~przebiegi analizowano w~stanie ustalonym
+(podrozdział~\ref{subsec:model-parametry}). Podobne zjawisko może wystąpić na stanowisku: włączenie
 falownika od razu z~pełną amplitudą przy odbiorniku indukcyjnym może
 podnieść napięcie DC-link.
 
@@ -926,8 +925,8 @@ wynikają więc tylko z~uproszczeń przyjętych w~obliczeniach.
     $\hat{U}_{\mathrm{AB}(1)}$ obliczona ($m_\mathrm{a} U_\mathrm{DC}$) & \SI{47,5}{\volt} & \SI{47,6}{\volt} & \SI{48,6}{\volt} \\
     $\hat{U}_{\mathrm{AB}(1)}$ z~symulacji                           & \SI{45,8}{\volt} & \SI{46,3}{\volt} & \SI{48,8}{\volt} \\
     $\hat{I}_\mathrm{o}$ z~symulacji                                  & \SI{8,98}{\ampere} & \SI{9,21}{\ampere} & \SI{9,81}{\ampere} \\
-    $\varphi$ obliczony                                               & \SI{0}{\degree} & \SI{32,5}{\degree} & \SI{77,2}{\degree} \\
-    $\varphi$ z~symulacji                                             & \SI{0,0}{\degree} & \SI{32,5}{\degree} & \SI{77,2}{\degree} \\
+    $\varphi_\mathrm{o}$ obliczony                                    & \SI{0}{\degree} & \SI{32,5}{\degree} & \SI{77,2}{\degree} \\
+    $\varphi_\mathrm{o}$ z~symulacji                                  & \SI{0,0}{\degree} & \SI{32,5}{\degree} & \SI{77,2}{\degree} \\
     Składowa stała prądu zasilacza $I_\mathrm{DC}$ obliczona          & \SI{4,32}{\ampere} & \SI{3,67}{\ampere} & \SI{1,28}{\ampere} \\
     Składowa stała prądu zasilacza z~symulacji                        & \SI{4,42}{\ampere} & \SI{3,78}{\ampere} & \SI{1,40}{\ampere} \\
     Amplituda składowej $2f_1$ prądu kondensatorów obliczona ($\hat{I}_{\mathrm{DC}2}$) & \SI{4,33}{\ampere} & \SI{4,47}{\ampere} & \SI{4,93}{\ampere} \\
@@ -942,11 +941,10 @@ wynikają więc tylko z~uproszczeń przyjętych w~obliczeniach.
     Największa wartość prądu dławika $i_L$ z~symulacji (próg \SI{10,1}{\ampere}) & \SI{9,14}{\ampere} & \SI{9,40}{\ampere} & \SI{10,35}{\ampere} \\
     \bottomrule
   \end{tabular}
-  \par\smallskip\footnotesize $\varphi$: kąt odbiornika między $u_\mathrm{o}$
+  \par\smallskip\footnotesize $\varphi_\mathrm{o}$: kąt odbiornika między $u_\mathrm{o}$
   i~$i_\mathrm{o}$, obliczony z~$\operatorname{arctg}(\omega_1 L_\mathrm{o}/R_\mathrm{o})$.
   Pozostałe wartości obliczone wyznaczono dla amplitudy prądu, napięcia
-  DC-link i~kąta między $u_{\mathrm{AB}(1)}$ a~$i_\mathrm{o}$
-  z~symulacji (\SI{4,8}{\degree}, \SI{34,8}{\degree} i~\SI{75,0}{\degree}): $I_\mathrm{DC}$
+  DC-link i~kąta $\varphi$ z~symulacji (\SI{4,8}{\degree}, \SI{34,8}{\degree} i~\SI{75,0}{\degree}): $I_\mathrm{DC}$
   z~zależności~\eqref{eq:id-sr}, $\hat{I}_{\mathrm{DC}2}$
   z~zależności~\eqref{eq:Id2}, $\Delta U_\mathrm{DC}$
   z~zależności~\eqref{eq:dUdc}, $I_\mathrm{C}$ z~zależności~\eqref{eq:Ic}
@@ -958,7 +956,7 @@ wynikają więc tylko z~uproszczeń przyjętych w~obliczeniach.
 \subsubsection*{Napięcie i~prąd wyjściowy}
 
 Napięcie $u_\mathrm{o}$ i~prąd $i_\mathrm{o}$ przy trzech odbiornikach
-pokazano na rys.~\ref{fig:sym-obciazenia}. Kąt $\varphi$ z~symulacji
+pokazano na rys.~\ref{fig:sym-obciazenia}. Kąt $\varphi_\mathrm{o}$ z~symulacji
 zgadza się z~obliczonym dla wszystkich odbiorników
 (tabela~\ref{tab:sym-obciazenia}).
 
@@ -1079,7 +1077,7 @@ płynie dalej przez kondensator filtru i~przeładowuje go
 (rys.~\ref{fig:sym-fault}a). Dopóki diody przewodzą, kondensator filtru
 jest dołączony przez dławiki do napięcia DC-link i~tworzy z~nimi obwód
 rezonansowy o~częstotliwości
-$1/\bigl(2\pi\sqrt{L_\mathrm{f} C_\mathrm{f}}\bigr) \approx \SI{930}{\hertz}$.
+$1/\bigl(2\pi\sqrt{L_\mathrm{f} C_\mathrm{f}}\bigr) \approx \SI{934}{\hertz}$.
 Napięcie na odbiorniku i~na kondensatorze filtru drga wokół napięcia
 DC-link (rys.~\ref{fig:sym-fault}b). Przy pominięciu tłumienia
 i~zmian prądu odbiornika amplituda tych drgań wynika z~różnicy napięć
@@ -1111,7 +1109,7 @@ nie dostarcza prądu, bo dioda w~torze
 zasilania nie przewodzi. Po \SI{2,1}{\milli\second} diody przestają
 przewodzić i~mostek zostaje odcięty. Pozostała energia oscyluje między
 cewką odbiornika a~kondensatorem filtru z~częstotliwością
-$1/\bigl(2\pi\sqrt{L_\mathrm{o} C_\mathrm{f}}\bigr) \approx \SI{290}{\hertz}$
+$1/\bigl(2\pi\sqrt{L_\mathrm{o} C_\mathrm{f}}\bigr) \approx \SI{287}{\hertz}$
 i~zanika w~rezystancji odbiornika. Napięcie na odbiorniku po wyłączeniu
 mostka może więc osiągnąć prawie $2U_\mathrm{DC}$, czyli około
 \SI{200}{\volt} przy pracy z~napięciem \SI{100}{\volt}. Kondensator
@@ -1337,9 +1335,9 @@ i~sygnał OV.
 
 Zabezpieczenie zadziałało przy napięciu DC-link \SI{118,6}{\volt}
 i~$-\SI{118,6}{\volt}$, gdy napięcie dzielnika osiągnęło próg
-komparatora. Próg jest niższy od obliczonego, bo w~modelu napięcia
-zasilania komparatorów wynoszą dokładnie \SI{5}{\volt}, a~w~obliczeniach
-przyjęto \SI{5,03}{\volt} (zależność~\eqref{eq:uov-wynik}). Po spadku
+komparatora. Próg jest niższy od obliczonego
+(zależność~\eqref{eq:uov-wynik}) z~tego samego powodu co w~torze
+nadprądowym (podrozdział~\ref{subsec:model-zabezpieczenia}). Po spadku
 napięcia poniżej progu wyjście funkcji OR wróciło do stanu wysokiego,
 a~sygnał OV pozostał w~stanie zadziałania, więc zatrzask podtrzymuje
 wyłączenie.
@@ -1405,7 +1403,7 @@ kondensatorów elektrolitycznych przez diodę wewnętrzną tranzystora
 (podrozdział~\ref{subsec:zab-ov}). Aby to sprawdzić, w~modelu filtru
 wejściowego zastąpiono rezystor R15 rezystorem \SI{1}{\kilo\ohm}
 i~dołączono równolegle do niego źródło prądu, które od chwili
-\SI{0,9}{\milli\second} wymuszało prąd \SI{10}{\ampere} płynący
+\SI{0,9}{\milli\second} do \SI{1,3}{\milli\second} wymuszało prąd \SI{10}{\ampere} płynący
 z~płytki obwodu mocy w~stronę zasilacza. Wyłącznik rozwierano
 w~chwili \SI{1}{\milli\second}, czyli w~czasie zwrotu energii.
 Na rys.~\ref{fig:sym-ov-dioda} pokazano napięcie kondensatorów
@@ -1502,15 +1500,15 @@ bramka--źródło tranzystora ochrony i~prąd zasilacza.
 Przy odwrotnej polaryzacji tranzystor ochrony pozostaje wyłączony,
 a~jego napięcie bramka--źródło jest bliskie zera. Całe napięcie
 zasilacza odkłada się na tranzystorze, a~kondensatory elektrolityczne
-pozostają nienaładowane. Napięcie wsteczne \SI{100}{\volt} jest
-mniejsze od napięcia przebicia tranzystora \SI{200}{\volt}, więc
-warunek~\eqref{eq:upol} jest spełniony.
+pozostają nienaładowane. Tranzystor blokuje \SI{100}{\volt}, a~jego
+napięcie przebicia \SI{200}{\volt} jest większe od wymaganych
+\SI{150}{\volt}, więc warunek~\eqref{eq:upol} jest spełniony.
 
 Po prawidłowym podłączeniu tranzystor ochrony załącza się, a~dioda
 Zenera ogranicza jego napięcie bramka--źródło do około
 $-\SI{12}{\volt}$. Kondensatory elektrolityczne ładują się prądem
 o~wartości szczytowej około \SI{9}{\ampere}. W~stanie ustalonym spadek
-napięcia na tranzystorze ochrony jest kilka razy mniejszy niż na diodzie
+napięcia na tranzystorze ochrony jest ponad dwa razy mniejszy niż na diodzie
 krzemowej, a~moc w~nim tracona jest mała.
 
 
