@@ -1344,11 +1344,7 @@ odwrotnie, a~potem prawidłowo. Napięcie zasilacza narastało w~czasie
 napięcia zasilacza, i~utrzymywało się przez \SI{19}{\milli\second}.
 Następnie spadało do zera i~narastało w~czasie \SI{50}{\milli\second}
 do \SI{48}{\volt}. W~osobnej symulacji sprawdzono odwrotne podłączenie przy
-$-\SI{48}{\volt}$. Ochrona działa poprawnie, jeżeli przy odwrotnej
-polaryzacji prąd zasilacza jest pomijalnie mały, napięcie kondensatorów
-pozostaje bliskie zera, a~całe napięcie zasilacza odkłada się na
-tranzystorze ochrony, którego napięcie wsteczne spełnia
-warunek~\eqref{eq:upol}. Na rys.~\ref{fig:sym-polaryzacja} pokazano
+$-\SI{48}{\volt}$. Na rys.~\ref{fig:sym-polaryzacja} pokazano
 napięcie zasilacza i~kondensatorów elektrolitycznych, napięcie
 bramka--źródło tranzystora ochrony i~prąd zasilacza.
 
@@ -1385,8 +1381,10 @@ bramka--źródło tranzystora ochrony i~prąd zasilacza.
 \end{table}
 
 Przy odwrotnej polaryzacji tranzystor ochrony pozostaje wyłączony,
-a~jego napięcie bramka--źródło jest bliskie zera, więc wszystkie warunki
-są spełnione (tabela~\ref{tab:sym-polaryzacja}). Napięcie przebicia
+a~jego napięcie bramka--źródło jest bliskie zera. Prąd zasilacza jest
+pomijalnie mały, kondensatory elektrolityczne pozostają nienaładowane,
+a~całe napięcie zasilacza odkłada się na tranzystorze ochrony
+(tabela~\ref{tab:sym-polaryzacja}). Napięcie przebicia
 tranzystora, \SI{200}{\volt}, jest większe od wymaganych \SI{150}{\volt}
 (zależność~\eqref{eq:upol}).
 
