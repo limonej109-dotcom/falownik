@@ -405,8 +405,8 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
     \cmidrule{1-4}
     Zabezpieczenie nadprądowe (\ref{subsec:sym-oc})
       & tor nadprądowy (rys.~\ref{fig:model-wzmacniacz} i~\ref{fig:model-zabezpieczenia})
-      & rampa prądu bocznika w~obu kierunkach; skok prądu \SIrange{5}{20}{\ampere} poprzedzony przeciążeniem w~czasie opóźnienia po włączeniu
-      & progi $I_\mathrm{OC+}$ i~$I_\mathrm{OC-}$, czas zadziałania, podtrzymanie sygnału OC, opóźnienie po włączeniu \\
+      & rampa prądu bocznika w~obu kierunkach; skok prądu \SIrange{5}{20}{\ampere}
+      & progi $I_\mathrm{OC+}$ i~$I_\mathrm{OC-}$, czas zadziałania, podtrzymanie sygnału OC \\
     \cmidrule{1-4}
     Zabezpieczenie nadnapięciowe (\ref{subsec:sym-ov})
       & układ wykrywający (rys.~\ref{fig:model-ov-detekcja}), filtr wejściowy (rys.~\ref{fig:model-filtr-wejsciowy})
@@ -1103,7 +1103,6 @@ zestawiono w~tabeli~\ref{tab:sym-oc}.
     Próg dla prądu dodatniego $I_\mathrm{OC+}$ & \SI{10,0}{\ampere} & \SI{10,1}{\ampere} \\
     Próg dla prądu ujemnego $I_\mathrm{OC-}$   & $-\SI{10,0}{\ampere}$ & $-\SI{10,1}{\ampere}$ \\
     Czas zadziałania toru $t_\mathrm{OC}$      & \SI{1,89}{\micro\second} & \SI{150}{\nano\second} \\
-    Opóźnienie działania po włączeniu zasilania & \SI{125}{\milli\second} & --- \\
     Podtrzymanie sygnału OC po spadku prądu    & tak & tak \\
     \bottomrule
   \end{tabular}
@@ -1115,11 +1114,10 @@ zestawiono w~tabeli~\ref{tab:sym-oc}.
 
 \subsubsection*{Próg zadziałania i~podtrzymanie sygnału OC}
 
-Prąd narastał liniowo od zera do \SI{15}{\ampere} w~czasie
-\SI{15}{\milli\second}, a~w~osobnej symulacji do $-\SI{15}{\ampere}$,
-po czym spadał do zera. Narastanie zaczynało się po
-\SI{150}{\milli\second}, czyli po zakończeniu opóźnienia działania
-zatrzasku po włączeniu zasilania. Na rys.~\ref{fig:sym-oc-rampa} pokazano napięcie wyjściowe
+Od chwili \SI{150}{\milli\second}, gdy zatrzask już działał, prąd narastał
+liniowo od zera do \SI{15}{\ampere} w~czasie \SI{15}{\milli\second},
+a~w~osobnej symulacji do $-\SI{15}{\ampere}$, po czym spadał do zera.
+Na rys.~\ref{fig:sym-oc-rampa} pokazano napięcie wyjściowe
 wzmacniacza $u_\mathrm{wzm}$ na tle progów komparatorów oraz wyjście
 funkcji OR i~sygnał OC.
 
@@ -1143,10 +1141,7 @@ podtrzymuje wyłączenie.
 \subsubsection*{Czas zadziałania}
 
 Prąd skoczył od \SI{5}{\ampere} do \SI{20}{\ampere} w~czasie
-\SI{1}{\micro\second}. W~tej samej symulacji, przed skokiem, w~czasie
-opóźnienia po włączeniu zasilania wymuszono przeciążenie
-\SI{15}{\ampere} trwające \SI{10}{\milli\second}, aby sprawdzić, od
-kiedy zabezpieczenie działa.
+\SI{1}{\micro\second}.
 
 Czas zadziałania w~symulacji $t_\mathrm{OC,sym}$ mierzono od chwili,
 w~której prąd bocznika przekracza próg modelu \SI{10,0}{\ampere}
@@ -1180,8 +1175,7 @@ Sygnał OC zmienił stan \SI{1,85}{\micro\second} po przekroczeniu progu
 ($t_\mathrm{OC,sym}$).
 Większą część tego czasu, \SI{1,66}{\micro\second}, zajmuje wzmacniacz
 pomiarowy, a~komparator, funkcja OR i~zatrzask około
-\SI{0,2}{\micro\second}. Przeciążenie \SI{15}{\ampere} w~czasie
-opóźnienia po włączeniu nie wywołało zadziałania (tabela~\ref{tab:sym-oc}).
+\SI{0,2}{\micro\second}.
 
 Czas zadziałania jest ponad dziesięciokrotnie dłuższy od oszacowanego
 w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}, ponieważ
