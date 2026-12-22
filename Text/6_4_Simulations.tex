@@ -1035,8 +1035,7 @@ w~tabeli~\ref{tab:sym-fault}.
 
 Po sygnale FAULT tranzystory przestają się przełączać i~nie załączają
 się ponownie, co widać na przebiegach napięcia dren--źródło
-(rys.~\ref{fig:sym-fault}c). Prąd dławików filtru płynie dalej przez
-diody zwrotne do DC-link. W~gałęzi~a przewodzi dioda tranzystora $Q_1$,
+(rys.~\ref{fig:sym-fault}c). W~gałęzi~a przewodzi dioda tranzystora $Q_1$,
 a~tranzystor $Q_2$ blokuje pełne napięcie DC-link. Największe napięcie
 dren--źródło po wyłączeniu wynosi \SI{51,0}{\volt}, czyli tyle co napięcie
 DC-link, i~jest dużo mniejsze od napięcia przebicia \SI{200}{\volt}.
@@ -1048,49 +1047,28 @@ jest dołączony przez dławiki do napięcia DC-link i~tworzy z~nimi obwód
 rezonansowy o~częstotliwości
 $1/\bigl(2\pi\sqrt{L_\mathrm{f} C_\mathrm{f}}\bigr) \approx \SI{934}{\hertz}$.
 Napięcie na odbiorniku i~na kondensatorze filtru drga wokół napięcia
-DC-link (rys.~\ref{fig:sym-fault}b). Przy pominięciu tłumienia
-i~zmian prądu odbiornika amplituda tych drgań wynika z~różnicy napięć
-i~prądów w~chwili wyłączenia, a~największe napięcie na odbiorniku
-i~największy prąd dławika wynoszą:
+DC-link (rys.~\ref{fig:sym-fault}b). Przy pominięciu tłumienia amplituda
+drgań jest równa różnicy tych napięć w~chwili wyłączenia, więc największe
+napięcie na odbiorniku wynosi:
 \begin{equation}
-  \begin{aligned}
-  \Delta U_\mathrm{m} &= \sqrt{\bigl(U_\mathrm{DC} - u_\mathrm{o}(0)\bigr)^2
-      + \frac{L_\mathrm{f}}{C_\mathrm{f}}\bigl(i_L(0) - i_\mathrm{o}(0)\bigr)^2} \\
-    &= \sqrt{\left(\SI{56,4}{\volt}\right)^2
-      + \left(\SI{7,75}{\ohm} \cdot \SI{1,2}{\ampere}\right)^2}
-    \approx \SI{57}{\volt}, \\
-  u_\mathrm{o,max} &\approx U_\mathrm{DC} + \Delta U_\mathrm{m}
-    = \SI{47,35}{\volt} + \SI{57}{\volt} \approx \SI{104}{\volt}, \\
-  i_{L,\mathrm{max}} &\approx \left|i_\mathrm{o}(0)\right|
-      + \frac{\Delta U_\mathrm{m}}{\sqrt{L_\mathrm{f}/C_\mathrm{f}}}
-    = \SI{9,76}{\ampere} + \frac{\SI{57}{\volt}}{\SI{7,75}{\ohm}}
-    \approx \SI{17,1}{\ampere},
-  \end{aligned}
+  u_\mathrm{o,max} \approx 2U_\mathrm{DC} - u_\mathrm{o}(0)
+    = 2 \cdot \SI{47,35}{\volt} + \SI{9,0}{\volt} \approx \SI{104}{\volt},
   \label{eq:fault-uo}
 \end{equation}
 gdzie:
 \begin{conditions}
-  \Delta U_\mathrm{m}                        & amplituda drgań napięcia, \\
-  u_\mathrm{o,max}, i_{L,\mathrm{max}}       & największe napięcie na odbiorniku i~największy
-                                            prąd dławika po wyłączeniu, \\
-  u_\mathrm{o}(0), i_L(0), i_\mathrm{o}(0) & napięcie na odbiorniku, prąd dławika
-                                            i~prąd odbiornika w~chwili FAULT, \\
-  \sqrt{L_\mathrm{f}/C_\mathrm{f}}           & impedancja charakterystyczna filtru.
+  u_\mathrm{o}(0) & napięcie na odbiorniku w~chwili sygnału FAULT.
 \end{conditions}
-W~symulacji napięcie dochodzi do \SI{99,6}{\volt}, czyli prawie
-dwukrotności $U_\mathrm{DC}$. W~tym czasie prąd dławika
-chwilowo rośnie do \SI{13,0}{\ampere}, ale pozostaje mniejszy od prądu
-nasycenia dławika. Oszacowanie przy stałym prądzie odbiornika
-(\SI{17,1}{\ampere}) jest zawyżone, bo prąd cewki odbiornika maleje pod
-wpływem przepięcia. Prąd dławika płynie przez cały ten czas w~tym samym
-kierunku i~ładuje kondensatory DC-link, a~zasilacz od chwili wyłączenia
-nie dostarcza prądu, bo dioda w~torze
-zasilania nie przewodzi. Po \SI{2,1}{\milli\second} diody przestają
+W~symulacji napięcie dochodzi do \SI{99,6}{\volt}, czyli nieco ponad
+dwukrotności $U_\mathrm{DC}$, bo w~chwili wyłączenia napięcie na odbiorniku
+było ujemne. Prąd dławika chwilowo rośnie do \SI{13,0}{\ampere}, ale
+pozostaje mniejszy od prądu nasycenia dławika. Przez cały ten czas płynie
+w~tym samym kierunku i~ładuje kondensatory DC-link. Po \SI{2,1}{\milli\second} diody przestają
 przewodzić i~mostek zostaje odcięty. Pozostała energia oscyluje między
 cewką odbiornika a~kondensatorem filtru z~częstotliwością
 $1/\bigl(2\pi\sqrt{L_\mathrm{o} C_\mathrm{f}}\bigr) \approx \SI{287}{\hertz}$
-i~zanika w~rezystancji odbiornika. Napięcie na odbiorniku po wyłączeniu
-mostka może więc osiągnąć prawie $2U_\mathrm{DC}$, czyli około
+i~zanika w~rezystancji odbiornika. W~zależności od chwili wyłączenia
+napięcie na odbiorniku może więc przekroczyć $2U_\mathrm{DC}$, czyli
 \SI{200}{\volt} przy pracy z~napięciem \SI{100}{\volt}. Kondensator
 filtru (\SI{630}{\volt}) ma duży zapas, ale odbiornik i~przyrządy
 pomiarowe dołączone do wyjścia muszą wytrzymać takie napięcie.
@@ -1110,7 +1088,7 @@ pomiarowe dołączone do wyjścia muszą wytrzymać takie napięcie.
     Największe napięcie DC-link              & \SI{50,28}{\volt} & \SI{50,64}{\volt} & \SI{129}{\volt} / \SI{160}{\volt} \\
     Największe napięcie dren--źródło tranzystora & \SI{51,0}{\volt} & \SI{50,6}{\volt} & \SI{143}{\volt} / \SI{200}{\volt} \\
     Największe napięcie na odbiorniku i~kondensatorze filtru & \SI{99,6}{\volt} & \SI{104}{\volt} & -- / \SI{630}{\volt} \\
-    Największy prąd dławika                  & \SI{13,0}{\ampere} & ${\leq}\,\SI{17,1}{\ampere}$ & -- / \SI{14}{\ampere} (nasycenie) \\
+    Największy prąd dławika                  & \SI{13,0}{\ampere} & -- & -- / \SI{14}{\ampere} (nasycenie) \\
     Częstotliwość drgań $L_\mathrm{f}$--$C_\mathrm{f}$ & \SI{937}{\hertz} & \SI{934}{\hertz} & \SI{934}{\hertz} \\
     Częstotliwość drgań $L_\mathrm{o}$--$C_\mathrm{f}$ & \SI{287}{\hertz} & \SI{287}{\hertz} & -- \\
     Prąd zasilacza po wyłączeniu             & \SI{0,00}{\ampere} & \SI{0}{\ampere} & \SI{0}{\ampere} \\
@@ -1121,7 +1099,7 @@ pomiarowe dołączone do wyjścia muszą wytrzymać takie napięcie.
   i~dren--źródło z~zależności~\eqref{eq:energia-zwrot} dla
   $L = L_\mathrm{f} + L_\mathrm{o} = \SI{15,32}{\milli\henry}$,
   $C_\mathrm{DC} = \SI{4,52}{\milli\farad}$ i~prądu odbiornika w~chwili FAULT;
-  napięcie na odbiorniku i~prąd dławika z~zależności~\eqref{eq:fault-uo};
+  napięcie na odbiorniku z~zależności~\eqref{eq:fault-uo};
   częstotliwości $1/\bigl(2\pi\sqrt{LC_\mathrm{f}}\bigr)$. Ostatnia kolumna:
   napięcie DC-link z~zależności~\eqref{eq:energia-zwrot} dla
   $U_\mathrm{OV} = \SI{120}{\volt}$, $L_\mathrm{o} = \SI{100}{\milli\henry}$
