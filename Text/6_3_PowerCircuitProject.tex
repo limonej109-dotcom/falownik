@@ -1733,24 +1733,6 @@ zabezpieczenia wynoszą więc:
   \end{aligned}
   \label{eq:uov-wynik}
 \end{equation}
-Przy rezystorach dzielnika napięcia DC-link o~tolerancji \SI{0,1}{\percent}
-i~dokładnym napięciu odniesienia próg mieści się w~granicach:
-\begin{equation}
-  \begin{aligned}
-    U_\mathrm{OV,min} &= U_\mathrm{ref}
-      \left(1 + \frac{0{,}999\,R_\mathrm{OV1}}{1{,}001\,R_\mathrm{OV2}}\right)
-      \approx \SI{119,2}{\volt}, \\
-    U_\mathrm{OV,max} &= U_\mathrm{ref}
-      \left(1 + \frac{1{,}001\,R_\mathrm{OV1}}{0{,}999\,R_\mathrm{OV2}}\right)
-      \approx \SI{119,7}{\volt},
-  \end{aligned}
-  \label{eq:uov-tolerancja}
-\end{equation}
-gdzie:
-\begin{conditions}
-  U_\mathrm{OV,min},\ U_\mathrm{OV,max} & najmniejszy i~największy próg
-    zabezpieczenia nadnapięciowego.
-\end{conditions}
 Przy progu przez dzielnik napięcia DC-link płynie prąd
 \SI{0,12}{\milli\ampere}. Na każdym rezystorze górnej gałęzi występuje
 wtedy napięcie ok.~\SI{30}{\volt}, a~moc tracona w~nim nie przekracza
