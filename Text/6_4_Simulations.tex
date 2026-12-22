@@ -416,7 +416,7 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
     Odwrotna polaryzacja (\ref{subsec:sym-polaryzacja})
       & filtr wejściowy (rys.~\ref{fig:model-filtr-wejsciowy})
       & napięcie zasilacza $-\SI{48}{\volt}$ oraz kolejno $-\SI{100}{\volt}$, zero i~\SI{48}{\volt}
-      & prąd zasilacza, napięcie kondensatorów, napięcie na tranzystorze ochrony, spadek napięcia i~moc tracona przy prawidłowej polaryzacji \\
+      & prąd zasilacza, napięcie kondensatorów, napięcie na tranzystorze diody idealnej, spadek napięcia i~moc tracona przy prawidłowej polaryzacji \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize W~nawiasach w~kolumnie ,,Badanie'' podano
@@ -1333,8 +1333,7 @@ $u_\mathrm{el}$.
 \label{subsec:sym-polaryzacja}
 
 Ochronę przed odwrotną polaryzacją, czyli idealną diodę, zbadano na tym
-samym modelu co zabezpieczenie nadnapięciowe. Tranzystor MOSFET idealnej
-diody nazwano dalej tranzystorem ochrony. Wyłącznik nadnapięciowy był
+samym modelu co zabezpieczenie nadnapięciowe. Wyłącznik nadnapięciowy był
 zamknięty, a~rezystor R15 dobrano tak, aby przy prawidłowej polaryzacji
 z~zasilacza płynął prąd około \SI{5}{\ampere}.
 
@@ -1346,14 +1345,14 @@ Następnie spadało do zera i~narastało w~czasie \SI{50}{\milli\second}
 do \SI{48}{\volt}. W~osobnej symulacji sprawdzono odwrotne podłączenie przy
 $-\SI{48}{\volt}$. Na rys.~\ref{fig:sym-polaryzacja} pokazano
 napięcie zasilacza i~kondensatorów elektrolitycznych, napięcie
-bramka--źródło tranzystora ochrony i~prąd zasilacza.
+bramka--źródło tranzystora diody idealnej i~prąd zasilacza.
 
 \begin{figure}[H]
   \centering
   \input{Pictures/5_Simulations/rys_pol}
   \caption{Odwrotne, a~następnie prawidłowe podłączenie zasilacza:
     napięcie zasilacza i~kondensatorów elektrolitycznych (u~góry),
-    napięcie bramka--źródło tranzystora ochrony (w~środku) i~prąd
+    napięcie bramka--źródło tranzystora diody idealnej (w~środku) i~prąd
     zasilacza (u~dołu)}
   \label{fig:sym-polaryzacja}
   \zrodlo{opracowanie własne w~programie LTspice}
@@ -1370,29 +1369,29 @@ bramka--źródło tranzystora ochrony i~prąd zasilacza.
     \midrule
     Prąd zasilacza                          & \SI{1,7}{\nano\ampere} & \SI{1,6}{\nano\ampere} \\
     Napięcie kondensatorów elektrolitycznych & \SI{2,9}{\milli\volt} & \SI{2,9}{\milli\volt} \\
-    Napięcie na tranzystorze ochrony           & $-\SI{48,0}{\volt}$ & $-\SI{100,0}{\volt}$ \\
+    Napięcie na tranzystorze diody idealnej           & $-\SI{48,0}{\volt}$ & $-\SI{100,0}{\volt}$ \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Prawidłowa polaryzacja, \SI{48}{\volt}, \SI{4,85}{\ampere}}} \\
-    Spadek napięcia na tranzystorze ochrony    & \multicolumn{2}{c}{\SI{0,35}{\volt}} \\
-    Moc tracona w~tranzystorze ochrony         & \multicolumn{2}{c}{\SI{1,7}{\watt}} \\
+    Spadek napięcia na tranzystorze diody idealnej    & \multicolumn{2}{c}{\SI{0,35}{\volt}} \\
+    Moc tracona w~tranzystorze diody idealnej         & \multicolumn{2}{c}{\SI{1,7}{\watt}} \\
     \bottomrule
   \end{tabular}
   \zrodlo{opracowanie własne}
 \end{table}
 
-Przy odwrotnej polaryzacji tranzystor ochrony pozostaje wyłączony,
+Przy odwrotnej polaryzacji tranzystor diody idealnej pozostaje wyłączony,
 a~jego napięcie bramka--źródło jest bliskie zera. Prąd zasilacza jest
 pomijalnie mały, kondensatory elektrolityczne pozostają nienaładowane,
-a~całe napięcie zasilacza odkłada się na tranzystorze ochrony
+a~całe napięcie zasilacza odkłada się na tranzystorze diody idealnej
 (tabela~\ref{tab:sym-polaryzacja}). Napięcie przebicia
 tranzystora, \SI{200}{\volt}, jest większe od wymaganych \SI{150}{\volt}
 (zależność~\eqref{eq:upol}).
 
-Po prawidłowym podłączeniu tranzystor ochrony załącza się, a~dioda
+Po prawidłowym podłączeniu tranzystor diody idealnej załącza się, a~dioda
 Zenera ogranicza jego napięcie bramka--źródło do około
 $-\SI{12}{\volt}$. Kondensatory elektrolityczne ładują się prądem
 o~wartości szczytowej około \SI{9}{\ampere}. W~stanie ustalonym spadek
-napięcia na tranzystorze ochrony i~moc w~nim tracona są małe
+napięcia na tranzystorze diody idealnej i~moc w~nim tracona są małe
 (tabela~\ref{tab:sym-polaryzacja}).
 
 
