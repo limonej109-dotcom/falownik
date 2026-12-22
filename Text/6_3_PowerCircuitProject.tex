@@ -785,7 +785,7 @@ $L_\mathrm{el}$ i~pojemność $C_\mathrm{fol}$ tworzą nietłumiony równoległy
 obwód rezonansowy, pobudzony ze stanu zerowego. Napięcie kondensatorów
 foliowych zmienia się wtedy sinusoidalnie, a~jego największy spadek jest
 równy iloczynowi skoku prądu i~impedancji charakterystycznej
-obwodu~\cite[podrozdz.~9-3-2]{mohan2003}: % SPRAWDZIĆ numer podrozdziału / strony w książce
+obwodu~\cite{mohan2003}:
 \begin{equation}
   \Delta U_\mathrm{fol} = \Delta I_\mathrm{DC} \sqrt{\frac{L_\mathrm{el}}{C_\mathrm{fol}}},
   \label{eq:dUf}
@@ -1558,8 +1558,17 @@ Ochronę zrealizowano jako idealną diodę, czyli tranzystor MOSFET
 sterowany tak, aby przewodził tylko przy prawidłowej polaryzacji
 zasilacza. W~porównaniu ze zwykłą diodą ma on znacznie mniejszy spadek
 napięcia w~stanie przewodzenia, dlatego traci mniej mocy przy prądzie
-zasilacza. Ochronę można ominąć, wkładając zworkę w~miejsce tranzystora
-ochrony.
+zasilacza. Zastosowano tranzystor z~kanałem typu p IXTH48P20P
+o~napięciu $U_\mathrm{DSS} = \SI{-200}{\volt}$, prądzie drenu
+$I_\mathrm{D25} = \SI{-48}{\ampere}$ i~rezystancji
+$R_\mathrm{DS(on)} \leq \SI{85}{\milli\ohm}$ przy
+$U_\mathrm{GS} = \SI{-10}{\volt}$~\cite{ixth48p20p}. Jego napięcie
+przebicia spełnia warunek~\eqref{eq:upol}. Bramką tranzystora steruje
+lustro prądowe z~dwóch tranzystorów pnp MMBTA92, które porównuje napięcie
+przed tranzystorem i~za nim. Dioda Zenera ogranicza napięcie
+bramka--źródło do \SI{12}{\volt}, czyli poniżej dopuszczalnych
+$\pm\SI{20}{\volt}$~\cite{ixth48p20p}. Ochronę można ominąć, wkładając
+zworkę w~miejsce tranzystora diody idealnej.
 
 % ---------------------------------------------------------------------
 \subsection{Zabezpieczenie nadprądowe}
@@ -1663,7 +1672,6 @@ gdzie:
   R_\mathrm{A2} & rezystancja rezystora sprzężenia zwrotnego i~rezystora
                   przy wejściu nieodwracającym (R19, R9).
 \end{conditions}
-% SPRAWDZIĆ: podrozdział i strona Horowitz cz. 1 (wzmacniacz różnicowy, rozdz. 4).
 
 Progi komparatora okienkowego wytwarza dzielnik z~rezystorów R25, R26
 i~R27, zasilany napięciami odniesienia $\pm U_\mathrm{5}$
