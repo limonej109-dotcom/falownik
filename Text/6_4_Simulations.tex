@@ -1145,12 +1145,7 @@ podtrzymuje wyłączenie.
 \subsubsection*{Czas zadziałania}
 
 Prąd skoczył od \SI{5}{\ampere} do \SI{20}{\ampere} w~czasie
-\SI{1}{\micro\second}. Tak szybki wzrost prądu występuje przy zwarciu na
-zaciskach mostka, przed filtrem wyjściowym, gdzie prąd ogranicza tylko
-indukcyjność przewodów. Przy zwarciu za filtrem prąd narasta wolno,
-z~szybkością około
-$U_\mathrm{DC}/L_\mathrm{f} = \SI{36}{\ampere\per\milli\second}$, tak
-jak przy rampie. W~tej samej symulacji, przed skokiem, w~czasie
+\SI{1}{\micro\second}. W~tej samej symulacji, przed skokiem, w~czasie
 opóźnienia po włączeniu zasilania wymuszono przeciążenie
 \SI{15}{\ampere} trwające \SI{10}{\milli\second}, aby sprawdzić, od
 kiedy zabezpieczenie działa.
@@ -1192,10 +1187,8 @@ opóźnienia po włączeniu nie wywołało zadziałania (tabela~\ref{tab:sym-oc}
 
 Czas zadziałania jest ponad dziesięciokrotnie dłuższy od oszacowanego
 w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}, ponieważ
-oszacowanie pomijało wzmacniacz pomiarowy. Przy zwarciu za filtrem prąd
-wzrasta w~tym czasie o~mniej niż \SI{0,1}{\ampere}. Przy zwarciu na
-zaciskach mostka, przy narastaniu jak w~symulacji, prąd przekroczy próg
-o~około \SI{28}{\ampere}, czyli dojdzie do około \SI{40}{\ampere}. Jest to
+oszacowanie pomijało wzmacniacz pomiarowy. Przy narastaniu takim jak
+w~symulacji prąd przekroczy w~tym czasie próg o~około \SI{28}{\ampere}, czyli dojdzie do około \SI{40}{\ampere}. Jest to
 dużo mniej niż dopuszczalny prąd impulsowy tranzystora \SI{200}{\ampere}
 (tabela~\ref{tab:mosfet}), więc czas zadziałania jest wystarczający.
 
