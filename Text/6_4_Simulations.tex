@@ -1029,45 +1029,21 @@ w~tabeli~\ref{tab:sym-fault}.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Po sygnale FAULT tranzystory przestają się przełączać i~nie załączają
-się ponownie, co widać na przebiegach napięcia dren--źródło
-(rys.~\ref{fig:sym-fault}c). W~gałęzi~a przewodzi dioda tranzystora $Q_1$,
-a~tranzystor $Q_2$ blokuje pełne napięcie DC-link. Największe napięcie
-dren--źródło po wyłączeniu wynosi \SI{51,0}{\volt}, czyli tyle co napięcie
-DC-link, i~jest dużo mniejsze od napięcia przebicia \SI{200}{\volt}.
+Po sygnale FAULT tranzystory przestają się przełączać
+(rys.~\ref{fig:sym-fault}c). Największe napięcie dren--źródło jest
+praktycznie równe napięciu DC-link i~dużo mniejsze od napięcia przebicia
+\SI{200}{\volt}.
 
-Prąd cewki odbiornika nie może zmienić się szybko, więc po wyłączeniu
-płynie dalej przez kondensator filtru i~przeładowuje go
-(rys.~\ref{fig:sym-fault}a). Dopóki diody przewodzą, kondensator filtru
-jest dołączony przez dławiki do napięcia DC-link i~tworzy z~nimi obwód
-rezonansowy o~częstotliwości
-$1/\bigl(2\pi\sqrt{L_\mathrm{f} C_\mathrm{f}}\bigr) \approx \SI{934}{\hertz}$.
-Napięcie na odbiorniku i~na kondensatorze filtru drga wokół napięcia
-DC-link (rys.~\ref{fig:sym-fault}b). Przy pominięciu tłumienia amplituda
-drgań jest równa różnicy tych napięć w~chwili wyłączenia, więc największe
-napięcie na odbiorniku wynosi:
-\begin{equation}
-  u_\mathrm{o,max} \approx 2U_\mathrm{DC} - u_\mathrm{o}(0)
-    = 2 \cdot \SI{47,35}{\volt} + \SI{9,0}{\volt} \approx \SI{104}{\volt},
-  \label{eq:fault-uo}
-\end{equation}
-gdzie:
-\begin{conditions}
-  u_\mathrm{o}(0) & napięcie na odbiorniku w~chwili sygnału FAULT.
-\end{conditions}
-W~symulacji napięcie dochodzi do \SI{99,6}{\volt}, czyli nieco ponad
-dwukrotności $U_\mathrm{DC}$, bo w~chwili wyłączenia napięcie na odbiorniku
-było ujemne. Prąd dławika chwilowo rośnie do \SI{13,0}{\ampere}, ale
-pozostaje mniejszy od prądu nasycenia dławika. Przez cały ten czas płynie
-w~tym samym kierunku i~ładuje kondensatory DC-link. Po \SI{2,1}{\milli\second} diody przestają
-przewodzić i~mostek zostaje odcięty. Pozostała energia oscyluje między
-cewką odbiornika a~kondensatorem filtru z~częstotliwością
-$1/\bigl(2\pi\sqrt{L_\mathrm{o} C_\mathrm{f}}\bigr) \approx \SI{287}{\hertz}$
-i~zanika w~rezystancji odbiornika. W~zależności od chwili wyłączenia
-napięcie na odbiorniku może więc przekroczyć $2U_\mathrm{DC}$, czyli
-\SI{200}{\volt} przy pracy z~napięciem \SI{100}{\volt}. Kondensator
-filtru (\SI{630}{\volt}) ma duży zapas, ale odbiornik i~przyrządy
-pomiarowe dołączone do wyjścia muszą wytrzymać takie napięcie.
+Prąd cewki odbiornika płynie dalej przez kondensator filtru i~przeładowuje
+go (rys.~\ref{fig:sym-fault}a), a~napięcie na odbiorniku drga wokół
+napięcia DC-link (rys.~\ref{fig:sym-fault}b). Dochodzi ono do
+\SI{99,6}{\volt}, czyli nieco ponad $2U_\mathrm{DC}$, a~prąd dławika do
+\SI{13,0}{\ampere}, czyli mniej niż prąd nasycenia dławika. Napięcie na
+odbiorniku jest proporcjonalne do napięcia DC-link, więc przy pracy
+z~napięciem \SI{100}{\volt} może przekroczyć \SI{200}{\volt}. Zabezpieczenie
+nadnapięciowe mierzy tylko napięcie DC-link, więc tego napięcia nie
+ogranicza. Kondensator filtru (\SI{630}{\volt}) ma duży zapas, ale odbiornik
+i~przyrządy pomiarowe dołączone do wyjścia muszą wytrzymać takie napięcie.
 
 \begin{table}[H]
   \centering
@@ -1079,37 +1055,31 @@ pomiarowe dołączone do wyjścia muszą wytrzymać takie napięcie.
     \textbf{Wielkość} & \textbf{Symulacja} & \textbf{Obliczenia}
       & \textbf{Rozdział~\ref{chap: Dobór elementów obwodu mocy falownika}: najgorszy przypadek / dopuszczalne} \\
     \midrule
-    \multicolumn{4}{@{}l}{\textit{Stan w~chwili FAULT: $i_L = \SI{-8,53}{\ampere}$, $i_\mathrm{o} = \SI{-9,76}{\ampere}$, $U_\mathrm{DC} = \SI{47,35}{\volt}$, $u_\mathrm{o} = \SI{-9,0}{\volt}$}} \\
+    \multicolumn{4}{@{}l}{\textit{Stan w~chwili FAULT: $i_\mathrm{o} = \SI{-9,76}{\ampere}$, $U_\mathrm{DC} = \SI{47,35}{\volt}$}} \\
     \midrule
     Największe napięcie DC-link              & \SI{50,28}{\volt} & \SI{50,64}{\volt} & \SI{129}{\volt} / \SI{160}{\volt} \\
     Największe napięcie dren--źródło tranzystora & \SI{51,0}{\volt} & \SI{50,6}{\volt} & \SI{143}{\volt} / \SI{200}{\volt} \\
-    Największe napięcie na odbiorniku i~kondensatorze filtru & \SI{99,6}{\volt} & \SI{104}{\volt} & -- / \SI{630}{\volt} \\
+    Największe napięcie na odbiorniku i~kondensatorze filtru & \SI{99,6}{\volt} & -- & -- / \SI{630}{\volt} \\
     Największy prąd dławika                  & \SI{13,0}{\ampere} & -- & -- / \SI{14}{\ampere} (nasycenie) \\
-    Częstotliwość drgań $L_\mathrm{f}$--$C_\mathrm{f}$ & \SI{937}{\hertz} & \SI{934}{\hertz} & \SI{934}{\hertz} \\
-    Częstotliwość drgań $L_\mathrm{o}$--$C_\mathrm{f}$ & \SI{287}{\hertz} & \SI{287}{\hertz} & -- \\
     Prąd zasilacza po wyłączeniu             & \SI{0,00}{\ampere} & \SI{0}{\ampere} & \SI{0}{\ampere} \\
-    Czas przewodzenia diod po FAULT          & \SI{2,1}{\milli\second} & -- & -- \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize Obliczenia dla warunków symulacji: napięcie DC-link
   i~dren--źródło z~zależności~\eqref{eq:energia-zwrot} dla
   $L = L_\mathrm{f} + L_\mathrm{o} = \SI{15,32}{\milli\henry}$,
-  $C_\mathrm{DC} = \SI{4,52}{\milli\farad}$ i~prądu odbiornika w~chwili FAULT;
-  napięcie na odbiorniku z~zależności~\eqref{eq:fault-uo};
-  częstotliwości $1/\bigl(2\pi\sqrt{LC_\mathrm{f}}\bigr)$. Ostatnia kolumna:
+  $C_\mathrm{DC} = \SI{4,52}{\milli\farad}$ i~prądu odbiornika w~chwili FAULT. Ostatnia kolumna:
   napięcie DC-link z~zależności~\eqref{eq:energia-zwrot} dla
   $U_\mathrm{OV} = \SI{120}{\volt}$, $L_\mathrm{o} = \SI{100}{\milli\henry}$
   i~\SI{10}{\ampere} w~konfiguracji K1 (tabela~\ref{tab:konfiguracje-dc}),
-  napięcie dren--źródło po dodaniu przepięcia~\eqref{eq:przepiecie-wynik},
-  częstotliwość $f_0$ z~tabeli~\ref{tab:filtr-warianty-C}
+  napięcie dren--źródło po dodaniu przepięcia~\eqref{eq:przepiecie-wynik}
   \zrodlo{opracowanie własne}
 \end{table}
 
 Największe napięcie DC-link jest nieco mniejsze od obliczonego
 z~zależności~\eqref{eq:energia-zwrot}, bo do kondensatorów wróciło około
 \SI{90}{\percent} energii zgromadzonej w~indukcyjnościach. Resztę pochłonęły
-rezystancje odbiornika i~dławików albo pozostała w~drganiach cewki
-odbiornika z~kondensatorem filtru. Zależność ta pomija straty, więc daje
+rezystancje odbiornika i~dławików albo pozostała w~cewce odbiornika
+i~kondensatorze filtru. Zależność ta pomija straty, więc daje
 oszacowanie z~zapasem. Napięcia wyznaczone z~niej dla najgorszego przypadku
 są mniejsze od dopuszczalnych (tabela~\ref{tab:sym-fault}), więc napięcie
 znamionowe kondensatorów i~napięcie przebicia tranzystorów dobrano poprawnie.
