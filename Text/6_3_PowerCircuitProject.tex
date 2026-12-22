@@ -1342,7 +1342,18 @@ do $I_\mathrm{DC,max} - \Delta I_{L,\mathrm{pp,max}}^{\mathrm{bip}}/2$.
 
 Zmniejszenie pojemności lub indukcyjności podwyższa częstotliwość
 rezonansową i~osłabia tłumienie harmonicznych
-(tabela~\ref{tab:filtr-warianty-C}). Wartości elementów dobrano tak, aby
+(tabela~\ref{tab:filtr-warianty-C}). W~tabeli podano też dobroć filtru
+obciążonego rezystancją odbiornika:
+\begin{equation}
+  Q = R_\mathrm{o} \sqrt{\frac{C_\mathrm{f}}{L_\mathrm{f}}},
+  \label{eq:dobroc}
+\end{equation}
+gdzie:
+\begin{conditions}
+  Q            & dobroć filtru, \\
+  R_\mathrm{o} & rezystancja odbiornika.
+\end{conditions}
+Wartości elementów dobrano tak, aby
 także w~najmniej korzystnym połączeniu częstotliwość rezonansowa była
 ponad trzykrotnie mniejsza od $f_\mathrm{s}$, a~filtr nie wzmacniał
 harmonicznych związanych z~przełączaniem. Jeden dławik w~każdym przewodzie
@@ -1355,29 +1366,32 @@ z~węzłem przełączającym mostka.
 
 \begin{table}[H]
   \centering
-  \caption{Częstotliwość rezonansowa i~tłumienie pierwszej grupy harmonicznych
-    w~wariantach filtru}
+  \caption{Częstotliwość rezonansowa, dobroć i~tłumienie pierwszej grupy
+    harmonicznych w~wariantach filtru}
   \label{tab:filtr-warianty-C}
   \small
-  \setlength{\tabcolsep}{3pt}
-  \begin{tabular}{@{}c c c c@{}}
+  \begin{tabular}{@{}c c c c c c@{}}
     \toprule
-    $L_\mathrm{f}$ & $C_\mathrm{f} = \SI{22}{\micro\farad}$ & $C_\mathrm{f} = \SI{10}{\micro\farad}$
-      & $C_\mathrm{f} = \SI{7,5}{\micro\farad}$ \\
+    $L_\mathrm{f}$ & $C_\mathrm{f}$ & $f_0$ & $Q$
+      & Tłumienie przy $f_\mathrm{s}$ & Tłumienie przy $2f_\mathrm{s}$ \\
     \midrule
-    \SI{1,32}{\milli\henry} & \SI{934}{\hertz}; \SI{-41}{\deci\bel} / \SI{-53}{\deci\bel}
-      & \SI{1,39}{\kilo\hertz}; \SI{-34}{\deci\bel} / \SI{-46}{\deci\bel}
-      & \SI{1,60}{\kilo\hertz}; \SI{-32}{\deci\bel} / \SI{-44}{\deci\bel} \\
-    \SI{0,88}{\milli\henry} & \SI{1,14}{\kilo\hertz}; \SI{-38}{\deci\bel} / \SI{-50}{\deci\bel}
-      & \SI{1,70}{\kilo\hertz}; \SI{-31}{\deci\bel} / \SI{-43}{\deci\bel}
-      & \SI{1,96}{\kilo\hertz}; \SI{-28}{\deci\bel} / \SI{-40}{\deci\bel} \\
-    \SI{0,44}{\milli\henry} & \SI{1,62}{\kilo\hertz}; \SI{-31}{\deci\bel} / \SI{-44}{\deci\bel}
-      & \SI{2,40}{\kilo\hertz}; \SI{-24}{\deci\bel} / \SI{-37}{\deci\bel}
-      & \SI{2,77}{\kilo\hertz}; \SI{-22}{\deci\bel} / \SI{-34}{\deci\bel} \\
+    \SI{1,32}{\milli\henry} & \SI{22}{\micro\farad} & \SI{934}{\hertz} & \num{0,62} & \SI{-41}{\deci\bel} & \SI{-53}{\deci\bel} \\
+     & \SI{10}{\micro\farad} & \SI{1,39}{\kilo\hertz} & \num{0,42} & \SI{-34}{\deci\bel} & \SI{-46}{\deci\bel} \\
+     & \SI{7,5}{\micro\farad} & \SI{1,60}{\kilo\hertz} & \num{0,36} & \SI{-32}{\deci\bel} & \SI{-44}{\deci\bel} \\
+    \midrule
+    \SI{0,88}{\milli\henry} & \SI{22}{\micro\farad} & \SI{1,14}{\kilo\hertz} & \num{0,76} & \SI{-38}{\deci\bel} & \SI{-50}{\deci\bel} \\
+     & \SI{10}{\micro\farad} & \SI{1,70}{\kilo\hertz} & \num{0,51} & \SI{-31}{\deci\bel} & \SI{-43}{\deci\bel} \\
+     & \SI{7,5}{\micro\farad} & \SI{1,96}{\kilo\hertz} & \num{0,44} & \SI{-28}{\deci\bel} & \SI{-40}{\deci\bel} \\
+    \midrule
+    \SI{0,44}{\milli\henry} & \SI{22}{\micro\farad} & \SI{1,62}{\kilo\hertz} & \num{1,07} & \SI{-31}{\deci\bel} & \SI{-44}{\deci\bel} \\
+     & \SI{10}{\micro\farad} & \SI{2,40}{\kilo\hertz} & \num{0,72} & \SI{-24}{\deci\bel} & \SI{-37}{\deci\bel} \\
+     & \SI{7,5}{\micro\farad} & \SI{2,77}{\kilo\hertz} & \num{0,63} & \SI{-22}{\deci\bel} & \SI{-34}{\deci\bel} \\
     \bottomrule
   \end{tabular}
-  \par\smallskip\footnotesize W~każdej komórce: częstotliwość rezonansowa $f_0$; tłumienie przy $f_\mathrm{s}$ (modulacja bipolarna)
-  / przy $2f_\mathrm{s}$ (modulacja unipolarna); $f_\mathrm{s} = \SI{10}{\kilo\hertz}$
+  \par\smallskip\footnotesize $f_0$: częstotliwość rezonansowa; $Q$: dobroć
+  z~zależności~\eqref{eq:dobroc} dla $R_\mathrm{o} = \SI{4,8}{\ohm}$;
+  tłumienie przy $f_\mathrm{s}$ dotyczy modulacji bipolarnej, a~przy
+  $2f_\mathrm{s}$ unipolarnej; $f_\mathrm{s} = \SI{10}{\kilo\hertz}$
   \zrodlo{opracowanie własne}
 \end{table}
 
