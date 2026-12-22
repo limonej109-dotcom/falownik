@@ -187,7 +187,7 @@
 \ProcessOptions
 
 \marginsize{25mm}{20mm}{15mm}{15mm}
-\setlength{\headheight}{14pt} 
+\setlength{\headheight}{14.5pt} 
 \pagestyle{fancy}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
