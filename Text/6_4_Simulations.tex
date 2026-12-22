@@ -1085,8 +1085,8 @@ tylko napięcie DC-link.
 \label{subsec:sym-oc}
 
 Zabezpieczenie nadprądowe zbadano na modelu
-z~rysunków~\ref{fig:model-wzmacniacz} i~\ref{fig:model-zabezpieczenia}.
-Prąd bocznika wymuszało źródło prądu. Przeprowadzono dwie próby: wolną
+z~rysunków~\ref{fig:model-wzmacniacz} i~\ref{fig:model-zabezpieczenia}
+(podrozdział~\ref{subsec:model-zabezpieczenia}). Przeprowadzono dwie próby: wolną
 rampę prądu, z~której odczytano progi zadziałania i~podtrzymanie sygnału
 OC, oraz skok prądu, z~którego odczytano czas zadziałania. Wyniki
 zestawiono w~tabeli~\ref{tab:sym-oc}.
@@ -1098,16 +1098,18 @@ zestawiono w~tabeli~\ref{tab:sym-oc}.
   \small
   \begin{tabular}{@{}L{70mm} C{35mm} C{35mm}@{}}
     \toprule
-    \textbf{Wielkość} & \textbf{Obliczenia} & \textbf{Symulacja} \\
+    \textbf{Wielkość} & \textbf{Symulacja} & \textbf{Rozdział~\ref{chap: Dobór elementów obwodu mocy falownika}} \\
     \midrule
-    Próg dla prądu dodatniego $I_\mathrm{OC+}$ & \SI{10,1}{\ampere}  & \SI{10,0}{\ampere} \\
-    Próg dla prądu ujemnego $I_\mathrm{OC-}$   & $-\SI{10,1}{\ampere}$ & $-\SI{10,0}{\ampere}$ \\
-    Czas $t_\mathrm{OC,sym}$                   & ---                 & \SI{1,85}{\micro\second} \\
-    Czas zadziałania toru $t_\mathrm{OC}$      & \SI{150}{\nano\second} & \SI{1,89}{\micro\second} \\
-    Opóźnienie działania po włączeniu zasilania & ---                 & \SI{125}{\milli\second} \\
-    Podtrzymanie sygnału OC po spadku prądu    & tak                 & tak \\
+    Próg dla prądu dodatniego $I_\mathrm{OC+}$ & \SI{10,0}{\ampere} & \SI{10,1}{\ampere} \\
+    Próg dla prądu ujemnego $I_\mathrm{OC-}$   & $-\SI{10,0}{\ampere}$ & $-\SI{10,1}{\ampere}$ \\
+    Czas zadziałania toru $t_\mathrm{OC}$      & \SI{1,89}{\micro\second} & \SI{150}{\nano\second} \\
+    Opóźnienie działania po włączeniu zasilania & \SI{125}{\milli\second} & --- \\
+    Podtrzymanie sygnału OC po spadku prądu    & tak & tak \\
     \bottomrule
   \end{tabular}
+  \par\smallskip\footnotesize Rozdział~\ref{chap: Dobór elementów obwodu mocy falownika}:
+  progi z~zależności~\eqref{eq:uoc-progi}, czas zadziałania
+  z~zależności~\eqref{eq:t-oc}
   \zrodlo{opracowanie własne}
 \end{table}
 
@@ -1132,8 +1134,10 @@ funkcji OR i~sygnał OC.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Zabezpieczenie zadziałało przy \SI{10,0}{\ampere} i~$-\SI{10,0}{\ampere}$,
-gdy napięcie wzmacniacza osiągnęło próg komparatora $\pm\SI{1,0}{\volt}$.
+Zabezpieczenie zadziałało, gdy napięcie wzmacniacza osiągnęło próg
+komparatora $\pm\SI{1,0}{\volt}$ (tabela~\ref{tab:sym-oc}). Próg jest
+o~\SI{0,1}{\ampere} mniejszy od obliczonego, ponieważ w~modelu napięcia
+odniesienia są idealne (podrozdział~\ref{subsec:model-zabezpieczenia}).
 Po spadku prądu poniżej progu wyjście funkcji OR wróciło do stanu
 wysokiego, a~sygnał OC pozostał w~stanie zadziałania, więc zatrzask
 podtrzymuje wyłączenie.
@@ -1168,9 +1172,7 @@ gdzie:
   t_\mathrm{ISO}, t_\mathrm{UCC} & opóźnienia izolatora cyfrowego
     i~sterownika bramkowego z~zależności~\eqref{eq:t-oc}.
 \end{conditions}
-Wynik porównano z~szacunkiem~\eqref{eq:t-oc}, który nie uwzględniał
-opóźnienia wzmacniacza pomiarowego. Prąd bocznika i~sygnał OC w~chwili
-skoku pokazano na rys.~\ref{fig:sym-oc-skok}.
+Prąd bocznika i~sygnał OC w~chwili skoku pokazano na rys.~\ref{fig:sym-oc-skok}.
 
 \begin{figure}[H]
   \centering
@@ -1181,13 +1183,21 @@ skoku pokazano na rys.~\ref{fig:sym-oc-skok}.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Sygnał OC zmienił stan \SI{1,85}{\micro\second} po przekroczeniu progu,
-więc czas zadziałania całego toru wynosi \SI{1,89}{\micro\second}.
+Sygnał OC zmienił stan \SI{1,85}{\micro\second} po przekroczeniu progu
+($t_\mathrm{OC,sym}$).
 Większą część tego czasu, \SI{1,66}{\micro\second}, zajmuje wzmacniacz
 pomiarowy, a~komparator, funkcja OR i~zatrzask około
 \SI{0,2}{\micro\second}. Przeciążenie \SI{15}{\ampere} w~czasie
-opóźnienia po włączeniu nie wywołało zadziałania. Zabezpieczenie zaczęło
-działać \SI{125}{\milli\second} po włączeniu zasilania.
+opóźnienia po włączeniu nie wywołało zadziałania (tabela~\ref{tab:sym-oc}).
+
+Czas zadziałania jest ponad dziesięciokrotnie dłuższy od oszacowanego
+w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}, ponieważ
+oszacowanie pomijało wzmacniacz pomiarowy. Przy zwarciu za filtrem prąd
+wzrasta w~tym czasie o~mniej niż \SI{0,1}{\ampere}. Przy zwarciu na
+zaciskach mostka, przy narastaniu jak w~symulacji, prąd przekroczy próg
+o~około \SI{28}{\ampere}, czyli dojdzie do około \SI{40}{\ampere}. Jest to
+dużo mniej niż dopuszczalny prąd impulsowy tranzystora \SI{200}{\ampere}
+(tabela~\ref{tab:mosfet}), więc czas zadziałania jest wystarczający.
 
 % ---------------------------------------------------------------------
 \subsection{Zabezpieczenie nadnapięciowe}
