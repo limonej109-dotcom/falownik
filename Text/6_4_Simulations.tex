@@ -428,7 +428,9 @@ Wielkości odczytywano poleceniami programu LTspice: \texttt{.meas} dla
 wartości chwilowych i~skutecznych oraz \texttt{.four} dla składowej
 podstawowej i~harmonicznych. Kompresję zapisywanych przebiegów wyłączono
 poleceniem \texttt{.options plotwinsize=0}, ponieważ zniekształca ona
-widma.
+widma. Tętnienia prądu dławika odczytywano z~prądu kondensatora filtru,
+ponieważ nie zawiera on prądu odbiornika, a~płyną przez niego prawie
+całe tętnienia.
 
 Współczynnik zawartości harmonicznych wyznaczano dla napięcia
 $u_\mathrm{AB}$, napięcia $u_\mathrm{o}$ i~prądu $i_\mathrm{o}$
@@ -894,7 +896,7 @@ różnice wynikają tylko z~uproszczeń przyjętych w~obliczeniach.
     Wartość skuteczna prądu kondensatorów $I_\mathrm{C}$ [A] & 3,05 & 4,66 & 3,68 & 5,38 & 5,69 & 6,82 \\
     Wartość skuteczna prądu kondensatora elektrolitycznego [A] (dop.~2,38) & 0,96 & -- & 1,17 & -- & 1,85 & -- \\
     Wartość skuteczna prądu kondensatora foliowego [A] (dop.~8) & 0,65 & -- & 0,68 & -- & 0,76 & -- \\
-    Największa wartość prądu dławika $i_L$ [A] (próg~10,1) & 9,14 & 9,0 & 9,40 & 9,3 & 10,35 & 10,4 \\
+    Największa wartość prądu dławika $i_L$ [A] (próg~10,1) & 9,14 & 9,0 & 9,40 & 9,4 & 10,35 & 10,4 \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize sym.: symulacja, obl.: obliczenia; $\hat{U}_{\mathrm{AB}(1)} = m_\mathrm{a} U_\mathrm{DC}$;
