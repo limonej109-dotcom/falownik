@@ -1472,23 +1472,28 @@ najwyżej $I_\mathrm{DC} = \SI{5}{\ampere}$
 (tabela~\ref{tab:parametry-elektryczne}), dlatego przyjęto bezpiecznik
 o~prądzie znamionowym $I_\mathrm{F} = \SI{8}{\ampere}$.
 
-Czas zadziałania zabezpieczenia nadprądowego wynika głównie z~opóźnień
-komparatora, izolatora cyfrowego i~sterownika bramkowego
-(podrozdziały~\ref{subsec:zab-oc} i~\ref{subsec:zab-fault}):
+Czas zadziałania zabezpieczenia nadprądowego jest sumą opóźnień elementów
+toru (podrozdziały~\ref{subsec:zab-oc} i~\ref{subsec:zab-fault}):
 \begin{equation}
-  t_\mathrm{OC} \approx t_\mathrm{K} + t_\mathrm{ISO} + t_\mathrm{UCC}
-  = \SI{110}{\nano\second} + \SI{18,5}{\nano\second} + \SI{23}{\nano\second}
-  \approx \SI{150}{\nano\second},
+  t_\mathrm{OC} \approx t_\mathrm{A} + t_\mathrm{K} + t_\mathrm{Z}
+    + 2\,t_\mathrm{ISO} + t_\mathrm{OR} + t_\mathrm{UCC}
+  \approx \SI{1,9}{\micro\second},
   \label{eq:t-oc}
 \end{equation}
 gdzie:
 \begin{conditions}
   t_\mathrm{OC}  & czas zadziałania zabezpieczenia nadprądowego, \\
+  t_\mathrm{A}   & czas reakcji wzmacniacza pomiarowego OPA192 z~kondensatorem
+                   filtrującym na wejściu, \\
   t_\mathrm{K}   & opóźnienie komparatora TLV1842~\cite[s.~8]{tlv1842}, \\
-  t_\mathrm{ISO} & opóźnienie izolatora ISO7720~\cite[s.~17]{iso7720}, \\
+  t_\mathrm{Z}   & opóźnienie funkcji OR na tranzystorach i~zatrzasku, \\
+  t_\mathrm{ISO} & opóźnienie izolatora cyfrowego~\cite[s.~17]{iso7720}; sygnał
+                   przechodzi przez dwa izolatory, \\
+  t_\mathrm{OR}  & opóźnienie bramki OR wytwarzającej sygnał FAULT, \\
   t_\mathrm{UCC} & opóźnienie sterownika UCC27511A~\cite[s.~7]{ucc27511a}.
 \end{conditions}
-% SPRAWDZIĆ: t_OC nie uwzględnia izolatora cyfrowego kanału sterownika (typ do uzupełnienia).
+Największą część tego czasu zajmuje wzmacniacz pomiarowy, ponieważ
+kondensator filtrujący na jego wejściu zawęża pasmo.
 
 Zastosowano bezpiecznik zwłoczny Schurter SPT 5$\times$20 o~prądzie
 znamionowym \SI{8}{\ampere} (0001.2513). Nawet przy prądzie

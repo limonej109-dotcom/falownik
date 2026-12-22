@@ -1102,7 +1102,8 @@ zestawiono w~tabeli~\ref{tab:sym-oc}.
     \midrule
     Próg dla prądu dodatniego $I_\mathrm{OC+}$ & \SI{10,0}{\ampere} & \SI{10,1}{\ampere} \\
     Próg dla prądu ujemnego $I_\mathrm{OC-}$   & $-\SI{10,0}{\ampere}$ & $-\SI{10,1}{\ampere}$ \\
-    Czas zadziałania toru $t_\mathrm{OC}$      & \SI{1,89}{\micro\second} & \SI{150}{\nano\second} \\
+    Czas zadziałania detekcji $t_\mathrm{OC,sym}$ & \SI{1,85}{\micro\second} & --- \\
+    Czas zadziałania całego toru $t_\mathrm{OC}$ & --- & \SI{1,9}{\micro\second} \\
     Podtrzymanie sygnału OC po spadku prądu    & tak & tak \\
     \bottomrule
   \end{tabular}
@@ -1143,23 +1144,13 @@ podtrzymuje wyłączenie.
 Prąd skoczył od \SI{5}{\ampere} do \SI{20}{\ampere} w~czasie
 \SI{1}{\micro\second}.
 
-Czas zadziałania w~symulacji $t_\mathrm{OC,sym}$ mierzono od chwili,
+Czas zadziałania detekcji $t_\mathrm{OC,sym}$ mierzono od chwili,
 w~której prąd bocznika przekracza próg modelu \SI{10,0}{\ampere}
-(podrozdział~\ref{subsec:model-zabezpieczenia}), do chwili, w~której sygnał OC spada do
-połowy napięcia zasilania logiki. Model nie obejmuje izolatorów
-cyfrowych i~sterowników bramkowych, dlatego czas zadziałania całego toru
-wyznaczono jako:
-\begin{equation}
-  t_\mathrm{OC} = t_\mathrm{OC,sym} + t_\mathrm{ISO} + t_\mathrm{UCC},
-  \label{eq:t-oc-sym}
-\end{equation}
-gdzie:
-\begin{conditions}
-  t_\mathrm{OC,sym} & czas od przekroczenia progu do zmiany sygnału OC
-    odczytany z~symulacji, \\
-  t_\mathrm{ISO}, t_\mathrm{UCC} & opóźnienia izolatora cyfrowego
-    i~sterownika bramkowego z~zależności~\eqref{eq:t-oc}.
-\end{conditions}
+(podrozdział~\ref{subsec:model-zabezpieczenia}), do chwili, w~której
+sygnał OC spada do połowy napięcia zasilania logiki. Model nie obejmuje
+izolatorów cyfrowych, bramki OR i~sterowników bramkowych, więc symulacja
+daje tylko czas zadziałania detekcji, czyli wzmacniacza, komparatora
+i~zatrzasku.
 Prąd bocznika i~sygnał OC w~chwili skoku pokazano na rys.~\ref{fig:sym-oc-skok}.
 
 \begin{figure}[H]
@@ -1171,15 +1162,15 @@ Prąd bocznika i~sygnał OC w~chwili skoku pokazano na rys.~\ref{fig:sym-oc-skok
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Sygnał OC zmienił stan \SI{1,85}{\micro\second} po przekroczeniu progu
-($t_\mathrm{OC,sym}$).
+Sygnał OC zmienił stan \SI{1,85}{\micro\second} po przekroczeniu progu.
 Większą część tego czasu, \SI{1,66}{\micro\second}, zajmuje wzmacniacz
 pomiarowy, a~komparator, funkcja OR i~zatrzask około
 \SI{0,2}{\micro\second}.
 
-Czas zadziałania jest ponad dziesięciokrotnie dłuższy od oszacowanego
-w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}, ponieważ
-oszacowanie pomijało wzmacniacz pomiarowy. Czas zadziałania jest wystarczający dla naszego układu.
+Pozostałe elementy toru (izolatory, bramka OR, sterownik) są dużo
+szybsze, więc czas zadziałania detekcji z~symulacji jest zgodny
+z~czasem zadziałania całego toru oszacowanym
+zależnością~\eqref{eq:t-oc}. Czas zadziałania jest wystarczający dla naszego układu.
 
 % ---------------------------------------------------------------------
 \subsection{Zabezpieczenie nadnapięciowe}
