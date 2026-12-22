@@ -1002,21 +1002,17 @@ jedności, bo wtedy szczyt prądu wypada tam, gdzie tętnienia są najmniejsze
 \label{subsec:sym-fault}
 
 Po zadziałaniu zabezpieczenia sygnał FAULT wyłącza jednocześnie wszystkie
-tranzystory mostka (podrozdział~\ref{subsec:zab-fault}). Prąd odbiornika
-indukcyjnego nie może zaniknąć natychmiast, więc płynie dalej przez diody
-zwrotne tranzystorów do DC-link. Zasilacz nie może pobierać prądu, dlatego
-energia zgromadzona w~indukcyjnościach ładuje kondensatory DC-link
-i~podnosi ich napięcie. Wzrost napięcia oszacowano w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}
-zależnością~\eqref{eq:energia-zwrot}, na której oparto dobór napięcia
-znamionowego kondensatorów.
+tranzystory mostka (podrozdział~\ref{subsec:zab-fault}), a~energia
+zgromadzona w~indukcyjnościach wraca do kondensatorów DC-link
+(podrozdział~\ref{subsec:kondensator-elektrolityczny}). Badanie sprawdza
+oszacowanie wzrostu napięcia z~zależności~\eqref{eq:energia-zwrot}.
 
 Badanie przeprowadzono na modelu z~odbiornikiem L z~podrozdziału~\ref{subsec:sym-obciazenia}
 ($L_\mathrm{o} = \SI{14}{\milli\henry}$, \SI{1}{\ohm}), przy modulacji
 bipolarnej i~konfiguracji K1 baterii kondensatorów. Sygnał FAULT
 wymuszono zmianą sygnału OC na wejściu izolatora cyfrowego w~stanie
 ustalonym, w~pobliżu szczytu prądu dławika. Sygnał przechodzi przez cały
-tor z~modelu (izolator, tranzystor sumujący sygnały OC i~OV, izolatory
-kanałów, wejścia IN$-$ sterowników). Przebiegi pokazano na rys.~\ref{fig:sym-fault}, a~wyniki zestawiono
+tor wyłączania opisany w~podrozdziale~\ref{subsec:zab-fault}. Przebiegi pokazano na rys.~\ref{fig:sym-fault}, a~wyniki zestawiono
 w~tabeli~\ref{tab:sym-fault}.
 
 \begin{figure}[H]
