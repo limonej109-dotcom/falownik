@@ -1050,39 +1050,31 @@ i~przyrządy pomiarowe dołączone do wyjścia muszą wytrzymać takie napięcie
   \caption{Wyłączenie mostka sygnałem FAULT w~porównaniu z~obliczeniami}
   \label{tab:sym-fault}
   \small
-  \begin{tabular}{@{}L{54mm} C{22mm} C{22mm} C{46mm}@{}}
+  \begin{tabular}{@{}L{66mm} C{28mm} C{50mm}@{}}
     \toprule
-    \textbf{Wielkość} & \textbf{Symulacja} & \textbf{Obliczenia}
+    \textbf{Wielkość} & \textbf{Symulacja}
       & \textbf{Rozdział~\ref{chap: Dobór elementów obwodu mocy falownika}: najgorszy przypadek / dopuszczalne} \\
     \midrule
-    \multicolumn{4}{@{}l}{\textit{Stan w~chwili FAULT: $i_\mathrm{o} = \SI{-9,76}{\ampere}$, $U_\mathrm{DC} = \SI{47,35}{\volt}$}} \\
-    \midrule
-    Największe napięcie DC-link              & \SI{50,28}{\volt} & \SI{50,64}{\volt} & \SI{129}{\volt} / \SI{160}{\volt} \\
-    Największe napięcie dren--źródło tranzystora & \SI{51,0}{\volt} & \SI{50,6}{\volt} & \SI{143}{\volt} / \SI{200}{\volt} \\
-    Największe napięcie na odbiorniku i~kondensatorze filtru & \SI{99,6}{\volt} & -- & -- / \SI{630}{\volt} \\
-    Największy prąd dławika                  & \SI{13,0}{\ampere} & -- & -- / \SI{14}{\ampere} (nasycenie) \\
-    Prąd zasilacza po wyłączeniu             & \SI{0,00}{\ampere} & \SI{0}{\ampere} & \SI{0}{\ampere} \\
+    Największe napięcie DC-link              & \SI{50,28}{\volt} & \SI{129}{\volt} / \SI{160}{\volt} \\
+    Największe napięcie dren--źródło tranzystora & \SI{51,0}{\volt} & \SI{143}{\volt} / \SI{200}{\volt} \\
+    Największe napięcie na odbiorniku i~kondensatorze filtru & \SI{99,6}{\volt} & -- / \SI{630}{\volt} \\
+    Największy prąd dławika                  & \SI{13,0}{\ampere} & -- / \SI{14}{\ampere} (nasycenie) \\
+    Prąd zasilacza po wyłączeniu             & \SI{0,00}{\ampere} & \SI{0}{\ampere} \\
     \bottomrule
   \end{tabular}
-  \par\smallskip\footnotesize Obliczenia dla warunków symulacji: napięcie DC-link
-  i~dren--źródło z~zależności~\eqref{eq:energia-zwrot} dla
-  $L = L_\mathrm{f} + L_\mathrm{o} = \SI{15,32}{\milli\henry}$,
-  $C_\mathrm{DC} = \SI{4,52}{\milli\farad}$ i~prądu odbiornika w~chwili FAULT. Ostatnia kolumna:
-  napięcie DC-link z~zależności~\eqref{eq:energia-zwrot} dla
-  $U_\mathrm{OV} = \SI{120}{\volt}$, $L_\mathrm{o} = \SI{100}{\milli\henry}$
-  i~\SI{10}{\ampere} w~konfiguracji K1 (tabela~\ref{tab:konfiguracje-dc}),
-  napięcie dren--źródło po dodaniu przepięcia~\eqref{eq:przepiecie-wynik}
+  \par\smallskip\footnotesize Ostatnia kolumna: napięcie DC-link
+  z~zależności~\eqref{eq:energia-zwrot} dla $U_\mathrm{OV} = \SI{120}{\volt}$,
+  $L_\mathrm{o} = \SI{100}{\milli\henry}$ i~\SI{10}{\ampere} w~konfiguracji K1
+  (tabela~\ref{tab:konfiguracje-dc}), napięcie dren--źródło po dodaniu
+  przepięcia~\eqref{eq:przepiecie-wynik}
   \zrodlo{opracowanie własne}
 \end{table}
 
-Największe napięcie DC-link jest nieco mniejsze od obliczonego
-z~zależności~\eqref{eq:energia-zwrot}, bo do kondensatorów wróciło około
-\SI{90}{\percent} energii zgromadzonej w~indukcyjnościach. Resztę pochłonęły
-rezystancje odbiornika i~dławików albo pozostała w~cewce odbiornika
-i~kondensatorze filtru. Zależność ta pomija straty, więc daje
-oszacowanie z~zapasem. Napięcia wyznaczone z~niej dla najgorszego przypadku
-są mniejsze od dopuszczalnych (tabela~\ref{tab:sym-fault}), więc napięcie
-znamionowe kondensatorów i~napięcie przebicia tranzystorów dobrano poprawnie.
+Napięcia DC-link i~dren--źródło z~symulacji są dużo mniejsze od
+wyznaczonych w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}
+dla najgorszego przypadku, a~te są mniejsze od dopuszczalnych
+(tabela~\ref{tab:sym-fault}). Napięcie znamionowe kondensatorów i~napięcie
+przebicia tranzystorów dobrano więc poprawnie.
 
 \FloatBarrier
 
