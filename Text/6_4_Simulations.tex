@@ -1284,7 +1284,10 @@ sterującego. Większą część tego czasu zajmuje wyłączanie tranzystorów
 bipolarnych układu sterowania, a~dopiero potem rozładowanie bramki.
 W~stanie załączenia dioda Zenera ogranicza napięcie bramka--źródło do
 \SI{-11,9}{\volt}, a~po rozwarciu napięcie to spada do zera, więc
-tranzystor jest w~pełni wyłączony.
+tranzystor jest w~pełni wyłączony. Sterowniki bramkowe wyłączają tranzystory mostka
+sygnałem FAULT wcześniej, po około \SI{0,3}{\micro\second}
+(zależność~\eqref{eq:t-oc}), a~napięcie DC-link narasta wolno, więc czas
+rozwarcia wyłącznika jest wystarczający.
 
 \subsubsection*{Zwrot energii przez diodę wewnętrzną wyłącznika}
 
