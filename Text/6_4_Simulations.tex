@@ -1119,8 +1119,8 @@ Od chwili \SI{150}{\milli\second}, gdy zatrzask już działał, prąd narastał
 liniowo od zera do \SI{15}{\ampere} w~czasie \SI{15}{\milli\second},
 a~w~osobnej symulacji do $-\SI{15}{\ampere}$, po czym spadał do zera.
 Na rys.~\ref{fig:sym-oc-rampa} pokazano napięcie wyjściowe
-wzmacniacza $u_\mathrm{wzm}$ na tle progów komparatorów oraz wyjście
-funkcji OR i~sygnał OC.
+wzmacniacza $u_\mathrm{wzm}$ na tle progów komparatorów oraz napięcie
+kolektorów tranzystorów funkcji OR $u_\mathrm{C}$ i~sygnał OC.
 
 \begin{figure}[H]
   \centering
@@ -1135,7 +1135,7 @@ Zabezpieczenie zadziałało, gdy napięcie wzmacniacza osiągnęło próg
 komparatora $\pm\SI{1,0}{\volt}$ (tabela~\ref{tab:sym-oc}). Próg jest
 o~\SI{0,1}{\ampere} mniejszy od obliczonego, ponieważ w~modelu napięcia
 odniesienia są idealne (podrozdział~\ref{subsec:model-zabezpieczenia}).
-Po spadku prądu poniżej progu wyjście funkcji OR wróciło do stanu
+Po spadku prądu poniżej progu napięcie kolektorów wróciło do stanu
 wysokiego, a~sygnał OC pozostał w~stanie zadziałania, więc zatrzask
 podtrzymuje wyłączenie.
 
@@ -1213,7 +1213,8 @@ Od chwili \SI{200}{\milli\second}, gdy zatrzask już działał, napięcie
 DC-link narastało liniowo od \SI{48}{\volt} do \SI{130}{\volt}, po czym
 spadało do \SI{48}{\volt}.
 W~osobnej symulacji powtórzono próbę dla napięcia ujemnego. Na rys.~\ref{fig:sym-ov} pokazano napięcie wyjściowe dzielnika
-$u_\mathrm{dz}$ na tle progów komparatorów oraz wyjście funkcji OR
+$u_\mathrm{dz}$ na tle progów komparatorów oraz napięcie kolektorów
+tranzystorów funkcji OR $u_\mathrm{C}$
 i~sygnał OV.
 
 \begin{figure}[H]
@@ -1230,7 +1231,7 @@ Zabezpieczenie zadziałało, gdy napięcie dzielnika osiągnęło próg
 komparatora (tabela~\ref{tab:sym-ov}). Próg jest niższy od obliczonego,
 ponieważ w~modelu napięcia odniesienia są idealne
 (podrozdział~\ref{subsec:model-zabezpieczenia}). Po spadku
-napięcia poniżej progu wyjście funkcji OR wróciło do stanu wysokiego,
+napięcia poniżej progu napięcie kolektorów wróciło do stanu wysokiego,
 a~sygnał OV pozostał w~stanie zadziałania, więc zatrzask podtrzymuje
 wyłączenie.
 
