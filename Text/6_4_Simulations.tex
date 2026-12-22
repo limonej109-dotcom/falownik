@@ -1059,7 +1059,6 @@ i~przyrządy pomiarowe dołączone do wyjścia muszą wytrzymać takie napięcie
     Największe napięcie dren--źródło tranzystora & \SI{51,0}{\volt} & \SI{143}{\volt} / \SI{200}{\volt} \\
     Największe napięcie na odbiorniku i~kondensatorze filtru & \SI{99,6}{\volt} & -- / \SI{630}{\volt} \\
     Największy prąd dławika                  & \SI{13,0}{\ampere} & -- / \SI{14}{\ampere} (nasycenie) \\
-    Prąd zasilacza po wyłączeniu             & \SI{0,00}{\ampere} & \SI{0}{\ampere} \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize Ostatnia kolumna: napięcie DC-link
@@ -1070,11 +1069,14 @@ i~przyrządy pomiarowe dołączone do wyjścia muszą wytrzymać takie napięcie
   \zrodlo{opracowanie własne}
 \end{table}
 
-Napięcia DC-link i~dren--źródło z~symulacji są dużo mniejsze od
-wyznaczonych w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}
-dla najgorszego przypadku, a~te są mniejsze od dopuszczalnych
-(tabela~\ref{tab:sym-fault}). Napięcie znamionowe kondensatorów i~napięcie
-przebicia tranzystorów dobrano więc poprawnie.
+Symulację przeprowadzono przy napięciu \SI{48}{\volt} i~odbiorniku
+\SI{14}{\milli\henry}, a~wartości
+z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika} wyznaczono
+dla najgorszego przypadku, czyli \SI{120}{\volt} i~\SI{100}{\milli\henry},
+więc nie można ich porównać wprost. Symulacja potwierdza jednak założenia
+zależności~\eqref{eq:energia-zwrot}: energia z~indukcyjności wraca do
+kondensatorów DC-link, zasilacz jej nie przejmuje, a~tranzystory blokują
+tylko napięcie DC-link.
 
 \FloatBarrier
 
