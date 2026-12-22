@@ -223,6 +223,7 @@ zasilania.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 \end{landscape}
+% SPRAWDZIĆ: Q1 w modelu to BCP53-16, na schemacie płytki (Q28) MMBTA92.
 
 W~modelu filtru wejściowego wyłącznikiem nadnapięciowym steruje źródło
 napięcia. Dzięki temu pracę wyłącznika można badać niezależnie od układu
@@ -1037,12 +1038,17 @@ Prąd cewki odbiornika płynie dalej przez kondensator filtru i~przeładowuje
 go (rys.~\ref{fig:sym-fault}a), a~napięcie na odbiorniku drga wokół
 napięcia DC-link (rys.~\ref{fig:sym-fault}b). Dochodzi ono do
 \SI{99,6}{\volt}, czyli nieco ponad $2U_\mathrm{DC}$, a~prąd dławika do
-\SI{13,0}{\ampere}, czyli mniej niż prąd nasycenia dławika. Napięcie na
-odbiorniku jest proporcjonalne do napięcia DC-link, więc przy pracy
-z~napięciem \SI{100}{\volt} może przekroczyć \SI{200}{\volt}. Zabezpieczenie
-nadnapięciowe mierzy tylko napięcie DC-link, więc tego napięcia nie
-ogranicza. Kondensator filtru (\SI{630}{\volt}) ma duży zapas, ale odbiornik
-i~przyrządy pomiarowe dołączone do wyjścia muszą wytrzymać takie napięcie.
+\SI{13,0}{\ampere}, czyli mniej niż prąd nasycenia dławika. Przy tym samym
+odbiorniku napięcia i~prądy w~obwodzie rosną proporcjonalnie do napięcia
+DC-link. Przy pracy z~napięciem \SI{100}{\volt} napięcie na odbiorniku
+może więc przekroczyć \SI{200}{\volt}, a~prąd dławika prąd nasycenia
+\SI{14}{\ampere}. Zabezpieczenie nadnapięciowe mierzy tylko napięcie
+DC-link, więc napięcia na odbiorniku nie ogranicza. Kondensator filtru
+(\SI{630}{\volt}) ma duży zapas, ale odbiornik i~przyrządy pomiarowe
+dołączone do wyjścia muszą wytrzymać takie napięcie. Przy napięciu DC-link
+większym niż w~badaniu należy więc zwiększyć impedancję odbiornika
+indukcyjnego, tak aby największy prąd dławika nie przekroczył prądu
+nasycenia.
 
 \begin{table}[H]
   \centering
