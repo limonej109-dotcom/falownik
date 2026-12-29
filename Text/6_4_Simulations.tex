@@ -16,34 +16,18 @@ zamodelowano osobno, a~modele opisano w~kolejnych podrozdziałach.
 
 Schemat modelu obwodu mocy pokazano na
 rysunku~\ref{fig:model-obwod-mocy}. Odwzorowuje on stanowisko od zacisków
-zasilacza do odbiornika. Modulator, zasilacze pomocnicze, izolatory cyfrowe
-i~sterowniki bramkowe przedstawiono na nim jako bloki. Cztery kanały
-sterowania mają jednakową budowę, dlatego na
-rys.~\ref{fig:model-obwod-mocy}b pokazano tylko jeden z~nich.
+zasilacza do odbiornika. Układ sterowania przedstawiono na
+rys.~\ref{fig:model-sterowanie}, a~zasilanie i~obwody sygnałów zabezpieczeń na
+rys.~\ref{fig:model-zasilanie}. Modulator, zasilacze pomocnicze, izolatory
+cyfrowe i~sterowniki bramkowe pokazano na nich jako bloki.
 
-% Schemat szeroki: zawartość strony obrócona o 90° (lscape), aby etykiety były czytelne.
-\begin{landscape}
-\begin{figure}[p]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_obwod_mocy.pdf}\\[-2pt]
-  {\footnotesize a)}\\[4pt]
-  \begin{minipage}[b]{0.54\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_sterownik_kanal.pdf}\\[2pt]
-    {\footnotesize b)}
-  \end{minipage}\hfill
-  \begin{minipage}[b]{0.34\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_zasilanie.pdf}\\[2pt]
-    {\footnotesize c)}
-  \end{minipage}
-  \caption{Model obwodu mocy z~filtrami: a)~obwód mocy i~modulator,
-    b)~jeden z~czterech kanałów sterowania, c)~zasilacze pomocnicze, izolator
-    i~suma sygnałów OC i~OV}
+  \includegraphics[width=\textwidth]{Pictures/5_Simulations/model_obwod_mocy.pdf}
+  \caption{Model obwodu mocy z~filtrami}
   \label{fig:model-obwod-mocy}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
-\end{landscape}
 
 Zasilacz zastąpiono idealnym źródłem napięcia stałego o~rezystancji
 wewnętrznej \SI{50}{\milli\ohm}, połączonym z~DC-link przez indukcyjność
@@ -94,7 +78,61 @@ w~uproszczeniu. Zasila je model izolowanego zasilacza kanału, dlatego napięcie
 bramka--źródło wynosi $+\SI{12}{\volt}$ w~stanie załączenia
 i~$-\SI{5}{\volt}$ w~stanie wyłączenia. Rezystory bramkowe
 przyjęto takie jak na płytce: $R_\mathrm{G,on} = \SI{10}{\ohm}$ na
-wyjściu OUTH i~$R_\mathrm{G,off} = \SI{5}{\ohm}$ na wyjściu OUTL.
+wyjściu OUTH i~$R_\mathrm{G,off} = \SI{5}{\ohm}$ na wyjściu OUTL. Cztery
+kanały sterowania mają jednakową budowę, dlatego na
+rys.~\ref{fig:model-sterowanie}b pokazano tylko jeden z~nich.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.38\textwidth]{Pictures/5_Simulations/model_modulator.pdf}\\[2pt]
+  {\footnotesize a)}\\[8pt]
+  \includegraphics[width=\textwidth]{Pictures/5_Simulations/model_sterownik_kanal.pdf}\\[2pt]
+  {\footnotesize b)}
+  \caption{Model układu sterowania: a)~modulator PWM, b)~jeden z~czterech
+    kanałów sterownika bramkowego}
+  \label{fig:model-sterowanie}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+
+Kanały sterowania są zasilane napięciem \SI{15}{\volt}, a~zabezpieczenia
+i~strona mikrokontrolera mają własne izolowane zasilacze
+(rys.~\ref{fig:model-zasilanie}). Sygnały OC i~OV zadają źródła napięcia.
+Przechodzą one przez izolator cyfrowy, a~następnie są sumowane w~sygnał
+FAULT, który wyłącza sterowniki bramkowe.
+
+\begin{figure}[tbp]
+  \centering
+  \begin{minipage}[b]{0.29\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_zasilacz_15v.pdf}\\[2pt]
+    {\footnotesize a)}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.313\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_zas_zabezpieczen.pdf}\\[2pt]
+    {\footnotesize b)}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.34\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_zas_mikrokontrolera.pdf}\\[2pt]
+    {\footnotesize c)}
+  \end{minipage}\\[10pt]
+  \begin{minipage}[b]{0.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_izolator.pdf}\\[2pt]
+    {\footnotesize d)}
+  \end{minipage}\hspace{0.08\textwidth}
+  \begin{minipage}[b]{0.36\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_suma_sygnalow.pdf}\\[2pt]
+    {\footnotesize e)}
+  \end{minipage}
+  \caption{Model zasilania i~sygnałów zabezpieczeń: a)~zasilacz
+    \SI{15}{\volt}, b)~zasilacz zabezpieczeń, c)~zasilacz strony
+    mikrokontrolera, d)~izolator sygnałów OC i~OV, e)~suma sygnałów OC i~OV}
+  \label{fig:model-zasilanie}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
 
 Filtr wyjściowy LC odwzorowano zgodnie
 z~podrozdziałem~\ref{sec: Dobór filtra wyjściowego LC}. W~modelu
@@ -111,7 +149,7 @@ Odbiornikiem jest rezystor $R_\mathrm{o}$. W~badaniu wpływu obciążenia
 (podrozdział~\ref{subsec:sym-obciazenia}) dołączano do niego szeregowo
 indukcyjność $L_\mathrm{o}$.
 
-\begin{table}[H]
+\begin{table}[tbp]
   \centering
   \caption{Parametry elementów biernych w~modelu obwodu mocy}
   \label{tab:model-pasozytnicze}
