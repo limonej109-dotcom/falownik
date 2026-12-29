@@ -1430,8 +1430,9 @@ $T_\mathrm{A} = \SI{25}{\celsius}$.
 
 \subsubsection*{Radiator mostka}
 
-Czas przełączania tranzystora wynika z~ładunku bramka--dren, który
-sterownik dostarcza przez rezystory bramkowe~\cite[s.~21]{ucc27511a}:
+Czas przełączania tranzystora jest równy ładunkowi bramka--dren
+podzielonemu przez prąd bramki~\cite[s.~21]{ucc27511a}. Prąd ten wynika
+z~napięcia na rezystorze bramkowym, więc:
 \begin{equation}
   t_\mathrm{p} = Q_\mathrm{GD} \left(
       \frac{R_\mathrm{G,on}}{U_\mathrm{GS(on)} - U_\mathrm{pl}}
@@ -1454,9 +1455,10 @@ gdzie:
 Straty przewodzenia obliczono dla temperatury złącza \SI{100}{\celsius},
 w~której rezystancja przewodzenia jest 1,8 razy większa niż
 w~\SI{25}{\celsius}~\cite[s.~3]{irfp260m}. Straty łączeniowe są
-proporcjonalne do częstotliwości przełączania~\cite[s.~28]{mohan2012},
-a~średni prąd przełączany przez tranzystor wynosi $\hat{I}_\mathrm{o}/\pi$.
-Straty jednego tranzystora wynoszą więc:
+proporcjonalne do częstotliwości przełączania. Tranzystor przełącza prąd
+wyjściowy tylko przez jeden półokres sinusoidy, więc średnia wartość tego
+prądu wynosi $\hat{I}_\mathrm{o}/\pi$. Straty jednego tranzystora są sumą
+strat przewodzenia i~łączeniowych~\cite[s.~28, wzory (2.2b) i~(2.3)]{mohan2012}:
 \begin{equation}
   \begin{aligned}
     P_\mathrm{Q} &= I_\mathrm{Q,rms}^2\, k_\mathrm{T}\, R_\mathrm{DS(on)}
@@ -1478,7 +1480,8 @@ gdzie:
 
 Cztery tranzystory mostka mają wspólny radiator. Dla dopuszczalnej
 temperatury złącza $T_\mathrm{J,max} = \SI{125}{\celsius}$ jego
-rezystancja termiczna musi spełniać warunek~\cite[s.~32]{mohan2012}:
+rezystancja termiczna, wyznaczona z~zależności na temperaturę
+złącza~\cite[s.~32, wzór (2.7)]{mohan2012}, musi spełniać warunek:
 \begin{equation}
   R_\mathrm{thRA} \leq
     \frac{T_\mathrm{J,max} - T_\mathrm{A}
@@ -1507,7 +1510,8 @@ Tranzystor diody idealnej i~wyłącznik nadnapięciowy (oba typu IXTH48P20P)
 nie przełączają się podczas normalnej pracy, więc występują w~nich tylko
 straty przewodzenia. Przez pierwszy płynie prąd zasilacza, a~przez drugi
 prąd mostka~\eqref{eq:Ic}. W~temperaturze \SI{100}{\celsius}
-$k_\mathrm{T} = 1{,}7$~\cite[s.~3]{ixth48p20p}, więc łączne straty wynoszą:
+$k_\mathrm{T} = 1{,}7$~\cite[s.~3]{ixth48p20p}, więc łączne straty
+przewodzenia~\cite[s.~28, wzór (2.2b)]{mohan2012} wynoszą:
 \begin{equation}
   P_\mathrm{we} = \left(I_\mathrm{DC}^2 + I_\mathrm{DC,rms}^2\right)
     k_\mathrm{T}\, R_\mathrm{DS(on)}
@@ -1517,7 +1521,8 @@ $k_\mathrm{T} = 1{,}7$~\cite[s.~3]{ixth48p20p}, więc łączne straty wynoszą:
   \label{eq:rad-we}
 \end{equation}
 Radiator jest dostępny dla użytkownika, dlatego jego temperaturę
-ograniczono do $T_\mathrm{R,max} = \SI{60}{\celsius}$:
+ograniczono do $T_\mathrm{R,max} = \SI{60}{\celsius}$. Wymagana rezystancja
+termiczna wynosi więc~\cite[s.~32]{mohan2012}:
 \begin{equation}
   R_\mathrm{thRA} \leq \frac{T_\mathrm{R,max} - T_\mathrm{A}}{P_\mathrm{we}}
   = \frac{\SI{35}{\kelvin}}{\SI{10,8}{\watt}}
