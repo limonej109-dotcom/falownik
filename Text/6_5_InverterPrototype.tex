@@ -26,9 +26,10 @@
     {\obrazlubramka{#1}{#2}{#3}}}
 
 Płytki stanowiska zaprojektowano w~programie KiCad. Każda z~nich ma cztery
-warstwy miedzi i~grubość \SI{1,6}{\milli\metre}, a~elementy są montowane po
-obu stronach. Wymiary płytek podano w~tabeli~\ref{tab:wymiary-plytek}.
-Na rysunkach warstw wszystkie warstwy, także dolną, pokazano w~widoku od góry.
+warstwy miedzi: górną (F.Cu), dwie wewnętrzne (In1.Cu i~In2.Cu) i~dolną
+(B.Cu). Grubość płytek wynosi \SI{1,6}{\milli\metre}, a~elementy są montowane
+po obu stronach. Wymiary podano w~tabeli~\ref{tab:wymiary-plytek}. Na
+rysunkach wszystkie warstwy, także dolną, pokazano w~widoku od góry.
 
 \begin{table}[H]
   \centering
@@ -58,36 +59,46 @@ znajdują się między innymi pola masy zabezpieczeń i~masy mikrokontrolera.
 
 \begin{figure}[H]
   \centering
-  \obrazlubramka{0.62\textwidth}{model_3d_filtr_we}{model 3D płytki filtru wejściowego}
-  \caption{Model 3D płytki filtru wejściowego}
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{model_3d_filtr_we}{widok od góry}\\[-3pt]
+    {\footnotesize a)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{model_3d_filtr_we_spod}{widok od spodu}\\[-3pt]
+    {\footnotesize b)}
+  \end{minipage}
+  \caption{Model 3D płytki filtru wejściowego: a)~widok od góry,
+    b)~widok od spodu}
   \label{fig:model-3d-filtr-we}
   \zrodlo{opracowanie własne w~programie KiCad}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{minipage}[t]{0.37\textwidth}
+  \begin{minipage}[t]{0.34\textwidth}
     \centering
     \warstwa{\linewidth}{filtr_in-F_Cu}{górna F.Cu}{14.1mm 93.9mm 115.9mm 195.2mm}\\[-3pt]
     {\footnotesize a)}
   \end{minipage}\hspace{6mm}
-  \begin{minipage}[t]{0.37\textwidth}
+  \begin{minipage}[t]{0.34\textwidth}
     \centering
     \warstwa{\linewidth}{filtr_in-In1_Cu}{wewnętrzna In1.Cu}{14.1mm 93.9mm 115.9mm 195.2mm}\\[-3pt]
     {\footnotesize b)}
   \end{minipage}\\[4pt]
-  \begin{minipage}[t]{0.37\textwidth}
+  \begin{minipage}[t]{0.34\textwidth}
     \centering
     \warstwa{\linewidth}{filtr_in-In2_Cu}{wewnętrzna In2.Cu}{14.1mm 93.9mm 115.9mm 195.2mm}\\[-3pt]
     {\footnotesize c)}
   \end{minipage}\hspace{6mm}
-  \begin{minipage}[t]{0.37\textwidth}
+  \begin{minipage}[t]{0.34\textwidth}
     \centering
     \warstwa{\linewidth}{filtr_in-B_Cu}{dolna B.Cu}{14.1mm 93.9mm 115.9mm 195.2mm}\\[-3pt]
     {\footnotesize d)}
   \end{minipage}
-  \caption{Warstwy miedzi płytki filtru wejściowego: a)~górna (F.Cu), b)~wewnętrzna In1.Cu,
-    c)~wewnętrzna In2.Cu, d)~dolna (B.Cu)}
+  \caption{Warstwy miedzi płytki filtru wejściowego: a)~F.Cu, b)~In1.Cu,
+    c)~In2.Cu, d)~B.Cu}
   \label{fig:warstwy-filtr-we}
   \zrodlo{opracowanie własne w~programie KiCad}
 \end{figure}
@@ -121,28 +132,28 @@ mikrokontrolera zajmuje osobne pola, oddzielone od obwodu mocy.
 
 \begin{figure}[H]
   \centering
-  \begin{minipage}[t]{0.37\textwidth}
+  \begin{minipage}[t]{0.34\textwidth}
     \centering
     \warstwa{\linewidth}{obwodmocy-F_Cu}{górna F.Cu}{14.1mm 31.9mm 115.9mm 133.2mm}\\[-3pt]
     {\footnotesize a)}
   \end{minipage}\hspace{6mm}
-  \begin{minipage}[t]{0.37\textwidth}
+  \begin{minipage}[t]{0.34\textwidth}
     \centering
     \warstwa{\linewidth}{obwodmocy-In1_Cu}{wewnętrzna In1.Cu}{14.1mm 31.9mm 115.9mm 133.2mm}\\[-3pt]
     {\footnotesize b)}
   \end{minipage}\\[4pt]
-  \begin{minipage}[t]{0.37\textwidth}
+  \begin{minipage}[t]{0.34\textwidth}
     \centering
     \warstwa{\linewidth}{obwodmocy-In2_Cu}{wewnętrzna In2.Cu}{14.1mm 31.9mm 115.9mm 133.2mm}\\[-3pt]
     {\footnotesize c)}
   \end{minipage}\hspace{6mm}
-  \begin{minipage}[t]{0.37\textwidth}
+  \begin{minipage}[t]{0.34\textwidth}
     \centering
     \warstwa{\linewidth}{obwodmocy-B_Cu}{dolna B.Cu}{14.1mm 31.9mm 115.9mm 133.2mm}\\[-3pt]
     {\footnotesize d)}
   \end{minipage}
-  \caption{Warstwy miedzi płytki obwodu mocy: a)~górna (F.Cu), b)~wewnętrzna In1.Cu,
-    c)~wewnętrzna In2.Cu, d)~dolna (B.Cu)}
+  \caption{Warstwy miedzi płytki obwodu mocy: a)~F.Cu, b)~In1.Cu,
+    c)~In2.Cu, d)~B.Cu}
   \label{fig:warstwy-moc}
   \zrodlo{opracowanie własne w~programie KiCad}
 \end{figure}
@@ -158,36 +169,46 @@ pomiarowe, a~na In2.Cu masę mikrokontrolera.
 
 \begin{figure}[H]
   \centering
-  \obrazlubramka{0.62\textwidth}{model_3d_filtr_wy}{model 3D płytki filtru wyjściowego LC}
-  \caption{Model 3D płytki filtru wyjściowego LC}
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{model_3d_filtr_wy}{widok od góry}\\[-3pt]
+    {\footnotesize a)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{model_3d_filtr_wy_spod}{widok od spodu}\\[-3pt]
+    {\footnotesize b)}
+  \end{minipage}
+  \caption{Model 3D płytki filtru wyjściowego LC: a)~widok od góry,
+    b)~widok od spodu}
   \label{fig:model-3d-filtr-wy}
   \zrodlo{opracowanie własne w~programie KiCad}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \begin{minipage}[t]{0.37\textwidth}
+  \begin{minipage}[t]{0.34\textwidth}
     \centering
     \warstwa{\linewidth}{filtr_out-F_Cu}{górna F.Cu}{14.1mm 67.0mm 164.5mm 195.2mm}\\[-3pt]
     {\footnotesize a)}
   \end{minipage}\hspace{6mm}
-  \begin{minipage}[t]{0.37\textwidth}
+  \begin{minipage}[t]{0.34\textwidth}
     \centering
     \warstwa{\linewidth}{filtr_out-In1_Cu}{wewnętrzna In1.Cu}{14.1mm 67.0mm 164.5mm 195.2mm}\\[-3pt]
     {\footnotesize b)}
   \end{minipage}\\[4pt]
-  \begin{minipage}[t]{0.37\textwidth}
+  \begin{minipage}[t]{0.34\textwidth}
     \centering
     \warstwa{\linewidth}{filtr_out-In2_Cu}{wewnętrzna In2.Cu}{14.1mm 67.0mm 164.5mm 195.2mm}\\[-3pt]
     {\footnotesize c)}
   \end{minipage}\hspace{6mm}
-  \begin{minipage}[t]{0.37\textwidth}
+  \begin{minipage}[t]{0.34\textwidth}
     \centering
     \warstwa{\linewidth}{filtr_out-B_Cu}{dolna B.Cu}{14.1mm 67.0mm 164.5mm 195.2mm}\\[-3pt]
     {\footnotesize d)}
   \end{minipage}
-  \caption{Warstwy miedzi płytki filtru wyjściowego LC: a)~górna (F.Cu), b)~wewnętrzna In1.Cu,
-    c)~wewnętrzna In2.Cu, d)~dolna (B.Cu)}
+  \caption{Warstwy miedzi płytki filtru wyjściowego LC: a)~F.Cu, b)~In1.Cu,
+    c)~In2.Cu, d)~B.Cu}
   \label{fig:warstwy-filtr-wy}
   \zrodlo{opracowanie własne w~programie KiCad}
 \end{figure}
@@ -224,28 +245,28 @@ pomocniczego i~masę mikrokontrolera.
 
 \begin{figure}[H]
   \centering
-  \begin{minipage}[t]{0.32\textwidth}
+  \begin{minipage}[t]{0.3\textwidth}
     \centering
     \warstwa{\linewidth}{Drivers-F_Cu}{górna F.Cu}{23.5mm 93.9mm 107.6mm 195.2mm}\\[-3pt]
     {\footnotesize a)}
   \end{minipage}\hspace{6mm}
-  \begin{minipage}[t]{0.32\textwidth}
+  \begin{minipage}[t]{0.3\textwidth}
     \centering
     \warstwa{\linewidth}{Drivers-In1_Cu}{wewnętrzna In1.Cu}{23.5mm 93.9mm 107.6mm 195.2mm}\\[-3pt]
     {\footnotesize b)}
   \end{minipage}\\[4pt]
-  \begin{minipage}[t]{0.32\textwidth}
+  \begin{minipage}[t]{0.3\textwidth}
     \centering
     \warstwa{\linewidth}{Drivers-In2_Cu}{wewnętrzna In2.Cu}{23.5mm 93.9mm 107.6mm 195.2mm}\\[-3pt]
     {\footnotesize c)}
   \end{minipage}\hspace{6mm}
-  \begin{minipage}[t]{0.32\textwidth}
+  \begin{minipage}[t]{0.3\textwidth}
     \centering
     \warstwa{\linewidth}{Drivers-B_Cu}{dolna B.Cu}{23.5mm 93.9mm 107.6mm 195.2mm}\\[-3pt]
     {\footnotesize d)}
   \end{minipage}
-  \caption{Warstwy miedzi płytki sterowników bramkowych: a)~górna (F.Cu), b)~wewnętrzna In1.Cu,
-    c)~wewnętrzna In2.Cu, d)~dolna (B.Cu)}
+  \caption{Warstwy miedzi płytki sterowników bramkowych: a)~F.Cu, b)~In1.Cu,
+    c)~In2.Cu, d)~B.Cu}
   \label{fig:warstwy-sterowniki}
   \zrodlo{opracowanie własne w~programie KiCad}
 \end{figure}
