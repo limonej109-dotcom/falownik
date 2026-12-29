@@ -195,8 +195,9 @@ pomiarowe, a~na In2.Cu masę mikrokontrolera.
 \subsection{Płytka sterowników bramkowych}
 \label{subsec:pcb-sterowniki}
 
-Cztery kanały sterowania rozmieszczono wokół wycięcia w~środku płytki
-(rys.~\ref{fig:model-3d-sterowniki}). Kanały tranzystorów górnych mają
+Cztery kanały sterowania rozmieszczono wokół wycięcia w~środku płytki, po dwa
+z~każdej strony (rys.~\ref{fig:model-3d-sterowniki}). Od spodu znajdują się
+złącza, którymi płytkę wpina się w~płytkę obwodu mocy. Kanały tranzystorów górnych mają
 osobne pola miedzi o~potencjale źródła swojego tranzystora, a~kanały
 tranzystorów dolnych jedno wspólne pole
 (rys.~\ref{fig:warstwy-sterowniki}), ponieważ źródła obu tych tranzystorów
@@ -205,8 +206,18 @@ pomocniczego i~masę mikrokontrolera.
 
 \begin{figure}[H]
   \centering
-  \obrazlubramka{0.62\textwidth}{model_3d_sterowniki}{model 3D płytki sterowników bramkowych}
-  \caption{Model 3D płytki sterowników bramkowych}
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{model_3d_sterowniki}{widok od góry}\\[-3pt]
+    {\footnotesize a)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{model_3d_sterowniki_spod}{widok od spodu}\\[-3pt]
+    {\footnotesize b)}
+  \end{minipage}
+  \caption{Model 3D płytki sterowników bramkowych: a)~widok od góry,
+    b)~widok od spodu}
   \label{fig:model-3d-sterowniki}
   \zrodlo{opracowanie własne w~programie KiCad}
 \end{figure}
