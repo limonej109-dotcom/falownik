@@ -96,15 +96,25 @@ znajdują się między innymi pola masy zabezpieczeń i~masy mikrokontrolera.
 \label{subsec:pcb-moc}
 
 Płytkę przedstawiono na rys.~\ref{fig:model-3d-moc}
-i~\ref{fig:warstwy-moc}. Dodatnią szynę DC-link poprowadzono na warstwie
+i~\ref{fig:warstwy-moc}. Tranzystory mostka montuje się od spodu, a~kondensatory
+foliowe i~złącza umieszczono na górnej stronie. Dodatnią szynę \mbox{DC-link} poprowadzono na warstwie
 dolnej, a~ujemną na górnej. Wyjścia obu gałęzi mostka znajdują się na różnych
 warstwach: jedno na górnej, drugie na wewnętrznej In2.Cu. Masa
 mikrokontrolera zajmuje osobne pola, oddzielone od obwodu mocy.
 
 \begin{figure}[H]
   \centering
-  \obrazlubramka{0.62\textwidth}{model_3d_moc}{model 3D płytki obwodu mocy}
-  \caption{Model 3D płytki obwodu mocy}
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{model_3d_moc}{widok od góry}\\[-3pt]
+    {\footnotesize a)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{model_3d_moc_spod}{widok od spodu}\\[-3pt]
+    {\footnotesize b)}
+  \end{minipage}
+  \caption{Model 3D płytki obwodu mocy: a)~widok od góry, b)~widok od spodu}
   \label{fig:model-3d-moc}
   \zrodlo{opracowanie własne w~programie KiCad}
 \end{figure}
