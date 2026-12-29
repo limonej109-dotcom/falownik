@@ -412,3 +412,27 @@ Dobór radiatorów opisano w~podrozdziale~\ref{sec: Dobór radiatora}.
 
 \section{Napotkane problemy konstrukcyjne i wprowadzone modyfikacje}
 \label{sec: Napotkane problemy konstrukcyjne i wprowadzone modyfikacje}
+
+Podczas projektowania płytek wystąpiły problemy, które wymagały zmian
+w~projekcie:
+\begin{itemize}
+  \item \textbf{Średnica kondensatorów elektrolitycznych.} Na płytce filtru
+    wejściowego zabrakło miejsca na trzy kondensatory o~średnicy
+    \SI{30}{\milli\metre}. Zastąpiono je kondensatorami LGG2C152MELA45
+    o~średnicy \SI{25}{\milli\metre} i~większej wysokości, bez zmiany
+    pojemności i~napięcia znamionowego
+    (podrozdział~\ref{sec: Dobór kondensatorów DC-link}).
+
+  \item \textbf{Wysokość kondensatorów foliowych.} Kondensatory foliowe są
+    wyższe niż odstęp między płytką obwodu mocy a~płytką sterowników. Aby
+    nie oddalać sterowników od tranzystorów, w~płytce sterowników wykonano
+    wycięcie, przez które kondensatory przechodzą
+    (podrozdział~\ref{subsec:pcb-sterowniki}).
+
+  \item \textbf{Rozładowanie kondensatorów DC-link.} Przycisk rozładowania
+    znajduje się na płytce obwodu mocy, za wyłącznikiem nadnapięciowym. Gdy
+    wyłącznik jest rozwarty, przycisk nie rozładowuje kondensatorów
+    elektrolitycznych. Określono więc kolejność wyłączania stanowiska, przy
+    której wyłącznik pozostaje zamknięty do końca rozładowania
+    (podrozdział~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}).
+\end{itemize}
