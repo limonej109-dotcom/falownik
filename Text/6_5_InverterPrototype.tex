@@ -9,17 +9,26 @@
 
 % Obrazy pojawiają się same po wgraniu plików PDF lub PNG do
 % Pictures/6_Prototype/ pod podanymi nazwami. Dopóki pliku nie ma, w PDF jest
-% pusta ramka. #1: szerokość, #2: nazwa pliku bez rozszerzenia, #3: opis w ramce
+% pusta ramka.
+% \obrazlubramka{szerokość}{nazwa pliku bez rozszerzenia}{opis w ramce}
 \providecommand{\obrazlubramka}[3]{%
   \IfFileExists{Pictures/6_Prototype/#2.pdf}%
     {\includegraphics[width=#1]{Pictures/6_Prototype/#2.pdf}}%
     {\IfFileExists{Pictures/6_Prototype/#2.png}%
       {\includegraphics[width=#1]{Pictures/6_Prototype/#2.png}}%
       {\rysunekdouzup{#3}}}}
+% \warstwa{szerokość}{nazwa pliku}{opis}{obszar}: jak wyżej, ale z pliku PDF
+% z KiCada (File > Plot) wycina samą płytkę. Obszar: x1 y1 x2 y2 od lewego
+% dolnego rogu arkusza.
+\providecommand{\warstwa}[4]{%
+  \IfFileExists{Pictures/6_Prototype/#2.pdf}%
+    {\includegraphics[viewport=#4,clip,width=#1]{Pictures/6_Prototype/#2.pdf}}%
+    {\obrazlubramka{#1}{#2}{#3}}}
 
 Płytki stanowiska zaprojektowano w~programie KiCad. Każda z~nich ma cztery
 warstwy miedzi i~grubość \SI{1,6}{\milli\metre}, a~elementy są montowane po
 obu stronach. Wymiary płytek podano w~tabeli~\ref{tab:wymiary-plytek}.
+Na rysunkach warstw wszystkie warstwy, także dolną, pokazano w~widoku od góry.
 
 \begin{table}[H]
   \centering
@@ -59,22 +68,22 @@ znajdują się między innymi pola masy zabezpieczeń i~masy mikrokontrolera.
   \centering
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \obrazlubramka{\linewidth}{filtr_in-F_Cu}{górna F.Cu}\\[2pt]
+    \warstwa{\linewidth}{filtr_in-F_Cu}{górna F.Cu}{14.1mm 93.9mm 115.9mm 195.2mm}\\[2pt]
     {\footnotesize a)}
   \end{minipage}\hfill
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \obrazlubramka{\linewidth}{filtr_in-In1_Cu}{wewnętrzna In1.Cu}\\[2pt]
+    \warstwa{\linewidth}{filtr_in-In1_Cu}{wewnętrzna In1.Cu}{14.1mm 93.9mm 115.9mm 195.2mm}\\[2pt]
     {\footnotesize b)}
   \end{minipage}\\[8pt]
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \obrazlubramka{\linewidth}{filtr_in-In2_Cu}{wewnętrzna In2.Cu}\\[2pt]
+    \warstwa{\linewidth}{filtr_in-In2_Cu}{wewnętrzna In2.Cu}{14.1mm 93.9mm 115.9mm 195.2mm}\\[2pt]
     {\footnotesize c)}
   \end{minipage}\hfill
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \obrazlubramka{\linewidth}{filtr_in-B_Cu}{dolna B.Cu}\\[2pt]
+    \warstwa{\linewidth}{filtr_in-B_Cu}{dolna B.Cu}{14.1mm 93.9mm 115.9mm 195.2mm}\\[2pt]
     {\footnotesize d)}
   \end{minipage}
   \caption{Warstwy miedzi płytki filtru wejściowego: a)~górna (F.Cu), b)~wewnętrzna In1.Cu,
@@ -104,22 +113,22 @@ mikrokontrolera zajmuje osobne pola, oddzielone od obwodu mocy.
   \centering
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \obrazlubramka{\linewidth}{obwodmocy-F_Cu}{górna F.Cu}\\[2pt]
+    \warstwa{\linewidth}{obwodmocy-F_Cu}{górna F.Cu}{14.1mm 31.9mm 115.9mm 133.2mm}\\[2pt]
     {\footnotesize a)}
   \end{minipage}\hfill
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \obrazlubramka{\linewidth}{obwodmocy-In1_Cu}{wewnętrzna In1.Cu}\\[2pt]
+    \warstwa{\linewidth}{obwodmocy-In1_Cu}{wewnętrzna In1.Cu}{14.1mm 31.9mm 115.9mm 133.2mm}\\[2pt]
     {\footnotesize b)}
   \end{minipage}\\[8pt]
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \obrazlubramka{\linewidth}{obwodmocy-In2_Cu}{wewnętrzna In2.Cu}\\[2pt]
+    \warstwa{\linewidth}{obwodmocy-In2_Cu}{wewnętrzna In2.Cu}{14.1mm 31.9mm 115.9mm 133.2mm}\\[2pt]
     {\footnotesize c)}
   \end{minipage}\hfill
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \obrazlubramka{\linewidth}{obwodmocy-B_Cu}{dolna B.Cu}\\[2pt]
+    \warstwa{\linewidth}{obwodmocy-B_Cu}{dolna B.Cu}{14.1mm 31.9mm 115.9mm 133.2mm}\\[2pt]
     {\footnotesize d)}
   \end{minipage}
   \caption{Warstwy miedzi płytki obwodu mocy: a)~górna (F.Cu), b)~wewnętrzna In1.Cu,
@@ -149,22 +158,22 @@ pomiarowe, a~na In2.Cu masę mikrokontrolera.
   \centering
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \obrazlubramka{\linewidth}{filtr_out-F_Cu}{górna F.Cu}\\[2pt]
+    \warstwa{\linewidth}{filtr_out-F_Cu}{górna F.Cu}{14.1mm 67.0mm 164.5mm 195.2mm}\\[2pt]
     {\footnotesize a)}
   \end{minipage}\hfill
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \obrazlubramka{\linewidth}{filtr_out-In1_Cu}{wewnętrzna In1.Cu}\\[2pt]
+    \warstwa{\linewidth}{filtr_out-In1_Cu}{wewnętrzna In1.Cu}{14.1mm 67.0mm 164.5mm 195.2mm}\\[2pt]
     {\footnotesize b)}
   \end{minipage}\\[8pt]
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \obrazlubramka{\linewidth}{filtr_out-In2_Cu}{wewnętrzna In2.Cu}\\[2pt]
+    \warstwa{\linewidth}{filtr_out-In2_Cu}{wewnętrzna In2.Cu}{14.1mm 67.0mm 164.5mm 195.2mm}\\[2pt]
     {\footnotesize c)}
   \end{minipage}\hfill
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \obrazlubramka{\linewidth}{filtr_out-B_Cu}{dolna B.Cu}\\[2pt]
+    \warstwa{\linewidth}{filtr_out-B_Cu}{dolna B.Cu}{14.1mm 67.0mm 164.5mm 195.2mm}\\[2pt]
     {\footnotesize d)}
   \end{minipage}
   \caption{Warstwy miedzi płytki filtru wyjściowego LC: a)~górna (F.Cu), b)~wewnętrzna In1.Cu,
@@ -196,22 +205,22 @@ pomocniczego i~masę mikrokontrolera.
   \centering
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \obrazlubramka{\linewidth}{Drivers-F_Cu}{górna F.Cu}\\[2pt]
+    \warstwa{\linewidth}{Drivers-F_Cu}{górna F.Cu}{23.5mm 93.9mm 107.6mm 195.2mm}\\[2pt]
     {\footnotesize a)}
   \end{minipage}\hfill
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \obrazlubramka{\linewidth}{Drivers-In1_Cu}{wewnętrzna In1.Cu}\\[2pt]
+    \warstwa{\linewidth}{Drivers-In1_Cu}{wewnętrzna In1.Cu}{23.5mm 93.9mm 107.6mm 195.2mm}\\[2pt]
     {\footnotesize b)}
   \end{minipage}\\[8pt]
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \obrazlubramka{\linewidth}{Drivers-In2_Cu}{wewnętrzna In2.Cu}\\[2pt]
+    \warstwa{\linewidth}{Drivers-In2_Cu}{wewnętrzna In2.Cu}{23.5mm 93.9mm 107.6mm 195.2mm}\\[2pt]
     {\footnotesize c)}
   \end{minipage}\hfill
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \obrazlubramka{\linewidth}{Drivers-B_Cu}{dolna B.Cu}\\[2pt]
+    \warstwa{\linewidth}{Drivers-B_Cu}{dolna B.Cu}{23.5mm 93.9mm 107.6mm 195.2mm}\\[2pt]
     {\footnotesize d)}
   \end{minipage}
   \caption{Warstwy miedzi płytki sterowników bramkowych: a)~górna (F.Cu), b)~wewnętrzna In1.Cu,
