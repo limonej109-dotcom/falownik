@@ -1423,244 +1423,112 @@ Dobrane elementy płytki filtru zestawiono w~tabeli~\ref{tab:filtr-lc}.
 \section{Dobór radiatora}
 \label{sec: Dobór radiatora}
 
-Chłodzenia wymagają cztery tranzystory mostka oraz dwa tranzystory płytki
-filtru wejściowego: tranzystor diody idealnej i~wyłącznik nadnapięciowy.
-Straty mocy obliczono dla warunków najbardziej niekorzystnych, czyli
-$U_\mathrm{DC} = \SI{100}{\volt}$, $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$
-i~$f_\mathrm{s} = \SI{100}{\kilo\hertz}$. Przyjęto temperaturę otoczenia
-$T_\mathrm{A} = \SI{25}{\celsius}$ i~temperaturę złącza
-\SI{100}{\celsius}, od której zależy rezystancja przewodzenia.
-
-\subsubsection*{Straty mocy tranzystorów mostka}
-
-W~temperaturze \SI{100}{\celsius} rezystancja przewodzenia tranzystora
-IRFP260MPbF jest około 1,8 razy większa niż
-w~\SI{25}{\celsius}~\cite[s.~3]{irfp260m}. Straty przewodzenia jednego
-tranzystora wynoszą więc:
-\begin{equation}
-  P_\mathrm{cond} = I_\mathrm{Q,rms}^2\, k_\mathrm{T}\, R_\mathrm{DS(on)}
-  = \left(\SI{5}{\ampere}\right)^2 \cdot 1{,}8 \cdot \SI{40}{\milli\ohm}
-  = \SI{1,80}{\watt},
-  \label{eq:rad-pcond}
-\end{equation}
-gdzie:
-\begin{conditions}
-  k_\mathrm{T}      & współczynnik wzrostu rezystancji przewodzenia
-                      z~temperaturą, \\
-  R_\mathrm{DS(on)} & rezystancja przewodzenia w~temperaturze \SI{25}{\celsius}.
-\end{conditions}
-
-Straty łączeniowe zależą od czasu przełączania. Napięcie dren--źródło
-zmienia się wtedy, gdy sterownik dostarcza do bramki ładunek
-$Q_\mathrm{GD}$, a~napięcie bramki jest stałe~\cite[s.~21]{ucc27511a}.
-Prąd bramki ogranicza rezystor bramkowy, więc czasy załączania
-i~wyłączania wynoszą w~przybliżeniu:
-\begin{equation}
-  \begin{aligned}
-    t_\mathrm{on} &= \frac{Q_\mathrm{GD}\, R_\mathrm{G,on}}{U_\mathrm{GS(on)} - U_\mathrm{pl}}
-      = \frac{\SI{110}{\nano\coulomb} \cdot \SI{10}{\ohm}}{\SI{12}{\volt} - \SI{5}{\volt}}
-      \approx \SI{157}{\nano\second}, \\
-    t_\mathrm{off} &= \frac{Q_\mathrm{GD}\, R_\mathrm{G,off}}{U_\mathrm{pl} - U_\mathrm{GS(off)}}
-      = \frac{\SI{110}{\nano\coulomb} \cdot \SI{5}{\ohm}}{\SI{5}{\volt} - (\SI{-5}{\volt})}
-      = \SI{55}{\nano\second},
-  \end{aligned}
-  \label{eq:rad-czasy}
-\end{equation}
-gdzie:
-\begin{conditions}
-  t_\mathrm{on},\ t_\mathrm{off} & czas załączania i~wyłączania tranzystora, \\
-  Q_\mathrm{GD}     & ładunek bramka--dren~\cite[s.~2]{irfp260m}, \\
-  R_\mathrm{G,on},\ R_\mathrm{G,off} & rezystancje bramkowe dla załączania
-                      i~wyłączania, \\
-  U_\mathrm{pl}     & napięcie bramki podczas zmiany napięcia
-                      dren--źródło~\cite[s.~4]{irfp260m}.
-\end{conditions}
-Pominięto rezystancję wewnętrzną sterownika i~bramki.
-
-Tranzystor przełącza prąd wyjściowy tylko w~jednym półokresie napięcia
-wyjściowego. Średnia wartość przełączanego prądu za cały okres wynosi więc
-$\hat{I}_\mathrm{o}/\pi$, a~straty łączeniowe~\cite[s.~28]{mohan2012}:
-\begin{equation}
-  P_\mathrm{sw} = \frac{1}{2}\, U_\mathrm{DC}\, \frac{\hat{I}_\mathrm{o}}{\pi}
-    \left(t_\mathrm{on} + t_\mathrm{off}\right) f_\mathrm{s}
-  = \frac{1}{2} \cdot \SI{100}{\volt} \cdot \frac{\SI{10}{\ampere}}{\pi}
-    \cdot \SI{212}{\nano\second} \cdot \SI{100}{\kilo\hertz}
-  \approx \SI{3,37}{\watt},
-  \label{eq:rad-psw}
-\end{equation}
-gdzie:
-\begin{conditions}
-  P_\mathrm{sw} & straty łączeniowe jednego tranzystora.
-\end{conditions}
-
-Podczas załączania tranzystor przewodzi także prąd wsteczny diody drugiego
-tranzystora gałęzi, co zwiększa straty~\cite[s.~36]{mohan2012}. Ładunek
-$Q_\mathrm{rr}$ tej diody zależy od jej prądu~\cite[s.~35]{mohan2012}.
-Przyjęto, że jest do niego proporcjonalny:
-\begin{equation}
-  P_\mathrm{rr} = U_\mathrm{DC}\, Q_\mathrm{rr}\,
-    \frac{\hat{I}_\mathrm{o}/\pi}{I_\mathrm{rr}}\, f_\mathrm{s}
-  = \SI{100}{\volt} \cdot \SI{1,9}{\micro\coulomb} \cdot
-    \frac{\SI{3,18}{\ampere}}{\SI{28}{\ampere}} \cdot \SI{100}{\kilo\hertz}
-  \approx \SI{2,16}{\watt},
-  \label{eq:rad-prr}
-\end{equation}
-gdzie:
-\begin{conditions}
-  P_\mathrm{rr} & straty wywołane prądem wstecznym diody, \\
-  Q_\mathrm{rr} & ładunek diody podany w~karcie katalogowej dla prądu
-                  $I_\mathrm{rr}$~\cite[s.~2]{irfp260m}.
-\end{conditions}
-
-Całkowite straty jednego tranzystora wynoszą:
-\begin{equation}
-  P_\mathrm{Q} = P_\mathrm{cond} + P_\mathrm{sw} + P_\mathrm{rr}
-  = \SI{1,80}{\watt} + \SI{3,37}{\watt} + \SI{2,16}{\watt}
-  \approx \SI{7,33}{\watt}.
-  \label{eq:rad-pq}
-\end{equation}
+Radiatory dobrano dla warunków najbardziej niekorzystnych:
+$U_\mathrm{DC} = \SI{100}{\volt}$, $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$,
+$f_\mathrm{s} = \SI{100}{\kilo\hertz}$ i~temperatury otoczenia
+$T_\mathrm{A} = \SI{25}{\celsius}$.
 
 \subsubsection*{Radiator mostka}
 
-Tranzystory mostka montuje się na jednym, wspólnym radiatorze pod płytką
-obwodu mocy. Temperatura złącza wynosi wtedy~\cite[s.~32]{mohan2012}:
+Czas przełączania tranzystora wynika z~ładunku bramka--dren, który
+sterownik dostarcza przez rezystory bramkowe~\cite[s.~21]{ucc27511a}:
 \begin{equation}
-  T_\mathrm{J} = T_\mathrm{A} + 4 P_\mathrm{Q}\, R_\mathrm{thRA}
-    + P_\mathrm{Q} \left(R_\mathrm{thJC} + R_\mathrm{thCR}\right),
-  \label{eq:rad-tj}
+  t_\mathrm{p} = Q_\mathrm{GD} \left(
+      \frac{R_\mathrm{G,on}}{U_\mathrm{GS(on)} - U_\mathrm{pl}}
+    + \frac{R_\mathrm{G,off}}{U_\mathrm{pl} - U_\mathrm{GS(off)}} \right)
+  = \SI{110}{\nano\coulomb} \cdot \left(
+      \frac{\SI{10}{\ohm}}{\SI{7}{\volt}}
+    + \frac{\SI{5}{\ohm}}{\SI{10}{\volt}} \right)
+  \approx \SI{212}{\nano\second},
+  \label{eq:rad-czas}
 \end{equation}
 gdzie:
 \begin{conditions}
-  T_\mathrm{J}, T_\mathrm{A} & temperatura złącza i~otoczenia, \\
+  t_\mathrm{p}      & suma czasów załączania i~wyłączania, \\
+  Q_\mathrm{GD}     & ładunek bramka--dren~\cite[s.~2]{irfp260m}, \\
+  R_\mathrm{G,on},\ R_\mathrm{G,off} & rezystancje bramkowe dla załączania
+                      i~wyłączania, \\
+  U_\mathrm{pl}     & napięcie bramki podczas przełączania, równe
+                      \SI{5}{\volt}~\cite[s.~4]{irfp260m}.
+\end{conditions}
+Straty przewodzenia obliczono dla temperatury złącza \SI{100}{\celsius},
+w~której rezystancja przewodzenia jest 1,8 razy większa niż
+w~\SI{25}{\celsius}~\cite[s.~3]{irfp260m}. Straty łączeniowe są
+proporcjonalne do częstotliwości przełączania~\cite[s.~28]{mohan2012},
+a~średni prąd przełączany przez tranzystor wynosi $\hat{I}_\mathrm{o}/\pi$.
+Straty jednego tranzystora wynoszą więc:
+\begin{equation}
+  \begin{aligned}
+    P_\mathrm{Q} &= I_\mathrm{Q,rms}^2\, k_\mathrm{T}\, R_\mathrm{DS(on)}
+      + \frac{1}{2}\, U_\mathrm{DC}\, \frac{\hat{I}_\mathrm{o}}{\pi}\,
+        t_\mathrm{p}\, f_\mathrm{s} \\
+    &= \left(\SI{5}{\ampere}\right)^2 \cdot 1{,}8 \cdot \SI{40}{\milli\ohm}
+      + \frac{1}{2} \cdot \SI{100}{\volt} \cdot \frac{\SI{10}{\ampere}}{\pi}
+        \cdot \SI{212}{\nano\second} \cdot \SI{100}{\kilo\hertz}
+      \approx \SI{5,2}{\watt},
+  \end{aligned}
+  \label{eq:rad-pq}
+\end{equation}
+gdzie:
+\begin{conditions}
+  P_\mathrm{Q}      & straty jednego tranzystora mostka, \\
+  k_\mathrm{T}      & współczynnik wzrostu rezystancji przewodzenia
+                      z~temperaturą.
+\end{conditions}
+
+Cztery tranzystory mostka mają wspólny radiator. Dla dopuszczalnej
+temperatury złącza $T_\mathrm{J,max} = \SI{125}{\celsius}$ jego
+rezystancja termiczna musi spełniać warunek~\cite[s.~32]{mohan2012}:
+\begin{equation}
+  R_\mathrm{thRA} \leq
+    \frac{T_\mathrm{J,max} - T_\mathrm{A}
+    - P_\mathrm{Q}\left(R_\mathrm{thJC} + R_\mathrm{thCR}\right)}{4 P_\mathrm{Q}}
+  = \frac{\SI{100}{\kelvin} - \SI{7,8}{\kelvin}}{4 \cdot \SI{5,2}{\watt}}
+  \approx \SI{4,4}{\kelvin\per\watt},
+  \label{eq:rad-rth}
+\end{equation}
+gdzie:
+\begin{conditions}
   R_\mathrm{thRA}   & rezystancja termiczna radiator--otoczenie, \\
   R_\mathrm{thJC}   & rezystancja termiczna złącze--obudowa
                       (tabela~\ref{tab:mosfet}), \\
-  R_\mathrm{thCR}   & rezystancja termiczna obudowa--radiator; dla podkładki
-                      izolacyjnej przyjęto \SI{1}{\kelvin\per\watt}.
+  R_\mathrm{thCR}   & rezystancja termiczna podkładki izolacyjnej (przyjęto
+                      \SI{1}{\kelvin\per\watt}).
 \end{conditions}
-Tranzystor może pracować przy temperaturze złącza do
-\SI{175}{\celsius}~\cite[s.~1]{irfp260m}. Z~zapasem przyjęto
-$T_\mathrm{J,max} = \SI{125}{\celsius}$, więc rezystancja termiczna
-radiatora nie może przekraczać:
-\begin{equation}
-  \begin{aligned}
-    R_\mathrm{thRA} &\leq
-      \frac{T_\mathrm{J,max} - T_\mathrm{A}
-      - P_\mathrm{Q}\left(R_\mathrm{thJC} + R_\mathrm{thCR}\right)}{4 P_\mathrm{Q}} \\
-    &= \frac{\SI{125}{\celsius} - \SI{25}{\celsius}
-      - \SI{7,33}{\watt} \cdot \SI{1,5}{\kelvin\per\watt}}{4 \cdot \SI{7,33}{\watt}}
-      \approx \SI{3,0}{\kelvin\per\watt}.
-  \end{aligned}
-  \label{eq:rad-rth}
-\end{equation}
 Wybrano radiator Fischer Elektronik SK~81~100~SA o~wymiarach
-$100 \times 100 \times \SI{15}{\milli\meter}$~\cite{fischer_sk81}, zbliżonych
-do wymiarów płytki. Jego rezystancja termiczna wynosi
-\SI{2,2}{\kelvin\per\watt}~\cite{rs_sk81}. Ze
-wzoru~\eqref{eq:rad-tj} temperatura złącza wynosi około
-\SI{100}{\celsius}, czyli tyle, ile przyjęto do obliczenia strat.
-
-Temperaturę samego radiatora dla kilku punktów pracy podano
-w~tabeli~\ref{tab:radiator}. Przy napięciu \SI{48}{\volt}, stosowanym na
-zajęciach, chłodzenie naturalne wystarcza w~całym zakresie
-częstotliwości. Przy \SI{100}{\volt} i~częstotliwości powyżej
-\SI{50}{\kilo\hertz} radiator nagrzewa się na tyle, że do dłuższej pracy
-potrzebny jest wentylator.
-
-\begin{table}[H]
-  \centering
-  \caption{Straty mocy mostka i~temperatura radiatora przy
-    $\hat{I}_\mathrm{o} = \SI{10}{\ampere}$}
-  \label{tab:radiator}
-  \small
-  \begin{tabular}{@{}C{25mm} C{25mm} C{40mm} C{40mm}@{}}
-    \toprule
-    $U_\mathrm{DC}$ & $f_\mathrm{s}$ & \textbf{Straty mostka} $4P_\mathrm{Q}$
-      & \textbf{Temperatura radiatora} \\
-    \midrule
-    \SI{48}{\volt}  & \SI{20}{\kilo\hertz}  & \SI{9}{\watt}  & \SI{46}{\celsius} \\
-    \SI{48}{\volt}  & \SI{100}{\kilo\hertz} & \SI{18}{\watt} & \SI{64}{\celsius} \\
-    \SI{100}{\volt} & \SI{50}{\kilo\hertz}  & \SI{18}{\watt} & \SI{65}{\celsius} \\
-    \SI{100}{\volt} & \SI{100}{\kilo\hertz} & \SI{29}{\watt} & \SI{90}{\celsius} \\
-    \bottomrule
-  \end{tabular}
-  \zrodlo{opracowanie własne}
-\end{table}
-
-Metalowa część obudowy tranzystora jest połączona z~drenem. Dreny
-tranzystorów mostka mają różne potencjały, dlatego między tranzystorami
-a~radiatorem umieszcza się podkładki izolacyjne przewodzące ciepło.
+$100 \times 100 \times \SI{15}{\milli\meter}$~\cite{fischer_sk81}
+i~rezystancji termicznej \SI{2,2}{\kelvin\per\watt}~\cite{rs_sk81}.
+Dwukrotny zapas pokrywa pominięte straty od prądu wstecznego diod
+tranzystorów.
 
 \subsubsection*{Radiator tranzystorów płytki filtru wejściowego}
 
-Tranzystor diody idealnej i~wyłącznik nadnapięciowy nie przełączają się
-podczas normalnej pracy, więc występują w~nich tylko straty przewodzenia.
-W~obu miejscach zastosowano tranzystor IXTH48P20P, którego rezystancja
-przewodzenia w~temperaturze \SI{100}{\celsius} jest około 1,7 razy większa
-niż w~\SI{25}{\celsius}~\cite[s.~3]{ixth48p20p}.
-
-Przez tranzystor diody idealnej płynie prąd zasilacza
-$I_\mathrm{DC} = \SI{5}{\ampere}$. Wyłącznik nadnapięciowy znajduje się za
-kondensatorami elektrolitycznymi, dlatego płynie przez niego prąd mostka,
-którego wartość skuteczną określa wzór~\eqref{eq:Ic}. Straty wynoszą:
+Tranzystor diody idealnej i~wyłącznik nadnapięciowy (oba typu IXTH48P20P)
+nie przełączają się podczas normalnej pracy, więc występują w~nich tylko
+straty przewodzenia. Przez pierwszy płynie prąd zasilacza, a~przez drugi
+prąd mostka~\eqref{eq:Ic}. W~temperaturze \SI{100}{\celsius}
+$k_\mathrm{T} = 1{,}7$~\cite[s.~3]{ixth48p20p}, więc łączne straty wynoszą:
 \begin{equation}
-  \begin{aligned}
-    P_\mathrm{pol} &= I_\mathrm{DC}^2\, k_\mathrm{T}\, R_\mathrm{DS(on)}
-      = \left(\SI{5}{\ampere}\right)^2 \cdot 1{,}7 \cdot \SI{85}{\milli\ohm}
-      \approx \SI{3,6}{\watt}, \\
-    P_\mathrm{wył} &= I_\mathrm{DC,rms}^2\, k_\mathrm{T}\, R_\mathrm{DS(on)}
-      = \left(\SI{7,07}{\ampere}\right)^2 \cdot 1{,}7 \cdot \SI{85}{\milli\ohm}
-      \approx \SI{7,2}{\watt},
-  \end{aligned}
-  \label{eq:rad-filtr-straty}
+  P_\mathrm{we} = \left(I_\mathrm{DC}^2 + I_\mathrm{DC,rms}^2\right)
+    k_\mathrm{T}\, R_\mathrm{DS(on)}
+  = \left(5^2 + 7{,}07^2\right)\,\si{\ampere\squared} \cdot 1{,}7
+    \cdot \SI{85}{\milli\ohm}
+  \approx \SI{10,8}{\watt}.
+  \label{eq:rad-we}
 \end{equation}
-gdzie:
-\begin{conditions}
-  P_\mathrm{pol} & straty tranzystora diody idealnej, \\
-  P_\mathrm{wył} & straty wyłącznika nadnapięciowego.
-\end{conditions}
-Bez radiatora rezystancja termiczna złącze--otoczenie obudowy TO-247
-wynosi około \SI{40}{\kelvin\per\watt}~\cite[s.~1]{irfp260m}, więc oba
-tranzystory przegrzałyby się.
-
-Tranzystory leżą obok siebie na górnej stronie płytki, dlatego wystarcza
-im jeden radiator. Jest on dostępny dla użytkownika, więc jego temperaturę
-ograniczono do $T_\mathrm{R,max} = \SI{60}{\celsius}$. Wymagana
-rezystancja termiczna wynosi:
+Radiator jest dostępny dla użytkownika, dlatego jego temperaturę
+ograniczono do $T_\mathrm{R,max} = \SI{60}{\celsius}$:
 \begin{equation}
-  R_\mathrm{thRA} \leq
-    \frac{T_\mathrm{R,max} - T_\mathrm{A}}{P_\mathrm{pol} + P_\mathrm{wył}}
-  = \frac{\SI{60}{\celsius} - \SI{25}{\celsius}}{\SI{3,6}{\watt} + \SI{7,2}{\watt}}
+  R_\mathrm{thRA} \leq \frac{T_\mathrm{R,max} - T_\mathrm{A}}{P_\mathrm{we}}
+  = \frac{\SI{35}{\kelvin}}{\SI{10,8}{\watt}}
   \approx \SI{3,2}{\kelvin\per\watt}.
-  \label{eq:rad-filtr-rth}
+  \label{eq:rad-we-rth}
 \end{equation}
-Wybrano radiator Fischer Elektronik SK~100~37,5~SA o~wymiarach
-$66 \times 37{,}5 \times \SI{40}{\milli\meter}$ i~rezystancji termicznej
-\SI{2,7}{\kelvin\per\watt}~\cite{rs_sk100}. Temperatura radiatora
-i~złącza wyłącznika, który traci więcej mocy, wynosi:
-\begin{equation}
-  \begin{aligned}
-    T_\mathrm{R} &= T_\mathrm{A}
-      + \left(P_\mathrm{pol} + P_\mathrm{wył}\right) R_\mathrm{thRA}
-      = \SI{25}{\celsius} + \SI{10,8}{\watt} \cdot \SI{2,7}{\kelvin\per\watt}
-      \approx \SI{54}{\celsius}, \\
-    T_\mathrm{J} &= T_\mathrm{R}
-      + P_\mathrm{wył} \left(R_\mathrm{thJC} + R_\mathrm{thCR}\right)
-      = \SI{54}{\celsius} + \SI{7,2}{\watt} \cdot \SI{1,27}{\kelvin\per\watt}
-      \approx \SI{63}{\celsius},
-  \end{aligned}
-  \label{eq:rad-filtr-temp}
-\end{equation}
-gdzie:
-\begin{conditions}
-  T_\mathrm{R}    & temperatura radiatora, \\
-  R_\mathrm{thJC} & rezystancja termiczna złącze--obudowa tranzystora
-                    IXTH48P20P, równa
-                    \SI{0,27}{\kelvin\per\watt}~\cite[s.~2]{ixth48p20p}.
-\end{conditions}
-Temperatura złącza jest niższa od przyjętej do obliczenia strat, więc
-rzeczywiste straty będą mniejsze. Dreny obu tranzystorów mają różne
-potencjały, dlatego tu również potrzebne są podkładki izolacyjne.
+Wybrano wspólny radiator Fischer Elektronik SK~100~37,5~SA o~rezystancji
+termicznej \SI{2,7}{\kelvin\per\watt}~\cite{rs_sk100}.
+
+Dreny tranzystorów mają różne potencjały, dlatego pod wszystkimi
+umieszcza się podkładki izolacyjne.
 
 \section{Dobór i~działanie zabezpieczeń}
 \label{sec: Dobór i działanie zabezpieczeń}
