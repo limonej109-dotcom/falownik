@@ -10,19 +10,57 @@
 \section{Model 3D stanowiska}
 \label{sec: Model 3D stanowiska}
 
-Model przestrzenny całego stanowiska przedstawiono
-na rys.~\ref{fig:model-3d-stanowiska}. Obejmuje on płytki filtru wejściowego,
-obwodu mocy, sterowników bramkowych i~filtru wyjściowego połączone złączami.
+% Obraz pojawi się sam po wgraniu pliku PNG do Pictures/6_Prototype/ pod podaną
+% nazwą. Dopóki pliku nie ma, w PDF jest pusta ramka.
+% #1: szerokość, #2: plik, #3: opis w ramce
+\providecommand{\obrazlubramka}[3]{%
+  \IfFileExists{#2}{\includegraphics[width=#1]{#2}}{\rysunekdouzup{#3}}}
 
-% UZUPEŁNIĆ: wgrać obraz do Pictures/6_Prototype/model_3d_stanowiska.png,
-% usunąć \rysunekdouzup i odkomentować \includegraphics.
+Model przestrzenny całego stanowiska przedstawiono
+na rys.~\ref{fig:model-3d-stanowiska}. Obejmuje on cztery płytki połączone
+złączami: filtr wejściowy (rys.~\ref{fig:model-3d-filtr-we}), obwód mocy
+(rys.~\ref{fig:model-3d-moc}), sterowniki bramkowe
+(rys.~\ref{fig:model-3d-sterowniki}) i~filtr wyjściowy LC
+(rys.~\ref{fig:model-3d-filtr-wy}).
+
 \begin{figure}[H]
   \centering
-  \rysunekdouzup{model 3D całego stanowiska}
-  % \includegraphics[width=\textwidth]{Pictures/6_Prototype/model_3d_stanowiska.png}
+  \obrazlubramka{\textwidth}{Pictures/6_Prototype/model_3d_stanowiska.png}{model 3D całego stanowiska}
   \caption{Model 3D stanowiska laboratoryjnego}
   \label{fig:model-3d-stanowiska}
   \zrodlo{opracowanie własne w~programach KiCad i~FreeCAD}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \obrazlubramka{0.75\textwidth}{Pictures/6_Prototype/model_3d_filtr_we.png}{model 3D płytki filtru wejściowego}
+  \caption{Model 3D płytki filtru wejściowego}
+  \label{fig:model-3d-filtr-we}
+  \zrodlo{opracowanie własne w~programie KiCad}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \obrazlubramka{0.75\textwidth}{Pictures/6_Prototype/model_3d_moc.png}{model 3D płytki obwodu mocy}
+  \caption{Model 3D płytki obwodu mocy}
+  \label{fig:model-3d-moc}
+  \zrodlo{opracowanie własne w~programie KiCad}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \obrazlubramka{0.75\textwidth}{Pictures/6_Prototype/model_3d_sterowniki.png}{model 3D płytki sterowników bramkowych}
+  \caption{Model 3D płytki sterowników bramkowych}
+  \label{fig:model-3d-sterowniki}
+  \zrodlo{opracowanie własne w~programie KiCad}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \obrazlubramka{0.75\textwidth}{Pictures/6_Prototype/model_3d_filtr_wy.png}{model 3D płytki filtru wyjściowego LC}
+  \caption{Model 3D płytki filtru wyjściowego LC}
+  \label{fig:model-3d-filtr-wy}
+  \zrodlo{opracowanie własne w~programie KiCad}
 \end{figure}
 
 \section{Napotkane problemy konstrukcyjne i wprowadzone modyfikacje}
