@@ -270,5 +270,7 @@ z autorem, czy nadal są aktualne.
 
 - Filtr wyjściowy LC (4.4, 2026-12-11, decyzja autora: kryteria bez zmian, części z Mousera, jednakowe obudowy,
   koszt): 6 × Bourns 1140-221K-RC (220 µH, Isat 14 A, Irms 7,4 A wg aktualnej karty Bourns; Mouser podaje 11,4 A ze starej karty: prąd przy 5 % spadku L i przyroście temp. 50 °C), w każdym przewodzie 3 szeregowo, 1 na stałe,
-  2 zwierane zworkami; n = 3 → L_f = 1,32 mH (bipolarna), n = 1 → 0,44 mH (unipolarna). Kondensatory TDK B32796E
-  w jednej obudowie 20×39,5×42 mm, raster 37,5 mm: 22 µF (E2226), 10 µF (E8106), 7,5 µF (E4755).
+  2 zwierane zworkami; n = 3 → L_f = 1,32 mH (bipolarna), n = 1 → 0,44 mH (unipolarna). Kondensatory KEMET C4AF
+  (2026-12-29, jak na płytce filtr_out; wcześniej TDK B32796E) w jednej obudowie 20×40×42 mm, raster 37,5 mm:
+  2 × 11 µF (C4AF1BW5110F3FK) + 1 × 7,5 µF (C4AF9BW4750F3FK), każdy na osobnej zworce. Symulacje LTspice policzono dla 22 µF
+  z ESR 3,2 mΩ i ESL 30 nH (wartości TDK), bez powtarzania.

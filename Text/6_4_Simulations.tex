@@ -102,7 +102,7 @@ indukcyjność $L_\mathrm{o}$.
   \caption{Parametry elementów biernych w~modelu obwodu mocy}
   \label{tab:model-pasozytnicze}
   \small
-  \begin{tabular}{@{}L{29mm} L{35mm} C{16mm} C{20mm} C{12mm} L{27mm}@{}}
+  \begin{tabular}{@{}L{29mm} L{37mm} C{15mm} C{19mm} C{12mm} L{27mm}@{}}
     \toprule
     \textbf{Element} & \textbf{Typ} & \textbf{Wartość} & \textbf{ESR / $R_\mathrm{s}$} & \textbf{ESL} & \textbf{Uwagi} \\
     \midrule
@@ -126,16 +126,16 @@ indukcyjność $L_\mathrm{o}$.
       & \SI{0,22}{\milli\henry} & \SI{50}{\milli\ohm} & ---
       & $R_\mathrm{p} = \SI{10}{\kilo\ohm}$, $C_\mathrm{p} = \SI{10}{\pico\farad}$ (przyjęte) \\
     \cmidrule{1-6}
-    Kondensator & TDK B32796E2226
+    Kondensatory (2~szt. równolegle) & KEMET C4AF1BW5110F3FK
       & \SI{22}{\micro\farad} & \SI{3,2}{\milli\ohm} & \SI{30}{\nano\henry}
-      & z~karty katalogowej \\
+      & ESR i~ESL przyjęte (z~karty: \SI{4,2}{\milli\ohm}, \SI{7,8}{\nano\henry}) \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize $R_\mathrm{s}$: rezystancja szeregowa
   (suma rezystancji uzwojeń); $R_\mathrm{p}$, $C_\mathrm{p}$: rezystancja
   i~pojemność równoległa dławika
   \zrodlo{opracowanie własne na podstawie~\cite[tab.~parametrów]{nichicon_lgg},
-    \cite[s.~7]{tdk_b32774}, \cite[s.~22.4]{bourns_1140}, \cite[s.~7]{tdk_b3279x}}
+    \cite[s.~7]{tdk_b32774}, \cite[s.~22.4]{bourns_1140}, \cite[s.~13]{kemet_c4af}}
 \end{table}
 
 \subsection{Zabezpieczenie nadprądowe}
@@ -1044,7 +1044,7 @@ DC-link. Przy pracy z~napięciem \SI{100}{\volt} napięcie na odbiorniku
 może więc przekroczyć \SI{200}{\volt}, a~prąd dławika prąd nasycenia
 \SI{14}{\ampere}. Zabezpieczenie nadnapięciowe mierzy tylko napięcie
 DC-link, więc napięcia na odbiorniku nie ogranicza. Kondensator filtru
-(\SI{630}{\volt}) ma duży zapas, ale odbiornik i~przyrządy pomiarowe
+(\SI{500}{\volt}) ma duży zapas, ale odbiornik i~przyrządy pomiarowe
 dołączone do wyjścia muszą wytrzymać takie napięcie. Przy napięciu DC-link
 większym niż w~badaniu należy więc zwiększyć impedancję odbiornika
 indukcyjnego, tak aby największy prąd dławika nie przekroczył prądu
@@ -1062,7 +1062,7 @@ nasycenia.
     \midrule
     Największe napięcie DC-link              & \SI{50,28}{\volt} & \SI{129}{\volt} / \SI{160}{\volt} \\
     Największe napięcie dren--źródło tranzystora & \SI{51,0}{\volt} & \SI{143}{\volt} / \SI{200}{\volt} \\
-    Największe napięcie na odbiorniku i~kondensatorze filtru & \SI{99,6}{\volt} & -- / \SI{630}{\volt} \\
+    Największe napięcie na odbiorniku i~kondensatorach filtru & \SI{99,6}{\volt} & -- / \SI{500}{\volt} \\
     Największy prąd dławika                  & \SI{13,0}{\ampere} & -- / \SI{14}{\ampere} (nasycenie) \\
     \bottomrule
   \end{tabular}

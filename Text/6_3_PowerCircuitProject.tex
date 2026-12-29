@@ -1243,8 +1243,9 @@ gdzie:
   C_\mathrm{f,bip},\ C_\mathrm{f,uni} & pojemność kondensatora filtru dla modulacji
     bipolarnej i~unipolarnej.
 \end{conditions}
-Oba warunki spełnia kondensator \SI{22}{\micro\farad}, dlatego przyjęto go
-dla obu metod modulacji.
+Oba warunki spełnia pojemność \SI{22}{\micro\farad}, dlatego przyjęto ją
+dla obu metod modulacji. Uzyskano ją przez równoległe połączenie dwóch
+kondensatorów \SI{11}{\micro\farad}.
 
 Tłumienie harmonicznych oszacowano z~modułu transmitancji
 nieobciążonego filtru LC:
@@ -1278,7 +1279,7 @@ gdzie:
   U_{\mathrm{o}(1)}  & wartość skuteczna składowej podstawowej napięcia wyjściowego.
 \end{conditions}
 Wraz ze składową tętnień, taką samą jak we wzorze~\eqref{eq:IL-rms},
-prąd skuteczny kondensatora wynosi:
+łączny prąd skuteczny kondensatorów wynosi:
 \begin{equation}
   I_{C\mathrm{f}} = \sqrt{I_{C\mathrm{f}(1)}^2
         + \left(\frac{\Delta I_{L,\mathrm{pp,max}}^{\mathrm{bip}}}{2\sqrt{3}}\right)^2}
@@ -1289,10 +1290,10 @@ prąd skuteczny kondensatora wynosi:
 \end{equation}
 gdzie:
 \begin{conditions}
-  I_{C\mathrm{f}} & wartość skuteczna prądu kondensatora.
+  I_{C\mathrm{f}} & wartość skuteczna prądu kondensatorów filtru.
 \end{conditions}
-Zastosowano polipropylenowe kondensatory foliowe TDK serii B32796,
-przeznaczone do filtrów napięcia przemiennego~\cite[s.~7]{tdk_b3279x}. Wszystkie
+Zastosowano polipropylenowe kondensatory foliowe KEMET serii C4AF,
+przeznaczone do filtrów napięcia przemiennego~\cite[s.~4]{kemet_c4af}. Wszystkie
 kondensatory filtru mają napięcie znamionowe co najmniej \SI{250}{\volt} AC
 i~dopuszczalny prąd skuteczny co najmniej \SI{10}{\ampere}, więc z~dużym
 zapasem spełniają oba wymagania. Typy wszystkich kondensatorów
@@ -1302,9 +1303,9 @@ filtru podano w~tabeli~\ref{tab:filtr-lc}.
 \subsection{Warianty filtra}
 \label{subsec:filtr-warianty}
 
-Na płytce filtru znajdują się trzy kondensatory o~pojemnościach
-\SI{22}{\micro\farad}, \SI{10}{\micro\farad} i~\SI{7,5}{\micro\farad},
-dołączane równolegle do wyjścia zworkami. Wszystkie pochodzą z~tej samej
+Na płytce filtru znajdują się trzy kondensatory: dwa o~pojemności
+\SI{11}{\micro\farad} i~jeden o~pojemności \SI{7,5}{\micro\farad}. Każdy
+z~nich dołącza się równolegle do wyjścia osobną zworką. Wszystkie pochodzą z~tej samej
 serii i~mają obudowy tej samej wielkości, więc można je montować na
 jednakowych polach lutowniczych.
 
@@ -1376,15 +1377,15 @@ z~węzłem przełączającym mostka.
       & Tłumienie przy $f_\mathrm{s}$ & Tłumienie przy $2f_\mathrm{s}$ \\
     \midrule
     \SI{1,32}{\milli\henry} & \SI{22}{\micro\farad} & \SI{934}{\hertz} & \num{0,62} & \SI{-41}{\deci\bel} & \SI{-53}{\deci\bel} \\
-     & \SI{10}{\micro\farad} & \SI{1,39}{\kilo\hertz} & \num{0,42} & \SI{-34}{\deci\bel} & \SI{-46}{\deci\bel} \\
+     & \SI{11}{\micro\farad} & \SI{1,32}{\kilo\hertz} & \num{0,44} & \SI{-35}{\deci\bel} & \SI{-47}{\deci\bel} \\
      & \SI{7,5}{\micro\farad} & \SI{1,60}{\kilo\hertz} & \num{0,36} & \SI{-32}{\deci\bel} & \SI{-44}{\deci\bel} \\
     \midrule
     \SI{0,88}{\milli\henry} & \SI{22}{\micro\farad} & \SI{1,14}{\kilo\hertz} & \num{0,76} & \SI{-38}{\deci\bel} & \SI{-50}{\deci\bel} \\
-     & \SI{10}{\micro\farad} & \SI{1,70}{\kilo\hertz} & \num{0,51} & \SI{-31}{\deci\bel} & \SI{-43}{\deci\bel} \\
+     & \SI{11}{\micro\farad} & \SI{1,62}{\kilo\hertz} & \num{0,54} & \SI{-31}{\deci\bel} & \SI{-44}{\deci\bel} \\
      & \SI{7,5}{\micro\farad} & \SI{1,96}{\kilo\hertz} & \num{0,44} & \SI{-28}{\deci\bel} & \SI{-40}{\deci\bel} \\
     \midrule
     \SI{0,44}{\milli\henry} & \SI{22}{\micro\farad} & \SI{1,62}{\kilo\hertz} & \num{1,07} & \SI{-31}{\deci\bel} & \SI{-44}{\deci\bel} \\
-     & \SI{10}{\micro\farad} & \SI{2,40}{\kilo\hertz} & \num{0,72} & \SI{-24}{\deci\bel} & \SI{-37}{\deci\bel} \\
+     & \SI{11}{\micro\farad} & \SI{2,29}{\kilo\hertz} & \num{0,76} & \SI{-25}{\deci\bel} & \SI{-38}{\deci\bel} \\
      & \SI{7,5}{\micro\farad} & \SI{2,77}{\kilo\hertz} & \num{0,63} & \SI{-22}{\deci\bel} & \SI{-34}{\deci\bel} \\
     \bottomrule
   \end{tabular}
@@ -1402,22 +1403,21 @@ Dobrane elementy płytki filtru zestawiono w~tabeli~\ref{tab:filtr-lc}.
   \caption{Elementy filtru wyjściowego LC}
   \label{tab:filtr-lc}
   \small
-  \begin{tabular}{@{}L{32mm} L{36mm} L{77mm}@{}}
+  \begin{tabular}{@{}L{29mm} L{52mm} L{64mm}@{}}
     \toprule
     \textbf{Element} & \textbf{Typ} & \textbf{Parametry katalogowe} \\
     \midrule
     \multicolumn{3}{@{}l}{\textit{Dławiki, 6~szt. (wymagania: prąd nasycenia $\geq \SI{11,9}{\ampere}$, prąd skuteczny $\geq \SI{7,2}{\ampere}$)}} \\
     \SI{220}{\micro\henry} & Bourns 1140-221K-RC & $I_\mathrm{sat} = \SI{14}{\ampere}$, $I_\mathrm{rms} = \SI{7,4}{\ampere}$, \SI{50}{\milli\ohm} \\
     \midrule
-    \multicolumn{3}{@{}l}{\textit{Kondensatory foliowe MKP AC, obudowa $20 \times 39{,}5 \times \SI{42}{\milli\metre}$, raster \SI{37,5}{\milli\metre}}} \\
+    \multicolumn{3}{@{}l}{\textit{Kondensatory foliowe MKP AC, obudowa $20 \times 40 \times \SI{42}{\milli\metre}$, raster \SI{37,5}{\milli\metre}}} \\
     \multicolumn{3}{@{}l}{\textit{(wymagania: $\geq \SI{120}{\volt}$, prąd skuteczny $\geq \SI{1,2}{\ampere}$)}} \\
-    \SI{22}{\micro\farad} (obie metody) & TDK B32796E2226 & \SI{250}{\volt} AC / \SI{630}{\volt} DC, \SI{14}{\ampere} \\
-    \SI{10}{\micro\farad}               & TDK B32796E8106 & \SI{350}{\volt} AC, \SI{11}{\ampere} \\
-    \SI{7,5}{\micro\farad}              & TDK B32796E4755 & \SI{400}{\volt} AC, \SI{10}{\ampere} \\
+    \SI{11}{\micro\farad}, 2~szt.  & KEMET C4AF1BW5110F3FK & \SI{250}{\volt} AC / \SI{500}{\volt} DC, \SI{12,3}{\ampere} \\
+    \SI{7,5}{\micro\farad}, 1~szt. & KEMET C4AF9BW4750F3FK & \SI{310}{\volt} AC / \SI{630}{\volt} DC, \SI{10,9}{\ampere} \\
     \bottomrule
   \end{tabular}
-  \par\smallskip\footnotesize Prąd skuteczny kondensatorów podany przez producenta dla \SI{60}{\celsius} i~\SI{10}{\kilo\hertz}
-  \zrodlo{opracowanie własne na podstawie~\cite[s.~22.4]{bourns_1140}, \cite[s.~7]{tdk_b3279x}}
+  \par\smallskip\footnotesize Prąd skuteczny kondensatorów podany przez producenta dla \SI{70}{\celsius}
+  \zrodlo{opracowanie własne na podstawie~\cite[s.~22.4]{bourns_1140}, \cite[s.~13]{kemet_c4af}}
 \end{table}
 
 \section{Dobór radiatora}
