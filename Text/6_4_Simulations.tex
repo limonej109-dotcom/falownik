@@ -21,15 +21,34 @@ osobno, a~modele opisano w~kolejnych podrozdziałach.
 
 Schemat modelu obwodu mocy pokazano na
 rysunku~\ref{fig:model-obwod-mocy}. Odwzorowuje on stanowisko od zacisków
-zasilacza do odbiornika.
+zasilacza do odbiornika. Modulator, zasilacze pomocnicze, izolatory cyfrowe
+i~sterowniki bramkowe przedstawiono na nim jako bloki. Cztery kanały
+sterowania mają jednakową budowę, dlatego na
+rys.~\ref{fig:model-obwod-mocy}b pokazano tylko jeden z~nich.
 
-\begin{figure}[htbp]
+% Schemat szeroki: zawartość strony obrócona o 90° (lscape), aby etykiety były czytelne.
+\begin{landscape}
+\begin{figure}[p]
   \centering
-  \rysunekdouzup{schemat modelu obwodu mocy z~programu LTspice}
-  \caption{Model obwodu mocy z~filtrami}
+  \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_obwod_mocy.png}\\[-2pt]
+  {\footnotesize a)}\\[4pt]
+  \begin{minipage}[b]{0.54\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_sterownik_kanal.png}\\[2pt]
+    {\footnotesize b)}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.34\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_zasilanie.png}\\[2pt]
+    {\footnotesize c)}
+  \end{minipage}
+  \caption{Model obwodu mocy z~filtrami: a)~obwód mocy i~modulator,
+    b)~jeden z~czterech kanałów sterowania, c)~zasilacze pomocnicze, izolator
+    i~suma sygnałów OC i~OV}
   \label{fig:model-obwod-mocy}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
+\end{landscape}
 
 Zasilacz zastąpiono idealnym źródłem napięcia stałego o~rezystancji
 wewnętrznej \SI{50}{\milli\ohm}, połączonym z~DC-link przez indukcyjność
@@ -163,7 +182,7 @@ zasilania i~odniesienia.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.55\textwidth]{Pictures/5_Simulations/model_wzmacniacz_pomiarowy.pdf}
+  \includegraphics[width=0.45\textwidth]{Pictures/5_Simulations/model_wzmacniacz_pomiarowy.png}
   \caption{Model wzmacniacza pomiarowego zabezpieczenia nadprądowego}
   \label{fig:model-wzmacniacz}
   \zrodlo{opracowanie własne w~programie LTspice}
@@ -174,16 +193,13 @@ prądu (podrozdział~\ref{subsec:sym-oc}). Z~symulacji odczytuje się progi
 zadziałania zabezpieczenia oraz czas od przekroczenia progu do zmiany
 sygnału OC.
 
-% Schemat szeroki: zawartość strony obrócona o 90° (lscape), aby etykiety były czytelne.
-\begin{landscape}
-\begin{figure}[p]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_zabezpieczenie_nadpradowe.pdf}
+  \includegraphics[width=\textwidth]{Pictures/5_Simulations/model_zabezpieczenie_nadpradowe.png}
   \caption{Model komparatorów i~zatrzasku zabezpieczenia nadprądowego}
   \label{fig:model-zabezpieczenia}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
-\end{landscape}
 
 \subsection{Zabezpieczenie nadnapięciowe i~ochrona przed odwrotną polaryzacją}
 \label{subsec:model-ov}
@@ -232,12 +248,23 @@ wykrywającego przepięcie. Układ wykrywający zamodelowano osobno
 (rys.~\ref{fig:model-ov-detekcja}). Ma on taką samą budowę jak tor
 nadprądowy z~podrozdziału~\ref{subsec:model-zabezpieczenia}, a~zamiast
 wzmacniacza pomiarowego napięcie podaje na niego dzielnik napięcia DC-link
-(podrozdział~\ref{subsec:zab-ov}).
+(podrozdział~\ref{subsec:zab-ov}). Pojemność kondensatora C1 podano na
+rysunku dla próby skoku napięcia (podrozdział~\ref{subsec:sym-ov}).
 
 \begin{figure}[htbp]
   \centering
-  \rysunekdouzup{schemat modelu układu wykrywającego przepięcie: dzielnik, komparatory, zatrzask}
-  \caption{Model układu wykrywającego przepięcie DC-link}
+  \begin{minipage}[b]{0.12\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_ov_dzielnik.png}\\[2pt]
+    {\footnotesize a)}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.85\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_ov_detekcja.png}\\[2pt]
+    {\footnotesize b)}
+  \end{minipage}
+  \caption{Model układu wykrywającego przepięcie DC-link: a)~dzielnik
+    napięcia, b)~komparatory i~zatrzask}
   \label{fig:model-ov-detekcja}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
