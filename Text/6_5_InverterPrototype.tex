@@ -49,6 +49,58 @@ rysunkach wszystkie warstwy, także dolną, pokazano w~widoku od góry.
   \zrodlo{opracowanie własne}
 \end{table}
 
+\subsection{Odstępy izolacyjne i~przekroje miedzi}
+\label{subsec:pcb-zalozenia}
+
+Odstępy między przewodnikami przyjęto na podstawie normy \mbox{IPC-2221}
+(tabela~\ref{tab:odstepy-pcb}). Największe napięcie w~torach mocy ogranicza próg
+zabezpieczenia nadnapięciowego \SI{120}{\volt}, dlatego zastosowano wartości
+dla zakresu 101--\SI{150}{\volt}. Przy wyprowadzeniach układów scalonych
+o~małym rastrze dopuszczono odstęp \SI{0,15}{\milli\metre}.
+
+\begin{table}[H]
+  \centering
+  \caption{Przyjęte najmniejsze odstępy między przewodnikami}
+  \label{tab:odstepy-pcb}
+  \small
+  \begin{tabular}{@{}l c c@{}}
+    \toprule
+    \textbf{Obwody} & \textbf{IPC-2221} & \textbf{Przyjęto} \\
+    \midrule
+    Tory mocy, warstwy zewnętrzne            & \SI{0,6}{\milli\metre} & \SI{0,6}{\milli\metre} \\
+    Tory mocy, warstwy wewnętrzne            & \SI{0,2}{\milli\metre} & \SI{0,2}{\milli\metre} \\
+    Między szynami DC-link płytki obwodu mocy & \SI{0,6}{\milli\metre} & \SI{1,0}{\milli\metre} \\
+    Obwody niskonapięciowe (do \SI{30}{\volt}) & \SI{0,1}{\milli\metre} & \SI{0,2}{\milli\metre} \\
+    \bottomrule
+  \end{tabular}
+  \zrodlo{opracowanie własne na podstawie~\cite{sierra_ipc2221}}
+\end{table}
+
+Tory mocy przewodzą prąd o~amplitudzie do \SI{10}{\ampere}, czyli
+o~wartości skutecznej $I_\mathrm{rms} = \SI{7,07}{\ampere}$. Potrzebny przekrój
+miedzi wyznaczono z~zależności z~normy \mbox{IPC-2221}~\cite{sierra_ipc2221},
+w~której wynik otrzymuje się w~$\mathrm{mil}^2$:
+\begin{equation}
+  S_\mathrm{Cu} = \left( \frac{I_\mathrm{rms}}{k_\mathrm{w}\,
+  \Delta T^{\,0,44}} \right)^{\frac{1}{0,725}}
+  = \left( \frac{7{,}07}{0{,}048 \cdot 20^{0,44}} \right)^{\frac{1}{0,725}}
+  \approx 159~\mathrm{mil}^2 \approx \SI{0,10}{\milli\metre\squared},
+  \label{eq:pcb-przekroj}
+\end{equation}
+gdzie:
+\begin{conditions}
+  S_\mathrm{Cu}  & przekrój miedzi, \\
+  k_\mathrm{w}   & współczynnik położenia warstwy (0,048 dla zewnętrznej,
+                   0,024 dla wewnętrznej), \\
+  \Delta T       & dopuszczalny przyrost temperatury miedzi (przyjęto
+                   \SI{20}{\kelvin}).
+\end{conditions}
+
+Przy grubości miedzi \SI{35}{\micro\metre} odpowiada to szerokości
+\SI{2,9}{\milli\metre} na warstwie zewnętrznej i~\SI{7,6}{\milli\metre} na
+wewnętrznej. Z~tego powodu tory mocy wykonano jako szerokie pola miedzi,
+a~nie ścieżki. Warunek jest spełniony także w~najwęższych miejscach tych pól.
+
 \subsection{Płytka filtru wejściowego}
 \label{subsec:pcb-filtr-we}
 
