@@ -7,33 +7,49 @@
 \section{Projekt obwodu drukowanego}
 \label{sec: Projekt obwodu drukowanego}
 
-\section{Model 3D stanowiska}
-\label{sec: Model 3D stanowiska}
-
-% Obraz pojawi się sam po wgraniu pliku PNG do Pictures/6_Prototype/ pod podaną
-% nazwą. Dopóki pliku nie ma, w PDF jest pusta ramka.
-% #1: szerokość, #2: plik, #3: opis w ramce
+% Obrazy pojawiają się same po wgraniu plików PDF lub PNG do
+% Pictures/6_Prototype/ pod podanymi nazwami. Dopóki pliku nie ma, w PDF jest
+% pusta ramka. #1: szerokość, #2: nazwa pliku bez rozszerzenia, #3: opis w ramce
 \providecommand{\obrazlubramka}[3]{%
-  \IfFileExists{#2}{\includegraphics[width=#1]{#2}}{\rysunekdouzup{#3}}}
+  \IfFileExists{Pictures/6_Prototype/#2.pdf}%
+    {\includegraphics[width=#1]{Pictures/6_Prototype/#2.pdf}}%
+    {\IfFileExists{Pictures/6_Prototype/#2.png}%
+      {\includegraphics[width=#1]{Pictures/6_Prototype/#2.png}}%
+      {\rysunekdouzup{#3}}}}
 
-Model przestrzenny całego stanowiska przedstawiono
-na rys.~\ref{fig:model-3d-stanowiska}. Obejmuje on cztery płytki połączone
-złączami: filtr wejściowy (rys.~\ref{fig:model-3d-filtr-we}), obwód mocy
-(rys.~\ref{fig:model-3d-moc}), sterowniki bramkowe
-(rys.~\ref{fig:model-3d-sterowniki}) i~filtr wyjściowy LC
-(rys.~\ref{fig:model-3d-filtr-wy}).
+Płytki stanowiska zaprojektowano w~programie KiCad. Każda z~nich ma cztery
+warstwy miedzi i~grubość \SI{1,6}{\milli\metre}, a~elementy są montowane po
+obu stronach. Wymiary płytek podano w~tabeli~\ref{tab:wymiary-plytek}.
+
+\begin{table}[H]
+  \centering
+  \caption{Wymiary płytek stanowiska}
+  \label{tab:wymiary-plytek}
+  \small
+  \begin{tabular}{@{}l c@{}}
+    \toprule
+    \textbf{Płytka} & \textbf{Wymiary} \\
+    \midrule
+    Filtr wejściowy       & $99{,}8 \times \SI{99,3}{\milli\metre}$ \\
+    Obwód mocy            & $99{,}8 \times \SI{99,3}{\milli\metre}$ \\
+    Sterowniki bramkowe   & $82{,}1 \times \SI{99,3}{\milli\metre}$ \\
+    Filtr wyjściowy LC    & $148{,}4 \times \SI{126,2}{\milli\metre}$ \\
+    \bottomrule
+  \end{tabular}
+  \zrodlo{opracowanie własne}
+\end{table}
+
+\subsection{Płytka filtru wejściowego}
+\label{subsec:pcb-filtr-we}
+
+Model 3D płytki pokazano na rys.~\ref{fig:model-3d-filtr-we}, a~jej warstwy
+na rys.~\ref{fig:warstwy-filtr-we}. Dodatni biegun DC-link poprowadzono szerokimi
+polami miedzi na obu warstwach zewnętrznych. Na warstwach wewnętrznych
+znajdują się między innymi pola masy zabezpieczeń i~masy mikrokontrolera.
 
 \begin{figure}[H]
   \centering
-  \obrazlubramka{\textwidth}{Pictures/6_Prototype/model_3d_stanowiska.png}{model 3D całego stanowiska}
-  \caption{Model 3D stanowiska laboratoryjnego}
-  \label{fig:model-3d-stanowiska}
-  \zrodlo{opracowanie własne w~programach KiCad i~FreeCAD}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \obrazlubramka{0.75\textwidth}{Pictures/6_Prototype/model_3d_filtr_we.png}{model 3D płytki filtru wejściowego}
+  \obrazlubramka{0.8\textwidth}{model_3d_filtr_we}{model 3D płytki filtru wejściowego}
   \caption{Model 3D płytki filtru wejściowego}
   \label{fig:model-3d-filtr-we}
   \zrodlo{opracowanie własne w~programie KiCad}
@@ -41,7 +57,44 @@ złączami: filtr wejściowy (rys.~\ref{fig:model-3d-filtr-we}), obwód mocy
 
 \begin{figure}[H]
   \centering
-  \obrazlubramka{0.75\textwidth}{Pictures/6_Prototype/model_3d_moc.png}{model 3D płytki obwodu mocy}
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{filtr_in-F_Cu}{górna F.Cu}\\[2pt]
+    {\footnotesize a)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{filtr_in-In1_Cu}{wewnętrzna In1.Cu}\\[2pt]
+    {\footnotesize b)}
+  \end{minipage}\\[8pt]
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{filtr_in-In2_Cu}{wewnętrzna In2.Cu}\\[2pt]
+    {\footnotesize c)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{filtr_in-B_Cu}{dolna B.Cu}\\[2pt]
+    {\footnotesize d)}
+  \end{minipage}
+  \caption{Warstwy miedzi płytki filtru wejściowego: a)~górna (F.Cu), b)~wewnętrzna In1.Cu,
+    c)~wewnętrzna In2.Cu, d)~dolna (B.Cu)}
+  \label{fig:warstwy-filtr-we}
+  \zrodlo{opracowanie własne w~programie KiCad}
+\end{figure}
+
+\subsection{Płytka obwodu mocy}
+\label{subsec:pcb-moc}
+
+Płytkę przedstawiono na rys.~\ref{fig:model-3d-moc}
+i~\ref{fig:warstwy-moc}. Dodatnią szynę DC-link poprowadzono na warstwie
+dolnej, a~ujemną na górnej. Wyjścia obu gałęzi mostka znajdują się na różnych
+warstwach: jedno na górnej, drugie na wewnętrznej In2.Cu. Masa
+mikrokontrolera zajmuje osobne pola, oddzielone od obwodu mocy.
+
+\begin{figure}[H]
+  \centering
+  \obrazlubramka{0.8\textwidth}{model_3d_moc}{model 3D płytki obwodu mocy}
   \caption{Model 3D płytki obwodu mocy}
   \label{fig:model-3d-moc}
   \zrodlo{opracowanie własne w~programie KiCad}
@@ -49,7 +102,91 @@ złączami: filtr wejściowy (rys.~\ref{fig:model-3d-filtr-we}), obwód mocy
 
 \begin{figure}[H]
   \centering
-  \obrazlubramka{0.75\textwidth}{Pictures/6_Prototype/model_3d_sterowniki.png}{model 3D płytki sterowników bramkowych}
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{obwodmocy-F_Cu}{górna F.Cu}\\[2pt]
+    {\footnotesize a)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{obwodmocy-In1_Cu}{wewnętrzna In1.Cu}\\[2pt]
+    {\footnotesize b)}
+  \end{minipage}\\[8pt]
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{obwodmocy-In2_Cu}{wewnętrzna In2.Cu}\\[2pt]
+    {\footnotesize c)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{obwodmocy-B_Cu}{dolna B.Cu}\\[2pt]
+    {\footnotesize d)}
+  \end{minipage}
+  \caption{Warstwy miedzi płytki obwodu mocy: a)~górna (F.Cu), b)~wewnętrzna In1.Cu,
+    c)~wewnętrzna In2.Cu, d)~dolna (B.Cu)}
+  \label{fig:warstwy-moc}
+  \zrodlo{opracowanie własne w~programie KiCad}
+\end{figure}
+
+\subsection{Płytka filtru wyjściowego LC}
+\label{subsec:pcb-filtr-wy}
+
+Dławiki, kondensatory i~zworki umieszczono na górnej stronie płytki
+(rys.~\ref{fig:model-3d-filtr-wy}), a~układy pomiarowe głównie na dolnej.
+Prąd wyjściowy płynie polami miedzi na obu warstwach zewnętrznych
+(rys.~\ref{fig:warstwy-filtr-wy}). Na warstwie In1.Cu poprowadzono sygnały
+pomiarowe, a~na In2.Cu masę mikrokontrolera.
+
+\begin{figure}[H]
+  \centering
+  \obrazlubramka{0.8\textwidth}{model_3d_filtr_wy}{model 3D płytki filtru wyjściowego LC}
+  \caption{Model 3D płytki filtru wyjściowego LC}
+  \label{fig:model-3d-filtr-wy}
+  \zrodlo{opracowanie własne w~programie KiCad}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{filtr_out-F_Cu}{górna F.Cu}\\[2pt]
+    {\footnotesize a)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{filtr_out-In1_Cu}{wewnętrzna In1.Cu}\\[2pt]
+    {\footnotesize b)}
+  \end{minipage}\\[8pt]
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{filtr_out-In2_Cu}{wewnętrzna In2.Cu}\\[2pt]
+    {\footnotesize c)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{filtr_out-B_Cu}{dolna B.Cu}\\[2pt]
+    {\footnotesize d)}
+  \end{minipage}
+  \caption{Warstwy miedzi płytki filtru wyjściowego LC: a)~górna (F.Cu), b)~wewnętrzna In1.Cu,
+    c)~wewnętrzna In2.Cu, d)~dolna (B.Cu)}
+  \label{fig:warstwy-filtr-wy}
+  \zrodlo{opracowanie własne w~programie KiCad}
+\end{figure}
+
+\subsection{Płytka sterowników bramkowych}
+\label{subsec:pcb-sterowniki}
+
+Cztery kanały sterowania rozmieszczono wokół wycięcia w~środku płytki
+(rys.~\ref{fig:model-3d-sterowniki}). Kanały tranzystorów górnych mają
+osobne pola miedzi o~potencjale źródła swojego tranzystora, a~kanały
+tranzystorów dolnych jedno wspólne pole
+(rys.~\ref{fig:warstwy-sterowniki}), ponieważ źródła obu tych tranzystorów
+mają wspólny potencjał. Od tych pól oddzielono masę zasilacza
+pomocniczego i~masę mikrokontrolera.
+
+\begin{figure}[H]
+  \centering
+  \obrazlubramka{0.8\textwidth}{model_3d_sterowniki}{model 3D płytki sterowników bramkowych}
   \caption{Model 3D płytki sterowników bramkowych}
   \label{fig:model-3d-sterowniki}
   \zrodlo{opracowanie własne w~programie KiCad}
@@ -57,10 +194,45 @@ złączami: filtr wejściowy (rys.~\ref{fig:model-3d-filtr-we}), obwód mocy
 
 \begin{figure}[H]
   \centering
-  \obrazlubramka{0.75\textwidth}{Pictures/6_Prototype/model_3d_filtr_wy.png}{model 3D płytki filtru wyjściowego LC}
-  \caption{Model 3D płytki filtru wyjściowego LC}
-  \label{fig:model-3d-filtr-wy}
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{Drivers-F_Cu}{górna F.Cu}\\[2pt]
+    {\footnotesize a)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{Drivers-In1_Cu}{wewnętrzna In1.Cu}\\[2pt]
+    {\footnotesize b)}
+  \end{minipage}\\[8pt]
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{Drivers-In2_Cu}{wewnętrzna In2.Cu}\\[2pt]
+    {\footnotesize c)}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \obrazlubramka{\linewidth}{Drivers-B_Cu}{dolna B.Cu}\\[2pt]
+    {\footnotesize d)}
+  \end{minipage}
+  \caption{Warstwy miedzi płytki sterowników bramkowych: a)~górna (F.Cu), b)~wewnętrzna In1.Cu,
+    c)~wewnętrzna In2.Cu, d)~dolna (B.Cu)}
+  \label{fig:warstwy-sterowniki}
   \zrodlo{opracowanie własne w~programie KiCad}
+\end{figure}
+
+\section{Model 3D stanowiska}
+\label{sec: Model 3D stanowiska}
+
+Na rys.~\ref{fig:model-3d-stanowiska} przedstawiono model całego stanowiska
+po połączeniu płytek z~podrozdziału~\ref{sec: Projekt obwodu drukowanego}
+złączami.
+
+\begin{figure}[H]
+  \centering
+  \obrazlubramka{\textwidth}{model_3d_stanowiska}{model 3D stanowiska laboratoryjnego}
+  \caption{Model 3D stanowiska laboratoryjnego}
+  \label{fig:model-3d-stanowiska}
+  \zrodlo{opracowanie własne w~programach KiCad i~FreeCAD}
 \end{figure}
 
 \section{Napotkane problemy konstrukcyjne i wprowadzone modyfikacje}
