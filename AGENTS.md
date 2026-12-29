@@ -182,7 +182,7 @@ z autorem, czy nadal są aktualne.
   Elektrolity (ustalone z autorem 2026-12-06): dobór dla najgorszego przypadku
   (bipolarna) przy napięciu znamionowym U_DC = 48 V (kryterium tętnień 10 % z 48 V →
   C_min = 3,32 mF); napięcia znamionowe względem progu OV U_OV = 120 V (U_R ≥ 132 V).
-  W tekście 4.3: 3 × Nichicon LGG2C152MELB35 (1500 µF/160 V, φ30×35, raster 10 mm);
+  W tekście 4.3: 3 × Nichicon LGG2C152MELA45 (1500 µF/160 V, φ25×45, raster 10 mm);
   C1 na stałe, C2 i C3 odłączane. K1 normalna praca (3 szt., 4,5 mF, k_C = 0,74; spełnia
   C_min także przy −20 %), K2 pokaz zbyt małej pojemności (1 szt., 1,5 mF; Î_o ≤ 4,52 A).
   Rozładowanie przyciskiem SW1 przez rezystory R37–R41 (5 × 120 Ω), dioda D3 sygnalizuje
@@ -241,7 +241,7 @@ z autorem, czy nadal są aktualne.
 - Wyłącznik nadnapięciowy E_IN (2026-12-07, schemat autora): PMOS Q9, S od strony elektrolitów,
   D od strony mostka. Dioda body Q9 to droga zwrotna energii z obciążenia do elektrolitów
   (opisane w 3.5 i 4.3). Bez niej foliowe 20 µF przy 0,1 H/10 A -> ok. 700 V.
-- Elektrolity (autor 2026-12-07): obowiązuje tekst 4.3 (3 × Nichicon LGG2C152MELB35 1500 µF/160 V,
+- Elektrolity (autor 2026-12-07): obowiązuje tekst 4.3 (3 × Nichicon LGG2C152MELA45 (2026-12-29 zamiast MELB35: Ø30 nie mieści się na filtr_in) 1500 µF/160 V,
   C1 na stałe, C2 i C3 przez zworki). Autor dostosuje schemat E_IN (obecnie 3 × 2200 µF, wszystkie
   przez zworki JP21–JP23).
 - 4.3 (autor 2026-12-07): foliowe 2 × TDK B32774D4106K000 potwierdzone, stoją tuż przy

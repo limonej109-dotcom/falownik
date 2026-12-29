@@ -27,7 +27,7 @@ MA = 1.0
 MF = 400          # f_s = 20 kHz (wynik praktycznie nie zależy od f_s)
 L_O = 0.1         # H, największa indukcyjność obciążenia (założenie)
 
-# Nichicon LGG2C152MELB35: 1500 uF, 160 V, 30 x 35 mm (karta katalogowa GG)
+# Nichicon LGG2C152MELA45: 1500 uF, 160 V, 25 x 45 mm (karta katalogowa GG)
 C1 = 1500e-6      # F
 U_R = 160.0       # V
 I_R120 = 2.5      # A rms przy 120 Hz, 105 st. C
