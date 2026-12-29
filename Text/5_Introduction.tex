@@ -1,12 +1,81 @@
 \chapter{Wprowadzenie}
 \label{chap: Wprowadzenie}
 
+Falowniki napięcia zamieniają energię prądu stałego na energię prądu
+przemiennego i~należą do podstawowych układów energoelektroniki
+(podrozdział~\ref{sec: Zastosowania falowników w energoelektronice}).
+Ich działanie najlepiej poznać na układzie, w~którym można zmieniać parametry
+i~od razu obserwować skutki tych zmian. Stanowisko używane na zajęciach
+powinno być przy tym bezpieczne, proste w~obsłudze i~łatwe do naprawy,
+ponieważ pracują na nim osoby, które dopiero uczą się energoelektroniki.
 
 \section{Cel i zakres pracy}
 \label{sec: Cel i zakres pracy}
 
+Dotychczasowe stanowisko laboratoryjne z~falownikiem jest kłopotliwe
+w~eksploatacji, a~jego naprawa po uszkodzeniu jest trudna. Celem pracy jest
+opracowanie jednofazowego falownika napięcia, który usprawni wykonywanie
+ćwiczeń w~laboratorium: będzie łatwiejszy w~obsłudze i~naprawie, odporny na
+typowe błędy użytkownika oraz pozwoli pokazać wpływ sterowania i~elementów
+obwodu na przebiegi wyjściowe.
+
+Realizacja falownika obejmuje w~tej pracy opracowanie kompletnego projektu
+stanowiska i~sprawdzenie go w~symulacjach. Zakres pracy jest następujący:
+\begin{itemize}
+  \item określenie wymagań i~architektury stanowiska,
+  \item dobór elementów obwodu mocy, sterowników bramkowych, filtru
+    wyjściowego, radiatorów i~zabezpieczeń,
+  \item opracowanie modeli symulacyjnych oraz sprawdzenie w~nich pracy
+    falownika i~działania zabezpieczeń,
+  \item wykonanie schematów ideowych i~projektów czterech obwodów drukowanych,
+  \item wykonanie modelu~3D stanowiska i~sprawdzenie dopasowania płytek,
+  \item ocena przydatności stanowiska do zajęć laboratoryjnych.
+\end{itemize}
+Montaż i~uruchomienie fizycznego egzemplarza nie wchodzą w~zakres pracy.
+Działanie układu oceniono na podstawie symulacji, a~opracowana dokumentacja
+jest podstawą do jego budowy.
+
 \section{Założenia projektowe}
 \label{sec: Założenia projektowe}
 
+Projekt oparto na założeniach, które wynikają z~przeznaczenia stanowiska:
+\begin{itemize}
+  \item \textbf{Łatwa eksploatacja i~naprawa.} Stanowisko składa się
+    z~czterech osobnych płytek połączonych złączami. Każdą można sprawdzić
+    osobno, a~po uszkodzeniu wymienić bez naruszania pozostałych. Tranzystory
+    mostka wymienia się bez lutowania.
+  \item \textbf{Bezpieczeństwo użytkownika.} Ćwiczenia prowadzi się przy
+    napięciu \SI{48}{\volt}, a~mikrokontroler jest galwanicznie odizolowany od
+    obwodu mocy.
+  \item \textbf{Odporność na błędy.} Zabezpieczenia nadprądowe i~nadnapięciowe
+    działają sprzętowo, niezależnie od programu mikrokontrolera. Odwrotne
+    podłączenie zasilacza nie uszkadza układu.
+  \item \textbf{Elastyczność.} Stanowisko pozwala stosować modulację bipolarną
+    i~unipolarną, zmieniać parametry sterowania, a~zworkami także pojemność
+    DC-link i~elementy filtru wyjściowego.
+  \item \textbf{Zapas parametrów.} Poza zajęciami falownik może pracować przy
+    napięciu do \SI{100}{\volt}, a~jego elementy dobrano z~uwzględnieniem
+    prądu \SI{10}{\ampere}.
+\end{itemize}
+Szczegółowe wymagania i~parametry podano
+w~rozdziale~\ref{chap: Charakterystyka projektowanego stanowiska laboratoryjnego}.
+
 \section{Struktura pracy}
 \label{sec: Struktura pracy}
+
+Praca składa się z~siedmiu rozdziałów.
+W~rozdziale~\ref{chap: Falowniki jednofazowe - podstawy teoretyczne}
+przedstawiono podstawy teoretyczne: zasadę działania falownika napięcia,
+topologie jednofazowe, metody modulacji PWM i~zastosowania falowników.
+Rozdział~\ref{chap: Charakterystyka projektowanego stanowiska laboratoryjnego}
+zawiera wymagania stawiane stanowisku, jego parametry elektryczne
+i~architekturę.
+W~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika} dobrano elementy
+obwodu mocy i~opisano działanie zabezpieczeń.
+Rozdział~\ref{chap: Symulacje} dotyczy modeli symulacyjnych i~wyników badań
+wykonanych w~programie LTspice.
+W~rozdziale~\ref{chap: Wykonanie modelu falownika} przedstawiono schematy
+ideowe, projekty obwodów drukowanych i~model~3D stanowiska.
+Rozdział~\ref{chap: Ocena przydatności dydaktycznej stanowiska} zawiera ocenę
+przydatności dydaktycznej stanowiska, propozycje ćwiczeń i~możliwości jego
+rozbudowy. Pracę kończy podsumowanie.
