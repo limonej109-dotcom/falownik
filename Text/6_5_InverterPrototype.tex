@@ -277,12 +277,20 @@ pomocniczego i~masę mikrokontrolera.
 
 Na rys.~\ref{fig:model-3d-stanowiska} przedstawiono model całego stanowiska
 po połączeniu płytek z~podrozdziału~\ref{sec: Projekt obwodu drukowanego}
-złączami.
+złączami. Płytkę obwodu mocy umieszczono między płytkami filtrów, a~płytkę
+sterowników bramkowych nad nią. Tranzystory mostka znajdują się pod płytką
+obwodu mocy, na wspólnym radiatorze. Drugi radiator, nad płytką filtru
+wejściowego, chłodzi tranzystor diody idealnej i~wyłącznik nadnapięciowy.
+Dobór radiatorów opisano w~podrozdziale~\ref{sec: Dobór radiatora}.
 
 \begin{figure}[H]
   \centering
-  \obrazlubramka{\textwidth}{model_3d_stanowiska}{model 3D stanowiska laboratoryjnego}
-  \caption{Model 3D stanowiska laboratoryjnego}
+  \obrazlubramka{\textwidth}{model_3d_stanowiska}{widok z~góry pod kątem}\\[-1pt]
+  {\footnotesize a)}\\[8pt]
+  \obrazlubramka{\textwidth}{model_3d_stanowiska_przod}{widok z~przodu}\\[-1pt]
+  {\footnotesize b)}
+  \caption{Model 3D stanowiska laboratoryjnego: a)~widok z~góry pod kątem,
+    b)~widok z~przodu}
   \label{fig:model-3d-stanowiska}
   \zrodlo{opracowanie własne w~programach KiCad i~FreeCAD}
 \end{figure}
