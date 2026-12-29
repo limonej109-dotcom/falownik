@@ -91,16 +91,18 @@ stabilizatory z~układami TL431 wytwarzają napięcia $+\SI{12}{\volt}$
 i~$-\SI{5}{\volt}$ względem źródła sterowanego tranzystora. Sygnały PWM i~FAULT
 przechodzą przez izolator cyfrowy ISO7720 na wejścia sterownika UCC27511A.
 
-\begin{figure}[H]
+% Schemat szeroki, obrócony o 90°. Bez środowiska landscape, które zostawia
+% przed rysunkiem pustą część strony.
+\begin{figure}[p]
   \centering
-  \warstwa{0.9\textwidth}{schemat_sterownik}{schemat zasilacza kanału}{13.5mm 154.5mm 191mm 222.5mm}\\[-3pt]
-  {\footnotesize a)}\\[6pt]
-  \warstwa{\textwidth}{schemat_sterownik}{schemat stabilizatorów i~sterownika}{191mm 102.5mm 407.5mm 224.5mm}\\[-3pt]
-  {\footnotesize b)}
-  \caption{Schemat ideowy jednego kanału sterownika bramkowego: a)~izolowany
-    zasilacz, b)~stabilizatory napięć, izolator cyfrowy i~sterownik}
-  \label{fig:schemat-sterownik}
-  \zrodlo{opracowanie własne w~programie KiCad}
+  \rotatebox{90}{%
+    \begin{minipage}{0.98\textheight}
+      \centering
+      \warstwa{\linewidth}{schemat_sterownik}{schemat kanału sterownika bramkowego}{13.5mm 102.5mm 407.5mm 224.5mm}
+      \caption{Schemat ideowy jednego kanału sterownika bramkowego}
+      \label{fig:schemat-sterownik}
+      \zrodlo{opracowanie własne w~programie KiCad}
+    \end{minipage}}
 \end{figure}
 
 \section{Projekt obwodu drukowanego}
