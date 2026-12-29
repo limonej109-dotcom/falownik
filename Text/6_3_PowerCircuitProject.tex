@@ -1521,16 +1521,19 @@ przewodzenia~\cite[s.~28, wzór (2.2b)]{mohan2012} wynoszą:
   \label{eq:rad-we}
 \end{equation}
 Radiator jest dostępny dla użytkownika, dlatego jego temperaturę
-ograniczono do $T_\mathrm{R,max} = \SI{60}{\celsius}$. Wymagana rezystancja
+ograniczono do $T_\mathrm{R,max} = \SI{65}{\celsius}$. Wymagana rezystancja
 termiczna wynosi więc~\cite[s.~32]{mohan2012}:
 \begin{equation}
   R_\mathrm{thRA} \leq \frac{T_\mathrm{R,max} - T_\mathrm{A}}{P_\mathrm{we}}
-  = \frac{\SI{35}{\kelvin}}{\SI{10,8}{\watt}}
-  \approx \SI{3,2}{\kelvin\per\watt}.
+  = \frac{\SI{40}{\kelvin}}{\SI{10,8}{\watt}}
+  \approx \SI{3,7}{\kelvin\per\watt}.
   \label{eq:rad-we-rth}
 \end{equation}
-Wybrano wspólny radiator Fischer Elektronik SK~100~37,5~SA o~rezystancji
-termicznej \SI{2,7}{\kelvin\per\watt}~\cite{rs_sk100}.
+Wybrano wspólny radiator Fischer Elektronik SK~81~37,5~SA o~rezystancji
+termicznej \SI{3,4}{\kelvin\per\watt}~\cite{rs_sk81_37}. Przy nominalnym
+prądzie wyjściowym \SI{5}{\ampere}
+(podrozdział~\ref{sec: Parametry elektryczne projektowanego układu}) straty
+są dwukrotnie mniejsze, więc radiator nagrzewa się znacznie słabiej.
 
 Dreny tranzystorów mają różne potencjały, dlatego pod wszystkimi
 umieszcza się podkładki izolacyjne.
