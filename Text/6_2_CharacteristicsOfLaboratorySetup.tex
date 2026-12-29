@@ -186,10 +186,12 @@ dotyczące bezpieczeństwa.
 
   \item \textbf{Rozładowanie kondensatorów DC-link.} Po wyłączeniu zasilacza
     kondensatory DC-link mają być rozładowywane przyciskiem przez
-    rezystory rozładowcze. Dotyczy to również kondensatorów odłączanych
-    przy zmianie konfiguracji baterii
-    (podrozdział~\ref{sec: Dobór kondensatorów DC-link}).
-    % SPRAWDZIĆ: rozładowanie odłączanych kondensatorów C2, C3
+    rezystory rozładowcze. Rozładowanie przyciskiem wymaga zamkniętego
+    wyłącznika nadnapięciowego, dlatego najpierw wyłącza się zasilacz DC-link,
+    następnie rozładowuje kondensatory, a~zasilanie pomocnicze \SI{15}{\volt}
+    wyłącza się na końcu. Przed zdjęciem zworek przy zmianie konfiguracji baterii
+    (podrozdział~\ref{sec: Dobór kondensatorów DC-link}) lub dotknięciem płytki
+    należy zmierzyć napięcie na kondensatorach.
 
   \item \textbf{Sygnalizacja stanu.} Obecność napięcia na kondensatorach
     DC-link oraz zadziałanie zabezpieczeń mają być sygnalizowane optycznie.
