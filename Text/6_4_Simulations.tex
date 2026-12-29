@@ -4,17 +4,12 @@
 \section{Opracowanie modelu symulacyjnego}
 \label{sec: Opracowanie modelu symulacyjnego}
 
-% SZABLON: miejsca do uzupełnienia oznaczono \uzup{...} (czerwony tekst
-% w PDF) i \rysunekdouzup{...} (pusta ramka). Po uzupełnieniu usunąć
-% makra i ten komentarz.
-
 Modele symulacyjne zbudowano w~programie
 LTspice w~wersji 26.0.1~\cite{ltspice}. Symulacje służą
 sprawdzeniu elementów dobranych
-w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}. Badano trzy
-części stanowiska: obwód mocy z~filtrami, zabezpieczenia oraz stabilizator
-napięć zasilania sterowników bramkowych. Każdy układ zamodelowano
-osobno, a~modele opisano w~kolejnych podrozdziałach.
+w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}. Badano dwie
+części stanowiska: obwód mocy z~filtrami oraz zabezpieczenia. Każdy układ
+zamodelowano osobno, a~modele opisano w~kolejnych podrozdziałach.
 
 \subsection{Obwód mocy z~filtrami}
 \label{subsec:model-obwod-mocy}
@@ -95,8 +90,7 @@ Model umożliwia też ustawienie czasu martwego $t_\mathrm{d}$
 
 Sygnały PWM przechodzą przez modele izolatorów cyfrowych, tak jak na
 płytce sterowników. Sterowniki bramkowe UCC27511A zamodelowano
-w~uproszczeniu. Zasila je model stabilizatora
-z~podrozdziału~\ref{subsec:model-stabilizator}, dlatego napięcie
+w~uproszczeniu. Zasila je model izolowanego zasilacza kanału, dlatego napięcie
 bramka--źródło wynosi $+\SI{12}{\volt}$ w~stanie załączenia
 i~$-\SI{5}{\volt}$ w~stanie wyłączenia. Rezystory bramkowe
 przyjęto takie jak na płytce: $R_\mathrm{G,on} = \SI{10}{\ohm}$ na
@@ -269,35 +263,6 @@ rysunku dla próby skoku napięcia (podrozdział~\ref{subsec:sym-ov}).
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-\subsection{Stabilizator napięć zasilania sterowników}
-\label{subsec:model-stabilizator}
-
-Model stabilizatora jednego kanału sterownika pokazano na
-rysunku~\ref{fig:model-stabilizator}. Odwzorowuje on stabilizatory
-napięć $+\SI{12}{\volt}$ i~$-\SI{5}{\volt}$ z~układami TL431, opisane
-w~podrozdziale~\ref{sec: Dobór sterowników bramkowych}. Układ na rysunku
-odpowiada konfiguracji zasilania sterownika bramkowego, zastosowanej
-w~każdym z~czterech kanałów płytki sterowników. Potencjałem odniesienia
-modelu jest źródło sterowanego tranzystora.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{Pictures/5_Simulations/model_stabilizator.pdf}
-  \caption{Model stabilizatora napięć zasilania sterownika bramkowego}
-  \label{fig:model-stabilizator}
-  \zrodlo{opracowanie własne w~programie LTspice}
-\end{figure}
-
-Napięcie wejściowe stabilizatorów podają idealne źródła V1 i~V2
-o~napięciu \SI{19,5}{\volt}. Jest to napięcie wyprostowane
-z~zależności~\eqref{eq:us-max} pomniejszone o~spadek napięcia na diodzie
-prostownika. Obciążeniem są rezystory R5 = \SI{480}{\ohm}
-i~R10 = \SI{200}{\ohm}, przez które z~każdej szyny płynie prąd około
-\SI{25}{\milli\ampere}. Odpowiada on średniemu prądowi bramki
-z~zależności~\eqref{eq:ig} z~zapasem na pobór własny sterownika. Z~symulacji
-odczytuje się napięcia wyjściowe stabilizatorów i~ich zmianę przy zmianie
-obciążenia \uzup{i~napięcia wejściowego}.
-
 \subsection{Parametry symulacji}
 \label{subsec:model-parametry}
 
@@ -355,9 +320,6 @@ po wyłączeniu mostka, na które to ograniczenie nie wpływa istotnie.
 
 \section{Analiza przebiegów napięć i prądów}
 \label{sec: Analiza przebiegów napięć i prądów}
-
-% SZABLON: miejsca na przebiegi oznaczono \rysunekdouzup{...}, a wartości
-% odczytane z symulacji \uzup{...}. Po uzupełnieniu usunąć makra.
 
 W~podrozdziale opisano badania przeprowadzone na modelach
 z~podrozdziału~\ref{sec: Opracowanie modelu symulacyjnego}, zebrane
