@@ -49,6 +49,8 @@ baterię od płytki obwodu mocy.
 
 Obwód mocy (rys.~\ref{fig:schemat-moc}) tworzą cztery tranzystory mostka,
 kondensatory foliowe i~ceramiczne oraz bocznik w~ujemnej szynie DC-link.
+Tranzystory Q1, Q2, Q5 i~Q6 na schemacie odpowiadają kolejno tranzystorom
+$Q_1$, $Q_2$, $Q_3$ i~$Q_4$ mostka z~poprzednich rozdziałów.
 Przycisk SW1 rozładowuje DC-link przez rezystory R20--R24, a~dioda
 D5 sygnalizuje obecność napięcia. Na tej samej płytce umieszczono
 zabezpieczenie nadprądowe i~układ, który z~sygnałów OV i~OC wytwarza sygnał
@@ -56,7 +58,7 @@ FAULT.
 
 \begin{figure}[H]
   \centering
-  \warstwa{\textwidth}{schemat_moc}{schemat obwodu mocy}{22.3mm 319mm 244.4mm 406.6mm}
+  \warstwa{\textwidth}{schemat_moc}{schemat obwodu mocy}{22.3mm 319mm 244.5mm 406.6mm}
   \caption{Schemat ideowy obwodu mocy}
   \label{fig:schemat-moc}
   \zrodlo{opracowanie własne w~programie KiCad}
@@ -72,7 +74,7 @@ nim.
 
 \begin{figure}[H]
   \centering
-  \warstwa{0.9\textwidth}{schemat_filtr_wy}{schemat filtru wyjściowego LC}{28mm 187mm 200mm 269mm}
+  \warstwa{0.9\textwidth}{schemat_filtr_wy}{schemat filtru wyjściowego LC}{26.5mm 194.5mm 195.5mm 282mm}
   \caption{Schemat ideowy filtru wyjściowego LC}
   \label{fig:schemat-filtr-wy}
   \zrodlo{opracowanie własne w~programie KiCad}
@@ -93,9 +95,9 @@ przechodzą przez izolator cyfrowy ISO7720 na wejścia sterownika UCC27511A.
 
 \begin{figure}[H]
   \centering
-  \warstwa{0.9\textwidth}{schemat_sterownik}{schemat zasilacza kanału}{14mm 159mm 192mm 223mm}\\[-3pt]
+  \warstwa{0.9\textwidth}{schemat_sterownik}{schemat zasilacza kanału}{13.5mm 154.5mm 191mm 222.5mm}\\[-3pt]
   {\footnotesize a)}\\[6pt]
-  \warstwa{\textwidth}{schemat_sterownik}{schemat stabilizatorów i~sterownika}{190mm 105mm 402mm 223mm}\\[-3pt]
+  \warstwa{\textwidth}{schemat_sterownik}{schemat stabilizatorów i~sterownika}{191mm 102.5mm 407.5mm 224.5mm}\\[-3pt]
   {\footnotesize b)}
   \caption{Schemat ideowy jednego kanału sterownika bramkowego: a)~izolowany
     zasilacz, b)~stabilizatory napięć, izolator cyfrowy i~sterownik}
