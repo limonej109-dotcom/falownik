@@ -45,9 +45,10 @@ $C_\mathrm{DC} = \SI{4,5}{\milli\farad}$ oraz dwa kondensatory foliowe
 \SI{10}{\micro\farad} (podrozdział~\ref{sec: Dobór kondensatorów DC-link}).
 Kondensatory i~dławiki opisano wraz z~ich elementami pasożytniczymi,
 których wartości zestawiono w~tabeli~\ref{tab:model-pasozytnicze}.
-Indukcyjność ESL kondensatorów elektrolitycznych przyjęto równą
-\SI{50}{\nano\henry}. Ich karta
-katalogowa nie podaje rezystancji ESR, lecz współczynnik strat
+Karta katalogowa kondensatorów elektrolitycznych LGG2C152MELA45 nie podaje
+indukcyjności ESL, dlatego przyjęto \SI{50}{\nano\henry}, tak samo jak
+w~podrozdziale~\ref{sec: Dobór kondensatorów DC-link}. Zamiast rezystancji
+ESR podaje współczynnik strat
 $\operatorname{tg}\delta = 0{,}15$ przy częstotliwości
 \SI{120}{\hertz}~\cite[tab.~parametrów]{nichicon_lgg}, z~którego wyznaczono:
 \begin{equation}
@@ -110,7 +111,7 @@ indukcyjność $L_\mathrm{o}$.
     \cmidrule{1-6}
     Kondensator elektrolityczny (3~szt.) & Nichicon LGG2C152MELA45
       & \SI{1500}{\micro\farad} & \SI{0,13}{\ohm} & \SI{50}{\nano\henry}
-      & ESR,ESL z~zależności~\eqref{eq:esr-el} \\
+      & ESR z~\eqref{eq:esr-el}, ESL przyjęta \\
     \cmidrule{1-6}
     Kondensator foliowy (2~szt.) & TDK B32774D4106
       & \SI{10}{\micro\farad} & \SI{10,9}{\milli\ohm} & \SI{24}{\nano\henry}
