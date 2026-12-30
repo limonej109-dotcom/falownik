@@ -182,23 +182,9 @@ regulatora. Program można też uzupełnić o~kompensację czasu martwego.
 \paragraph{Samoczynne rozładowanie kondensatorów.} Przycisk rozładowuje
 kondensatory DC-link tylko przy włączonym zasilaniu pomocniczym \SI{15}{\volt}
 (podrozdział~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}).
-Równolegle do każdego kondensatora elektrolitycznego można dodać na stałe
-rezystor \SI{33}{\kilo\ohm}. Stała czasowa rozładowania wynosi wtedy:
-\begin{equation}
-  \tau = R_\mathrm{roz}\, C_1
-  = \SI{33}{\kilo\ohm} \cdot \SI{1,5}{\milli\farad} \approx \SI{50}{\second},
-  \label{eq:tau-roz}
-\end{equation}
-gdzie:
-\begin{conditions}
-  \tau           & stała czasowa rozładowania, \\
-  R_\mathrm{roz} & rezystancja rezystora rozładowującego, \\
-  C_1            & pojemność jednego kondensatora elektrolitycznego.
-\end{conditions}
-Po ok. \SI{2,5}{\minute} napięcie spadnie do ok. \SI{5}{\percent} wartości
-początkowej, także na kondensatorze odłączonym zworką. Rozładowanie nie zależy
-wtedy od zasilania pomocniczego ani od kolejności czynności wykonywanych przez
-użytkownika.
+Do kondensatorów można dodać na
+stałe rezystory, które rozładują je samoczynnie po wyłączeniu zasilacza,
+niezależnie od kolejności czynności wykonywanych przez użytkownika.
 
 \paragraph{Obudowa.} Stanowisko można umieścić w~obudowie z~przezroczystą
 pokrywą, która osłoni elementy pod napięciem i~radiatory. Schemat obwodu
