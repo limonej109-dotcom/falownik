@@ -397,7 +397,7 @@ bipolarna. Daje ona większy prąd tętnień kondensatorów i~większe skoki
 prądu przy przełączeniach, natomiast wymagana pojemność kondensatorów
 elektrolitycznych nie zależy od metody modulacji. Kondensatory
 elektrolityczne tworzą baterię jednakowych kondensatorów, której część
-można odłączać na płytce. Przewidziano dwie konfiguracje baterii:
+można odłączać na płytce filtru wejściowego. Przewidziano dwie konfiguracje baterii:
 \begin{itemize}
   \item K1, w~której pracują wszystkie kondensatory, dobrana obliczeniowo
     i~przeznaczona do normalnej pracy stanowiska,
@@ -730,7 +730,7 @@ przy tranzystorach~\cite[s.~203]{mohan2012}.
 
 Indukcyjność pętli oszacowano jako sumę indukcyjności wyprowadzeń obu
 tranzystorów gałęzi, dwóch równolegle połączonych kondensatorów foliowych
-i~ścieżek płytki. W~modulacji bipolarnej obie gałęzie przełączają się
+i~ścieżek płytki obwodu mocy. W~modulacji bipolarnej obie gałęzie przełączają się
 jednocześnie, więc przez kondensatory foliowe płynie zmiana prądu obu
 gałęzi, równa $2\hat{I}_\mathrm{o}$. Spadek napięcia na indukcyjności
 kondensatorów jest wtedy dwukrotnie większy, co uwzględniono, licząc ją
@@ -749,7 +749,7 @@ gdzie:
                                tranzystora~\cite[s.~2]{irfp260m}, \\
   L_\mathrm{ESL}             & indukcyjność własna kondensatora
                                foliowego~\cite[s.~7]{tdk_b32774}, \\
-  L_\mathrm{PCB}             & indukcyjność ścieżek płytki (przyjęto
+  L_\mathrm{PCB}             & indukcyjność ścieżek płytki obwodu mocy (przyjęto
                                \SI{5}{\nano\henry}).
 \end{conditions}
 Przy zmianie prądu tranzystora o~$\hat{I}_\mathrm{o} = \SI{10}{\ampere}$
@@ -1089,7 +1089,7 @@ w~tabeli~\ref{tab:kondensatory-dc}.
 \label{sec: Dobór filtra wyjściowego LC}
 
 Filtr wyjściowy LC tłumi harmoniczne napięcia wyjściowego związane
-z~przełączaniem. Na płytce filtru dławiki i~kondensatory można przełączać
+z~przełączaniem. Na płytce filtru wyjściowego dławiki i~kondensatory można przełączać
 zworkami, dzięki czemu na zajęciach da się pokazać, jak wartości elementów
 filtru wpływają na przebiegi wyjściowe.
 
@@ -1303,7 +1303,7 @@ filtru podano w~tabeli~\ref{tab:filtr-lc}.
 \subsection{Warianty filtra}
 \label{subsec:filtr-warianty}
 
-Na płytce filtru znajdują się trzy kondensatory: dwa o~pojemności
+Na płytce filtru wyjściowego znajdują się trzy kondensatory: dwa o~pojemności
 \SI{11}{\micro\farad} i~jeden o~pojemności \SI{7,5}{\micro\farad}. Każdy
 z~nich dołącza się równolegle do wyjścia osobną zworką. Wszystkie pochodzą z~tej samej
 serii i~mają obudowy tej samej wielkości, więc można je montować na
@@ -1396,7 +1396,7 @@ z~węzłem przełączającym mostka.
   \zrodlo{opracowanie własne}
 \end{table}
 
-Dobrane elementy płytki filtru zestawiono w~tabeli~\ref{tab:filtr-lc}.
+Dobrane elementy płytki filtru wyjściowego zestawiono w~tabeli~\ref{tab:filtr-lc}.
 
 \begin{table}[htbp]
   \centering
@@ -1634,7 +1634,7 @@ bezpiecznika dla prądu stałego wynosi
 do \SI{100}{\volt}.
 
 Bezpiecznik umieszczono w~otwartej oprawce Schurter OGN (0031.8201) do
-montażu na płytce, osłoniętej przezroczystą pokrywą
+montażu na płytce drukowanej, osłoniętej przezroczystą pokrywą
 0853.0551~\cite{schurter_ogn}. Po zdjęciu pokrywy wkładkę łatwo wyjąć
 z~zacisków, a~jej ciągłość można sprawdzić omomierzem bezpośrednio na
 zaciskach oprawki. Prąd znamionowy oprawki wynosi

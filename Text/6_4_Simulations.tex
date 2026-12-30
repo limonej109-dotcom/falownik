@@ -72,12 +72,12 @@ generuje sygnały sterujące tranzystorami.
 Model umożliwia też ustawienie czasu martwego $t_\mathrm{d}$
 (podrozdział~\ref{sec: Zasada działania falowników napięcia}).
 
-Sygnały PWM przechodzą przez modele izolatorów cyfrowych, tak jak na
-płytce sterowników. Sterowniki bramkowe UCC27511A zamodelowano
+Sygnały PWM przechodzą przez modele izolatorów cyfrowych, tak jak na płytce
+drukowanej sterowników bramkowych. Sterowniki bramkowe UCC27511A zamodelowano
 w~uproszczeniu. Zasila je model izolowanego zasilacza kanału, dlatego napięcie
 bramka--źródło wynosi $+\SI{12}{\volt}$ w~stanie załączenia
 i~$-\SI{5}{\volt}$ w~stanie wyłączenia. Rezystory bramkowe
-przyjęto takie jak na płytce: $R_\mathrm{G,on} = \SI{10}{\ohm}$ na
+przyjęto takie jak na tej płytce: $R_\mathrm{G,on} = \SI{10}{\ohm}$ na
 wyjściu OUTH i~$R_\mathrm{G,off} = \SI{5}{\ohm}$ na wyjściu OUTL. Cztery
 kanały sterowania mają jednakową budowę, dlatego na
 rys.~\ref{fig:model-sterowanie}b pokazano tylko jeden z~nich.
@@ -143,7 +143,8 @@ rys.~\ref{fig:model-obwod-mocy} podano wartość dla modulacji unipolarnej,
 \SI{0,22}{\milli\henry} w~każdym przewodzie, a~przy modulacji bipolarnej
 stosowano \SI{0,66}{\milli\henry}. Producent nie podaje
 strat w~rdzeniu ani pojemności międzyzwojowej, dlatego rezystancję
-i~pojemność równoległą dławika przyjęto
+równoległą dławika $R_\mathrm{p}$ i~jego pojemność równoległą $C_\mathrm{p}$
+przyjęto szacunkowo, odpowiednio \SI{10}{\kilo\ohm} i~\SI{10}{\pico\farad}
 (tabela~\ref{tab:model-pasozytnicze}). Rezystancja równoległa tłumi
 rezonans pasożytniczy dławika, który powodowałby w~symulacji nierzeczywiste
 oscylacje.
@@ -206,7 +207,7 @@ komparatora okienkowego z~podwójnym komparatorem TLV1842
 jednokanałowych komparatorów TLV1841 z~tej samej rodziny, o~takich samych
 parametrach. Progi komparatorów
 wytwarza dzielnik rezystancyjny zasilany napięciami
-odniesienia $\pm\SI{5}{\volt}$. Na płytce dają je stabilizatory
+odniesienia $\pm\SI{5}{\volt}$. Na płytce obwodu mocy dają je stabilizatory
 z~układami TL431D, a~w~modelu zastąpiono je idealnymi źródłami napięcia.
 Próg w~modelu wynosi więc \SI{10,0}{\ampere}, a~nie \SI{10,1}{\ampere}
 jak w~zależności~\eqref{eq:uoc-progi}, w~której przyjęto napięcie
