@@ -365,8 +365,7 @@ i~FAULT w~stronę sterowników oraz OC i~OV w~stronę mikrokontrolera. Dobór
 elementów obwodu mocy i~sterowników bramkowych opisano
 w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
 
-% UZUPEŁNIĆ: typy izolatorów cyfrowych w kanałach PWM, bramki OR,
-% stabilizatora LDO i mikrokontrolera/FPGA.
+% UZUPEŁNIĆ: typ bramki OR, stabilizatora i mikrokontrolera/FPGA.
 \begin{table}[H]
   \centering
   \caption{Układy scalone i~podzespoły zastosowane w~stanowisku}
@@ -379,7 +378,9 @@ w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
     UCC27511A    & sterownik bramkowy tranzystora MOSFET (po jednym na kanał) \\
     SN6507       & sterownik push-pull izolowanej przetwornicy zasilającej kanał \\
     Würth 750319692 & transformator izolowanej przetwornicy zasilającej kanał (przekładnia 1:1,33, z~odczepem środkowym) \\
-    ISO7720      & izolator cyfrowy sygnałów OC i~OV \\
+    ISO7720      & izolatory cyfrowe sygnałów PWM i~FAULT (po jednym na kanał) oraz sygnałów OC i~OV \\
+    AMC3306M05   & izolowany modulator sigma-delta do pomiaru prądu \\
+    AMC3336      & izolowany modulator sigma-delta do pomiaru napięcia \\
     OPA192       & wzmacniacz operacyjny w~układzie wzmacniacza różnicowego napięcia bocznika \\
     TLV1842      & komparatory zabezpieczeń nadprądowego i~nadnapięciowego \\
     SN74LVC2G00  & bramki NAND tworzące zatrzaski zabezpieczeń nadprądowego i~nadnapięciowego \\
@@ -387,5 +388,5 @@ w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}.
     Ohmite FC4L64 & bocznik czterozaciskowy \SI{5}{\milli\ohm} do pomiaru prądu DC-link \\
     \bottomrule
   \end{tabular}
-  \zrodlo{opracowanie własne na podstawie~\cite{ucc27511a}, \cite{sn6507}, \cite{wurth750319692}, \cite{tl431}, \cite{ohmite_fc4l}}
+  \zrodlo{opracowanie własne na podstawie~\cite{ucc27511a}, \cite{sn6507}, \cite{wurth750319692}, \cite{tl431}, \cite{ohmite_fc4l}, \cite{iso7720}, \cite{amc3306m05}, \cite{amc3336}}
 \end{table}

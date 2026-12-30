@@ -25,7 +25,9 @@ Każde ćwiczenie składa się z~tych samych kroków:
 \begin{enumerate}
   \item Ustawić zworkami filtr wyjściowy i~baterię kondensatorów DC-link oraz
     połączyć płytki i~odbiornik.
-  \item Włączyć zasilanie pomocnicze i~ustawić w~sterowniku metodę modulacji,
+  \item Włączyć zasilanie mikrokontrolera, a~następnie zasilanie pomocnicze
+    \SI{15}{\volt}, i~ustawić w~mikrokontrolerze (zestaw
+    uruchomieniowy LAUNCHXL-F28379D~\cite{sprui77}) metodę modulacji,
     $f_\mathrm{s}$, $m_\mathrm{a}$ i~$t_\mathrm{d}$.
   \item Ustawić ograniczenie prądu zasilacza i~zwiększyć napięcie DC-link do
     \SI{48}{\volt}.
@@ -84,8 +86,8 @@ i~odbiornik rezystancyjny.
       & $u_\mathrm{o}$ i~$i_\mathrm{o}$; mniejsza amplituda i~odkształcenie w~pobliżu przejścia prądu przez zero \\
     \midrule
     6 & Pojemność DC-link
-      & konfiguracje K1 i~K2 baterii kondensatorów; dla K2 $\hat{I}_\mathrm{o} \leq \SI{4,5}{\ampere}$
-      & tętnienia napięcia DC-link o~częstotliwości $2f_1$; przy tym samym prądzie około trzykrotnie większe dla K2 \\
+      & konfiguracje K1 i~K2 baterii kondensatorów przy $\hat{I}_\mathrm{o} = \SI{4,5}{\ampere}$; rezystor \SI{2}{\ohm} w~przewodzie zasilacza
+      & tętnienia napięcia DC-link o~częstotliwości $2f_1$: ok. \SI{1,2}{\volt} dla K1 i~\SI{3,3}{\volt} dla K2 \\
     \cmidrule{1-4}
     7 & Rodzaj odbiornika
       & odbiorniki R i~RL
@@ -115,6 +117,16 @@ i~\eqref{eq:tetnienia-uni}. Pomiar w~ćwiczeniu~3 wykonuje się za filtrem,
 multimetrem mierzącym rzeczywistą wartość skuteczną. W~ćwiczeniu~5 zmierzone
 odkształcenia można odnieść do wyników symulacji
 z~podrozdziału~\ref{subsec:sym-fs-td}.
+
+W~ćwiczeniu~6 między zasilacz a~filtr wejściowy włącza się rezystor
+\SI{2}{\ohm} o~mocy co najmniej \SI{25}{\watt}. Bez niego większość składowej
+o~częstotliwości $2f_1$ przejmuje zasilacz
+(podrozdział~\ref{subsec:sym-obciazenia}), a~różnica między konfiguracjami zanika.
+Z~obliczeń numerycznych dla prądów uśrednionych w~okresie przełączania
+i~toru zasilania o~rezystancji \SI{0,1}{\ohm} wynika, że tętnienia wynoszą
+wtedy ok. \SI{0,36}{\volt} w~obu konfiguracjach. Po włączeniu rezystora prawie
+całą tę składową przejmują kondensatory. Średnie napięcie DC-link maleje przy
+tym do ok. \SI{44}{\volt}, a~w~rezystorze traci się ok. \SI{7}{\watt}.
 
 \subsubsection*{Porównanie z~symulacją}
 
