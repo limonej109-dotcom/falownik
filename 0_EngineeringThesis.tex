@@ -243,6 +243,31 @@
 
 % Bez rozciągania odstępów w pionie (uwaga promotora: dużo pustego miejsca na stronach z tabelami)
 \raggedbottom
+% Nagłówek: nazwa podrozdziału i numer strony. Stopka: autor i tytuł pracy.
+% Na stronach otwierających rozdział (styl plain) nagłówek zawiera tylko numer.
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{\thechapter.\ #1}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\makeatletter
+\newcommand{\stopkapracy}{%
+  \fancyfoot[R]{\footnotesize F.~Szczęsny\quad\textit{\@titlepl}}%
+  \renewcommand{\headrulewidth}{0.5pt}%
+  \renewcommand{\footrulewidth}{0.5pt}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[R]{\small\bfseries\thepage}%
+  \stopkapracy}
+\fancypagestyle{fancy}{%
+  \fancyhf{}%
+  \fancyhead[L]{\small\itshape\nouppercase{\rightmark}}%
+  \fancyhead[R]{\small\bfseries\thepage}%
+  \stopkapracy}
+\makeatother
+% Numeracja zgodna z kolejną stroną pliku PDF (strona tytułowa ma numer 1).
+\newcommand{\numeracjastron}{%
+  \clearpage
+  \pagenumbering{arabic}%
+  \setcounter{page}{\numexpr\ReadonlyShipoutCounter+1\relax}}
+
 \begin{document}
 
 \frontmatter
@@ -255,6 +280,9 @@
 \pagenumbering{gobble}
 \include{abstract-en}  % abstract in Polish
 \clearpage
+\numeracjastron
+\setlength{\headwidth}{\textwidth}
+\pagestyle{fancy}
 
 \makeatletter
 \renewcommand\tableofcontents{%
@@ -265,7 +293,7 @@
     \fi
     \chapter*{\vspace{0cm}\contentsname
         \@mkboth{%
-           \MakeUppercase\contentsname}{\MakeUppercase\contentsname}}%
+           \contentsname}{\contentsname}}%
     \@starttoc{toc}%
     \if@restonecol\twocolumn\fi
     }
@@ -278,18 +306,6 @@
 %\cleardoublepage
 
 %**********************************************************
-\renewcommand{\chaptermark}[1]{\markboth{\thechapter:\ #1}{}}
-\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
-\renewcommand{\headrulewidth}{0.5pt}
-\renewcommand{\footrulewidth}{0.5pt}
-\fancyhf{}
-\fancyhead{}
-\fancyhead[OR]{\small \MakeUppercase{\chaptername}\space\leftmark}
-\fancyhead[EL]{\small \MakeUppercase{\chaptername}\space\leftmark}
-%\fancyhead[L]{\small \chaptername \space \thechapter: \chaptertitlename}
-%\fancyhead[R]{\bfseries \thepage}
-\fancyfoot[C]{\bfseries \thepage}
-%\thesisfoot
 
 % Objaśnienia symboli pod wzorem; długie opisy zawijają się w obrębie szerokości tekstu
 \newenvironment{conditions}
@@ -308,7 +324,8 @@
 \renewcommand{\UrlFont}{\normalfont}
 
 
-\mainmatter
+% Zamiast \mainmatter, które zeruje numerację stron.
+\makeatletter\clearpage\@mainmattertrue\makeatother
 \addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
 
 
