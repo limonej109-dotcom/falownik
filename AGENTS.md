@@ -43,9 +43,8 @@ Język pracy i komunikacji: **polski**, z pełną terminologią techniczną.
 - Literówka w `Config/IEEEtranDOI.bst` (linia 1440: `"t"$` zamiast
   `"t" change.case$`) została poprawiona 2026-11-16. Wcześniej przez nią
   BibTeX kończył się błędem, a latexmk przerywał kompilację.
-- Znany problem z szablonu: `\titleformat{\chapter}` w `Text/4_Symbols.tex`
-  działa także na kolejne rozdziały, przez co rozdziały wyświetlają się bez
-  numeru. Do decyzji autora.
+- `\titleformat{\chapter}` w `Text/4_Symbols.tex` usuwa numer z tytułu (wykazy). Numerację
+  rozdziałów przywraca `\titleformat` w pliku głównym, zaraz po `\include{Text/4_Symbols}`.
 
 ## 3. Struktura repozytorium
 
