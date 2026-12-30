@@ -212,29 +212,34 @@ dotyczące bezpieczeństwa.
 \section{Wymagania dydaktyczne}
 \label{sec: Wymagania dydaktyczne}
 
-Stanowisko ma służyć do zajęć praktycznych z~falowników jednofazowych.
-Student powinien móc zmieniać parametry sterowania i~elementy obwodu oraz
-obserwować skutki tych zmian na przebiegach. Przyjęto następujące wymagania
-dydaktyczne.
+Stanowisko ma służyć do zajęć praktycznych z~falowników jednofazowych. Student
+powinien móc zmieniać parametry sterowania i~elementy obwodu oraz obserwować
+skutki tych zmian na przebiegach. Przyjęto następujące wymagania dydaktyczne:
 
 \begin{enumerate}[label=\textbf{D\arabic*.}, leftmargin=*, itemsep=4pt]
 
-  \item \textbf{Porównanie metod modulacji.} Przy tych samych
-    parametrach sterowania ma być możliwe porównanie modulacji bipolarnej
-    i~unipolarnej: poziomów napięcia wyjściowego, położenia harmonicznych
-    w~widmie (rys.~\ref{fig:widma}) i~tętnień prądu dławika.
+  \item \textbf{Porównanie metod modulacji.} Przy tym samym filtrze
+    i~parametrach sterowania ma być możliwe porównanie modulacji bipolarnej
+    i~unipolarnej: kształtu napięcia mostka, położenia harmonicznych w~jego
+    widmie (rys.~\ref{fig:widma}) i~tętnień prądu dławika.
 
-  \item \textbf{Wpływ parametrów sterowania.} Student ma zaobserwować,
-    jak współczynnik $m_\mathrm{a}$ zmienia amplitudę składowej
-    podstawowej. Zmiana $f_\mathrm{s}$ ma pokazywać zależność tętnień
-    prądu od częstotliwości przełączania, a~zmiana $t_\mathrm{d}$
-    zniekształcenia napięcia wywołane czasem martwym.
+  \item \textbf{Dobór filtru wyjściowego.} Zmiana indukcyjności i~pojemności
+    filtru ma pokazywać ich wpływ na tętnienia prądu dławika i~kształt napięcia
+    wyjściowego. Rozkład dławików między przewody wyjściowe ma być zmienny.
 
-  \item \textbf{Rola kondensatorów DC-link.} Przełączanie baterii
-    kondensatorów elektrolitycznych (konfiguracje K1 i~K2, podrozdział~\ref{sec: Dobór kondensatorów DC-link})
-    ma pokazywać wpływ pojemności na tętnienia napięcia DC-link
-    o~częstotliwości $2f_1$ i~na kształt napięcia wyjściowego oraz pracę z~obciążeniem indukcyjnym, przy
-    której energia wraca do kondensatorów.
+  \item \textbf{Wpływ parametrów sterowania.} Student ma zbadać zależność
+    napięcia wyjściowego od współczynnika $m_\mathrm{a}$, tętnień prądu dławika
+    od częstotliwości przełączania $f_\mathrm{s}$ oraz odkształceń napięcia
+    i~prądu od czasu martwego $t_\mathrm{d}$.
+
+  \item \textbf{Rola kondensatorów DC-link.} Zmiana konfiguracji baterii
+    kondensatorów elektrolitycznych (K1 i~K2,
+    podrozdział~\ref{sec: Dobór kondensatorów DC-link}) ma pokazywać wpływ
+    pojemności na tętnienia napięcia DC-link i~na napięcie wyjściowe.
+
+  \item \textbf{Praca z~różnymi odbiornikami.} Stanowisko ma pracować
+    z~odbiornikiem R i~RL oraz pokazywać, że przy odbiorniku RL część energii
+    wraca do kondensatorów DC-link.
 
   \item \textbf{Praca przy napięciu bezpiecznym.} Ćwiczenia mają być
     prowadzone przy napięciu znamionowym $U_\mathrm{DC} = \SI{48}{\volt}$,
@@ -242,13 +247,9 @@ dydaktyczne.
     napięcia bardzo niskiego
     (podrozdział~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}).
 
-  \item \textbf{Filtr wyjściowy.} Dołączenie filtru wyjściowego LC ma
-    pokazywać, jak filtr tłumi harmoniczne związane z~przełączaniem i~jak
-    napięcie na obciążeniu zbliża się do sinusoidy.
-
 \end{enumerate}
 
-Dokładny opis ćwiczeń wynikających z~tych wymagań, wraz ze sposobem pomiaru,
+Dokładny opis ćwiczeń, które wynikają z~tych wymagań, wraz ze sposobem pomiaru,
 zamieszczono w~podrozdziale~\ref{sec: Możliwe ćwiczenia laboratoryjne}.
 
 \section{Architektura projektowanego stanowiska}
