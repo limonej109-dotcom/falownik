@@ -2,9 +2,7 @@
 \label{chap: Ocena przydatności dydaktycznej stanowiska}
 
 W~rozdziale przedstawiono ćwiczenia, które można wykonać na zaprojektowanym
-stanowisku, oraz możliwości jego rozbudowy. Oczekiwane wyniki obliczono dla
-nastaw przyjętych w~ćwiczeniach, a~nie dla skrajnych warunków pracy
-z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika}.
+stanowisku, oraz możliwości jego rozbudowy.
 
 \section{Możliwe ćwiczenia laboratoryjne}
 \label{sec: Możliwe ćwiczenia laboratoryjne}
@@ -39,10 +37,7 @@ prądową na przewodzie odbiornika.
 
 Tętnienia prądu dławika płyną prawie w~całości przez kondensatory filtru,
 dlatego mierzy się je w~tym miejscu. Zworki dołączonych kondensatorów
-zastępuje się pętlami z~przewodu i~obejmuje się je razem sondą prądową. Błąd
-tej metody wynosi ok. \SI{1}{\percent} dla
-$C_\mathrm{f} = \SI{22}{\micro\farad}$ i~ok. \SI{4}{\percent} dla
-$C_\mathrm{f} = \SI{7,5}{\micro\farad}$.
+zastępuje się pętlami z~przewodu i~obejmuje się je razem sondą prądową.
 
 \subsubsection*{Program ćwiczeń}
 
@@ -63,11 +58,11 @@ $R_\mathrm{o} = \SI{7}{\ohm}$
   \footnotesize
   \begin{tabular}{@{}C{6mm} L{33mm} L{48mm} L{56mm}@{}}
     \toprule
-    \textbf{Nr} & \textbf{Ćwiczenie} & \textbf{Zmieniane ustawienia} & \textbf{Pomiary i~oczekiwany wynik} \\
+    \textbf{Nr} & \textbf{Ćwiczenie} & \textbf{Zmieniane ustawienia} & \textbf{Pomiary i~obserwacje} \\
     \midrule
     1 & Modulacja bipolarna i~unipolarna
       & metoda modulacji
-      & $u_\mathrm{AB}$ i~jego widmo, $u_\mathrm{o}$, $i_\mathrm{o}$; tętnienia prądu dławika \SI{1,82}{\ampere} (bipolarna) i~\SI{0,45}{\ampere} (unipolarna) \\
+      & $u_\mathrm{AB}$ i~jego widmo, $u_\mathrm{o}$, $i_\mathrm{o}$; tętnienia prądu dławika, mniejsze przy modulacji unipolarnej \\
     \cmidrule{1-4}
     2 & Dobór filtru wyjściowego
       & zworkami $L_\mathrm{f}$ od \SI{0,44}{} do \SI{1,32}{\milli\henry} i~$C_\mathrm{f}$ od \SI{7,5}{} do \SI{22}{\micro\farad}
@@ -75,19 +70,19 @@ $R_\mathrm{o} = \SI{7}{\ohm}$
     \cmidrule{1-4}
     3 & Regulacja napięcia wyjściowego
       & $m_\mathrm{a}$ od 0 do 1 co 0,1 oraz $m_\mathrm{a} = 1{,}2$
-      & wartość skuteczna $u_\mathrm{o}$; zależność liniowa, dla $m_\mathrm{a} = 1$ nie więcej niż \SI{33,9}{\volt}; dla $m_\mathrm{a} = 1{,}2$ harmoniczne niskich rzędów (nadmodulacja) \\
+      & wartość skuteczna $u_\mathrm{o}$; zależność liniowa do $m_\mathrm{a} = 1$, a~powyżej harmoniczne niskich rzędów (nadmodulacja) \\
     \cmidrule{1-4}
     4 & Wpływ częstotliwości przełączania
       & $f_\mathrm{s}$ od \SI{10}{} do \SI{19}{\kilo\hertz} co \SI{1}{\kilo\hertz}
-      & tętnienia prądu dławika; spadek od \SI{1,82}{} do \SI{0,96}{\ampere} \\
+      & tętnienia prądu dławika, malejące ze wzrostem $f_\mathrm{s}$ \\
     \cmidrule{1-4}
     5 & Wpływ czasu martwego
       & $t_\mathrm{d}$ od \SI{0,5}{} do \SI{2}{\micro\second} przy $f_\mathrm{s} = \SI{20}{\kilo\hertz}$
-      & $u_\mathrm{o}$ i~$i_\mathrm{o}$; nieco mniejsza amplituda i~odkształcenie w~pobliżu przejścia prądu przez zero \\
+      & $u_\mathrm{o}$ i~$i_\mathrm{o}$; mniejsza amplituda i~odkształcenie w~pobliżu przejścia prądu przez zero \\
     \midrule
     6 & Pojemność DC-link
       & konfiguracje K1 i~K2 baterii kondensatorów przy odbiorniku \SI{8}{\ohm}; rezystor \SI{2}{\ohm} w~przewodzie zasilacza
-      & tętnienia napięcia DC-link o~częstotliwości $2f_1$: ok. \SI{1,2}{\volt} dla K1 i~\SI{3,3}{\volt} dla K2 \\
+      & tętnienia napięcia DC-link o~częstotliwości $2f_1$, większe dla K2 \\
     \cmidrule{1-4}
     7 & Rodzaj odbiornika
       & odbiorniki R i~RL
@@ -113,7 +108,7 @@ i~jednym w~drugim. Tętnienia prądu są w~obu układach takie same, bo zależą
 sumy indukcyjności. Różnica dotyczy zaburzeń. W~układzie symetrycznym, przy
 modulacji bipolarnej, napięcie zacisków wyjściowych względem ujemnej szyny
 DC-link nie ma skoków. W~układzie niesymetrycznym zmienia się ono skokowo
-o~\SI{24}{\volt} przy każdym przełączeniu, co wywołuje prądy zaburzeń płynące
+przy każdym przełączeniu, co wywołuje prądy zaburzeń płynące
 do ziemi przez pojemności pasożytnicze. Skoki te można zmierzyć sondą
 różnicową.
 
@@ -133,12 +128,10 @@ coraz dłuższym czasie martwym.
 \paragraph{Ćwiczenie 6.} Między zasilacz a~filtr wejściowy włącza się rezystor
 \SI{2}{\ohm} o~mocy co najmniej \SI{25}{\watt}. Bez niego większość składowej
 o~częstotliwości $2f_1$ dostarcza zasilacz
-(podrozdział~\ref{subsec:sym-obciazenia}) i~tętnienia w~obu konfiguracjach są
-prawie jednakowe, ok. \SI{0,36}{\volt}. Z~rezystorem składową tę pokrywają
-głównie kondensatory, więc widać wpływ ich pojemności. Wartości te obliczono
-numerycznie dla prądów uśrednionych w~okresie przełączania. Odbiornik
-\SI{8}{\ohm} ogranicza amplitudę prądu do ok. \SI{4,4}{\ampere}, czyli poniżej
-wartości dopuszczalnej dla konfiguracji K2~\eqref{eq:Io-K2}.
+(podrozdział~\ref{subsec:sym-obciazenia}) i~różnica między konfiguracjami jest
+słabo widoczna. Z~rezystorem składową tę pokrywają głównie kondensatory, więc
+widać wpływ ich pojemności. Odbiornik \SI{8}{\ohm} ogranicza prąd wyjściowy
+poniżej wartości dopuszczalnej dla konfiguracji K2~\eqref{eq:Io-K2}.
 
 \paragraph{Ćwiczenie 7.} Student porównuje przesunięcie fazowe prądu
 i~napięcia oraz prąd zasilacza przy odbiorniku R i~RL.
