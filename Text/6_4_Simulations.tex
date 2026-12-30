@@ -481,9 +481,7 @@ Wielkości odczytywano poleceniami programu LTspice: \texttt{.meas} dla
 wartości chwilowych i~skutecznych oraz \texttt{.four} dla składowej
 podstawowej i~harmonicznych. Kompresję zapisywanych przebiegów wyłączono
 poleceniem \texttt{.options plotwinsize=0}, ponieważ zniekształca ona
-widma. Tętnienia prądu dławika odczytywano z~prądu kondensatora filtru,
-ponieważ nie zawiera on prądu odbiornika, a~płyną przez niego prawie
-całe tętnienia.
+widma.
 
 Współczynnik zawartości harmonicznych wyznaczano dla napięcia
 $u_\mathrm{AB}$, napięcia $u_\mathrm{o}$ i~prądu $i_\mathrm{o}$
@@ -499,13 +497,10 @@ gdzie:
   U_{(1)}       & wartość skuteczna składowej podstawowej.
 \end{conditions}
 
-Tętnienia międzyszczytowe prądu dławika wyznaczano jako różnicę wartości
-największej i~najmniejszej prądu $i_L$ w~jednym okresie przełączania.
-Wybierano okres, w~którym według
-podrozdziału~\ref{sec: Metody modulacji PWM} tętnienia są największe: przy
-modulacji bipolarnej przejście napięcia wyjściowego przez zero
-(zależność~\eqref{eq:tetnienia-bip}), a~przy unipolarnej chwilę, w~której
-$u_\mathrm{o} = U_\mathrm{DC}/2$ (zależność~\eqref{eq:tetnienia-uni}).
+Tętnienia prądu dławika odczytywano z~prądu kondensatora filtru, ponieważ prawie
+nie zawiera on składowej \SI{50}{\hertz}. Wyznaczano je jako różnicę największej
+i~najmniejszej wartości tego prądu w~okresie przełączania, w~którym tętnienia są
+największe (zależności~\eqref{eq:tetnienia-bip} i~\eqref{eq:tetnienia-uni}).
 
 % ---------------------------------------------------------------------
 \subsection{Porównanie metod modulacji}
