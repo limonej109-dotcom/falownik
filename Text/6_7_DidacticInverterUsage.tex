@@ -161,3 +161,46 @@ niezależnie od odbiornika.
 
 \section{Możliwości rozbudowy stanowiska}
 \label{sec: Możliwości rozbudowy stanowiska}
+
+Zaprojektowane stanowisko można rozbudować w~czterech kierunkach.
+
+\paragraph{Budowa i~pomiary egzemplarza.} Pierwszym krokiem jest wykonanie
+stanowiska według przygotowanej dokumentacji. Należy wtedy zmierzyć przebiegi
+napięć bramek i~napięcia mostka, sprawność falownika i~temperaturę radiatorów
+oraz sprawdzić działanie zabezpieczeń. Pomiary te potwierdzą dobór elementów
+z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika}.
+
+\paragraph{Program mikrokontrolera z~regulacją napięcia.} W~proponowanych
+ćwiczeniach falownik pracuje w~układzie otwartym, więc napięcie wyjściowe
+zmienia się wraz z~obciążeniem i~czasem martwym. Na płytkach znajdują się już
+izolowane układy do pomiaru prądów i~napięć
+(podrozdział~\ref{sec: Schemat ideowy układu}). Program mikrokontrolera może
+wykorzystać te pomiary do regulacji napięcia wyjściowego w~układzie zamkniętym.
+Studenci mogliby wtedy porównać oba sposoby pracy i~badać wpływ nastaw
+regulatora. Program można też uzupełnić o~kompensację czasu martwego.
+
+\paragraph{Samoczynne rozładowanie kondensatorów.} Przycisk rozładowuje
+kondensatory DC-link tylko przy włączonym zasilaniu pomocniczym \SI{15}{\volt}
+(podrozdział~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}).
+Równolegle do każdego kondensatora elektrolitycznego można dodać na stałe
+rezystor \SI{33}{\kilo\ohm}. Stała czasowa rozładowania wynosi wtedy:
+\begin{equation}
+  \tau = R_\mathrm{roz}\, C_1
+  = \SI{33}{\kilo\ohm} \cdot \SI{1,5}{\milli\farad} \approx \SI{50}{\second},
+  \label{eq:tau-roz}
+\end{equation}
+gdzie:
+\begin{conditions}
+  \tau           & stała czasowa rozładowania, \\
+  R_\mathrm{roz} & rezystancja rezystora rozładowującego, \\
+  C_1            & pojemność jednego kondensatora elektrolitycznego.
+\end{conditions}
+Po ok. \SI{2,5}{\minute} napięcie spadnie do ok. \SI{5}{\percent} wartości
+początkowej, także na kondensatorze odłączonym zworką. Rozładowanie nie zależy
+wtedy od zasilania pomocniczego ani od kolejności czynności wykonywanych przez
+użytkownika.
+
+\paragraph{Obudowa.} Stanowisko można umieścić w~obudowie z~przezroczystą
+pokrywą, która osłoni elementy pod napięciem i~radiatory. Schemat obwodu
+nadrukowany na pokrywie i~punkty pomiarowe wyprowadzone na zewnątrz
+ułatwiłyby wykonywanie ćwiczeń.
