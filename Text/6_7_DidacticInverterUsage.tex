@@ -8,9 +8,9 @@ stanowisku, oraz możliwości jego rozbudowy.
 \label{sec: Możliwe ćwiczenia laboratoryjne}
 
 Propozycje oparto na programie zajęć z~falowników jednofazowych, które
-studenci wykonują obecnie. Łączą na nich przewodami osobne elementy: mostek,
-kondensatory, dławiki, sterownik i~odbiornik, a~zmiana filtru wymaga
-przebudowy obwodu. Zaprojektowane stanowisko pozwala wykonać te same badania
+studenci wykonują obecnie. Elementy obwodu, czyli mostek, kondensatory,
+dławiki, sterownik i~odbiornik, łączy się na nich przewodami, a~zmiana filtru
+wymaga przebudowy obwodu. Zaprojektowane stanowisko pozwala wykonać te same badania
 przy mniejszej liczbie połączeń. Płytki łączy się złączami, a~filtr i~baterię
 kondensatorów zmienia się zworkami. Maleje przez to ryzyko pomyłki i~zostaje
 więcej czasu na pomiary.
@@ -27,17 +27,18 @@ Każde ćwiczenie składa się z~tych samych kroków:
     $f_\mathrm{s}$, $m_\mathrm{a}$ i~$t_\mathrm{d}$.
   \item Ustawić ograniczenie prądu zasilacza i~zwiększyć napięcie DC-link do
     \SI{48}{\volt}.
-  \item Zarejestrować przebiegi i~zapisać je do pliku.
+  \item Zarejestrować przebiegi oscyloskopem i~zapisać je do pliku.
   \item Przed zmianą położenia zworek wyłączyć zasilanie i~rozładować
     kondensatory w~kolejności podanej
     w~podrozdziale~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}.
 \end{enumerate}
-Napięcie wyjściowe mostka mierzy się sondą różnicową, a~prąd odbiornika sondą
-prądową na przewodzie odbiornika.
+Napięcie mostka $u_\mathrm{AB}$ i~napięcie wyjściowe za filtrem $u_\mathrm{o}$
+mierzy się sondami różnicowymi, a~prąd wyjściowy $i_\mathrm{o}$ sondą prądową
+na przewodzie odbiornika.
 
 Tętnienia prądu dławika płyną prawie w~całości przez kondensatory filtru,
-dlatego mierzy się je w~tym miejscu. Zworki dołączonych kondensatorów
-zastępuje się pętlami z~przewodu i~obejmuje się je razem sondą prądową.
+dlatego mierzy się je w~tym miejscu. Przed włączeniem zasilania zworki
+dołączonych kondensatorów zastępuje się pętlami z~przewodu i~obejmuje się je razem sondą prądową.
 
 \subsubsection*{Program ćwiczeń}
 
@@ -81,7 +82,7 @@ $R_\mathrm{o} = \SI{7}{\ohm}$
       & $u_\mathrm{o}$ i~$i_\mathrm{o}$; mniejsza amplituda i~odkształcenie w~pobliżu przejścia prądu przez zero \\
     \midrule
     6 & Pojemność DC-link
-      & konfiguracje K1 i~K2 baterii kondensatorów przy odbiorniku \SI{8}{\ohm}; rezystor \SI{2}{\ohm} w~przewodzie zasilacza
+      & konfiguracje K1 i~K2 baterii kondensatorów przy odbiorniku \SI{8}{\ohm} i~rezystorze \SI{2}{\ohm} w~przewodzie zasilacza
       & kształt i~widmo $u_\mathrm{o}$, tętnienia napięcia DC-link; przy mniejszej pojemności większe tętnienia i~odkształcenie $u_\mathrm{o}$ \\
     \cmidrule{1-4}
     7 & Rodzaj odbiornika
@@ -95,8 +96,8 @@ $R_\mathrm{o} = \SI{7}{\ohm}$
 \paragraph{Ćwiczenie 1.} Student sprawdza na podstawie kształtu napięcia
 $u_\mathrm{AB}$, czy mostek pracuje zgodnie z~wybraną metodą modulacji.
 Następnie wyznacza widmo tego napięcia i~porównuje położenie harmonicznych
-oraz tętnienia prądu z~zależnościami
-z~podrozdziału~\ref{sec: Metody modulacji PWM}. Widmo oblicza funkcja FFT
+z~opisem w~podrozdziale~\ref{sec: Metody modulacji PWM}, a~tętnienia prądu
+dławika z~zależnościami~\eqref{eq:tetnienia-bip} i~\eqref{eq:tetnienia-uni}. Widmo oblicza funkcja FFT
 oscyloskopu lub program obliczeniowy z~zapisanego przebiegu, który powinien
 obejmować co najmniej pięć okresów napięcia wyjściowego.
 
@@ -123,14 +124,17 @@ tam tętnienia są największe. Wyniki porównuje
 z~zależnością~\eqref{eq:tetnienia-bip}.
 
 \paragraph{Ćwiczenie 5.} Student obserwuje odkształcenia napięcia i~prądu przy
-coraz dłuższym czasie martwym.
+coraz dłuższym czasie martwym. Częstotliwość przełączania zwiększa się do
+\SI{20}{\kilo\hertz}, bo błąd napięcia od czasu martwego rośnie razem z~nią
+(zależność~\eqref{eq:dead-time}).
 
 \paragraph{Ćwiczenie 6.} Student sprawdza, jak pojemność DC-link wpływa na
-napięcie wyjściowe falownika. Przy mniejszej pojemności napięcie DC-link
-silniej tętni z~częstotliwością $2f_1 = \SI{100}{\hertz}$. Tętnienia te
-przenoszą się na wyjście i~w~widmie napięcia $u_\mathrm{o}$ rośnie trzecia
-harmoniczna, \SI{150}{\hertz}. Student porównuje więc widmo $u_\mathrm{o}$
-w~konfiguracjach K1 i~K2.
+napięcie wyjściowe falownika. Porównuje konfigurację K1, z~trzema
+kondensatorami, i~K2, z~jednym
+(podrozdział~\ref{sec: Dobór kondensatorów DC-link}). Przy mniejszej pojemności
+tętnienia napięcia DC-link o~częstotliwości $2f_1 = \SI{100}{\hertz}$ są
+większe. Przenoszą się one na wyjście, więc w~widmie napięcia $u_\mathrm{o}$
+rośnie trzecia harmoniczna o~częstotliwości \SI{150}{\hertz}.
 
 Między zasilacz a~filtr wejściowy włącza się na czas tego ćwiczenia rezystor
 \SI{2}{\ohm} o~mocy co najmniej \SI{25}{\watt}. Bez niego większość składowej
@@ -141,10 +145,13 @@ dla konfiguracji K2~\eqref{eq:Io-K2}.
 
 \paragraph{Ćwiczenie 7.} Student mierzy przesunięcie fazowe prądu i~napięcia
 wyjściowego oraz obserwuje prąd DC-link. Sygnał proporcjonalny do tego prądu
-jest dostępny w~punkcie pomiarowym TP7 na wyjściu wzmacniacza bocznika
-(podrozdział~\ref{subsec:zab-oc}). Przy odbiorniku R prąd ma stale ten sam
-kierunek. Przy odbiorniku RL okresowo zmienia znak, co oznacza, że energia
-zgromadzona w~indukcyjności wraca do kondensatorów DC-link.
+mierzy się sondą różnicową w~punkcie pomiarowym TP7 na płytce obwodu mocy, na
+wyjściu wzmacniacza bocznika (podrozdział~\ref{subsec:zab-oc}). Przy
+odbiorniku R prąd ma stale ten sam kierunek. Przy odbiorniku RL okresowo
+zmienia znak, co oznacza, że energia zgromadzona w~indukcyjności wraca do
+kondensatorów DC-link. Ćwiczenie wykonuje się przy modulacji unipolarnej, bo
+przy bipolarnej prąd DC-link zmienia znak w~każdym okresie przełączania,
+niezależnie od odbiornika.
 
 \section{Możliwości rozbudowy stanowiska}
 \label{sec: Możliwości rozbudowy stanowiska}
