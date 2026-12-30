@@ -40,9 +40,9 @@ Falownik napięcia składa się z~następujących elementów:
     po wyłączeniu drugiego łącznika gałęzi.
   \item \textbf{Gałęzie falownika.} Każdą gałąź tworzą dwa łączniki połączone
     szeregowo. Ich działanie opisano poniżej.
-  \item \textbf{Układ sterowania.} Modulator wyznacza chwile przełączeń
-    łączników (podrozdział~\ref{sec: Metody modulacji PWM}), a~sterowniki
-    bramkowe załączają i~wyłączają tranzystory.
+  \item \textbf{Układ sterowania.} Modulator wytwarza sygnały PWM
+    (podrozdział~\ref{sec: Metody modulacji PWM}), a~sterowniki bramkowe na
+    ich podstawie załączają i~wyłączają tranzystory.
   \item \textbf{Filtr wyjściowy LC.} Tłumi harmoniczne napięcia wyjściowego
     związane z~przełączaniem, gdy obciążenie wymaga napięcia zbliżonego do
     sinusoidalnego~\cite[s.~202--203]{mohan2012}, \cite[s.~5]{tiduay6}.
@@ -359,7 +359,7 @@ Porównanie obu topologii zestawiono w~tabeli~\ref{tab:porownanie-topologii}.
 \section{Metody modulacji PWM}
 \label{sec: Metody modulacji PWM}
 
-Zadaniem układu sterowania jest takie wyznaczenie chwil przełączeń łączników,
+Zadaniem układu sterowania jest takie przełączanie łączników,
 aby składowa podstawowa napięcia wyjściowego miała zadaną amplitudę
 i~częstotliwość, a~harmoniczne wyższych rzędów były jak najmniejsze lub
 przesunięte w~zakres częstotliwości, w~którym można je łatwo odfiltrować.
