@@ -436,22 +436,22 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
     \cmidrule{1-4}
     Metody modulacji (\ref{subsec:sym-modulacje})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
-      & modulacja bipolarna ($L_\mathrm{f} = \SI{1,32}{\milli\henry}$ i~\SI{0,44}{\milli\henry}) oraz unipolarna ($L_\mathrm{f} = \SI{0,44}{\milli\henry}$); odbiornik rezystancyjny $R_\mathrm{o} = \SI{4,8}{\ohm}$, a~dla prądów kondensatorów odbiornik L; $f_\mathrm{s} = \SI{10}{\kilo\hertz}$
+      & modulacja bipolarna ($L_\mathrm{f} = \SI{1,32}{\milli\henry}$ i~\SI{0,44}{\milli\henry}) oraz unipolarna ($L_\mathrm{f} = \SI{0,44}{\milli\henry}$); $C_\mathrm{f} = \SI{22}{\micro\farad}$; odbiornik rezystancyjny $R_\mathrm{o} = \SI{4,8}{\ohm}$, a~dla prądów kondensatorów odbiornik L; $f_\mathrm{s} = \SI{10}{\kilo\hertz}$
       & $U_{\mathrm{o}(1)}$, THD, $\Delta I_{L,\mathrm{pp,max}}$, tłumienie filtru, prądy kondensatorów DC-link \\
     \cmidrule{1-4}
     Częstotliwość przełączania i~czas martwy (\ref{subsec:sym-fs-td})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
-      & modulacja bipolarna; $f_\mathrm{s} = \num{10}$, \num{50} i~\SI{100}{\kilo\hertz}; $t_\mathrm{d} = \num{1}$ i~\SI{2}{\micro\second}
+      & modulacja bipolarna; $L_\mathrm{f} = \SI{1,32}{\milli\henry}$, $C_\mathrm{f} = \SI{22}{\micro\farad}$; $f_\mathrm{s} = \num{10}$, \num{50} i~\SI{100}{\kilo\hertz}; $t_\mathrm{d} = \num{1}$ i~\SI{2}{\micro\second}
       & $U_{\mathrm{o}(1)}$, THD, $\Delta I_{L,\mathrm{pp,max}}$, zniekształcenie prądu przy przejściu przez zero \\
     \cmidrule{1-4}
     Praca z~różnymi odbiornikami (\ref{subsec:sym-obciazenia})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
-      & modulacja bipolarna; odbiorniki R, RL i~L o~module impedancji \SI{4,8}{\ohm}
+      & modulacja bipolarna; $L_\mathrm{f} = \SI{1,32}{\milli\henry}$, $C_\mathrm{f} = \SI{22}{\micro\farad}$; odbiorniki R, RL i~L o~module impedancji \SI{4,8}{\ohm}
       & $\varphi$, prąd zasilacza, tętnienia napięcia DC-link, prądy kondensatorów, $i_{L,\mathrm{max}}$ \\
     \cmidrule{1-4}
     Wyłączenie mostka sygnałem FAULT (\ref{subsec:sym-fault})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
-      & modulacja bipolarna; odbiornik L; sygnał FAULT w~pobliżu szczytu prądu dławika
+      & modulacja bipolarna; $L_\mathrm{f} = \SI{1,32}{\milli\henry}$, $C_\mathrm{f} = \SI{22}{\micro\farad}$; odbiornik L; sygnał FAULT w~pobliżu szczytu prądu dławika
       & $i_L$, $i_\mathrm{o}$, $u_\mathrm{o}$, $u_\mathrm{DS}$, wzrost napięcia DC-link, częstotliwości drgań, prąd zasilacza \\
     \midrule
     \multicolumn{4}{@{}l}{\textit{Zabezpieczenia}} \\
@@ -473,9 +473,7 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize W~nawiasach w~kolumnie ,,Badanie'' podano
-  numer podrozdziału z~wynikami. We wszystkich badaniach obwodu mocy pojemność
-  filtru $C_\mathrm{f} = \SI{22}{\micro\farad}$. Jeżeli nie podano indukcyjności
-  filtru, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$.
+  numer podrozdziału z~wynikami.
   \zrodlo{opracowanie własne}
 \end{table}
 
@@ -556,7 +554,7 @@ poniżej.
   częstotliwość pierwszej grupy harmonicznych z~tabeli~\ref{tab:porownanie-pwm};
   tłumienie dla nieobciążonego filtru z~tabeli~\ref{tab:filtr-warianty-C};
   tętnienia z~tabeli~\ref{tab:filtr-warianty-L}; próg zabezpieczenia nadprądowego.
-  Wartości dla kolejnych kolumn oddzielono ukośnikiem. We wszystkich przypadkach $C_\mathrm{f} = \SI{22}{\micro\farad}$
+  Wartości dla kolejnych kolumn oddzielono ukośnikiem
   \zrodlo{opracowanie własne}
 \end{table}
 
