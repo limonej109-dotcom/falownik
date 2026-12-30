@@ -1,66 +1,70 @@
-\titleformat{\chapter}[display]{\normalfont\bfseries}{}{0pt}{\Huge}
-\titlespacing*{\chapter}{0pt}{2cm}{0pt}
+\begingroup
+\titleformat{\chapter}[hang]{\normalfont\bfseries\Huge}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-15pt}{8pt}
 \chapter*{Wykaz oznaczeń}
 \markboth{Wykaz oznaczeń}{Wykaz oznaczeń}
 \addcontentsline{toc}{chapter}{Wykaz oznaczeń}
 \setcounter{chapter}{0}
 
-\begin{longtable}{ C{30mm}  C{10mm}   C{107mm} }
-\multicolumn{1}{c}{\makecell[tl]{$C_\mathrm{DC}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{pojemność kondensatorów DC-link\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$C_\mathrm{f}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{pojemność kondensatora filtru wyjściowego\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$C_\mathrm{fol}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{łączna pojemność kondensatorów foliowych\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$D_\mathrm{a}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{współczynnik wypełnienia gałęzi~a\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$f_0$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{częstotliwość rezonansowa filtru wyjściowego\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$f_1$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{częstotliwość podstawowa napięcia wyjściowego\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$f_\mathrm{s}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{częstotliwość przełączania (sygnału nośnego)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$I_\mathrm{DC,max}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{maksymalny prąd DC-link (próg zabezpieczenia \\ nadprądowego)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$i_\mathrm{DC}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{prąd pobierany przez mostek z~DC-link\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$i_\mathrm{o}$, $\hat{I}_\mathrm{o}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{prąd wyjściowy falownika i~jego amplituda\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$k_\mathrm{C}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{współczynnik obciążenia kondensatora prądem tętnień\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$L_\mathrm{f}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{indukcyjność dławika filtru wyjściowego\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$L_\mathrm{o}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{indukcyjność obciążenia\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$L_\sigma$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{indukcyjność pętli komutacyjnej\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$m_\mathrm{a}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{współczynnik modulacji amplitudowej\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$m_\mathrm{f}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{współczynnik modulacji częstotliwościowej\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$N_\mathrm{C}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{liczba równolegle połączonych kondensatorów \\ elektrolitycznych\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$s_\mathrm{a}$, $s_\mathrm{b}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{funkcje przełączające gałęzi a~i~b\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$T_\mathrm{s}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{okres przełączania\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$t_\mathrm{d}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{czas martwy\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$U_\mathrm{DC}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{napięcie DC-link\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$U_\mathrm{DC,max}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{największe napięcie DC-link po zwrocie \\ energii z~obciążenia\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$U_\mathrm{OV}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{próg zabezpieczenia nadnapięciowego\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$U_\mathrm{R}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{napięcie znamionowe kondensatora\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$U_\mathrm{zas,max}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{największe napięcie zasilacza\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$u_\mathrm{AB}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{napięcie mostka przed filtrem wyjściowym\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$u_\mathrm{aN}$, $u_\mathrm{bN}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{napięcia węzłów wyjściowych gałęzi a~i~b \\ względem ujemnego bieguna DC-link\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$u_\mathrm{o}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{napięcie wyjściowe falownika\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$\hat{U}_{\mathrm{o}(n)}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{amplituda harmonicznej rzędu $n$ napięcia \\ wyjściowego ($n = 1$ -- składowa podstawowa)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$\hat{U}_\mathrm{ref}$, $\hat{U}_\mathrm{tri}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{amplitudy sygnału referencyjnego i~nośnego\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$\varphi$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{kąt przesunięcia fazowego prądu względem napięcia\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$\varphi_\mathrm{o}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{kąt przesunięcia fazowego prądu odbiornika \\ względem napięcia na odbiorniku\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$\omega_1$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{pulsacja składowej podstawowej, $\omega_1 = 2\pi f_1$\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$R_\mathrm{o}$, $R_\mathrm{o,nom}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{rezystancja odbiornika, nominalna rezystancja \\ odbiornika\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$I_\mathrm{o,nom}$, $\hat{I}_\mathrm{o,nom}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{wartość skuteczna i~amplituda nominalnego \\ prądu wyjściowego\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$R_\mathrm{sh}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{rezystancja bocznika\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$R_\mathrm{G,on},\ R_\mathrm{G,off}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{rezystancje bramkowe dla załączania i~wyłączania\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$k_\mathrm{A}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{wzmocnienie toru pomiaru prądu\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$R_\mathrm{A1},\ R_\mathrm{A2}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{rezystancje wzmacniacza różnicowego toru pomiaru prądu\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$S_\mathrm{I}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{czułość toru pomiaru prądu\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$U_\mathrm{ref}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{napięcie odniesienia komparatora OV\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$R_\mathrm{OV1},\ R_\mathrm{OV2}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{rezystancje dzielnika zabezpieczenia nadnapięciowego\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$U_\mathrm{5}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{napięcie stabilizatora napięcia odniesienia\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$U_\mathrm{TL}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{napięcie odniesienia układu TL431D\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$R_\mathrm{S1},\ R_\mathrm{S2}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{rezystancje dzielnika stabilizatora napięcia odniesienia\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$R_\mathrm{P1},\ R_\mathrm{P2}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{rezystancje dzielnika progów komparatora okienkowego\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$I_\mathrm{F}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{prąd znamionowy bezpiecznika\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$t_\mathrm{OC}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{czas zadziałania zabezpieczenia nadprądowego\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$P_\mathrm{cond}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{straty przewodzenia tranzystora\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$t_\mathrm{p}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{suma czasów załączania i~wyłączania tranzystora\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$P_\mathrm{Q}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{całkowite straty mocy jednego tranzystora mostka\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$P_\mathrm{we}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{łączne straty tranzystorów płytki filtru wejściowego\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$T_\mathrm{J},\ T_\mathrm{R},\ T_\mathrm{A}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{temperatura złącza, radiatora i~otoczenia\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$R_\mathrm{thJC},\ R_\mathrm{thCR}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{rezystancje termiczne złącze--obudowa \\ i~obudowa--radiator\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$R_\mathrm{thRA}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{rezystancja termiczna radiator--otoczenie\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{$k_\mathrm{T}$}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{współczynnik wzrostu rezystancji przewodzenia \\ z~temperaturą\\}} \\
- &  &    \\ % This line must stay empty. Their lack cause issues with table aligment. 
+\setlength{\LTleft}{0pt}
+\setlength{\LTpre}{0pt}
+\begin{longtable}{@{}L{28mm} C{8mm} L{115mm}@{}}
+$C_\mathrm{DC}$ & --- & pojemność kondensatorów DC-link \\
+$C_\mathrm{f}$ & --- & pojemność kondensatora filtru wyjściowego \\
+$C_\mathrm{fol}$ & --- & łączna pojemność kondensatorów foliowych \\
+$D_\mathrm{a}$ & --- & współczynnik wypełnienia gałęzi~a \\
+$f_0$ & --- & częstotliwość rezonansowa filtru wyjściowego \\
+$f_1$ & --- & częstotliwość podstawowa napięcia wyjściowego \\
+$f_\mathrm{s}$ & --- & częstotliwość przełączania (sygnału nośnego) \\
+$I_\mathrm{DC,max}$ & --- & maksymalny prąd DC-link (próg zabezpieczenia nadprądowego) \\
+$i_\mathrm{DC}$ & --- & prąd pobierany przez mostek z~DC-link \\
+$i_\mathrm{o}$, $\hat{I}_\mathrm{o}$ & --- & prąd wyjściowy falownika i~jego amplituda \\
+$k_\mathrm{C}$ & --- & współczynnik obciążenia kondensatora prądem tętnień \\
+$L_\mathrm{f}$ & --- & indukcyjność dławika filtru wyjściowego \\
+$L_\mathrm{o}$ & --- & indukcyjność obciążenia \\
+$L_\sigma$ & --- & indukcyjność pętli komutacyjnej \\
+$m_\mathrm{a}$ & --- & współczynnik modulacji amplitudowej \\
+$m_\mathrm{f}$ & --- & współczynnik modulacji częstotliwościowej \\
+$N_\mathrm{C}$ & --- & liczba równolegle połączonych kondensatorów elektrolitycznych \\
+$s_\mathrm{a}$, $s_\mathrm{b}$ & --- & funkcje przełączające gałęzi a~i~b \\
+$T_\mathrm{s}$ & --- & okres przełączania \\
+$t_\mathrm{d}$ & --- & czas martwy \\
+$U_\mathrm{DC}$ & --- & napięcie DC-link \\
+$U_\mathrm{DC,max}$ & --- & największe napięcie DC-link po zwrocie energii z~obciążenia \\
+$U_\mathrm{OV}$ & --- & próg zabezpieczenia nadnapięciowego \\
+$U_\mathrm{R}$ & --- & napięcie znamionowe kondensatora \\
+$U_\mathrm{zas,max}$ & --- & największe napięcie zasilacza \\
+$u_\mathrm{AB}$ & --- & napięcie mostka przed filtrem wyjściowym \\
+$u_\mathrm{aN}$, $u_\mathrm{bN}$ & --- & napięcia węzłów wyjściowych gałęzi a~i~b względem ujemnego bieguna DC-link \\
+$u_\mathrm{o}$ & --- & napięcie wyjściowe falownika \\
+$\hat{U}_{\mathrm{o}(n)}$ & --- & amplituda harmonicznej rzędu $n$ napięcia wyjściowego ($n = 1$ -- składowa podstawowa) \\
+$\hat{U}_\mathrm{ref}$, $\hat{U}_\mathrm{tri}$ & --- & amplitudy sygnału referencyjnego i~nośnego \\
+$\varphi$ & --- & kąt przesunięcia fazowego prądu względem napięcia \\
+$\varphi_\mathrm{o}$ & --- & kąt przesunięcia fazowego prądu odbiornika względem napięcia na odbiorniku \\
+$\omega_1$ & --- & pulsacja składowej podstawowej, $\omega_1 = 2\pi f_1$ \\
+$R_\mathrm{o}$, $R_\mathrm{o,nom}$ & --- & rezystancja odbiornika, nominalna rezystancja odbiornika \\
+$I_\mathrm{o,nom}$, $\hat{I}_\mathrm{o,nom}$ & --- & wartość skuteczna i~amplituda nominalnego prądu wyjściowego \\
+$R_\mathrm{sh}$ & --- & rezystancja bocznika \\
+$R_\mathrm{G,on},\ R_\mathrm{G,off}$ & --- & rezystancje bramkowe dla załączania i~wyłączania \\
+$k_\mathrm{A}$ & --- & wzmocnienie toru pomiaru prądu \\
+$R_\mathrm{A1},\ R_\mathrm{A2}$ & --- & rezystancje wzmacniacza różnicowego toru pomiaru prądu \\
+$S_\mathrm{I}$ & --- & czułość toru pomiaru prądu \\
+$U_\mathrm{ref}$ & --- & napięcie odniesienia komparatora OV \\
+$R_\mathrm{OV1},\ R_\mathrm{OV2}$ & --- & rezystancje dzielnika zabezpieczenia nadnapięciowego \\
+$U_\mathrm{5}$ & --- & napięcie stabilizatora napięcia odniesienia \\
+$U_\mathrm{TL}$ & --- & napięcie odniesienia układu TL431D \\
+$R_\mathrm{S1},\ R_\mathrm{S2}$ & --- & rezystancje dzielnika stabilizatora napięcia odniesienia \\
+$R_\mathrm{P1},\ R_\mathrm{P2}$ & --- & rezystancje dzielnika progów komparatora okienkowego \\
+$I_\mathrm{F}$ & --- & prąd znamionowy bezpiecznika \\
+$t_\mathrm{OC}$ & --- & czas zadziałania zabezpieczenia nadprądowego \\
+$P_\mathrm{cond}$ & --- & straty przewodzenia tranzystora \\
+$t_\mathrm{p}$ & --- & suma czasów załączania i~wyłączania tranzystora \\
+$P_\mathrm{Q}$ & --- & całkowite straty mocy jednego tranzystora mostka \\
+$P_\mathrm{we}$ & --- & łączne straty tranzystorów płytki filtru wejściowego \\
+$T_\mathrm{J},\ T_\mathrm{R},\ T_\mathrm{A}$ & --- & temperatura złącza, radiatora i~otoczenia \\
+$R_\mathrm{thJC},\ R_\mathrm{thCR}$ & --- & rezystancje termiczne złącze--obudowa i~obudowa--radiator \\
+$R_\mathrm{thRA}$ & --- & rezystancja termiczna radiator--otoczenie \\
+$k_\mathrm{T}$ & --- & współczynnik wzrostu rezystancji przewodzenia z~temperaturą \\
 \end{longtable}
+\clearpage
+\endgroup

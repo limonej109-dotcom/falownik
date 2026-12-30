@@ -1,38 +1,37 @@
 \begingroup
-\titleformat{\chapter}[display]{\normalfont\bfseries}{}{0pt}{\Huge}
-\titlespacing*{\chapter}{0pt}{2cm}{0pt}
+\titleformat{\chapter}[hang]{\normalfont\bfseries\Huge}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-15pt}{8pt}
 \chapter*{Wykaz akronimów}
 \markboth{Wykaz akronimów}{Wykaz akronimów}
 \addcontentsline{toc}{chapter}{Wykaz akronimów}
 \setcounter{chapter}{0}
 
-\begin{longtable}{ C{30mm}  C{10mm}   C{107mm} }
-\multicolumn{1}{c}{\makecell[tl]{AC}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Alternating Current \\ (prąd przemienny)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{ADC}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Analog-to-Digital Converter \\ (przetwornik analogowo-cyfrowy)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{DC}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Direct Current \\ (prąd stały)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{DC-link}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Direct Current link (obwód pośredniczący \\ prądu stałego między zasilaczem a~mostkiem)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{ELV}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Extra-Low Voltage \\ (napięcie bardzo niskie)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{ESL}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Equivalent Series Inductance \\ (zastępcza indukcyjność szeregowa kondensatora)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{ESR}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Equivalent Series Resistance \\ (zastępcza rezystancja szeregowa kondensatora)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{FFT}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Fast Fourier Transform \\ (szybka transformata Fouriera)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{FPGA}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Field-Programmable Gate Array \\ (programowalna macierz bramek)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{GPIO}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. General-Purpose Input/Output \\ (uniwersalne wejście/wyjście cyfrowe)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{IGBT}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Insulated-Gate Bipolar Transistor \\ (tranzystor bipolarny z~izolowaną bramką)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{LED}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Light-Emitting Diode \\ (dioda elektroluminescencyjna)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{MKP}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{niem. Metallisierte Kunststoff-Polypropylen \\ (kondensator z~metalizowaną folią polipropylenową)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{MOSFET}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Metal-Oxide-Semiconductor Field-Effect \\ Transistor (tranzystor polowy z~izolowaną bramką)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{OC}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Over-Current (sygnał zadziałania \\ zabezpieczenia nadprądowego)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{OV}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Over-Voltage (sygnał zadziałania \\ zabezpieczenia nadnapięciowego)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{PCB}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Printed Circuit Board \\ (obwód drukowany)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{PWM}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Pulse Width Modulation \\ (modulacja szerokości impulsów)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{SPWM}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Sinusoidal Pulse Width Modulation \\ (sinusoidalna modulacja szerokości impulsów)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{THD}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Total Harmonic Distortion \\ (współczynnik zawartości harmonicznych)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{UPS}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Uninterruptible Power Supply \\ (zasilacz awaryjny)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{UVLO}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Undervoltage Lockout \\ (blokada podnapięciowa)\\}} \\
-\multicolumn{1}{c}{\makecell[tl]{VSI}} & \multicolumn{1}{c}{\makecell[tc]{---}} & \multicolumn{1}{c}{\makecell[tl]{ang. Voltage Source Inverter \\ (falownik napięcia)\\}} \\
- &  &    \\ % This line must stay empty. Their lack cause issues with table aligment. 
+\setlength{\LTleft}{0pt}
+\setlength{\LTpre}{0pt}
+\begin{longtable}{@{}L{22mm} C{8mm} L{121mm}@{}}
+AC & --- & ang. Alternating Current (prąd przemienny) \\
+ADC & --- & ang. Analog-to-Digital Converter (przetwornik analogowo-cyfrowy) \\
+DC & --- & ang. Direct Current (prąd stały) \\
+DC-link & --- & ang. Direct Current link (obwód pośredniczący prądu stałego między zasilaczem a~mostkiem) \\
+ELV & --- & ang. Extra-Low Voltage (napięcie bardzo niskie) \\
+ESL & --- & ang. Equivalent Series Inductance (zastępcza indukcyjność szeregowa kondensatora) \\
+ESR & --- & ang. Equivalent Series Resistance (zastępcza rezystancja szeregowa kondensatora) \\
+FFT & --- & ang. Fast Fourier Transform (szybka transformata Fouriera) \\
+FPGA & --- & ang. Field-Programmable Gate Array (programowalna macierz bramek) \\
+GPIO & --- & ang. General-Purpose Input/Output (uniwersalne wejście/wyjście cyfrowe) \\
+IGBT & --- & ang. Insulated-Gate Bipolar Transistor (tranzystor bipolarny z~izolowaną bramką) \\
+LED & --- & ang. Light-Emitting Diode (dioda elektroluminescencyjna) \\
+MKP & --- & niem. Metallisierte Kunststoff-Polypropylen (kondensator z~metalizowaną folią polipropylenową) \\
+MOSFET & --- & ang. Metal-Oxide-Semiconductor Field-Effect Transistor (tranzystor polowy z~izolowaną bramką) \\
+OC & --- & ang. Over-Current (sygnał zadziałania zabezpieczenia nadprądowego) \\
+OV & --- & ang. Over-Voltage (sygnał zadziałania zabezpieczenia nadnapięciowego) \\
+PCB & --- & ang. Printed Circuit Board (obwód drukowany) \\
+PWM & --- & ang. Pulse Width Modulation (modulacja szerokości impulsów) \\
+SPWM & --- & ang. Sinusoidal Pulse Width Modulation (sinusoidalna modulacja szerokości impulsów) \\
+THD & --- & ang. Total Harmonic Distortion (współczynnik zawartości harmonicznych) \\
+UPS & --- & ang. Uninterruptible Power Supply (zasilacz awaryjny) \\
+UVLO & --- & ang. Undervoltage Lockout (blokada podnapięciowa) \\
+VSI & --- & ang. Voltage Source Inverter (falownik napięcia) \\
 \end{longtable}
-
 \clearpage
 \endgroup
-\newpage
