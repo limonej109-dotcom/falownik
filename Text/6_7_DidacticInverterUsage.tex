@@ -85,8 +85,8 @@ $R_\mathrm{o} = \SI{7}{\ohm}$
       & tętnienia napięcia DC-link o~częstotliwości $2f_1$, większe dla K2 \\
     \cmidrule{1-4}
     7 & Rodzaj odbiornika
-      & odbiorniki R i~RL
-      & przesunięcie fazowe $u_\mathrm{o}$ i~$i_\mathrm{o}$, prąd zasilacza; przy odbiorniku RL część energii wraca do DC-link \\
+      & odbiorniki R i~RL; modulacja unipolarna
+      & przesunięcie fazowe $u_\mathrm{o}$ i~$i_\mathrm{o}$, prąd DC-link; przy odbiorniku RL prąd ten okresowo zmienia znak \\
     \bottomrule
   \end{tabular}
   \zrodlo{opracowanie własne}
@@ -133,8 +133,12 @@ słabo widoczna. Z~rezystorem składową tę pokrywają głównie kondensatory, 
 widać wpływ ich pojemności. Odbiornik \SI{8}{\ohm} ogranicza prąd wyjściowy
 poniżej wartości dopuszczalnej dla konfiguracji K2~\eqref{eq:Io-K2}.
 
-\paragraph{Ćwiczenie 7.} Student porównuje przesunięcie fazowe prądu
-i~napięcia oraz prąd zasilacza przy odbiorniku R i~RL.
+\paragraph{Ćwiczenie 7.} Student mierzy przesunięcie fazowe prądu i~napięcia
+wyjściowego oraz obserwuje prąd DC-link. Sygnał proporcjonalny do tego prądu
+jest dostępny w~punkcie pomiarowym TP7 na wyjściu wzmacniacza bocznika
+(podrozdział~\ref{subsec:zab-oc}). Przy odbiorniku R prąd ma stale ten sam
+kierunek. Przy odbiorniku RL okresowo zmienia znak, co oznacza, że energia
+zgromadzona w~indukcyjności wraca do kondensatorów DC-link.
 
 \section{Możliwości rozbudowy stanowiska}
 \label{sec: Możliwości rozbudowy stanowiska}
