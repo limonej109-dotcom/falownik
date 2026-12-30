@@ -1,8 +1,125 @@
 \chapter{Ocena przydatności dydaktycznej stanowiska}
 \label{chap: Ocena przydatności dydaktycznej stanowiska}
 
+W~rozdziale przedstawiono ćwiczenia, które można wykonać na zaprojektowanym
+stanowisku, oraz możliwości jego rozbudowy. Oczekiwane wyniki podano na
+podstawie obliczeń z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika}
+i~symulacji z~rozdziału~\ref{chap: Symulacje}.
+
 \section{Możliwe ćwiczenia laboratoryjne}
 \label{sec: Możliwe ćwiczenia laboratoryjne}
+
+Propozycje oparto na programie zajęć praktycznych z~falowników jednofazowych,
+które studenci wykonują obecnie. Na tych zajęciach łączą oni przewodami
+osobne elementy: mostek, zespoły kondensatorów, dławiki, sterownik
+i~odbiornik. Sygnał sterujący każdego tranzystora doprowadza się osobnym
+przewodem, a~zmiana filtru wymaga przebudowy obwodu. Zaprojektowane stanowisko
+pozwala zrealizować ten sam program przy mniejszej liczbie połączeń.
+Płytki łączy się złączami, sygnały sterujące przechodzą przez jedno złącze,
+a~filtr i~baterię kondensatorów zmienia się zworkami. Maleje przez to ryzyko
+pomyłki i~zostaje więcej czasu na pomiary.
+
+\subsubsection*{Przygotowanie i~przebieg ćwiczenia}
+
+Każde ćwiczenie składa się z~tych samych kroków:
+\begin{enumerate}
+  \item Ustawić zworkami filtr wyjściowy i~baterię kondensatorów DC-link oraz
+    połączyć płytki i~odbiornik.
+  \item Włączyć zasilanie pomocnicze i~ustawić w~sterowniku metodę modulacji,
+    $f_\mathrm{s}$, $m_\mathrm{a}$ i~$t_\mathrm{d}$.
+  \item Ustawić ograniczenie prądu zasilacza i~zwiększyć napięcie DC-link do
+    \SI{48}{\volt}.
+  \item Zarejestrować przebiegi i~zapisać je do pliku, aby można było porównać
+    je z~symulacją.
+  \item Przed zmianą położenia zworek wyłączyć zasilanie i~rozładować
+    kondensatory w~kolejności podanej
+    w~podrozdziale~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}.
+\end{enumerate}
+Napięcie wyjściowe mostka mierzy się sondą różnicową, a~prąd odbiornika sondą
+prądową na przewodzie odbiornika. Do pomiaru tętnień prądu dławika sondą
+prądową płytkę filtru łączy się z~płytką obwodu mocy krótkimi przewodami
+zamiast bezpośrednio złączami.
+
+\subsubsection*{Program ćwiczeń}
+
+Proponowane ćwiczenia zestawiono w~tabeli~\ref{tab:cwiczenia}. Ćwiczenia 1--5
+odpowiadają obecnemu programowi zajęć, a~6 i~7 wykorzystują dodatkowe
+możliwości stanowiska. Jeżeli nie podano inaczej, przyjmuje się
+$U_\mathrm{DC} = \SI{48}{\volt}$, $f_\mathrm{s} = \SI{10}{\kilo\hertz}$,
+$m_\mathrm{a} = 0{,}8$, $t_\mathrm{d} = \SI{0,5}{\micro\second}$,
+$L_\mathrm{f} = \SI{1,32}{\milli\henry}$, $C_\mathrm{f} = \SI{22}{\micro\farad}$
+i~odbiornik rezystancyjny.
+
+\begin{table}[H]
+  \centering
+  \caption{Proponowane ćwiczenia laboratoryjne}
+  \label{tab:cwiczenia}
+  \footnotesize
+  \begin{tabular}{@{}C{6mm} L{33mm} L{48mm} L{56mm}@{}}
+    \toprule
+    \textbf{Nr} & \textbf{Ćwiczenie} & \textbf{Zmieniane ustawienia} & \textbf{Pomiary i~oczekiwany wynik} \\
+    \midrule
+    1 & Modulacja bipolarna i~unipolarna
+      & metoda modulacji
+      & $u_\mathrm{AB}$ i~jego widmo, $u_\mathrm{o}$, $i_\mathrm{o}$; tętnienia prądu dławika \SI{1,82}{\ampere} (bipolarna) i~\SI{0,45}{\ampere} (unipolarna) \\
+    \cmidrule{1-4}
+    2 & Dobór filtru wyjściowego
+      & zworkami $L_\mathrm{f}$ od \SI{0,44}{} do \SI{1,32}{\milli\henry} i~$C_\mathrm{f}$ od \SI{7,5}{} do \SI{22}{\micro\farad}
+      & tętnienia prądu dławika i~kształt $u_\mathrm{o}$; tętnienia odwrotnie proporcjonalne do $L_\mathrm{f}$ (tabela~\ref{tab:filtr-warianty-L}) \\
+    \cmidrule{1-4}
+    3 & Regulacja napięcia wyjściowego
+      & $m_\mathrm{a}$ od 0 do 1 co 0,1
+      & wartość skuteczna $u_\mathrm{o}$; zależność liniowa, dla $m_\mathrm{a} = 1$ nie więcej niż \SI{33,9}{\volt} \\
+    \cmidrule{1-4}
+    4 & Wpływ częstotliwości przełączania
+      & $f_\mathrm{s}$ od \SI{10}{} do \SI{19}{\kilo\hertz} co \SI{1}{\kilo\hertz}
+      & tętnienia prądu dławika; przy modulacji bipolarnej spadek od \SI{1,82}{} do \SI{0,96}{\ampere} \\
+    \cmidrule{1-4}
+    5 & Wpływ czasu martwego
+      & $t_\mathrm{d}$ od \SI{0,5}{} do \SI{2}{\micro\second} przy $f_\mathrm{s} = \SI{20}{\kilo\hertz}$
+      & $u_\mathrm{o}$ i~$i_\mathrm{o}$; mniejsza amplituda i~odkształcenie w~pobliżu przejścia prądu przez zero \\
+    \midrule
+    6 & Pojemność DC-link
+      & konfiguracje K1 i~K2 baterii kondensatorów; dla K2 $\hat{I}_\mathrm{o} \leq \SI{4,5}{\ampere}$
+      & tętnienia napięcia DC-link o~częstotliwości $2f_1$; przy tym samym prądzie około trzykrotnie większe dla K2 \\
+    \cmidrule{1-4}
+    7 & Rodzaj odbiornika
+      & odbiorniki R i~RL
+      & przesunięcie fazowe $u_\mathrm{o}$ i~$i_\mathrm{o}$, prąd zasilacza; przy odbiorniku RL część energii wraca do DC-link \\
+    \bottomrule
+  \end{tabular}
+  \zrodlo{opracowanie własne}
+\end{table}
+
+W~ćwiczeniu~1 student sprawdza na podstawie kształtu napięcia $u_\mathrm{AB}$,
+czy mostek pracuje zgodnie z~wybraną metodą modulacji, a~następnie porównuje
+położenie harmonicznych i~tętnienia prądu z~zależnościami
+z~podrozdziału~\ref{sec: Metody modulacji PWM}. Obie metody bada przy tym samym
+filtrze, więc różnice wynikają tylko ze sterowania.
+
+W~ćwiczeniu~2 zworki pozwalają zmieniać liczbę dławików osobno w~każdym
+przewodzie. Można więc porównać indukcyjność rozłożoną symetrycznie i~niesymetrycznie
+przy tej samej wartości $L_\mathrm{f} = \SI{0,88}{\milli\henry}$, na przykład
+po dwa dławiki w~każdym przewodzie oraz trzy i~jeden. Przy modulacji bipolarnej
+i~małej indukcyjności trzeba ograniczyć prąd wyjściowy do wartości
+z~tabeli~\ref{tab:filtr-warianty-L}, aby nie zadziałało zabezpieczenie
+nadprądowe.
+
+Z~ćwiczeń~3 i~4 student otrzymuje charakterystyki, które porównuje
+z~zależnościami~\eqref{eq:uo1}, \eqref{eq:tetnienia-bip}
+i~\eqref{eq:tetnienia-uni}. Pomiar w~ćwiczeniu~3 wykonuje się za filtrem,
+multimetrem mierzącym rzeczywistą wartość skuteczną. W~ćwiczeniu~5 zmierzone
+odkształcenia można odnieść do wyników symulacji
+z~podrozdziału~\ref{subsec:sym-fs-td}.
+
+\subsubsection*{Porównanie z~symulacją}
+
+Ostatnim etapem jest porównanie przebiegów zmierzonych z~wynikami symulacji.
+Student nakłada na siebie oba przebiegi i~wyjaśnia różnice między nimi, na
+przykład wpływ czasu martwego, spadków napięcia na tranzystorach i~indukcyjności
+pasożytniczych. Jako punkt odniesienia mogą służyć modele i~wyniki
+z~rozdziału~\ref{chap: Symulacje}, ponieważ opracowano je dla tych samych
+elementów, z~których składa się stanowisko.
 
 \section{Możliwości rozbudowy stanowiska}
 \label{sec: Możliwości rozbudowy stanowiska}
