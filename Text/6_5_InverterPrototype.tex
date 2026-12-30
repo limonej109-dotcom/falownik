@@ -36,7 +36,7 @@ zworkami JP1--JP3 i~dzielnik napięcia, z~którego sygnał trafia do komparator�
 zabezpieczenia nadnapięciowego. Po jego zadziałaniu tranzystor Q17 odłącza
 baterię od płytki obwodu mocy.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \warstwa{\textwidth}{schemat_filtr_we}{schemat toru mocy filtru wejściowego}{14.5mm 182.5mm 235mm 270.5mm}
   \caption{Schemat ideowy toru mocy filtru wejściowego}
@@ -54,7 +54,7 @@ D5 sygnalizuje obecność napięcia. Na tej samej płytce umieszczono
 zabezpieczenie nadprądowe i~układ, który z~sygnałów OV i~OC wytwarza sygnał
 FAULT.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \warstwa{\textwidth}{schemat_moc}{schemat obwodu mocy}{23.3mm 320.1mm 243.4mm 405.6mm}
   \caption{Schemat ideowy obwodu mocy}
@@ -70,7 +70,7 @@ zworkami. Kondensatory dołącza się osobnymi zworkami. Boczniki po obu stronac
 filtru i~dzielniki napięcia służą do pomiaru prądów i~napięć przed filtrem i~za
 nim.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \warstwa{0.9\textwidth}{schemat_filtr_wy}{schemat filtru wyjściowego LC}{26.5mm 194.5mm 195.5mm 282mm}
   \caption{Schemat ideowy filtru wyjściowego LC}
@@ -114,7 +114,7 @@ warstwy miedzi: górną (F.Cu), dwie wewnętrzne (In1.Cu i~In2.Cu) i~dolną
 po obu stronach. Wymiary podano w~tabeli~\ref{tab:wymiary-plytek}. Na
 rysunkach wszystkie warstwy, także dolną, pokazano w~widoku od góry.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Wymiary płytek stanowiska}
   \label{tab:wymiary-plytek}
@@ -141,7 +141,7 @@ zabezpieczenia nadnapięciowego \SI{120}{\volt}, dlatego zastosowano wartości
 dla zakresu 101--\SI{150}{\volt}. Przy wyprowadzeniach układów scalonych
 o~małym rastrze dopuszczono odstęp \SI{0,15}{\milli\metre}.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Przyjęte najmniejsze odstępy między przewodnikami}
   \label{tab:odstepy-pcb}
@@ -170,7 +170,7 @@ na rys.~\ref{fig:warstwy-filtr-we}. Dodatni biegun DC-link poprowadzono szerokim
 polami miedzi na obu warstwach zewnętrznych. Na warstwach wewnętrznych
 znajdują się między innymi pola masy zabezpieczeń i~masy mikrokontrolera.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{minipage}[t]{0.49\textwidth}
     \centering
@@ -188,7 +188,7 @@ znajdują się między innymi pola masy zabezpieczeń i~masy mikrokontrolera.
   \zrodlo{opracowanie własne w~programie KiCad}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{minipage}[t]{0.34\textwidth}
     \centering
@@ -226,7 +226,7 @@ dolnej, a~ujemną na górnej. Wyjścia obu gałęzi mostka znajdują się na ró
 warstwach: jedno na górnej, drugie na wewnętrznej In2.Cu. Masa
 mikrokontrolera zajmuje osobne pola, oddzielone od obwodu mocy.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{minipage}[t]{0.49\textwidth}
     \centering
@@ -243,7 +243,7 @@ mikrokontrolera zajmuje osobne pola, oddzielone od obwodu mocy.
   \zrodlo{opracowanie własne w~programie KiCad}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{minipage}[t]{0.34\textwidth}
     \centering
@@ -280,7 +280,7 @@ Prąd wyjściowy płynie polami miedzi na obu warstwach zewnętrznych
 (rys.~\ref{fig:warstwy-filtr-wy}). Na warstwie In1.Cu poprowadzono sygnały
 pomiarowe, a~na In2.Cu masę mikrokontrolera.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{minipage}[t]{0.49\textwidth}
     \centering
@@ -298,7 +298,7 @@ pomiarowe, a~na In2.Cu masę mikrokontrolera.
   \zrodlo{opracowanie własne w~programie KiCad}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{minipage}[t]{0.34\textwidth}
     \centering
@@ -339,7 +339,7 @@ tranzystorów dolnych jedno wspólne pole
 mają wspólny potencjał. Od tych pól oddzielono masę zasilacza
 pomocniczego i~masę mikrokontrolera.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{minipage}[t]{0.49\textwidth}
     \centering
@@ -357,7 +357,7 @@ pomocniczego i~masę mikrokontrolera.
   \zrodlo{opracowanie własne w~programie KiCad}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{minipage}[t]{0.3\textwidth}
     \centering
@@ -396,7 +396,7 @@ obwodu mocy, na wspólnym radiatorze. Drugi radiator, nad płytką filtru
 wejściowego, chłodzi tranzystor diody idealnej i~wyłącznik nadnapięciowy.
 Dobór radiatorów opisano w~podrozdziale~\ref{sec: Dobór radiatora}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \obrazlubramka{\textwidth}{model_3d_stanowiska}{widok ogólny}\\[-1pt]
   {\footnotesize a)}\\[8pt]

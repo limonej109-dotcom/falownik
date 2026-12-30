@@ -243,6 +243,14 @@
 
 % Bez rozciągania odstępów w pionie (uwaga promotora: dużo pustego miejsca na stronach z tabelami)
 \raggedbottom
+% Rysunki i tabele [htbp]: tekst wypełnia miejsce, a strona może być w większości rysunkiem.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
 % Nagłówek: nazwa podrozdziału i numer strony. Stopka: autor i tytuł pracy.
 % Na stronach otwierających rozdział (styl plain) nagłówek zawiera tylko numer.
 \renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{\thechapter.\ #1}}
@@ -318,7 +326,7 @@
 
 % Objaśnienia symboli pod wzorem; długie opisy zawijają się w obrębie szerokości tekstu
 \newenvironment{conditions}
-{\par\vspace{5pt}\noindent\tabularx{\linewidth}{>{$}l<{$} @{${}-{}$} >{\raggedright\arraybackslash}X}}
+{\par\nobreak\vspace{5pt}\noindent\tabularx{\linewidth}{>{$}l<{$} @{${}-{}$} >{\raggedright\arraybackslash}X}}
   {\endtabularx}
 % odstęp po objaśnieniach symboli (hak działa niezależnie od wersji tabularx)
 \AddToHook{env/conditions/after}{\par\vspace{12pt}}
@@ -345,6 +353,9 @@
 \titleformat{\chapter}[hang]{\normalfont\bfseries\Huge\raggedright}{\thechapter}{0.6em}{}
 % Tytuł rozdziału od góry strony, z odstępem przed tekstem.
 \titlespacing*{\chapter}{0pt}{-15pt}{14pt}
+% Długie tytuły podrozdziałów bez rozciągania odstępów między wyrazami.
+\titleformat*{\section}{\normalfont\Large\bfseries\raggedright}
+\titleformat*{\subsection}{\normalfont\large\bfseries\raggedright}
 \include{Text/5_Introduction}
 \include{Text/6_1_OnePhaseInverters-Theory.tex}
 \include{Text/6_2_CharacteristicsOfLaboratorySetup.tex}

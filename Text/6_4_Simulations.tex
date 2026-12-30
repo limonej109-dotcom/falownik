@@ -21,7 +21,7 @@ rys.~\ref{fig:model-sterowanie}, a~zasilanie i~obwody sygnałów zabezpieczeń n
 rys.~\ref{fig:model-zasilanie}. Modulator, zasilacze pomocnicze, izolatory
 cyfrowe i~sterowniki bramkowe pokazano na nich jako bloki.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{Pictures/5_Simulations/model_obwod_mocy.pdf}
   \caption{Model obwodu mocy z~filtrami}
@@ -264,17 +264,20 @@ z~diodą Zenera między bramką a~źródłem. Jego bramką sterują tranzystory
 bipolarne, które przenoszą sygnał sterujący na potencjał dodatniej szyny
 zasilania.
 
-% Schemat szeroki: zawartość strony obrócona o 90° (lscape), aby etykiety były czytelne.
-\begin{landscape}
+% Schemat szeroki, obrócony o 90°. Bez środowiska landscape, które zostawia
+% przed rysunkiem pustą część strony.
 \begin{figure}[p]
   \centering
-  \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_filtr_wejsciowy.pdf}
-  \caption{Model filtru wejściowego z~zabezpieczeniem nadnapięciowym
-    i~ochroną przed odwrotną polaryzacją}
-  \label{fig:model-filtr-wejsciowy}
-  \zrodlo{opracowanie własne w~programie LTspice}
+  \rotatebox{90}{%
+    \begin{minipage}{0.98\textheight}
+      \centering
+      \includegraphics[width=\linewidth]{Pictures/5_Simulations/model_filtr_wejsciowy.pdf}
+      \caption{Model filtru wejściowego z~zabezpieczeniem nadnapięciowym
+        i~ochroną przed odwrotną polaryzacją}
+      \label{fig:model-filtr-wejsciowy}
+      \zrodlo{opracowanie własne w~programie LTspice}
+    \end{minipage}}
 \end{figure}
-\end{landscape}
 
 W~modelu filtru wejściowego wyłącznikiem nadnapięciowym steruje źródło
 napięcia. Dzięki temu pracę wyłącznika można badać niezależnie od układu
@@ -314,7 +317,7 @@ liczbę dławików (tabela~\ref{tab:filtr-warianty-L}). Wartości podane
 w~tabeli w~nawiasach stosowano tylko w~wybranych badaniach
 z~podrozdziału~\ref{sec: Analiza przebiegów napięć i prądów}.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Parametry modelu obwodu mocy}
   \label{tab:model-parametry}
@@ -400,7 +403,7 @@ W~poszczególnych badaniach zmieniano jeden parametr: metodę modulacji,
 częstotliwość przełączania, czas martwy albo odbiornik. Pozostałe
 parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Plan badań symulacyjnych}
   \label{tab:plan-badan}
@@ -506,7 +509,7 @@ przez co wyniki nie byłyby porównywalne z~obliczeniami. Wyniki zestawiono
 w~tabeli~\ref{tab:sym-modulacje}, a~poszczególne przebiegi omówiono
 poniżej.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Wyniki symulacji przy różnych metodach modulacji w~porównaniu z~obliczeniami}
   \label{tab:sym-modulacje}
@@ -577,7 +580,7 @@ Podstawiono wartości dla modulacji bipolarnej z~filtrem
 różnią się od wyników symulacji o~mniej niż \SI{1}{\percent}
 (tabela~\ref{tab:sym-modulacje}).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics{Pictures/5_Simulations/rys_uo_a.pdf}
   \caption{Napięcie mostka, napięcie i~prąd wyjściowy przy modulacji
@@ -616,7 +619,7 @@ najgorszego przypadku, czyli odbiornika czysto biernego
 (podrozdział~\ref{subsec:sym-obciazenia}), więc wystarcza ono dla każdego
 odbiornika.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics{Pictures/5_Simulations/rys_tetnienia.pdf}
   \caption{Tętnienia prądu dławika w~chwili ich największej wartości:
@@ -642,7 +645,7 @@ stanowisku THD napięcia wyjściowego będzie większe niż w~symulacji, bo
 model nie odwzorowuje wszystkich zjawisk pasożytniczych i~nieliniowości
 rzeczywistych elementów, np. zależności indukcyjności dławików od prądu.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics{Pictures/5_Simulations/rys_widma.pdf}
   \caption{Widmo napięcia mostka i~napięcia wyjściowego:
@@ -655,7 +658,7 @@ rzeczywistych elementów, np. zależności indukcyjności dławików od prądu.
 
 \subsubsection*{Przełączanie tranzystorów}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{minipage}[t]{0.49\textwidth}
     \centering
@@ -708,7 +711,7 @@ cewce $L_\mathrm{o} = \SI{14}{\milli\henry}$ o~rezystancji \SI{1}{\ohm}
 (podrozdział~\ref{subsec:sym-obciazenia}). Wyniki pokazano na
 rys.~\ref{fig:sym-dc-link} i~w~tabeli~\ref{tab:sym-dc-link}.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Prądy kondensatorów DC-link przy odbiorniku indukcyjnym
     w~porównaniu z~obliczeniami}
@@ -733,7 +736,7 @@ rys.~\ref{fig:sym-dc-link} i~w~tabeli~\ref{tab:sym-dc-link}.
   \zrodlo{opracowanie własne}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics{Pictures/5_Simulations/rys_dc_link.pdf}
   \caption{Prąd jednego kondensatora elektrolitycznego (\SI{1500}{\micro\farad})
@@ -799,7 +802,7 @@ w~tabeli~\ref{tab:sym-fs-td} razem z~wartościami obliczonymi:
 $U_{\mathrm{o}(1)}$ z~zależności~\eqref{eq:uo1-sym}
 i~$\Delta I_{L,\mathrm{pp,max}}$ z~zależności~\eqref{eq:tetnienia-bip}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics{Pictures/5_Simulations/rys_czas_martwy.pdf}
   \caption{Prąd wyjściowy w~pobliżu przejścia przez zero: a)~prąd
@@ -812,7 +815,7 @@ i~$\Delta I_{L,\mathrm{pp,max}}$ z~zależności~\eqref{eq:tetnienia-bip}.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Wpływ częstotliwości przełączania i~czasu martwego; modulacja bipolarna}
   \label{tab:sym-fs-td}
@@ -905,7 +908,7 @@ wyznaczono z~zależności z~rozdziału~\ref{chap: Dobór elementów obwodu mocy 
 dla amplitudy prądu, napięcia DC-link i~kąta $\varphi$ z~symulacji, więc
 różnice wynikają tylko z~uproszczeń przyjętych w~obliczeniach.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Wyniki symulacji przy różnych obciążeniach w~porównaniu z~obliczeniami; modulacja bipolarna}
   \label{tab:sym-obciazenia}
@@ -952,7 +955,7 @@ zgadza się z~obliczonym dla wszystkich odbiorników
 od \SI{10}{\ampere} z~punktu pracy, bo dławiki filtru i~tranzystory
 zwiększają moduł impedancji obwodu.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics{Pictures/5_Simulations/rys_obciazenia.pdf}
   \caption{Napięcie i~prąd wyjściowy przy odbiornikach R, RL i~L;
@@ -967,7 +970,7 @@ zwiększają moduł impedancji obwodu.
 Napięcie DC-link, prąd zasilacza i~prąd baterii kondensatorów uśrednione
 w~okresie przełączania pokazano na rys.~\ref{fig:sym-obciazenia-dc}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics{Pictures/5_Simulations/rys_obciazenia_dc.pdf}
   \caption{Napięcie DC-link, prąd zasilacza i~prąd baterii kondensatorów
@@ -1045,7 +1048,7 @@ ustalonym, w~pobliżu szczytu prądu dławika. Sygnał przechodzi przez cały
 tor wyłączania opisany w~podrozdziale~\ref{subsec:zab-fault}. Przebiegi pokazano na rys.~\ref{fig:sym-fault}, a~wyniki zestawiono
 w~tabeli~\ref{tab:sym-fault}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics{Pictures/5_Simulations/rys_fault.pdf}
   \caption{Wyłączenie mostka sygnałem FAULT: a)~prąd dławika, odbiornika
@@ -1080,7 +1083,7 @@ większym niż w~badaniu należy więc zwiększyć impedancję odbiornika
 indukcyjnego, tak aby największy prąd dławika nie przekroczył prądu
 nasycenia.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Wyłączenie mostka sygnałem FAULT w~porównaniu z~obliczeniami}
   \label{tab:sym-fault}
@@ -1126,7 +1129,7 @@ rampę prądu, z~której odczytano progi zadziałania i~podtrzymanie sygnału
 OC, oraz skok prądu, z~którego odczytano czas zadziałania. Wyniki
 zestawiono w~tabeli~\ref{tab:sym-oc}.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Wyniki symulacji zabezpieczenia nadprądowego}
   \label{tab:sym-oc}
@@ -1156,7 +1159,7 @@ Na rys.~\ref{fig:sym-oc-rampa} pokazano napięcie wyjściowe
 wzmacniacza $u_\mathrm{wzm}$ na tle progów komparatorów oraz napięcie
 kolektorów tranzystorów funkcji OR $u_\mathrm{C}$ i~sygnał OC.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics{Pictures/5_Simulations/rys_oc_rampa.pdf}
   \caption{Zadziałanie zabezpieczenia nadprądowego przy wolno narastającym
@@ -1187,7 +1190,7 @@ daje tylko czas zadziałania detekcji, czyli wzmacniacza, komparatora
 i~zatrzasku.
 Prąd bocznika i~sygnał OC w~chwili skoku pokazano na rys.~\ref{fig:sym-oc-skok}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics{Pictures/5_Simulations/rys_oc_skok.pdf}
   \caption{Reakcja zabezpieczenia nadprądowego na gwałtowny wzrost prądu:
@@ -1220,7 +1223,7 @@ sprawdzono rozwarcie wyłącznika oraz przewodzenie jego diody wewnętrznej
 przy zwrocie energii z~obciążenia. Wyniki zestawiono
 w~tabeli~\ref{tab:sym-ov}.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Wyniki symulacji zabezpieczenia nadnapięciowego}
   \label{tab:sym-ov}
@@ -1250,7 +1253,7 @@ $u_\mathrm{dz}$ na tle progów komparatorów oraz napięcie kolektorów
 tranzystorów funkcji OR $u_\mathrm{C}$
 i~sygnał OV.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics{Pictures/5_Simulations/rys_ov_rampa.pdf}
   \caption{Zadziałanie zabezpieczenia nadnapięciowego przy wolno
@@ -1276,7 +1279,7 @@ kondensatora opóźnienia zmniejszono tysiąckrotnie, co nie wpływa na
 czas reakcji toru. Napięcie DC-link i~sygnał OV w~chwili skoku pokazano
 na rys.~\ref{fig:sym-ov-skok}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics{Pictures/5_Simulations/rys_ov_skok.pdf}
   \caption{Reakcja zabezpieczenia nadnapięciowego na gwałtowny wzrost
@@ -1305,7 +1308,7 @@ chwili, w~której prąd drenu wyłącznika spada do \SI{10}{\percent}
 wartości początkowej. Na rys.~\ref{fig:sym-ov-wylacznik} pokazano
 napięcie sterujące, napięcie bramka--źródło wyłącznika i~prąd drenu.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics{Pictures/5_Simulations/rys_ov_wylacznik.pdf}
   \caption{Rozwarcie wyłącznika nadnapięciowego: napięcie sterujące
@@ -1338,7 +1341,7 @@ Na rys.~\ref{fig:sym-ov-dioda} pokazano napięcie kondensatorów
 elektrolitycznych $u_\mathrm{el}$ oraz napięcie źródło--dren
 i~prąd drenu wyłącznika.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics{Pictures/5_Simulations/rys_ov_dioda.pdf}
   \caption{Zwrot energii z~obciążenia przy zamkniętym i~rozwartym
@@ -1382,7 +1385,7 @@ $-\SI{48}{\volt}$. Na rys.~\ref{fig:sym-polaryzacja} pokazano
 napięcie zasilacza i~kondensatorów elektrolitycznych, napięcie
 bramka--źródło tranzystora diody idealnej i~prąd zasilacza.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics{Pictures/5_Simulations/rys_pol.pdf}
   \caption{Odwrotne, a~następnie prawidłowe podłączenie zasilacza:
@@ -1393,7 +1396,7 @@ bramka--źródło tranzystora diody idealnej i~prąd zasilacza.
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Wyniki symulacji ochrony przed odwrotną polaryzacją}
   \label{tab:sym-polaryzacja}

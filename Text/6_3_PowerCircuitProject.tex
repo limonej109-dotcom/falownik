@@ -141,7 +141,7 @@ najmniejszego czasu martwego pokrywa to wydłużenie.
 Tranzystory zamontowano w~podstawkach z~zaciskami, dzięki czemu
 uszkodzony tranzystor można wymienić bez lutowania (wymaganie F9).
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Zestawienie wymagań i~parametrów tranzystora IRFP260MPbF}
   \label{tab:mosfet}
@@ -228,7 +228,7 @@ Sygnał PWM podano na wejście nieodwracające IN+, a~sygnał FAULT
 (podrozdział~\ref{subsec:zab-fault}) na wejście odwracające IN$-$. Stany wyjścia sterownika zestawiono
 w~tabeli~\ref{tab:sterownik-logika}. 
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Stany wyjścia sterownika UCC27511A}
   \label{tab:sterownik-logika}
@@ -999,7 +999,7 @@ zanim napięcie DC-link wzrośnie, więc suma obu napięć jest oszacowaniem
 z~zapasem. Wynosi ona około \SI{159}{\volt}, czyli pozostaje mniejsza od
 napięcia przebicia tranzystorów \SI{200}{\volt}. Konfiguracje baterii zestawiono w~tabeli~\ref{tab:konfiguracje-dc}.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Konfiguracje baterii kondensatorów elektrolitycznych}
   \label{tab:konfiguracje-dc}
@@ -1047,7 +1047,7 @@ warunek~\eqref{eq:wym-prad-f}:
 Wymagania i~parametry wybranych kondensatorów zestawiono
 w~tabeli~\ref{tab:kondensatory-dc}.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Zestawienie wymagań i~parametrów kondensatorów DC-link}
   \label{tab:kondensatory-dc}
@@ -1318,7 +1318,7 @@ szczytowa prądu dławika osiąga próg zabezpieczenia nadprądowego przy
 mniejszym obciążeniu, dlatego amplitudę prądu wyjściowego trzeba ograniczyć
 do $I_\mathrm{DC,max} - \Delta I_{L,\mathrm{pp,max}}^{\mathrm{bip}}/2$.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Tętnienia prądu dławików w~wariantach indukcyjności filtru}
   \label{tab:filtr-warianty-L}
@@ -1365,7 +1365,7 @@ elementy pasożytnicze, co przeciążałoby tranzystory. Stałe dławiki
 sprawiają też, że żaden zacisk wyjściowy nie jest połączony bezpośrednio
 z~węzłem przełączającym mostka.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Częstotliwość rezonansowa, dobroć i~tłumienie pierwszej grupy
     harmonicznych w~wariantach filtru}
@@ -1398,7 +1398,7 @@ z~węzłem przełączającym mostka.
 
 Dobrane elementy płytki filtru zestawiono w~tabeli~\ref{tab:filtr-lc}.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Elementy filtru wyjściowego LC}
   \label{tab:filtr-lc}
@@ -1555,7 +1555,7 @@ omówiono przy ich doborze
 (podrozdział~\ref{sec: Dobór sterowników bramkowych}). Działanie
 wszystkich zabezpieczeń zestawiono w~tabeli~\ref{tab:zabezpieczenia}.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Zabezpieczenia stanowiska}
   \label{tab:zabezpieczenia}
