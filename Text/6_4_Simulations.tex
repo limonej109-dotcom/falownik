@@ -436,7 +436,7 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
     \cmidrule{1-4}
     Metody modulacji (\ref{subsec:sym-modulacje})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
-      & modulacja bipolarna i~unipolarna z~filtrami dobranymi dla każdej metody oraz bipolarna z~filtrem \SI{0,44}{\milli\henry}; odbiornik rezystancyjny $R_\mathrm{o} = \SI{4,8}{\ohm}$, a~dla prądów kondensatorów odbiornik L; $f_\mathrm{s} = \SI{10}{\kilo\hertz}$
+      & modulacja bipolarna ($L_\mathrm{f} = \SI{1,32}{\milli\henry}$ i~\SI{0,44}{\milli\henry}) oraz unipolarna ($L_\mathrm{f} = \SI{0,44}{\milli\henry}$); odbiornik rezystancyjny $R_\mathrm{o} = \SI{4,8}{\ohm}$, a~dla prądów kondensatorów odbiornik L; $f_\mathrm{s} = \SI{10}{\kilo\hertz}$
       & $U_{\mathrm{o}(1)}$, THD, $\Delta I_{L,\mathrm{pp,max}}$, tłumienie filtru, prądy kondensatorów DC-link \\
     \cmidrule{1-4}
     Częstotliwość przełączania i~czas martwy (\ref{subsec:sym-fs-td})
@@ -473,7 +473,9 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize W~nawiasach w~kolumnie ,,Badanie'' podano
-  numer podrozdziału z~wynikami.
+  numer podrozdziału z~wynikami. We wszystkich badaniach obwodu mocy pojemność
+  filtru $C_\mathrm{f} = \SI{22}{\micro\farad}$. Jeżeli nie podano indukcyjności
+  filtru, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$.
   \zrodlo{opracowanie własne}
 \end{table}
 
@@ -518,7 +520,8 @@ odbiorniku prąd wyjściowy jest w~fazie z~napięciem, więc różnice między
 przebiegami wynikają tylko z~metody modulacji i~filtru. Wpływ odbiorników RL
 i~L zbadano osobno w~podrozdziale~\ref{subsec:sym-obciazenia}. Dodatkowo
 przeprowadzono jedną symulację modulacji bipolarnej z~filtrem modulacji
-unipolarnej ($L_\mathrm{f} = \SI{0,44}{\milli\henry}$). Przy wspólnym
+unipolarnej ($L_\mathrm{f} = \SI{0,44}{\milli\henry}$). Pojemność filtru była we
+wszystkich przypadkach taka sama, $C_\mathrm{f} = \SI{22}{\micro\farad}$. Przy wspólnym
 filtrze różnice wynikają tylko z~metody modulacji, a~tętnienia przy
 modulacji bipolarnej są czterokrotnie większe niż przy unipolarnej.
 
@@ -553,7 +556,7 @@ poniżej.
   częstotliwość pierwszej grupy harmonicznych z~tabeli~\ref{tab:porownanie-pwm};
   tłumienie dla nieobciążonego filtru z~tabeli~\ref{tab:filtr-warianty-C};
   tętnienia z~tabeli~\ref{tab:filtr-warianty-L}; próg zabezpieczenia nadprądowego.
-  Wartości dla kolejnych kolumn oddzielono ukośnikiem
+  Wartości dla kolejnych kolumn oddzielono ukośnikiem. We wszystkich przypadkach $C_\mathrm{f} = \SI{22}{\micro\farad}$
   \zrodlo{opracowanie własne}
 \end{table}
 
