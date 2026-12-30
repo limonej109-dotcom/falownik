@@ -2,25 +2,20 @@
 \label{chap: Ocena przydatności dydaktycznej stanowiska}
 
 W~rozdziale przedstawiono ćwiczenia, które można wykonać na zaprojektowanym
-stanowisku, oraz możliwości jego rozbudowy. Oczekiwane wyniki obliczono
-dla nastaw przyjętych w~ćwiczeniach, a~nie dla skrajnych warunków pracy,
-dla których dobierano elementy
-w~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika}. Wykorzystano
-zależności z~rozdziału~\ref{chap: Falowniki jednofazowe - podstawy teoretyczne},
-a~w~ćwiczeniu~6 obliczenia numeryczne.
+stanowisku, oraz możliwości jego rozbudowy. Oczekiwane wyniki obliczono dla
+nastaw przyjętych w~ćwiczeniach, a~nie dla skrajnych warunków pracy
+z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika}.
 
 \section{Możliwe ćwiczenia laboratoryjne}
 \label{sec: Możliwe ćwiczenia laboratoryjne}
 
-Propozycje oparto na programie zajęć praktycznych z~falowników jednofazowych,
-które studenci wykonują obecnie. Na tych zajęciach łączą oni przewodami
-osobne elementy: mostek, zespoły kondensatorów, dławiki, sterownik
-i~odbiornik. Sygnał sterujący każdego tranzystora doprowadza się osobnym
-przewodem, a~zmiana filtru wymaga przebudowy obwodu. Zaprojektowane stanowisko
-pozwala wykonać te same badania przy mniejszej liczbie połączeń.
-Płytki łączy się złączami, sygnały sterujące przechodzą przez jedno złącze,
-a~filtr i~baterię kondensatorów zmienia się zworkami. Maleje przez to ryzyko
-pomyłki i~zostaje więcej czasu na pomiary.
+Propozycje oparto na programie zajęć z~falowników jednofazowych, które
+studenci wykonują obecnie. Łączą na nich przewodami osobne elementy: mostek,
+kondensatory, dławiki, sterownik i~odbiornik, a~zmiana filtru wymaga
+przebudowy obwodu. Zaprojektowane stanowisko pozwala wykonać te same badania
+przy mniejszej liczbie połączeń. Płytki łączy się złączami, a~filtr i~baterię
+kondensatorów zmienia się zworkami. Maleje przez to ryzyko pomyłki i~zostaje
+więcej czasu na pomiary.
 
 \subsubsection*{Przygotowanie i~przebieg ćwiczenia}
 
@@ -41,14 +36,14 @@ Każde ćwiczenie składa się z~tych samych kroków:
     w~podrozdziale~\ref{sec: Wymagania dotyczące bezpieczeństwa użytkowania}.
 \end{enumerate}
 Napięcie wyjściowe mostka mierzy się sondą różnicową, a~prąd odbiornika sondą
-prądową na przewodzie odbiornika. Do pomiaru tętnień prądu dławika
-zworki dołączonych kondensatorów filtru zastępuje się pętlami z~przewodu
-i~obejmuje się je razem sondą prądową. Tętnienia prądu dławika zamykają się prawie
-w~całości przez kondensatory filtru, a~przez odbiornik płynie głównie
-składowa podstawowa. Dla $C_\mathrm{f} = \SI{22}{\micro\farad}$ prąd
-kondensatorów odwzorowuje więc tętnienia prądu dławika z~dokładnością do ok.
-\SI{1}{\percent}, a~dla $C_\mathrm{f} = \SI{7,5}{\micro\farad}$ do ok.
-\SI{4}{\percent}.
+prądową na przewodzie odbiornika.
+
+Tętnienia prądu dławika płyną prawie w~całości przez kondensatory filtru,
+dlatego mierzy się je w~tym miejscu. Zworki dołączonych kondensatorów
+zastępuje się pętlami z~przewodu i~obejmuje się je razem sondą prądową. Błąd
+tej metody wynosi ok. \SI{1}{\percent} dla
+$C_\mathrm{f} = \SI{22}{\micro\farad}$ i~ok. \SI{4}{\percent} dla
+$C_\mathrm{f} = \SI{7,5}{\micro\farad}$.
 
 \subsubsection*{Program ćwiczeń}
 
@@ -103,67 +98,57 @@ $R_\mathrm{o} = \SI{7}{\ohm}$
   \zrodlo{opracowanie własne}
 \end{table}
 
-W~ćwiczeniu~1 student sprawdza na podstawie kształtu napięcia $u_\mathrm{AB}$,
-czy mostek pracuje zgodnie z~wybraną metodą modulacji, a~następnie porównuje
-położenie harmonicznych i~tętnienia prądu z~zależnościami
-z~podrozdziału~\ref{sec: Metody modulacji PWM}. Widmo napięcia
-$u_\mathrm{AB}$ wyznacza się funkcją FFT oscyloskopu z~przebiegu
-obejmującego co najmniej pięć okresów napięcia wyjściowego lub w~programie
-obliczeniowym z~przebiegu zapisanego do pliku. Obie metody bada przy tym samym
-filtrze, więc różnice wynikają tylko ze sterowania.
+\paragraph{Ćwiczenie 1.} Student sprawdza na podstawie kształtu napięcia
+$u_\mathrm{AB}$, czy mostek pracuje zgodnie z~wybraną metodą modulacji.
+Następnie wyznacza widmo tego napięcia i~porównuje położenie harmonicznych
+oraz tętnienia prądu z~zależnościami
+z~podrozdziału~\ref{sec: Metody modulacji PWM}. Widmo oblicza funkcja FFT
+oscyloskopu lub program obliczeniowy z~zapisanego przebiegu, który powinien
+obejmować co najmniej pięć okresów napięcia wyjściowego.
 
-W~ćwiczeniu~2 zworki pozwalają zmieniać liczbę dławików osobno w~każdym
-przewodzie. Można więc porównać indukcyjność rozłożoną symetrycznie i~niesymetrycznie
-przy tej samej wartości $L_\mathrm{f} = \SI{0,88}{\milli\henry}$, na przykład
-po dwa dławiki w~każdym przewodzie oraz trzy i~jeden. Tętnienia
-prądu powinny być w~obu przypadkach takie same, bo zależą od sumy
-indukcyjności. Zmienia się natomiast napięcie zacisków wyjściowych względem
-ujemnej szyny DC-link. Przy modulacji bipolarnej i~jednakowej indukcyjności
-w~obu przewodach skoki napięcia obu gałęzi znoszą się i~napięcie to nie zawiera
-składowych o~częstotliwości przełączania. Przy podziale trzy i~jeden zmienia
-się ono przy każdym przełączeniu o~połowę napięcia DC-link, czyli
-o~\SI{24}{\volt}. Skoki te wymuszają prądy zaburzeń, które płyną przez
-pojemności pasożytnicze do ziemi. Różnicę można pokazać, mierząc sondą
-różnicową napięcie między zaciskiem wyjściowym a~ujemną szyną DC-link.
+\paragraph{Ćwiczenie 2.} Student zmienia zworkami indukcyjność i~pojemność
+filtru. Może też porównać dwa układy o~tej samej indukcyjności
+$L_\mathrm{f} = \SI{0,88}{\milli\henry}$: symetryczny, z~dwoma dławikami
+w~każdym przewodzie, i~niesymetryczny, z~trzema dławikami w~jednym przewodzie
+i~jednym w~drugim. Tętnienia prądu są w~obu układach takie same, bo zależą od
+sumy indukcyjności. Różnica dotyczy zaburzeń. W~układzie symetrycznym, przy
+modulacji bipolarnej, napięcie zacisków wyjściowych względem ujemnej szyny
+DC-link nie ma skoków. W~układzie niesymetrycznym zmienia się ono skokowo
+o~\SI{24}{\volt} przy każdym przełączeniu, co wywołuje prądy zaburzeń płynące
+do ziemi przez pojemności pasożytnicze. Skoki te można zmierzyć sondą
+różnicową.
 
-W~każdym przewodzie zawsze pozostaje jeden dławik, więc całej indukcyjności
-nie można umieścić w~jednym z~nich. Przy modulacji bipolarnej
-i~małej indukcyjności trzeba ograniczyć prąd wyjściowy do wartości
-z~tabeli~\ref{tab:filtr-warianty-L}, aby nie zadziałało zabezpieczenie
-nadprądowe. Odbiornik \SI{7}{\ohm} spełnia ten warunek dla wszystkich
-wariantów filtru.
-
-Z~ćwiczeń~3 i~4 student otrzymuje charakterystyki, które porównuje
+\paragraph{Ćwiczenia 3 i~4.} Student wyznacza charakterystyki i~porównuje je
 z~zależnościami~\eqref{eq:uo1}, \eqref{eq:tetnienia-bip}
-i~\eqref{eq:tetnienia-uni}. Pomiar w~ćwiczeniu~3 wykonuje się za filtrem,
-multimetrem mierzącym rzeczywistą wartość skuteczną. W~ćwiczeniu~5 zmierzone
-odkształcenia można porównać jakościowo z~wynikami symulacji
-z~podrozdziału~\ref{subsec:sym-fs-td}, które wykonano dla innych wartości
-$f_\mathrm{s}$ i~$t_\mathrm{d}$.
+i~\eqref{eq:tetnienia-uni}. Napięcie w~ćwiczeniu~3 mierzy za filtrem
+multimetrem, który wskazuje rzeczywistą wartość skuteczną.
 
-W~ćwiczeniu~6 między zasilacz a~filtr wejściowy włącza się rezystor
-\SI{2}{\ohm} o~mocy co najmniej \SI{25}{\watt}. Odbiornik \SI{8}{\ohm}
-ogranicza amplitudę prądu wyjściowego do ok. \SI{4,4}{\ampere}, czyli poniżej
-wartości dopuszczalnej dla konfiguracji K2~\eqref{eq:Io-K2}. Bez rezystora większość składowej
-o~częstotliwości $2f_1$ przejmuje zasilacz
-(podrozdział~\ref{subsec:sym-obciazenia}), a~różnica między konfiguracjami zanika.
-Z~obliczeń numerycznych dla prądów uśrednionych w~okresie przełączania
-i~toru zasilania o~rezystancji \SI{0,1}{\ohm} wynika, że tętnienia wynoszą
-wtedy ok. \SI{0,36}{\volt} w~obu konfiguracjach. Po włączeniu rezystora prawie
-całą tę składową przejmują kondensatory. Średnie napięcie DC-link maleje przy
-tym do ok. \SI{44}{\volt}, a~w~rezystorze traci się ok. \SI{7}{\watt}.
+\paragraph{Ćwiczenie 5.} Student obserwuje odkształcenia napięcia i~prądu przy
+coraz dłuższym czasie martwym. Podobne badanie symulacyjne, dla innych
+wartości $f_\mathrm{s}$ i~$t_\mathrm{d}$, opisano
+w~podrozdziale~\ref{subsec:sym-fs-td}.
+
+\paragraph{Ćwiczenie 6.} Między zasilacz a~filtr wejściowy włącza się rezystor
+\SI{2}{\ohm} o~mocy co najmniej \SI{25}{\watt}. Bez niego większość składowej
+o~częstotliwości $2f_1$ dostarcza zasilacz
+(podrozdział~\ref{subsec:sym-obciazenia}) i~tętnienia w~obu konfiguracjach są
+prawie jednakowe, ok. \SI{0,36}{\volt}. Z~rezystorem składową tę pokrywają
+głównie kondensatory, więc widać wpływ ich pojemności. Wartości te obliczono
+numerycznie dla prądów uśrednionych w~okresie przełączania. Odbiornik
+\SI{8}{\ohm} ogranicza amplitudę prądu do ok. \SI{4,4}{\ampere}, czyli poniżej
+wartości dopuszczalnej dla konfiguracji K2~\eqref{eq:Io-K2}.
+
+\paragraph{Ćwiczenie 7.} Student porównuje przesunięcie fazowe prądu
+i~napięcia oraz prąd zasilacza przy odbiorniku R i~RL.
 
 \subsubsection*{Porównanie z~symulacją}
 
-Ostatnim etapem jest porównanie przebiegów zmierzonych z~wynikami symulacji.
-Student nakłada na siebie oba przebiegi i~wyjaśnia różnice między nimi, na
-przykład wpływ czasu martwego, spadków napięcia na tranzystorach i~indukcyjności
-pasożytniczych. Można do tego wykorzystać modele z~rozdziału~\ref{chap: Symulacje},
-ponieważ opracowano je dla tych samych elementów, z~których składa się
-stanowisko. Wyniki z~tego rozdziału dotyczą pracy z~prądem bliskim dopuszczalnemu,
-przy $m_\mathrm{a} = 1$, $t_\mathrm{d} = \SI{1}{\micro\second}$
-i~$R_\mathrm{o} = \SI{4,8}{\ohm}$, dlatego przed porównaniem symulację
-powtarza się z~nastawami z~ćwiczenia.
+Na koniec student porównuje przebiegi zmierzone z~symulacją i~wyjaśnia
+różnice, na przykład wpływ spadków napięcia na tranzystorach i~indukcyjności
+pasożytniczych. Może wykorzystać modele z~rozdziału~\ref{chap: Symulacje}, bo
+opracowano je dla elementów tego stanowiska. Symulację trzeba jednak powtórzyć
+z~nastawami z~ćwiczenia, ponieważ wyniki z~rozdziału~\ref{chap: Symulacje}
+dotyczą pracy z~większym prądem.
 
 \section{Możliwości rozbudowy stanowiska}
 \label{sec: Możliwości rozbudowy stanowiska}
