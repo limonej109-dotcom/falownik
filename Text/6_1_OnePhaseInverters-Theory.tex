@@ -30,13 +30,14 @@ Falownik napięcia składa się z~następujących elementów:
     ograniczają wpływ indukcyjności pasożytniczych i~przepięcia przy
     przełączeniach~\cite[s.~203]{mohan2012}.
   \item \textbf{Łączniki z~diodami zwrotnymi.} Łącznikami są w~pełni
-    sterowalne tranzystory MOSFET lub IGBT, które blokują napięcie tylko
-    jednej polaryzacji~\cite[s.~22]{mohan2012}. Prądu obciążenia
-    indukcyjnego nie można nagle przerwać, dlatego równolegle do każdego
-    tranzystora dołącza się diodę zwrotną. Przejmuje ona prąd po wyłączeniu
-    tranzystora, więc łącznik przewodzi prąd w~obu
-    kierunkach~\cite[s.~190--191]{mohan2012}. W~tranzystorze MOSFET diodą
-    zwrotną jest jego wewnętrzna dioda podłożowa (ang.~\textit{body diode}).
+    sterowalne tranzystory MOSFET lub IGBT. Prądu obciążenia indukcyjnego nie
+    można nagle przerwać, dlatego łącznik musi przewodzić prąd w~obu
+    kierunkach~\cite[s.~190--191]{mohan2012}. Tranzystor IGBT przewodzi prąd
+    tylko w~jednym kierunku, więc równolegle do niego dołącza się diodę
+    zwrotną. Tranzystor MOSFET ma wewnętrzną diodę podłożową
+    (ang.~\textit{body diode}), która pełni tę funkcję, dlatego osobna dioda
+    nie jest potrzebna~\cite[s.~22]{mohan2012}. Dioda zwrotna przejmuje prąd
+    po wyłączeniu drugiego łącznika gałęzi.
   \item \textbf{Gałęzie falownika.} Każdą gałąź tworzą dwa łączniki połączone
     szeregowo. Ich działanie opisano poniżej.
   \item \textbf{Układ sterowania.} Modulator wyznacza chwile przełączeń
