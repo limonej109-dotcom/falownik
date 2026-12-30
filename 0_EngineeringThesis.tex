@@ -299,9 +299,18 @@
     }
 \makeatother
 
-\tableofcontents%\thispagestyle{empty}\newpage
-
+% Zwarty spis treści: mniejszy odstęp nad tytułem i między rozdziałami,
+% długie tytuły zawijają się przed kolumną z numerami stron.
+\begingroup
+\titleformat{\chapter}[hang]{\normalfont\bfseries\Huge}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-15pt}{8pt}
+\renewcommand{\baselinestretch}{1.15}\normalsize
+\setlength{\cftbeforechapskip}{6pt}
+\cftsetpnumwidth{2em}
+\cftsetrmarg{3em}
+\tableofcontents
 \clearpage
+\endgroup
 %\listoffigures
 %\cleardoublepage
 
