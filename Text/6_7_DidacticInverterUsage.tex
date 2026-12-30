@@ -69,11 +69,11 @@ $R_\mathrm{o} = \SI{7}{\ohm}$
       & tętnienia prądu dławika i~kształt $u_\mathrm{o}$; tętnienia odwrotnie proporcjonalne do $L_\mathrm{f}$ (tabela~\ref{tab:filtr-warianty-L}) \\
     \cmidrule{1-4}
     3 & Regulacja napięcia wyjściowego
-      & $m_\mathrm{a}$ od 0 do 1 co 0,1 oraz $m_\mathrm{a} = 1{,}2$
-      & wartość skuteczna $u_\mathrm{o}$; zależność liniowa do $m_\mathrm{a} = 1$, a~powyżej harmoniczne niskich rzędów (nadmodulacja) \\
+      & $m_\mathrm{a}$ od 0 do 1 co 0,1
+      & wartość skuteczna $u_\mathrm{o}$; zależność liniowa \\
     \cmidrule{1-4}
     4 & Wpływ częstotliwości przełączania
-      & $f_\mathrm{s}$ od \SI{10}{} do \SI{19}{\kilo\hertz} co \SI{1}{\kilo\hertz}
+      & $f_\mathrm{s}$ od \SI{10}{} do \SI{50}{\kilo\hertz} co \SI{10}{\kilo\hertz}
       & tętnienia prądu dławika, malejące ze wzrostem $f_\mathrm{s}$ \\
     \cmidrule{1-4}
     5 & Wpływ czasu martwego
@@ -82,7 +82,7 @@ $R_\mathrm{o} = \SI{7}{\ohm}$
     \midrule
     6 & Pojemność DC-link
       & konfiguracje K1 i~K2 baterii kondensatorów przy odbiorniku \SI{8}{\ohm}; rezystor \SI{2}{\ohm} w~przewodzie zasilacza
-      & tętnienia napięcia DC-link o~częstotliwości $2f_1$, większe dla K2 \\
+      & kształt i~widmo $u_\mathrm{o}$, tętnienia napięcia DC-link; przy mniejszej pojemności większe tętnienia i~odkształcenie $u_\mathrm{o}$ \\
     \cmidrule{1-4}
     7 & Rodzaj odbiornika
       & odbiorniki R i~RL; modulacja unipolarna
@@ -125,13 +125,19 @@ z~zależnością~\eqref{eq:tetnienia-bip}.
 \paragraph{Ćwiczenie 5.} Student obserwuje odkształcenia napięcia i~prądu przy
 coraz dłuższym czasie martwym.
 
-\paragraph{Ćwiczenie 6.} Między zasilacz a~filtr wejściowy włącza się rezystor
+\paragraph{Ćwiczenie 6.} Student sprawdza, jak pojemność DC-link wpływa na
+napięcie wyjściowe falownika. Przy mniejszej pojemności napięcie DC-link
+silniej tętni z~częstotliwością $2f_1 = \SI{100}{\hertz}$. Tętnienia te
+przenoszą się na wyjście i~w~widmie napięcia $u_\mathrm{o}$ rośnie trzecia
+harmoniczna, \SI{150}{\hertz}. Student porównuje więc widmo $u_\mathrm{o}$
+w~konfiguracjach K1 i~K2.
+
+Między zasilacz a~filtr wejściowy włącza się na czas tego ćwiczenia rezystor
 \SI{2}{\ohm} o~mocy co najmniej \SI{25}{\watt}. Bez niego większość składowej
 o~częstotliwości $2f_1$ dostarcza zasilacz
-(podrozdział~\ref{subsec:sym-obciazenia}) i~różnica między konfiguracjami jest
-słabo widoczna. Z~rezystorem składową tę pokrywają głównie kondensatory, więc
-widać wpływ ich pojemności. Odbiornik \SI{8}{\ohm} ogranicza prąd wyjściowy
-poniżej wartości dopuszczalnej dla konfiguracji K2~\eqref{eq:Io-K2}.
+(podrozdział~\ref{subsec:sym-obciazenia}) i~różnica jest słabo widoczna.
+Odbiornik \SI{8}{\ohm} ogranicza prąd wyjściowy poniżej wartości dopuszczalnej
+dla konfiguracji K2~\eqref{eq:Io-K2}.
 
 \paragraph{Ćwiczenie 7.} Student mierzy przesunięcie fazowe prądu i~napięcia
 wyjściowego oraz obserwuje prąd DC-link. Sygnał proporcjonalny do tego prądu
