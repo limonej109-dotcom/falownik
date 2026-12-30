@@ -428,7 +428,7 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
   \caption{Plan badań symulacyjnych}
   \label{tab:plan-badan}
   \footnotesize
-  \begin{tabular}{@{}L{27mm} L{24mm} L{48mm} L{48mm}@{}}
+  \begin{tabular}{@{}L{26.5mm} L{22mm} L{50.7mm} L{47.8mm}@{}}
     \toprule
     \textbf{Badanie} & \textbf{Model} & \textbf{Warunki i~wymuszenie} & \textbf{Odczytywane wielkości} \\
     \midrule
@@ -458,13 +458,13 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
     \cmidrule{1-4}
     Zabezpieczenie nadprądowe (\ref{subsec:sym-oc})
       & tor nadprądowy (rys.~\ref{fig:model-wzmacniacz} i~\ref{fig:model-zabezpieczenia})
-      & rampa prądu bocznika w~obu kierunkach; skok prądu \SIrange{5}{20}{\ampere}
+      & rampa prądu bocznika od \num{0} do \SI{15}{\ampere} i~od \num{0} do $-\SI{15}{\ampere}$; skok prądu od \num{5} do \SI{20}{\ampere}
       & progi $I_\mathrm{OC+}$ i~$I_\mathrm{OC-}$, czas zadziałania, podtrzymanie sygnału OC \\
     \cmidrule{1-4}
     Zabezpieczenie nadnapięciowe (\ref{subsec:sym-ov})
       & układ wykrywający (rys.~\ref{fig:model-ov-detekcja}), filtr wejściowy (rys.~\ref{fig:model-filtr-wejsciowy})
-      & rampa napięcia DC-link do \SI{130}{\volt}; skok napięcia od \SI{100}{\volt} do \SI{130}{\volt}; sterowanie wyłącznika źródłem napięcia; prąd zwrotny \SI{10}{\ampere} z~płytki obwodu mocy
-      & próg $U_\mathrm{OV}$, czas zadziałania, czas rozwarcia wyłącznika, podtrzymanie sygnału OV, spadek napięcia na wyłączniku przy zwrocie energii \\
+      & rampa napięcia DC-link od \num{48} do \SI{130}{\volt} i~od \num{-48} do $-\SI{130}{\volt}$; skok napięcia DC-link od \num{100} do \SI{130}{\volt}; zmiana napięcia sterującego wyłącznikiem nadnapięciowym z~\num{5} na \SI{0}{\volt}; prąd \SI{10}{\ampere} zwracany z~płytki obwodu mocy przez ten wyłącznik
+      & próg $U_\mathrm{OV}$, czas zadziałania, podtrzymanie sygnału OV, czas rozwarcia wyłącznika nadnapięciowego i~spadek napięcia na nim przy zwrocie energii \\
     \cmidrule{1-4}
     Odwrotna polaryzacja (\ref{subsec:sym-polaryzacja})
       & filtr wejściowy (rys.~\ref{fig:model-filtr-wejsciowy})
@@ -1253,7 +1253,7 @@ w~tabeli~\ref{tab:sym-ov}.
     Próg dla napięcia dodatniego $U_\mathrm{OV+}$ & \SI{118,6}{\volt} & \SI{119,5}{\volt} \\
     Próg dla napięcia ujemnego $U_\mathrm{OV-}$   & $-\SI{118,6}{\volt}$ & $-\SI{119,5}{\volt}$ \\
     Czas zadziałania detekcji                & \SI{0,20}{\micro\second} & \SI{0,16}{\micro\second} \\
-    Czas rozwarcia wyłącznika                & \SI{4,5}{\micro\second} & --- \\
+    Czas rozwarcia wyłącznika nadnapięciowego & \SI{4,5}{\micro\second} & --- \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize Rozdział~\ref{chap: Dobór elementów obwodu mocy falownika}:
