@@ -364,31 +364,22 @@ z~podrozdziału~\ref{sec: Analiza przebiegów napięć i prądów}.
   \zrodlo{opracowanie własne}
 \end{table}
 
-Maksymalny krok obliczeń ograniczono do \SI{10}{\nano\second}. Jest on stukrotnie
-krótszy od czasu martwego \SI{1}{\micro\second}, dlatego zbocza sygnałów bramkowych
-i~przebiegi podczas przełączania są odwzorowane dokładnie. Symulowano pięć okresów
-napięcia wyjściowego, a~ze względu na stan nieustalony po włączeniu falownika
-analizowano tylko ostatni z~nich.
+Symulowano pięć okresów napięcia wyjściowego, a~ze względu na stan nieustalony po
+włączeniu falownika analizowano tylko ostatni z~nich. Maksymalny krok obliczeń
+ograniczono do \SI{10}{\nano\second}, czyli do jednej setnej czasu martwego, aby
+dokładnie odwzorować przełączenia tranzystorów.
 
-Inne ustawienia przyjęto w~badaniach pracy falownika z~odbiornikami R, RL i~L
+W~symulacjach pracy z~odbiornikami R, RL i~L
 (podrozdział~\ref{subsec:sym-obciazenia}) oraz wyłączenia mostka sygnałem FAULT
-(podrozdział~\ref{subsec:sym-fault}). Przy odbiornikach z~indukcyjnością stan
-nieustalony trwa dłużej, dlatego symulowano \SI{300}{\milli\second},
-a~analizowano przebiegi po \SI{220}{\milli\second}. Aby skrócić czas obliczeń,
-maksymalny krok zwiększono do \SI{100}{\nano\second}. Odpowiada to co najmniej
-1000~krokom w~okresie przełączania i~10~krokom w~czasie martwym, a~podczas
-przełączeń tranzystorów program dodatkowo zmniejsza krok.
-
-Wpływ większego kroku sprawdzono dla odbiornika R, dla którego wykonano symulacje
-z~oboma ustawieniami. Wartość skuteczna składowej podstawowej napięcia wyjściowego
-(\SI{30,5}{\volt}), największa wartość prądu dławika (\SI{9,14}{\ampere})
-i~wartość skuteczna prądu kondensatora elektrolitycznego (\SI{0,96}{\ampere}) były
-takie same, a~prąd kondensatora foliowego różnił się o~mniej niż
-\SI{1}{\percent}. Przebiegi podczas przełączeń analizowano tylko w~symulacji
-z~krokiem \SI{10}{\nano\second} (podrozdział~\ref{subsec:sym-modulacje}). Progi
-i~czasy zadziałania zabezpieczeń wyznaczono na osobnych modelach
-(podrozdziały~\ref{subsec:sym-oc} i~\ref{subsec:sym-ov}), więc krok przyjęty dla
-obwodu mocy na nie nie wpływa.
+(podrozdział~\ref{subsec:sym-fault}) stan nieustalony trwa dłużej, dlatego
+symulowano \SI{300}{\milli\second} i~analizowano przebiegi po
+\SI{220}{\milli\second}. Aby skrócić czas obliczeń, maksymalny krok zwiększono
+w~nich do \SI{100}{\nano\second}. Wpływ tej zmiany sprawdzono dla odbiornika~R,
+wykonując symulacje z~oboma krokami. Napięcie wyjściowe, największy prąd dławika
+i~prąd kondensatora elektrolitycznego były takie same, a~prąd kondensatora
+foliowego różnił się o~mniej niż \SI{1}{\percent}. Samych przełączeń
+tranzystorów w~tych symulacjach nie analizowano. Zabezpieczenia badano na
+osobnych modelach, więc krok ten nie wpływa na ich wyniki.
 
 \section{Analiza przebiegów napięć i prądów}
 \label{sec: Analiza przebiegów napięć i prądów}
