@@ -1669,19 +1669,20 @@ gdzie:
   k_\mathrm{U}      & współczynnik zapasu napięciowego, \\
   U_\mathrm{zas,max} & największe napięcie zasilacza.
 \end{conditions}
-Ochronę zrealizowano jako idealną diodę, czyli tranzystor MOSFET
-sterowany tak, aby przewodził tylko przy prawidłowej polaryzacji
+Ochronę zrealizowano w~układzie diody idealnej, czyli z~tranzystorem MOSFET
+sterowanym tak, aby przewodził tylko przy prawidłowej polaryzacji
 zasilacza. W~porównaniu ze zwykłą diodą ma on znacznie mniejszy spadek
 napięcia w~stanie przewodzenia, dlatego traci mniej mocy przy prądzie
-zasilacza. Zastosowano tranzystor z~kanałem typu p IXTH48P20P
+zasilacza. Zastosowano tranzystor z~kanałem typu~P IXTH48P20P
 o~napięciu $U_\mathrm{DSS} = \SI{-200}{\volt}$, prądzie drenu
 $I_\mathrm{D25} = \SI{-48}{\ampere}$ i~rezystancji
 $R_\mathrm{DS(on)} \leq \SI{85}{\milli\ohm}$ przy
 $U_\mathrm{GS} = \SI{-10}{\volt}$~\cite{ixth48p20p}. Jego napięcie
-przebicia spełnia warunek~\eqref{eq:upol}. Bramką tranzystora steruje
-lustro prądowe z~dwóch tranzystorów pnp MMBTA92, które porównuje napięcie
-przed tranzystorem i~za nim. Dioda Zenera ogranicza napięcie
-bramka--źródło do \SI{12}{\volt}, czyli poniżej dopuszczalnych
+przebicia spełnia warunek~\eqref{eq:upol}. Napięcie
+bramka--źródło ustala lustro prądowe z~dwóch tranzystorów PNP MMBTA92, które
+porównuje napięcia po obu stronach tranzystora
+(podrozdział~\ref{subsec:model-ov}). Dioda Zenera ogranicza to napięcie
+do $-\SI{12}{\volt}$, czyli do wartości mieszczącej się w~dopuszczalnym zakresie
 $\pm\SI{20}{\volt}$~\cite{ixth48p20p}. Ochronę można ominąć, wkładając
 zworkę w~miejsce tranzystora diody idealnej.
 
@@ -1878,7 +1879,7 @@ Przy progu przez dzielnik napięcia DC-link płynie prąd
 wtedy napięcie ok.~\SI{30}{\volt}, a~moc tracona w~nim nie przekracza
 \SI{4}{\milli\watt}.
 
-Wyłącznikiem nadnapięciowym jest tranzystor MOSFET z~kanałem typu p,
+Wyłącznikiem nadnapięciowym jest tranzystor MOSFET z~kanałem typu~P,
 który odłącza płytkę obwodu mocy od zasilacza i~kondensatorów
 elektrolitycznych. Musi on spełniać trzy wymagania:
 \begin{itemize}

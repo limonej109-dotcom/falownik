@@ -257,19 +257,28 @@ obwodu mocy zastępuje rezystor R15, a~zasilacz źródło napięcia, którego
 przebiegi opisano w~podrozdziałach~\ref{subsec:sym-ov}
 i~\ref{subsec:sym-polaryzacja}.
 
-Ochronę przed odwrotną polaryzacją zrealizowano jako idealną diodę.
-Kluczem jest tranzystor MOSFET z~kanałem typu p IXTH48P20P w~dodatniej
-szynie zasilania. Jego bramką steruje lustro prądowe z~dwóch tranzystorów
-pnp MMBTA92, które porównuje napięcie przed kluczem i~za nim. Gdy napięcie
-zasilacza jest wyższe, tranzystor przewodzi z~małym spadkiem napięcia.
-Gdy napięcie za kluczem jest wyższe albo zasilacz podłączono odwrotnie,
-tranzystor jest wyłączony, a~jego dioda wewnętrzna blokuje prąd. Dioda
-Zenera ogranicza napięcie bramka--źródło tranzystora do \SI{12}{\volt}.
+Ochronę przed odwrotną polaryzacją zrealizowano w~układzie diody idealnej
+(rys.~\ref{fig:model-filtr-wejsciowy}). Elementem przewodzącym jest w~nim
+tranzystor MOSFET M4 z~kanałem typu~P (IXTH48P20P), włączony w~dodatnią szynę
+zasilania. Jego stan zależy od napięcia bramka--źródło, które ustala lustro
+prądowe z~tranzystorów PNP Q7 i~Q8 (MMBTA92), porównujące napięcia po obu
+stronach tranzystora M4. Gdy napięcie zasilacza jest wyższe od napięcia
+kondensatorów, tranzystor Q7 nie przewodzi, a~rezystor R17 obniża potencjał
+bramki względem źródła. Napięcie bramka--źródło jest wtedy ujemne, ograniczone
+przez diodę Zenera D2 do $-\SI{12}{\volt}$, i~tranzystor M4 przewodzi z~małym
+spadkiem napięcia. Gdy napięcie kondensatorów jest wyższe, tranzystor Q7
+przewodzi i~zmniejsza napięcie bramka--źródło praktycznie do zera. Tranzystor M4
+wyłącza się, a~jego dioda wewnętrzna blokuje prąd. Przy odwrotnym podłączeniu
+zasilacza napięcie bramka--źródło również jest praktycznie równe zeru, więc
+tranzystor M4 pozostaje wyłączony.
 
-Wyłącznikiem nadnapięciowym jest drugi tranzystor IXTH48P20P, także
-z~diodą Zenera między bramką a~źródłem. Jego bramką sterują tranzystory
-bipolarne, które przenoszą sygnał sterujący na potencjał dodatniej szyny
-zasilania.
+Funkcję wyłącznika nadnapięciowego pełni drugi tranzystor IXTH48P20P (M2).
+Napięcie sterujące \SI{5}{\volt} wprowadza w~stan przewodzenia tranzystor Q3,
+który przez rezystor R7 obniża potencjał bramki względem źródła. Napięcie
+bramka--źródło, ograniczone przez diodę Zenera D1 do $-\SI{12}{\volt}$, utrzymuje
+wyłącznik w~stanie zamkniętym. Po zaniku napięcia sterującego tranzystory Q2
+i~Q1 łączą bramkę ze źródłem. Napięcie bramka--źródło maleje do zera i~wyłącznik
+się rozwiera.
 
 % Schemat szeroki, obrócony o 90°. Bez środowiska landscape, które zostawia
 % przed rysunkiem pustą część strony.
@@ -1377,7 +1386,7 @@ $u_\mathrm{el}$.
 \subsection{Ochrona przed odwrotną polaryzacją}
 \label{subsec:sym-polaryzacja}
 
-Ochronę przed odwrotną polaryzacją, czyli idealną diodę, zbadano na tym
+Ochronę przed odwrotną polaryzacją, czyli układ diody idealnej, zbadano na tym
 samym modelu co zabezpieczenie nadnapięciowe. Wyłącznik nadnapięciowy był
 zamknięty, a~rezystor R15 dobrano tak, aby przy prawidłowej polaryzacji
 z~zasilacza płynął prąd około \SI{5}{\ampere}.
