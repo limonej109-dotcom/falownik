@@ -1,0 +1,54 @@
+\chapter{Podsumowanie i~wnioski}
+\label{chap: Podsumowanie i wnioski}
+
+Celem pracy było opracowanie jednofazowego falownika napięcia, który usprawni
+wykonywanie ćwiczeń w~laboratorium. Cel ten osiągnięto na poziomie projektu
+i~symulacji. Powstała dokumentacja, na podstawie której można zbudować
+stanowisko. Obejmuje ona dobór elementów, modele symulacyjne, schematy ideowe,
+projekty czterech płytek drukowanych i~model~3D.
+
+Stanowisko pracuje podczas zajęć przy napięciu \SI{48}{\volt}, a~poza nimi do
+\SI{100}{\volt}. Pozwala stosować modulację bipolarną i~unipolarną oraz zmieniać
+częstotliwość przełączania, współczynnik modulacji i~czas martwy. Pojemność
+DC-link i~elementy filtru zmienia się zworkami. Budowa modułowa i~podstawki
+tranzystorów ułatwiają naprawę po uszkodzeniu.
+
+Z~obliczeń i~symulacji wynikają następujące wnioski:
+\begin{itemize}
+  \item Przy częstotliwości przełączania \SI{10}{\kilo\hertz} i~filtrach
+    dobranych dla każdej metody modulacji THD napięcia wyjściowego wynosi ok.
+    \SI{1,5}{\percent} przy modulacji bipolarnej i~\SI{1,4}{\percent} przy
+    unipolarnej (tabela~\ref{tab:sym-modulacje}).
+  \item Modulacja unipolarna daje podobną jakość napięcia przy trzykrotnie
+    mniejszej indukcyjności filtru, \SI{0,44}{\milli\henry} zamiast
+    \SI{1,32}{\milli\henry}.
+  \item Zwiększanie częstotliwości przełączania zmniejsza tętnienia prądu
+    dławika, ale przy stałym czasie martwym zwiększa zniekształcenie prądu
+    wyjściowego (tabela~\ref{tab:sym-fs-td}). Częstotliwości nie należy więc
+    zwiększać bez skracania czasu martwego.
+  \item Pojemność DC-link wyznaczają tętnienia o~częstotliwości
+    \SI{100}{\hertz}, a~nie metoda modulacji. Trzy kondensatory
+    \SI{1500}{\micro\farad} spełniają przyjęte kryterium tętnień także przy
+    największym prądzie.
+  \item Zabezpieczenie nadprądowe wykrywa przekroczenie \SI{10}{\ampere}
+    w~czasie ok. \SI{1,9}{\micro\second}, a~sygnał wyłączenia pozostaje
+    podtrzymany (tabela~\ref{tab:sym-oc}). Zabezpieczenie działa sprzętowo,
+    więc błąd w~programie nie wyłącza ochrony.
+  \item Odwrotne podłączenie zasilacza nie uszkadza stanowiska. Tranzystor
+    ochronny blokuje całe napięcie, a~kondensatory się nie ładują
+    (tabela~\ref{tab:sym-polaryzacja}).
+\end{itemize}
+
+Stanowisko spełnia wymagania dydaktyczne z~podrozdziału~\ref{sec: Wymagania dydaktyczne}.
+Opisano siedem ćwiczeń, w~których student bada metody modulacji, parametry
+sterowania, filtr wyjściowy, DC-link i~rodzaj odbiornika. W~porównaniu
+z~obecnym stanowiskiem połączeń jest mniej, a~konfigurację obwodu zmienia się
+bez jego przebudowy.
+
+Głównym ograniczeniem pracy jest to, że wyniki pochodzą z~obliczeń i~symulacji.
+Modele pomijają część zjawisk, na przykład nagrzewanie elementów i~zakłócenia
+w~torach pomiarowych, dlatego projekt wymaga sprawdzenia na zbudowanym
+egzemplarzu. Drugim ograniczeniem jest rozładowanie kondensatorów DC-link, które
+wymaga zachowania właściwej kolejności wyłączania. Sposoby usunięcia tych
+ograniczeń i~dalsze kierunki rozwoju opisano
+w~podrozdziale~\ref{sec: Możliwości rozbudowy stanowiska}.
