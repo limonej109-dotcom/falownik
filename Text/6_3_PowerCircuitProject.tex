@@ -1693,7 +1693,8 @@ Zabezpieczenie nadprądowe (wymaganie B2) chroni tranzystory przed
 przeciążeniem i~zwarciem. Wyłącza je, gdy prąd w~ujemnej szynie DC-link
 przekroczy $I_\mathrm{DC,max} = \SI{10}{\ampere}$.
 
-Prąd w~ujemnej szynie DC-link mierzy bocznik. Spadek napięcia na nim
+Prąd w~ujemnej szynie DC-link wyznacza się na podstawie spadku napięcia na
+boczniku. Spadek ten
 wzmacnia wzmacniacz różnicowy na układzie OPA192, a~napięcie wzmacniacza
 porównują dwa komparatory układu TLV1842. Tworzą one komparator okienkowy
 o~progach $\pm U_\mathrm{OC}$, ponieważ prąd w~tej szynie zmienia kierunek. Komparatory reagują na wartość chwilową prądu. 

@@ -198,23 +198,29 @@ indukcyjność $L_\mathrm{o}$.
 \label{subsec:model-zabezpieczenia}
 
 Model zabezpieczenia nadprądowego odwzorowuje tor opisany
-w~podrozdziale~\ref{subsec:zab-oc}. Prąd mierzy bocznik
-\SI{5}{\milli\ohm}, a~napięcie na nim wzmacnia wzmacniacz różnicowy
-z~układem OPA192 (rys.~\ref{fig:model-wzmacniacz}). Napięcie wyjściowe
-wzmacniacza, oznaczone jako \texttt{inverter\_current}, trafia do
-komparatora okienkowego z~podwójnym komparatorem TLV1842
-(rys.~\ref{fig:model-zabezpieczenia}). W~modelu użyto dwóch
-jednokanałowych komparatorów TLV1841 z~tej samej rodziny, o~takich samych
-parametrach. Progi komparatorów
-wytwarza dzielnik rezystancyjny zasilany napięciami
-odniesienia $\pm\SI{5}{\volt}$. Na płytce obwodu mocy dają je stabilizatory
-z~układami TL431D, a~w~modelu zastąpiono je idealnymi źródłami napięcia.
-Próg w~modelu wynosi więc \SI{10,0}{\ampere}, a~nie \SI{10,1}{\ampere}
-jak w~zależności~\eqref{eq:uoc-progi}, w~której przyjęto napięcie
-\SI{5,03}{\volt}. Wyjścia komparatorów łączy funkcja OR na tranzystorach, która
-ustawia zatrzask. Po włączeniu zasilania układ RC opóźnia działanie
-zatrzasku, aby zabezpieczenie nie zadziałało, zanim ustalą się napięcia
-zasilania i~odniesienia.
+w~podrozdziale~\ref{subsec:zab-oc}. Prąd w~ujemnej szynie DC-link wyznacza się
+na podstawie spadku napięcia na boczniku o~rezystancji \SI{5}{\milli\ohm}.
+Spadek ten wzmacnia wzmacniacz różnicowy z~układem OPA192
+(rys.~\ref{fig:model-wzmacniacz}). Sygnał wyjściowy wzmacniacza, oznaczony na
+schematach jako \texttt{inverter\_current}, jest podawany na komparator okienkowy
+(rys.~\ref{fig:model-zabezpieczenia}). Na płytce obwodu mocy
+zastosowano układ TLV1842, a~w~modelu dwa układy TLV1841 z~tej samej rodziny,
+o~takich samych parametrach.
+
+Progi zadziałania ustala dzielnik rezystancyjny R1--R3 zasilany napięciami
+odniesienia $\pm\SI{5}{\volt}$. W~modelu stabilizatory tych napięć zastąpiono
+idealnymi źródłami V1 i~V2, a~próg zadziałania wynosi \SI{10,0}{\ampere}. Wyjścia
+komparatorów sterują tranzystorami Q1 i~Q2, które realizują funkcję OR
+i~ustawiają zatrzask zbudowany z~bramek NAND U1 i~U3.
+
+Po włączeniu zasilania działanie zatrzasku opóźnia układ złożony z~kondensatora
+C1 (\SI{4,7}{\micro\farad}), rezystorów R6 (\SI{4,7}{\kilo\ohm}) i~R12
+(\SI{100}{\kilo\ohm}) oraz tranzystora Q4
+(rys.~\ref{fig:model-zabezpieczenia}). Prąd ładowania kondensatora C1 utrzymuje
+tranzystor Q4 w~stanie przewodzenia, a~zatrzask w~stanie spoczynkowym. Po
+naładowaniu kondensatora tranzystor wyłącza się i~zabezpieczenie zaczyna działać.
+Zapobiega to jego zadziałaniu, zanim ustalą się napięcia zasilania i~napięcia
+odniesienia.
 
 \begin{figure}[htbp]
   \centering
