@@ -115,10 +115,19 @@ filtrze, więc różnice wynikają tylko ze sterowania.
 W~ćwiczeniu~2 zworki pozwalają zmieniać liczbę dławików osobno w~każdym
 przewodzie. Można więc porównać indukcyjność rozłożoną symetrycznie i~niesymetrycznie
 przy tej samej wartości $L_\mathrm{f} = \SI{0,88}{\milli\henry}$, na przykład
-po dwa dławiki w~każdym przewodzie oraz trzy i~jeden. Tętnienia powinny być
-w~obu przypadkach takie same, bo zależą od sumy indukcyjności. W~każdym
-przewodzie zawsze pozostaje jeden dławik, więc całej indukcyjności nie można
-umieścić w~jednym z~nich. Przy modulacji bipolarnej
+po dwa dławiki w~każdym przewodzie oraz trzy i~jeden. Tętnienia
+prądu powinny być w~obu przypadkach takie same, bo zależą od sumy
+indukcyjności. Zmienia się natomiast napięcie zacisków wyjściowych względem
+ujemnej szyny DC-link. Przy modulacji bipolarnej i~jednakowej indukcyjności
+w~obu przewodach skoki napięcia obu gałęzi znoszą się i~napięcie to nie zawiera
+składowych o~częstotliwości przełączania. Przy podziale trzy i~jeden zmienia
+się ono przy każdym przełączeniu o~połowę napięcia DC-link, czyli
+o~\SI{24}{\volt}. Skoki te wymuszają prądy zaburzeń, które płyną przez
+pojemności pasożytnicze do ziemi. Różnicę można pokazać, mierząc sondą
+różnicową napięcie między zaciskiem wyjściowym a~ujemną szyną DC-link.
+
+W~każdym przewodzie zawsze pozostaje jeden dławik, więc całej indukcyjności
+nie można umieścić w~jednym z~nich. Przy modulacji bipolarnej
 i~małej indukcyjności trzeba ograniczyć prąd wyjściowy do wartości
 z~tabeli~\ref{tab:filtr-warianty-L}, aby nie zadziałało zabezpieczenie
 nadprądowe. Odbiornik \SI{7}{\ohm} spełnia ten warunek dla wszystkich
