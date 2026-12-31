@@ -672,6 +672,13 @@ rzeczywistych elementów, np. zależności indukcyjności dławików od prądu~\
 
 \subsubsection*{Przełączanie tranzystorów}
 
+Na rys.~\ref{fig:sym-przelaczanie} pokazano napięcie bramka--źródło
+$u_\mathrm{GS}$, napięcie dren--źródło $u_\mathrm{DS}$ i~prąd drenu
+$i_\mathrm{D}$ tranzystorów gałęzi~a podczas obu jej przełączeń, przy prądzie
+obciążenia wpływającym do gałęzi. Drogę tego prądu w~kolejnych etapach
+przełączania pokazano na rys.~\ref{fig:komutacja}. Diodami zwrotnymi są
+wewnętrzne diody tranzystorów, a~nie osobne elementy.
+
 \begin{figure}[htbp]
   \centering
   \begin{minipage}[t]{0.49\textwidth}
@@ -692,31 +699,38 @@ rzeczywistych elementów, np. zależności indukcyjności dławików od prądu~\
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Na rys.~\ref{fig:sym-przelaczanie} pokazano napięcie bramka--źródło
-$u_\mathrm{GS}$, napięcie dren--źródło $u_\mathrm{DS}$ i~prąd drenu
-$i_\mathrm{D}$ tranzystorów gałęzi~a w~powiększeniu obu jej przełączeń,
-przy prądzie obciążenia wpływającym do gałęzi.
+\begin{figure}[htbp]
+  \centering
+  \input{Pictures/5_Simulations/rys_komutacja}
+  \caption{Droga prądu obciążenia podczas przełączania gałęzi~a (zaznaczona na
+    czerwono); linią przerywaną otoczono tranzystor z~jego wewnętrzną diodą}
+  \label{fig:komutacja}
+  \zrodlo{opracowanie własne w~programie \LaTeX{} (pakiet circuitikz)}
+\end{figure}
 
-Na rys.~\ref{fig:sym-przelaczanie}a wyłącza się tranzystor $Q_2$. Prąd
-obciążenia przechodzi do diody zwrotnej $D_1$
-(rys.~\ref{fig:mostek-stany}d), a~napięcie $u_\mathrm{DS}$ tranzystora
-$Q_2$ rośnie do napięcia zasilania. Po czasie martwym tranzystor $Q_1$
-załącza się przy napięciu bliskim zeru, czyli miękko, dlatego na jego
-bramce nie ma plateau Millera.
+Na rys.~\ref{fig:sym-przelaczanie}a przedstawiono przebiegi obrazujące wyłączanie
+tranzystora $Q_2$ i~załączanie tranzystora $Q_1$. Po wyłączeniu tranzystora $Q_2$
+prąd obciążenia przejmuje wewnętrzna dioda tranzystora $Q_1$
+(rys.~\ref{fig:komutacja}b), a~napięcie $u_\mathrm{DS}$ tranzystora $Q_2$ rośnie
+do napięcia DC-link. Po czasie martwym tranzystor $Q_1$ załącza się przy napięciu
+dren--źródło równym spadkowi napięcia na przewodzącej diodzie (przełączanie
+miękkie), dlatego w~przebiegu napięcia jego bramki nie obserwuje się efektu
+Millera.
 
-Na rys.~\ref{fig:sym-przelaczanie}b wyłącza się tranzystor $Q_1$, ale
-napięcie gałęzi się nie zmienia, ponieważ prąd przechodzi tylko z~kanału do
-diody $D_1$. Po czasie martwym tranzystor $Q_2$ załącza się przy pełnym
-napięciu i~odbiera prąd diodzie, czyli twardo. Widać to jako krótki
-szczyt prądu drenu ponad prąd obciążenia i~plateau Millera na bramce.
-Napięcie bramki wyłączonego tranzystora $Q_1$ podnosi się wtedy na
-chwilę, ale ujemne napięcie wyłączające nie pozwala mu się załączyć. Po
-każdym przełączeniu napięcie $u_\mathrm{DS}$ wyłączonego tranzystora
-oscyluje i~chwilowo przekracza napięcie zasilania, ale pozostaje
-znacznie mniejsze od dopuszczalnego. Przy prądzie wypływającym z~gałęzi
-(rys.~\ref{fig:mostek-stany}a i~\ref{fig:mostek-stany}c) role
-tranzystorów się zamieniają: twardo załącza się tranzystor górny,
-a~miękko dolny.
+Na rys.~\ref{fig:sym-przelaczanie}b przedstawiono przebiegi obrazujące wyłączanie
+tranzystora $Q_1$ i~załączanie tranzystora $Q_2$. Po wyłączeniu tranzystora $Q_1$
+prąd obciążenia płynie dalej przez jego wewnętrzną diodę, dlatego napięcie gałęzi
+się nie zmienia. Po czasie martwym tranzystor $Q_2$ załącza się przy pełnym
+napięciu DC-link i~przejmuje prąd obciążenia, który dotąd przewodziła ta dioda
+(przełączanie twarde). Prąd drenu tranzystora $Q_2$ chwilowo przekracza wtedy prąd
+obciążenia, a~w~przebiegu napięcia jego bramki obserwuje się efekt Millera.
+Napięcie bramki wyłączonego tranzystora $Q_1$ chwilowo wzrasta, ale ujemne
+napięcie wyłączające zapobiega jego załączeniu.
+
+Po każdym przełączeniu napięcie $u_\mathrm{DS}$ wyłączonego tranzystora oscyluje
+i~chwilowo przekracza napięcie DC-link. Osiąga najwyżej \SI{65}{\volt}, czyli
+znacznie mniej niż napięcie przebicia \SI{200}{\volt}. Przy prądzie wypływającym
+z~gałęzi tranzystor górny załącza się twardo, a~dolny miękko.
 
 \subsubsection*{Prądy kondensatorów DC-link}
 
