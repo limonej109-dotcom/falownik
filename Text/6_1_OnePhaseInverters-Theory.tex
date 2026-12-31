@@ -55,16 +55,16 @@ Gałąź falownika (półmostke) składa się z~dwóch tranzystorów połączony
 biegunem dodatnim i~ujemnym kondensatora wejściowego
 (rys.~\ref{fig:mostek-h}). Tranzystory są sterowane komplementarnie: gdy jeden
 jest załączony, drugi jest wyłączony. Stan gałęzi opisuje funkcja przełączająca
-$s_\mathrm{a}$, równa~$1$ przy załączonym tranzystorze górnym i~$0$ przy
+$s_\mathrm{A}$, równa~$1$ przy załączonym tranzystorze górnym i~$0$ przy
 dolnym~\cite[s.~190--191]{mohan2012}. Napięcie węzła wyjściowego wynosi:
 \begin{equation}
-  u_\mathrm{aN}(t) = s_\mathrm{a}(t)\, U_\mathrm{DC},
+  u_\mathrm{AN}(t) = s_\mathrm{A}(t)\, U_\mathrm{DC},
   \label{eq:uaN}
 \end{equation}
 gdzie:
 \begin{conditions}
-  u_\mathrm{aN}(t) & napięcie węzła wyjściowego gałęzi~a  \\
-  s_\mathrm{a}(t)  & funkcja przełączająca gałęzi~a, \\
+  u_\mathrm{AN}(t) & napięcie węzła wyjściowego gałęzi~A  \\
+  s_\mathrm{A}(t)  & funkcja przełączająca gałęzi~A, \\
   U_\mathrm{DC}    & napięcie DC-link.
 \end{conditions}
 Napięcie to nie zależy od kierunku prądu obciążenia. Nawet gdy prąd przejmuje
@@ -76,20 +76,20 @@ Wartość średnia napięcia gałęzi w~okresie przełączania
 $T_\mathrm{s} = 1/f_\mathrm{s}$ jest proporcjonalna do współczynnika
 wypełnienia~\cite[s.~191]{mohan2012}:
 \begin{equation}
-  \bar{u}_\mathrm{aN} = D_\mathrm{a}\, U_\mathrm{DC},
-  \qquad D_\mathrm{a} \in [0, 1],
+  \bar{u}_\mathrm{AN} = D_\mathrm{A}\, U_\mathrm{DC},
+  \qquad D_\mathrm{A} \in [0, 1],
   \label{eq:uaN-sr}
 \end{equation}
 gdzie:
 \begin{conditions}
-  \bar{u}_\mathrm{aN} & napięcie $u_\mathrm{aN}$ uśrednione w~okresie przełączania, \\
-  D_\mathrm{a}        & współczynnik wypełnienia, czyli część okresu
+  \bar{u}_\mathrm{AN} & napięcie $u_\mathrm{AN}$ uśrednione w~okresie przełączania, \\
+  D_\mathrm{A}        & współczynnik wypełnienia, czyli część okresu
                         przełączania, w~której załączony jest tranzystor górny.
 \end{conditions}
 Częstotliwość przełączania $f_\mathrm{s}$ musi być przy tym znacznie większa
 od częstotliwości składowej podstawowej napięcia wyjściowego $f_1$
 ($f_1 \ll f_\mathrm{s}$, zwykle o~dwa--trzy rzędy wielkości). Wówczas
-w~czasie jednego okresu przełączania $D_\mathrm{a}$ można uznać za
+w~czasie jednego okresu przełączania $D_\mathrm{A}$ można uznać za
 stały~\cite[s.~200]{mohan2012}.
 
 \subsubsection*{Kierunek przepływu energii}
@@ -156,14 +156,14 @@ punkt środkowy źródła zasilania~\cite[s.~152]{mohan2012}. Obciążenie doł�
 wyjściowy gałęzi a~punkt środkowy, dlatego napięcie wyjściowe przyjmuje dwie
 wartości~\cite[podrozdz.~8-3-1]{mohan2003}:
 \begin{equation}
-  u_\mathrm{o} = \left(s_\mathrm{a} - \tfrac{1}{2}\right) U_\mathrm{DC}
+  u_\mathrm{o} = \left(s_\mathrm{A} - \tfrac{1}{2}\right) U_\mathrm{DC}
   \in \left\{ -\tfrac{U_\mathrm{DC}}{2},\; \tfrac{U_\mathrm{DC}}{2} \right\},
   \label{eq:polmostek}
 \end{equation}
 gdzie:
 \begin{conditions}
-  u_\mathrm{o}  & napięcie wyjściowe falownika (między węzłem~a i~punktem~0), \\
-  s_\mathrm{a}  & funkcja przełączająca gałęzi~a.
+  u_\mathrm{o}  & napięcie wyjściowe falownika (między węzłem~A i~punktem~0), \\
+  s_\mathrm{A}  & funkcja przełączająca gałęzi~A.
 \end{conditions}
 
 \begin{figure}[htbp]
@@ -221,19 +221,19 @@ kondensatorach~\cite[podrozdz.~8-3-1]{mohan2003}.
 
 Falownik mostkowy, nazywany również mostkiem~H lub falownikiem dwugałęziowym
 (rys.~\ref{fig:mostek-h}), składa się z~dwóch gałęzi:
-gałęzi~a (tranzystory $Q_1$, $Q_2$) oraz gałęzi~b (tranzystory $Q_3$, $Q_4$).
+gałęzi~A (tranzystory $Q_1$, $Q_2$) oraz gałęzi~B (tranzystory $Q_3$, $Q_4$).
 Obciążenie dołączone jest między węzły wyjściowe obu gałęzi, a~napięcie
 wyjściowe jest różnicą napięć gałęzi~\cite[s.~194]{mohan2012}:
 \begin{equation}
-  u_\mathrm{o} = u_\mathrm{aN} - u_\mathrm{bN}
-  = \left(s_\mathrm{a} - s_\mathrm{b}\right) U_\mathrm{DC},
+  u_\mathrm{o} = u_\mathrm{AN} - u_\mathrm{BN}
+  = \left(s_\mathrm{A} - s_\mathrm{B}\right) U_\mathrm{DC},
   \label{eq:mostek}
 \end{equation}
 gdzie:
 \begin{conditions}
-  u_\mathrm{o}                    & napięcie wyjściowe falownika (między węzłami a~i~b), \\
-  u_\mathrm{aN},\ u_\mathrm{bN}   & napięcia węzłów wyjściowych gałęzi a~i~b względem ujemnego bieguna DC-link, \\
-  s_\mathrm{a},\ s_\mathrm{b}     & funkcje przełączające gałęzi a~i~b; 
+  u_\mathrm{o}                    & napięcie wyjściowe falownika (między węzłami A~i~B), \\
+  u_\mathrm{AN},\ u_\mathrm{BN}   & napięcia węzłów wyjściowych gałęzi A~i~B względem ujemnego bieguna DC-link, \\
+  s_\mathrm{A},\ s_\mathrm{B}     & funkcje przełączające gałęzi A~i~B; 
 \end{conditions}
 
 \begin{figure}[htbp]
@@ -281,7 +281,7 @@ w~podrozdziale~\ref{sec: Metody modulacji PWM}.
   \label{tab:stany-mostka}
   \begin{tabular}{cccccccc}
     \toprule
-    $Q_1$ & $Q_2$ & $Q_3$ & $Q_4$ & $s_\mathrm{a}$ & $s_\mathrm{b}$
+    $Q_1$ & $Q_2$ & $Q_3$ & $Q_4$ & $s_\mathrm{A}$ & $s_\mathrm{B}$
       & $u_\mathrm{o}$ & Opis stanu \\
     \midrule
     1 & 0 & 0 & 1 & 1 & 0 & $U_\mathrm{DC}$ & aktywny dodatni \\
@@ -292,7 +292,7 @@ w~podrozdziale~\ref{sec: Metody modulacji PWM}.
   \end{tabular}
 
   \smallskip
-    $s_\mathrm{a}$, $s_\mathrm{b}$ -- funkcje przełączające gałęzi a~i~b;
+    $s_\mathrm{A}$, $s_\mathrm{B}$ -- funkcje przełączające gałęzi A~i~B;
     1 -- tranzystor załączony, 0 -- tranzystor wyłączony
   \zrodlo{opracowanie własne na podstawie~\cite[s.~194]{mohan2012}, \cite[s.~5]{tiduay6}}
 \end{table}
@@ -431,13 +431,13 @@ Właściwości modulacji opisują dwa współczynniki:
 W~modulacji bipolarnej (dwubiegunowej) do sterowania całym mostkiem
 wystarcza jeden komparator, porównujący sygnał referencyjny $U_\mathrm{ref}$
 z~sygnałem nośnym $U_\mathrm{tri}$. Jego wyjście steruje bezpośrednio
-gałęzią~a, po zanegowaniu gałęzią~b. Tranzystory przełączane są więc parami
+gałęzią~A, po zanegowaniu gałęzią~B. Tranzystory przełączane są więc parami
 po przekątnej mostka: gdy $U_\mathrm{ref} > U_\mathrm{tri}$, załączone są
 $Q_1$ i~$Q_4$, a~w~przeciwnym przypadku $Q_2$ i~$Q_3$. Między wyłączeniem
 jednej pary a~załączeniem drugiej wprowadzany jest czas
 martwy~\cite[podrozdz.~8-3-2-1]{mohan2003}.
 
-Ponieważ gałąź b pracuje komplementarnie do gałęzi a, stan zerowy nie
+Ponieważ gałąź B pracuje komplementarnie do gałęzi A, stan zerowy nie
 występuje, a~mostek przechodzi wyłącznie między stanami aktywnymi
 (tab.~\ref{tab:stany-mostka}). Napięcie wyjściowe przyjmuje więc tylko
 dwie wartości, $U_\mathrm{DC}$ i~$-U_\mathrm{DC}$, i~podczas~każdego okresu
@@ -517,7 +517,7 @@ gdzie:
 
 W~modulacji unipolarnej (jednobiegunowej) każda gałąź mostka sterowana
 jest niezależnie. Gałąź~a przełączana jest na podstawie porównania sygnału
-nośnego z~sygnałem $U_\mathrm{ref}$, a~gałąź~b poprzez porównania
+nośnego z~sygnałem $U_\mathrm{ref}$, a~gałąź~B poprzez porównania
 tego samego sygnału nośnego z~sygnałem odwróconym $-U_\mathrm{ref}$
 (rys.~\ref{fig:pwm-unipolarna}). Wykorzystywane są przy tym również stany
 zerowe mostka (tab.~\ref{tab:stany-mostka},
@@ -531,9 +531,9 @@ w~modulacji bipolarnej i~opisuje ją zależność~\eqref{eq:uo1}.
   \centering
   \includegraphics{Pictures/2_Theory/rozdz2_pwm_unipolarna.pdf}
   \caption{Zasada unipolarnej modulacji SPWM: sygnał nośny i~sygnały
-    referencyjne, funkcje przełączające gałęzi a~i~b
-    ($s_\mathrm{a} = u_\mathrm{aN}/U_\mathrm{DC}$,
-    $s_\mathrm{b} = u_\mathrm{bN}/U_\mathrm{DC}$) oraz napięcie wyjściowe
+    referencyjne, funkcje przełączające gałęzi A~i~B
+    ($s_\mathrm{A} = u_\mathrm{AN}/U_\mathrm{DC}$,
+    $s_\mathrm{B} = u_\mathrm{BN}/U_\mathrm{DC}$) oraz napięcie wyjściowe
     falownika wraz ze składową podstawową; $m_\mathrm{a} = 0{,}8$,
     $m_\mathrm{f} = 9$}
   \label{fig:pwm-unipolarna}

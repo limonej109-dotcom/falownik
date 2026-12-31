@@ -63,9 +63,9 @@ write("rozdz2_pwm_unipolarna", rf"""% Przebiegi unipolarnej modulacji SPWM (m_a 
       \addlegendentry{{$u_\mathrm{{ref}}$}}
       \addplot[black, very thick, densely dotted, domain=0:6.2832, samples=200] {{-{ma}*sin(deg(x))}};
       \addlegendentry{{$-u_\mathrm{{ref}}$}}
-    \nextgroupplot[height=3.0cm, ymin=-0.25, ymax=1.3, ylabel={{$s_\mathrm{{a}}$}}, ytick={{0,1}}]
+    \nextgroupplot[height=3.0cm, ymin=-0.25, ymax=1.3, ylabel={{$s_\mathrm{{A}}$}}, ytick={{0,1}}]
       \addplot[black, const plot, thin] coordinates {{{steps(th,ua)}}};
-    \nextgroupplot[height=3.0cm, ymin=-0.25, ymax=1.3, ylabel={{$s_\mathrm{{b}}$}}, ytick={{0,1}}]
+    \nextgroupplot[height=3.0cm, ymin=-0.25, ymax=1.3, ylabel={{$s_\mathrm{{B}}$}}, ytick={{0,1}}]
       \addplot[black, const plot, thin] coordinates {{{steps(th,ub)}}};
     \nextgroupplot[height=4.2cm, ymin=-1.35, ymax=1.35, ylabel={{$u_\mathrm{{o}}/U_\mathrm{{DC}}$}}, xlabel={{$\omega_1 t$}},
       ytick={{-1,0,1}}]

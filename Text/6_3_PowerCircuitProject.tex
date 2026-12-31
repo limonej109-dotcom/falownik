@@ -446,13 +446,13 @@ płynie przez DC-link.
 
 Wartość chwilowa prądu pobieranego przez mostek wynosi~\cite[s.~197]{mohan2012}:
 \begin{equation}
-  i_\mathrm{DC} = \left(s_\mathrm{a} - s_\mathrm{b}\right) i_\mathrm{o},
+  i_\mathrm{DC} = \left(s_\mathrm{A} - s_\mathrm{B}\right) i_\mathrm{o},
   \label{eq:id}
 \end{equation}
 gdzie:
 \begin{conditions}
   i_\mathrm{DC}               & prąd pobierany przez mostek z~DC-link, \\
-  s_\mathrm{a},\ s_\mathrm{b} & funkcje przełączające gałęzi a~i~b, \\
+  s_\mathrm{A},\ s_\mathrm{B} & funkcje przełączające gałęzi A~i~B, \\
   i_\mathrm{o}                & prąd wyjściowy falownika.
 \end{conditions}
 Po uśrednieniu w~okresie przełączania, przy założeniu bezstratnego mostka
@@ -638,7 +638,7 @@ W~modulacji bipolarnej gałęzie są zawsze w~przeciwnych stanach, więc ze
 wzoru~\eqref{eq:id} wartość skuteczna prądu mostka jest równa wartości
 skutecznej prądu wyjściowego:
 \begin{equation}
-  \left|s_\mathrm{a} - s_\mathrm{b}\right| = 1
+  \left|s_\mathrm{A} - s_\mathrm{B}\right| = 1
   \quad\Rightarrow\quad
   I_\mathrm{C} = I_\mathrm{DC,rms} = I_\mathrm{o}
   = \frac{\hat{I}_\mathrm{o}}{\sqrt{2}}
@@ -767,7 +767,7 @@ Kondensatory elektrolityczne są połączone z~foliowymi ścieżkami o~pewnej
 indukcyjności, więc tuż po przełączeniu całą zmianę prądu mostka przejmują
 kondensatory foliowe. Największy skok prądu mostka występuje w~modulacji
 bipolarnej, w~której ze wzoru~\eqref{eq:id} różnica
-$s_\mathrm{a} - s_\mathrm{b}$ zmienia się z~$1$ na $-1$:
+$s_\mathrm{A} - s_\mathrm{B}$ zmienia się z~$1$ na $-1$:
 \begin{equation}
   \Delta I_\mathrm{DC} = 2\hat{I}_\mathrm{o} = 2 \cdot \SI{10}{\ampere} = \SI{20}{\ampere},
   \label{eq:skok-pradu}

@@ -151,8 +151,8 @@ foliowe, bo `\mathrm{f}` = filtr, np. `L_\mathrm{f}`), `L_\mathrm{o}` (indukcyjn
 `N_\mathrm{C}` (liczba kondensatorów, bo `n` = rząd harmonicznej w rozdz. 2), `U_\mathrm{R}` (napięcie
 znamionowe kondensatora), `L_\sigma` (indukcyjność pętli komutacyjnej).
 | `u_\mathrm{o}`, `i_\mathrm{o}` | napięcie i prąd wyjściowy falownika |
-| `u_\mathrm{aN}`, `u_\mathrm{bN}` | napięcia gałęzi a i b względem bieguna N |
-| `s_\mathrm{a}`, `s_\mathrm{b}` | funkcje przełączające gałęzi |
+| `u_\mathrm{AN}`, `u_\mathrm{BN}` | napięcia gałęzi A i B względem bieguna N |
+| `s_\mathrm{A}`, `s_\mathrm{B}` | funkcje przełączające gałęzi |
 | `Q_1`–`Q_4` | tranzystory mostka (gałąź a: Q1 górny, Q2 dolny; gałąź b: Q3 górny, Q4 dolny) |
 | `f_\mathrm{s}`, `T_\mathrm{s}` | częstotliwość i okres łączeń (nośnej) |
 | `f_1` | częstotliwość podstawowa napięcia wyjściowego |
@@ -227,6 +227,8 @@ z autorem, czy nadal są aktualne.
     energoelektroniczny”. „Wyłącznik napięciowy” (nazwa autora, dawniej „nadnapięciowy”)
     to cały układ: tranzystor i sterowanie jego bramki; sam element to „tranzystor wyłącznika”.
     Tranzystor jest załączony/wyłączony, nie zamknięty/rozwarty.
+  - Gałęzie i węzły mostka oznacza się wielkimi literami A i B (uwaga promotora, 2026-12-31):
+    $s_\mathrm{A}$, $D_\mathrm{A}$, $u_\mathrm{AN}$, także na rysunkach.
   - Linia źródła pod rysunkami: tylko program (np. draw.io, \LaTeX{}/circuitikz) i źródło
     wzoru, bez dopisku o narzędziu AI (decyzja autora 2026-12-11).
   - Płytki stanowiska: „filtr wejściowy” (dawniej moduł E_IN) i „filtr wyjściowy LC”
