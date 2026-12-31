@@ -186,8 +186,8 @@ dotyczące bezpieczeństwa.
 
   \item \textbf{Rozładowanie kondensatorów DC-link.} Po wyłączeniu zasilacza
     kondensatory DC-link mają być rozładowywane przyciskiem przez
-    rezystory rozładowcze. Rozładowanie przyciskiem wymaga zamkniętego
-    wyłącznika nadnapięciowego, dlatego najpierw wyłącza się zasilacz DC-link,
+    rezystory rozładowcze. Rozładowanie przyciskiem wymaga załączonego
+    wyłącznika napięciowego, dlatego najpierw wyłącza się zasilacz DC-link,
     następnie rozładowuje kondensatory, a~zasilanie pomocnicze \SI{15}{\volt}
     wyłącza się na końcu. Przed zdjęciem zworek przy zmianie konfiguracji baterii
     (podrozdział~\ref{sec: Dobór kondensatorów DC-link}) lub dotknięciem płytek stanowiska
@@ -298,18 +298,18 @@ umieszczono ochronę przed odwrotną polaryzacją (wymaganie B4), a~dalej
 baterię kondensatorów elektrolitycznych DC-link, której część można
 odłączać (podrozdział~\ref{sec: Dobór kondensatorów DC-link}). Za baterią
 znajduje się rezystor pomiarowy z~dzielnikiem, a~za nim wyłącznik
-nadnapięciowy, przez który DC-link jest dołączony do płytki obwodu mocy.
+napięciowy, czyli tranzystor z~układem sterującym jego bramką, przez który DC-link jest dołączony do płytki obwodu mocy.
 
 Sygnał z~rezystora pomiarowego trafia do zabezpieczenia nadnapięciowego.
 Gdy napięcie DC-link przekroczy próg zabezpieczenia nadnapięciowego
 $U_\mathrm{OV} = \SI{120}{\volt}$, zabezpieczenie wystawia sygnał OV
-(ang.~\textit{Over-Voltage}), który rozwiera wyłącznik nadnapięciowy, blokuje sterowniki
+(ang.~\textit{Over-Voltage}), który wyłącza tranzystor wyłącznika, blokuje sterowniki
 bramkowe i~informuje mikrokontroler. W~ten sposób cały układ zostaje
-wyłączony (wymaganie B3). Wyłącznikiem jest tranzystor MOSFET z~kanałem
-typu~P, którego dren jest dołączony od strony mostka. Jego dioda
+wyłączony (wymaganie B3). W~wyłączniku zastosowano tranzystor MOSFET
+z~kanałem typu~P, którego dren jest dołączony od strony mostka. Jego dioda
 wewnętrzna jest więc diodą zwrotną, przez którą energia
 zwracana z~obciążenia indukcyjnego trafia do baterii kondensatorów
-elektrolitycznych także po jego rozwarciu. Bez niej energię tę
+elektrolitycznych także po jego wyłączeniu. Bez niej energię tę
 przejęłyby same kondensatory foliowe, a~napięcie DC-link wzrosłoby do
 wartości niebezpiecznej dla tranzystorów.
 

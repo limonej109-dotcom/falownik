@@ -26,19 +26,20 @@ Falownik napięcia składa się z~następujących elementów:
     Impulsowa składowa prądu pobieranego przez mostek zamyka się przez
     kondensatory, dzięki czemu nie obciąża źródła
     zasilania~\cite[s.~2, 10]{parler2020}. Kondensatory magazynują też energię
-    zwracaną z~obciążenia. Umieszczone tuż przy łącznikach
+    zwracaną z~obciążenia. Umieszczone tuż przy tranzystorach
     ograniczają wpływ indukcyjności pasożytniczych i~przepięcia przy
     przełączeniach~\cite[s.~203]{mohan2012}.
-  \item \textbf{Łączniki z~diodami zwrotnymi.} Łącznikami są w~pełni
+  \item \textbf{Łączniki energoelektroniczne z~diodami zwrotnymi.} Łącznikami
+    energoelektronicznymi są w~pełni
     sterowalne tranzystory MOSFET lub IGBT. Prądu obciążenia indukcyjnego nie
-    można nagle przerwać, dlatego łącznik musi przewodzić prąd w~obu
+    można nagle przerwać, dlatego łącznik energoelektroniczny musi przewodzić prąd w~obu
     kierunkach~\cite[s.~190--191]{mohan2012}. Tranzystor IGBT przewodzi prąd
     tylko w~jednym kierunku, więc równolegle do niego dołącza się diodę
     zwrotną. Tranzystor MOSFET ma wewnętrzną diodę podłożową
     (ang.~\textit{body diode}), która pełni tę funkcję, dlatego osobna dioda
     nie jest potrzebna~\cite[s.~22]{mohan2012}. Dioda zwrotna przejmuje prąd
-    po wyłączeniu drugiego łącznika gałęzi.
-  \item \textbf{Gałęzie falownika.} Każdą gałąź tworzą dwa łączniki połączone
+    po wyłączeniu drugiego tranzystora gałęzi.
+  \item \textbf{Gałęzie falownika.} Każdą gałąź tworzą dwa tranzystory połączone
     szeregowo. Ich działanie opisano poniżej.
   \item \textbf{Układ sterowania.} Modulator wytwarza sygnały PWM
     (podrozdział~\ref{sec: Metody modulacji PWM}), a~sterowniki bramkowe na
@@ -50,11 +51,11 @@ Falownik napięcia składa się z~następujących elementów:
 
 \subsubsection*{Gałąź falownika}
 
-Gałąź falownika (półmostke) składa się z~dwóch łączników połączonych szeregowo między
+Gałąź falownika (półmostke) składa się z~dwóch tranzystorów połączonych szeregowo między
 biegunem dodatnim i~ujemnym kondensatora wejściowego
-(rys.~\ref{fig:mostek-h}). Łączniki są sterowane komplementarnie: gdy jeden
+(rys.~\ref{fig:mostek-h}). Tranzystory są sterowane komplementarnie: gdy jeden
 jest załączony, drugi jest wyłączony. Stan gałęzi opisuje funkcja przełączająca
-$s_\mathrm{a}$, równa~$1$ przy załączonym łączniku górnym i~$0$ przy
+$s_\mathrm{a}$, równa~$1$ przy załączonym tranzystorze górnym i~$0$ przy
 dolnym~\cite[s.~190--191]{mohan2012}. Napięcie węzła wyjściowego wynosi:
 \begin{equation}
   u_\mathrm{aN}(t) = s_\mathrm{a}(t)\, U_\mathrm{DC},
@@ -67,7 +68,7 @@ gdzie:
   U_\mathrm{DC}    & napięcie DC-link.
 \end{conditions}
 Napięcie to nie zależy od kierunku prądu obciążenia. Nawet gdy prąd przejmuje
-dioda zwrotna, potencjał węzła wyznacza stan wysterowania łączników. Tym
+dioda zwrotna, potencjał węzła wyznacza stan wysterowania tranzystorów. Tym
 falownik napięcia różni się od przekształtników z~elementami
 niesterowanymi~\cite[s.~190]{mohan2012}.
 
@@ -83,7 +84,7 @@ gdzie:
 \begin{conditions}
   \bar{u}_\mathrm{aN} & napięcie $u_\mathrm{aN}$ uśrednione w~okresie przełączania, \\
   D_\mathrm{a}        & współczynnik wypełnienia, czyli część okresu
-                        przełączania, w~której załączony jest łącznik górny.
+                        przełączania, w~której załączony jest tranzystor górny.
 \end{conditions}
 Częstotliwość przełączania $f_\mathrm{s}$ musi być przy tym znacznie większa
 od częstotliwości składowej podstawowej napięcia wyjściowego $f_1$
@@ -149,7 +150,7 @@ i~mostkowy~\cite[podrozdz.~8-3]{mohan2003}.
 
 \subsubsection*{Falownik półmostkowy}
 
-Falownik półmostkowy (rys.~\ref{fig:polmostek}) składa się z~dwóch łączników
+Falownik półmostkowy (rys.~\ref{fig:polmostek}) składa się z~dwóch tranzystorów
 oraz pojemnościowego dzielnika napięcia $C_1$, $C_2$, który tworzy sztuczny
 punkt środkowy źródła zasilania~\cite[s.~152]{mohan2012}. Obciążenie dołączone jest między węzeł
 wyjściowy gałęzi a~punkt środkowy, dlatego napięcie wyjściowe przyjmuje dwie
@@ -195,7 +196,7 @@ zwracana do kondensatorów dzielnika~\cite[podrozdz.~8-3-1]{mohan2003}.
   \zrodlo{opracowanie własne w~programie \LaTeX{} (pakiet circuitikz), wzorowano na~\cite[podrozdz.~8-3-1]{mohan2003}}
 \end{figure}
 
-Przy sterowaniu przebiegiem prostokątnym (każdy łącznik przewodzi przez
+Przy sterowaniu przebiegiem prostokątnym (każdy tranzystor jest załączony przez
 połowę okresu) amplituda harmonicznej rzędu $n$ napięcia wyjściowego
 wynosi~\cite[podrozdz.~8-3-1]{mohan2003}:
 \begin{equation}
@@ -208,7 +209,7 @@ gdzie:
   \hat{U}_{\mathrm{o}(n)} & amplituda harmonicznej rzędu $n$ napięcia wyjściowego, \\
   n                       & rząd harmonicznej.
 \end{conditions}
-Zaletą układu jest mała liczba łączników. Wadą jest natomiast wykorzystanie
+Zaletą układu jest mała liczba tranzystorów. Wadą jest natomiast wykorzystanie
 jedynie połowy napięcia źródła~\cite[podrozdz.~9.9, s.~133]{horowitz2018b}
 oraz to, że cały prąd obciążenia płynie przez
 kondensatory dzielnika. Wymaga to stosowania kondensatorów o~dużej
@@ -220,7 +221,7 @@ kondensatorach~\cite[podrozdz.~8-3-1]{mohan2003}.
 
 Falownik mostkowy, nazywany również mostkiem~H lub falownikiem dwugałęziowym
 (rys.~\ref{fig:mostek-h}), składa się z~dwóch gałęzi:
-gałęzi~a (łączniki $Q_1$, $Q_2$) oraz gałęzi~b (łączniki $Q_3$, $Q_4$).
+gałęzi~a (tranzystory $Q_1$, $Q_2$) oraz gałęzi~b (tranzystory $Q_3$, $Q_4$).
 Obciążenie dołączone jest między węzły wyjściowe obu gałęzi, a~napięcie
 wyjściowe jest różnicą napięć gałęzi~\cite[s.~194]{mohan2012}:
 \begin{equation}
@@ -243,13 +244,13 @@ gdzie:
   \zrodlo{opracowanie własne w~programie \LaTeX{} (pakiet circuitikz), wzorowano na~\cite[podrozdz.~8-3-2]{mohan2003}}
 \end{figure}
 
-Dopuszczalne stany łączników mostka zestawiono w~tabeli~\ref{tab:stany-mostka}.
+Dopuszczalne stany tranzystorów mostka zestawiono w~tabeli~\ref{tab:stany-mostka}.
 Napięcie wyjściowe może przyjmować trzy wartości: $U_\mathrm{DC}$, $0$
 oraz $-U_\mathrm{DC}$~\cite[s.~194]{mohan2012}. Drogi przepływu prądu
 obciążenia w~poszczególnych stanach pokazano na rys.~\ref{fig:mostek-stany}.
 
-W~stanach aktywnych przewodzą łączniki leżące na przekątnej mostka:
-tranzystory $Q_1$ i~$Q_4$ albo $Q_2$ i~$Q_3$ (rys.~\ref{fig:mostek-stany}a
+W~stanach aktywnych przewodzą tranzystory leżące na przekątnej mostka:
+$Q_1$ i~$Q_4$ albo $Q_2$ i~$Q_3$ (rys.~\ref{fig:mostek-stany}a
 i~\ref{fig:mostek-stany}b), a~energia płynie z~DC-link do
 obciążenia. Po wyłączeniu tranzystorów indukcyjność obciążenia podtrzymuje
 prąd, który zamyka się przez diody zwrotne leżące na drugiej przekątnej
@@ -257,7 +258,7 @@ prąd, który zamyka się przez diody zwrotne leżące na drugiej przekątnej
 zmienia wtedy znak, a~energia zgromadzona w~obciążeniu wraca do kondensatora
 $C_\mathrm{DC}$.
 
-Stan zerowy uzyskuje się przez załączenie obu łączników górnych albo obu
+Stan zerowy uzyskuje się przez załączenie obu tranzystorów górnych albo obu
 dolnych~\cite[podrozdz.~8-3-2-2]{mohan2003}. Prąd obciążenia krąży wtedy przez oba załączone tranzystory, bez
 udziału DC-link (rys.~\ref{fig:mostek-stany}e i~\ref{fig:mostek-stany}f).
 Jest to możliwe, ponieważ kanał załączonego tranzystora MOSFET przewodzi
@@ -276,7 +277,7 @@ w~podrozdziale~\ref{sec: Metody modulacji PWM}.
 
 \begin{table}[htbp]
   \centering
-  \caption{Stany łączników falownika mostkowego}
+  \caption{Stany tranzystorów falownika mostkowego}
   \label{tab:stany-mostka}
   \begin{tabular}{cccccccc}
     \toprule
@@ -285,14 +286,14 @@ w~podrozdziale~\ref{sec: Metody modulacji PWM}.
     \midrule
     1 & 0 & 0 & 1 & 1 & 0 & $U_\mathrm{DC}$ & aktywny dodatni \\
     0 & 1 & 1 & 0 & 0 & 1 & $-U_\mathrm{DC}$ & aktywny ujemny \\
-    1 & 0 & 1 & 0 & 1 & 1 & $0$ & zerowy (łączniki górne) \\
-    0 & 1 & 0 & 1 & 0 & 0 & $0$ & zerowy (łączniki dolne) \\
+    1 & 0 & 1 & 0 & 1 & 1 & $0$ & zerowy (tranzystory górne) \\
+    0 & 1 & 0 & 1 & 0 & 0 & $0$ & zerowy (tranzystory dolne) \\
     \bottomrule
   \end{tabular}
 
   \smallskip
     $s_\mathrm{a}$, $s_\mathrm{b}$ -- funkcje przełączające gałęzi a~i~b;
-    1 -- łącznik załączony, 0 -- łącznik wyłączony
+    1 -- tranzystor załączony, 0 -- tranzystor wyłączony
   \zrodlo{opracowanie własne na podstawie~\cite[s.~194]{mohan2012}, \cite[s.~5]{tiduay6}}
 \end{table}
 
@@ -311,7 +312,7 @@ gdzie:
 \end{conditions}
 
 
-Przy tym samym napięciu blokowania łączników, równym $U_\mathrm{DC}$,
+Przy tym samym napięciu blokowania tranzystorów, równym $U_\mathrm{DC}$,
 falownik mostkowy dostarcza dwukrotnie większe napięcie wyjściowe,
 a~przy tej samej mocy wyjściowej pobiera dwukrotnie mniejszy prąd niż układ
 półmostkowy~\cite[podrozdz.~8-3-2]{mohan2003}.
@@ -343,12 +344,12 @@ Porównanie obu topologii zestawiono w~tabeli~\ref{tab:porownanie-topologii}.
     \toprule
     Parametr & Półmostek & Mostek H \\
     \midrule
-    Liczba łączników & 2 & 4 \\
+    Liczba tranzystorów & 2 & 4 \\
     Poziomy napięcia $u_\mathrm{o}$ & $\pm U_\mathrm{DC}/2$
       & $\pm U_\mathrm{DC}$, $0$ \\
     $\hat U_{\mathrm{o}(1)}$ (przebieg prostokątny)
       & $\frac{2}{\pi}U_\mathrm{DC}$ & $\frac{4}{\pi}U_\mathrm{DC}$ \\
-    Napięcie blokowania łącznika & $U_\mathrm{DC}$ & $U_\mathrm{DC}$ \\
+    Napięcie blokowania tranzystora & $U_\mathrm{DC}$ & $U_\mathrm{DC}$ \\
     Sterowniki o~pływającym potencjale referencyjnym & 1 & 2 \\
     \bottomrule
   \end{tabular}
@@ -359,7 +360,7 @@ Porównanie obu topologii zestawiono w~tabeli~\ref{tab:porownanie-topologii}.
 \section{Metody modulacji PWM}
 \label{sec: Metody modulacji PWM}
 
-Zadaniem układu sterowania jest takie przełączanie łączników,
+Zadaniem układu sterowania jest takie przełączanie tranzystorów,
 aby składowa podstawowa napięcia wyjściowego miała zadaną amplitudę
 i~częstotliwość, a~harmoniczne wyższych rzędów były jak najmniejsze lub
 przesunięte w~zakres częstotliwości, w~którym można je łatwo odfiltrować.
@@ -382,10 +383,10 @@ napięcia wyjściowego $f_1$. Sygnał ten jest
 sinusoidalny~\cite[s.~191--192]{mohan2012}.
 
 Sygnał nośny ma przebieg trójkątny, a~jego częstotliwość $f_\mathrm{s}$ jest
-równa częstotliwości kluczowania i~wielokrotnie
+równa częstotliwości przełączania i~wielokrotnie
 większa od $f_1$~\cite[s.~191--192]{mohan2012}.
 W~wyniku porównania obu sygnałów powstaje sygnał PWM, który
-steruje łącznikami~\cite[s.~191--192]{mohan2012}.
+steruje tranzystorami~\cite[s.~191--192]{mohan2012}.
 
 Właściwości modulacji opisują dwa współczynniki:
 \begin{itemize}
@@ -416,7 +417,7 @@ Właściwości modulacji opisują dwa współczynniki:
       \item $m_\mathrm{f} > 21$ -- częstotliwość nośna może być stała.
     \end{itemize}
     Współczynnik $m_\mathrm{f}$ jest stosunkiem częstotliwości sygnału nośnego
-    (częstotliwości kluczowania) $f_\mathrm{s}$ do częstotliwości podstawowej
+    (częstotliwości przełączania) $f_\mathrm{s}$ do częstotliwości podstawowej
     napięcia wyjściowego $f_1$ i~decyduje o~położeniu wyższych harmonicznych
     w~widmie napięcia wyjściowego. Przy małych wartościach $m_\mathrm{f}$
     modulacja asynchroniczna wprowadza subharmoniczne i~niesymetrię napięcia,
@@ -430,7 +431,7 @@ Właściwości modulacji opisują dwa współczynniki:
 W~modulacji bipolarnej (dwubiegunowej) do sterowania całym mostkiem
 wystarcza jeden komparator, porównujący sygnał referencyjny $U_\mathrm{ref}$
 z~sygnałem nośnym $U_\mathrm{tri}$. Jego wyjście steruje bezpośrednio
-gałęzią~a, po zanegowaniu gałęzią~b. Łączniki przełączane są więc parami
+gałęzią~a, po zanegowaniu gałęzią~b. Tranzystory przełączane są więc parami
 po przekątnej mostka: gdy $U_\mathrm{ref} > U_\mathrm{tri}$, załączone są
 $Q_1$ i~$Q_4$, a~w~przeciwnym przypadku $Q_2$ i~$Q_3$. Między wyłączeniem
 jednej pary a~załączeniem drugiej wprowadzany jest czas
@@ -541,7 +542,7 @@ w~modulacji bipolarnej i~opisuje ją zależność~\eqref{eq:uo1}.
 
 Impulsy napięć obu gałęzi są względem siebie przesunięte, dlatego
 napięcie wyjściowe zawiera impulsy o~częstotliwości $2f_\mathrm{s}$, choć
-każdy łącznik przełączany jest z~częstotliwością $f_\mathrm{s}$.
+każdy tranzystor przełączany jest z~częstotliwością $f_\mathrm{s}$.
 Harmoniczne skupione wokół częstotliwości $f_\mathrm{s}$,
 $3f_\mathrm{s}$ itd. występują w~napięciach obu gałęzi w~tej samej fazie,
 więc w~napięciu wyjściowym, będącym ich różnicą, się
@@ -642,7 +643,7 @@ zestawiono w~tabeli~\ref{tab:porownanie-pwm}.
 \label{subsec:pozostale}
 
 Oprócz modulacji PWM falowniki jednofazowe mogą być sterowane metodami,
-w~których łączniki przełączane są z~częstotliwością napięcia wyjściowego
+w~których tranzystory przełączane są z~częstotliwością napięcia wyjściowego
 $f_1$. W~metodzie półokresowej (ang.~\textit{square-wave operation}) każda
 gałąź sterowana jest przebiegiem prostokątnym o~współczynniku wypełnienia
 50\,\%, a~na wyjściu powstaje napięcie prostokątne o~amplitudzie składowej
@@ -691,7 +692,7 @@ Do najważniejszych obszarów zastosowań należą~\cite[s.~148--152, 169, 172--
 Wspólną cechą przedstawionych zastosowań jest to, że niezależnie od mocy
 i~przeznaczenia urządzenia jego część energoelektroniczna składa się
 z~gałęzi sterowanych sygnałami PWM, a~o~jakości jego działania decydują te same
-zagadnienia: dobór łączników i~ich sterowników bramkowych, sposób modulacji,
+zagadnienia: dobór tranzystorów i~ich sterowników bramkowych, sposób modulacji,
 czas martwy, filtracja napięcia wyjściowego oraz zabezpieczenia. Z~tego
 względu jednofazowy falownik mostkowy jest dobrym obiektem dydaktycznym,
 umożliwiającym praktyczne zapoznanie się z~zasadami pracy przekształtników

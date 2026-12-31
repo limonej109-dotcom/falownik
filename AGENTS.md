@@ -222,6 +222,11 @@ z autorem, czy nadal są aktualne.
   - Terminologia: „gałąź falownika” (nie „gałąź łącznikowa”), „okres/częstotliwość
     przełączania” (nie „łączeń”; „straty łączeniowe” zostają), „potencjał odniesienia”
     (nie „masa”), bez plusa przed $U_\mathrm{DC}$ w tekście i na rysunkach.
+  - Uwaga promotora i decyzja autora (2026-12-31): tranzystora nie nazywać „wyłącznikiem”,
+    „kluczem” ani samym „łącznikiem”. Pisać „tranzystor”, ewentualnie „łącznik
+    energoelektroniczny”. „Wyłącznik napięciowy” (nazwa autora, dawniej „nadnapięciowy”)
+    to cały układ: tranzystor i sterowanie jego bramki; sam element to „tranzystor wyłącznika”.
+    Tranzystor jest załączony/wyłączony, nie zamknięty/rozwarty.
   - Linia źródła pod rysunkami: tylko program (np. draw.io, \LaTeX{}/circuitikz) i źródło
     wzoru, bez dopisku o narzędziu AI (decyzja autora 2026-12-11).
   - Płytki stanowiska: „filtr wejściowy” (dawniej moduł E_IN) i „filtr wyjściowy LC”

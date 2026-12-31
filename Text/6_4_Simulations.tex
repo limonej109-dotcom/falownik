@@ -247,12 +247,12 @@ sygnału OC.
 \subsection{Zabezpieczenie nadnapięciowe i~ochrona przed odwrotną polaryzacją}
 \label{subsec:model-ov}
 
-Ochrona przed odwrotną polaryzacją i~wyłącznik nadnapięciowy pracują
+Ochrona przed odwrotną polaryzacją i~wyłącznik napięciowy pracują
 szeregowo w~torze zasilania, dlatego zamodelowano je razem w~modelu filtru
 wejściowego (rys.~\ref{fig:model-filtr-wejsciowy}). Od strony zasilacza
 model zawiera kolejno ochronę przed odwrotną polaryzacją
 (podrozdział~\ref{subsec:zab-polaryzacja}), baterię kondensatorów
-elektrolitycznych, dzielnik napięcia DC-link, wyłącznik nadnapięciowy
+elektrolitycznych, dzielnik napięcia DC-link, wyłącznik napięciowy
 (podrozdział~\ref{subsec:zab-ov}) oraz kondensatory foliowe. Płytkę
 obwodu mocy zastępuje rezystor R15, a~zasilacz źródło napięcia, którego
 przebiegi opisano w~podrozdziałach~\ref{subsec:sym-ov}
@@ -273,13 +273,13 @@ wyłącza się, a~jego dioda wewnętrzna blokuje prąd. Przy odwrotnym podłącz
 zasilacza napięcie bramka--źródło również jest praktycznie równe zeru, więc
 tranzystor M4 pozostaje wyłączony.
 
-Funkcję wyłącznika nadnapięciowego pełni drugi tranzystor IXTH48P20P (M2).
+W~wyłączniku napięciowym zastosowano drugi tranzystor IXTH48P20P (M2).
 Napięcie sterujące \SI{5}{\volt} wprowadza w~stan przewodzenia tranzystor Q3,
 który przez rezystor R7 obniża potencjał bramki względem źródła. Napięcie
 bramka--źródło, ograniczone przez diodę Zenera D1 do $-\SI{12}{\volt}$, utrzymuje
-wyłącznik w~stanie zamkniętym. Po zaniku napięcia sterującego tranzystory Q2
-i~Q1 łączą bramkę ze źródłem. Napięcie bramka--źródło maleje do zera i~wyłącznik
-się rozwiera.
+tranzystor M2 w~stanie załączenia. Po zaniku napięcia sterującego tranzystory Q2
+i~Q1 łączą bramkę ze źródłem. Napięcie bramka--źródło maleje do zera
+i~tranzystor M2 się wyłącza.
 
 % Schemat szeroki, obrócony o 90°. Bez środowiska landscape, które zostawia
 % przed rysunkiem pustą część strony.
@@ -296,7 +296,7 @@ się rozwiera.
     \end{minipage}}
 \end{figure}
 
-W~modelu filtru wejściowego wyłącznikiem nadnapięciowym steruje źródło
+W~modelu filtru wejściowego wyłącznikiem napięciowym steruje źródło
 napięcia. Dzięki temu pracę wyłącznika można badać niezależnie od układu
 wykrywającego przepięcie. Układ wykrywający zamodelowano osobno
 (rys.~\ref{fig:model-ov-detekcja}). Ma on taką samą budowę jak tor
@@ -463,8 +463,8 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
     \cmidrule{1-4}
     Zabezpieczenie nadnapięciowe (\ref{subsec:sym-ov})
       & układ wykrywający (rys.~\ref{fig:model-ov-detekcja}), filtr wejściowy (rys.~\ref{fig:model-filtr-wejsciowy})
-      & rampa napięcia DC-link od \num{48} do \SI{130}{\volt} i~od \num{-48} do $-\SI{130}{\volt}$; skok napięcia DC-link od \num{100} do \SI{130}{\volt}; zmiana napięcia sterującego wyłącznikiem nadnapięciowym z~\num{5} na \SI{0}{\volt}; prąd \SI{10}{\ampere} zwracany z~płytki obwodu mocy przez ten wyłącznik
-      & próg $U_\mathrm{OV}$, czas zadziałania, podtrzymanie sygnału OV, czas rozwarcia wyłącznika nadnapięciowego i~spadek napięcia na nim przy zwrocie energii \\
+      & rampa napięcia DC-link od \num{48} do \SI{130}{\volt} i~od \num{-48} do $-\SI{130}{\volt}$; skok napięcia DC-link od \num{100} do \SI{130}{\volt}; zmiana napięcia sterującego wyłącznikiem napięciowym z~~~\num{5} na \SI{0}{\volt}; prąd \SI{10}{\ampere} zwracany z~płytki obwodu mocy przez ten wyłącznik
+      & próg $U_\mathrm{OV}$, czas zadziałania, podtrzymanie sygnału OV, czas zadziałania wyłącznika napięciowego i~spadek napięcia na nim przy zwrocie energii \\
     \cmidrule{1-4}
     Odwrotna polaryzacja (\ref{subsec:sym-polaryzacja})
       & filtr wejściowy (rys.~\ref{fig:model-filtr-wejsciowy})
@@ -1248,8 +1248,8 @@ wymuszało źródło napięcia. Przeprowadzono na nim dwie próby: wolną rampę
 napięcia, z~której odczytano progi zadziałania i~podtrzymanie sygnału
 OV, oraz skok napięcia, z~którego odczytano czas zadziałania. Następnie
 na modelu filtru wejściowego (rys.~\ref{fig:model-filtr-wejsciowy})
-sprawdzono rozwarcie wyłącznika oraz przewodzenie jego diody wewnętrznej
-przy zwrocie energii z~obciążenia. Wyniki zestawiono
+sprawdzono zadziałanie wyłącznika napięciowego oraz przewodzenie diody
+wewnętrznej jego tranzystora przy zwrocie energii z~obciążenia. Wyniki zestawiono
 w~tabeli~\ref{tab:sym-ov}.
 
 \begin{table}[htbp]
@@ -1264,7 +1264,7 @@ w~tabeli~\ref{tab:sym-ov}.
     Próg dla napięcia dodatniego $U_\mathrm{OV+}$ & \SI{118,6}{\volt} & \SI{119,5}{\volt} \\
     Próg dla napięcia ujemnego $U_\mathrm{OV-}$   & $-\SI{118,6}{\volt}$ & $-\SI{119,5}{\volt}$ \\
     Czas zadziałania detekcji                & \SI{0,20}{\micro\second} & \SI{0,16}{\micro\second} \\
-    Czas rozwarcia wyłącznika nadnapięciowego & \SI{4,5}{\micro\second} & --- \\
+    Czas zadziałania wyłącznika napięciowego & \SI{4,5}{\micro\second} & --- \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize Rozdział~\ref{chap: Dobór elementów obwodu mocy falownika}:
@@ -1326,21 +1326,21 @@ krótszy niż w~zabezpieczeniu nadprądowym (podrozdział~\ref{subsec:sym-oc}).
 Napięcie DC-link narasta znacznie wolniej, ponieważ ogranicza je pojemność
 baterii kondensatorów, więc czas zadziałania jest wystarczający.
 
-\subsubsection*{Rozwarcie wyłącznika}
+\subsubsection*{Zadziałanie wyłącznika napięciowego}
 
 Na modelu filtru wejściowego napięcie zasilacza wynosiło
 \SI{48}{\volt}, a~rezystor R15 miał rezystancję \SI{4,8}{\ohm}, więc
 płynął przez niego prąd bliski $I_\mathrm{DC,max}$. Napięcie sterujące
-wyłącznikiem zmieniło się z~\SI{5}{\volt} na \SI{0}{\volt}. Czas rozwarcia
+wyłącznikiem zmieniło się z~\SI{5}{\volt} na \SI{0}{\volt}. Czas zadziałania
 mierzono od chwili, w~której napięcie sterujące spada do połowy, do
-chwili, w~której prąd drenu wyłącznika spada do \SI{10}{\percent}
+chwili, w~której prąd drenu tranzystora spada do \SI{10}{\percent}
 wartości początkowej. Na rys.~\ref{fig:sym-ov-wylacznik} pokazano
-napięcie sterujące, napięcie bramka--źródło wyłącznika i~prąd drenu.
+napięcie sterujące, napięcie bramka--źródło tranzystora i~prąd drenu.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics{Pictures/5_Simulations/rys_ov_wylacznik.pdf}
-  \caption{Rozwarcie wyłącznika nadnapięciowego: napięcie sterujące
+  \caption{Zadziałanie wyłącznika napięciowego: napięcie sterujące
     i~napięcie bramka--źródło (u~góry) oraz prąd drenu (u~dołu)}
   \label{fig:sym-ov-wylacznik}
   \zrodlo{opracowanie własne w~programie LTspice}
@@ -1350,42 +1350,42 @@ Wyłącznik przerwał prąd \SI{4,5}{\micro\second} po zmianie napięcia
 sterującego. Większą część tego czasu zajmuje wyłączanie tranzystorów
 bipolarnych układu sterowania, a~dopiero potem rozładowanie bramki.
 W~stanie załączenia dioda Zenera ogranicza napięcie bramka--źródło do
-\SI{-11,9}{\volt}, a~po rozwarciu napięcie to spada do zera, więc
+\SI{-11,9}{\volt}, a~po wyłączeniu napięcie to spada do zera, więc
 tranzystor jest w~pełni wyłączony. Sterowniki bramkowe wyłączają tranzystory mostka
 sygnałem FAULT wcześniej, po około \SI{0,3}{\micro\second}
 (zależność~\eqref{eq:t-oc}), a~napięcie DC-link narasta wolno, więc czas
-rozwarcia wyłącznika jest wystarczający.
+zadziałania wyłącznika napięciowego jest wystarczający.
 
-\subsubsection*{Zwrot energii przez diodę wewnętrzną wyłącznika}
+\subsubsection*{Zwrot energii przez wyłącznik napięciowy}
 
-Po rozwarciu wyłącznika energia zwracana z~obciążenia płynie do
-kondensatorów elektrolitycznych przez diodę wewnętrzną tranzystora
-(podrozdział~\ref{subsec:zab-ov}). Aby to sprawdzić, w~modelu filtru
+Po zadziałaniu wyłącznika napięciowego energia zwracana z~obciążenia płynie do
+kondensatorów elektrolitycznych przez diodę wewnętrzną jego
+tranzystora (podrozdział~\ref{subsec:zab-ov}). Aby to sprawdzić, w~modelu filtru
 wejściowego zastąpiono rezystor R15 rezystorem \SI{1}{\kilo\ohm}
 i~dołączono równolegle do niego źródło prądu, które od chwili
 \SI{0,9}{\milli\second} do \SI{1,3}{\milli\second} wymuszało prąd \SI{10}{\ampere} płynący
-z~płytki obwodu mocy w~stronę zasilacza. Wyłącznik rozwierano
+z~płytki obwodu mocy w~stronę zasilacza. Tranzystor wyłączano
 w~chwili \SI{1}{\milli\second}, czyli w~czasie zwrotu energii.
 Na rys.~\ref{fig:sym-ov-dioda} pokazano napięcie kondensatorów
 elektrolitycznych $u_\mathrm{el}$ oraz napięcie źródło--dren
-i~prąd drenu wyłącznika.
+i~prąd drenu tranzystora.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics{Pictures/5_Simulations/rys_ov_dioda.pdf}
-  \caption{Zwrot energii z~obciążenia przy zamkniętym i~rozwartym
-    wyłączniku nadnapięciowym: napięcie kondensatorów elektrolitycznych
-    (u~góry) oraz napięcie źródło--dren i~prąd drenu wyłącznika
+  \caption{Zwrot energii z~obciążenia przy załączonym i~wyłączonym
+    tranzystorze wyłącznika napięciowego: napięcie kondensatorów elektrolitycznych
+    (u~góry) oraz napięcie źródło--dren i~prąd drenu tranzystora
     (u~dołu)}
   \label{fig:sym-ov-dioda}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Przy zamkniętym wyłączniku prąd zwrotny płynie przez kanał tranzystora
-ze spadkiem napięcia \SI{0,57}{\volt}. Po rozwarciu przejmuje go dioda
-wewnętrzna, a~spadek napięcia rośnie do \SI{0,69}{\volt}. Rozwarcie
-wyłącznika w~czasie zwrotu energii nie wywołuje więc przepięcia za
-wyłącznikiem. Po zakończeniu zwrotu rozwarty wyłącznik blokuje napięcie
+Przy załączonym tranzystorze prąd zwrotny płynie przez jego kanał
+ze spadkiem napięcia \SI{0,57}{\volt}. Po wyłączeniu przejmuje go dioda
+wewnętrzna, a~spadek napięcia rośnie do \SI{0,69}{\volt}. Wyłączenie
+tranzystora w~czasie zwrotu energii nie wywołuje więc przepięcia po stronie
+płytki obwodu mocy. Po zakończeniu zwrotu wyłączony tranzystor blokuje napięcie
 źródło--dren, które rośnie w~miarę rozładowywania się kondensatorów
 foliowych.
 
@@ -1400,8 +1400,8 @@ $u_\mathrm{el}$.
 \label{subsec:sym-polaryzacja}
 
 Ochronę przed odwrotną polaryzacją, czyli układ diody idealnej, zbadano na tym
-samym modelu co zabezpieczenie nadnapięciowe. Wyłącznik nadnapięciowy był
-zamknięty, a~rezystor R15 dobrano tak, aby przy prawidłowej polaryzacji
+samym modelu co zabezpieczenie nadnapięciowe. Wyłącznik napięciowy był
+załączony, a~rezystor R15 dobrano tak, aby przy prawidłowej polaryzacji
 z~zasilacza płynął prąd około \SI{5}{\ampere}.
 
 Przeprowadzono jedną próbę, w~której zasilacz najpierw podłączono

@@ -68,7 +68,7 @@ gdzie:
   \hat{I}_\mathrm{Q} & wartość szczytowa prądu tranzystora, \\
   \hat{I}_\mathrm{o} & amplituda prądu wyjściowego.
 \end{conditions}
-Każdy łącznik mostka przewodzi prąd obciążenia średnio przez połowę okresu
+Każdy tranzystor mostka przewodzi prąd obciążenia średnio przez połowę okresu
 napięcia wyjściowego, niezależnie od metody modulacji. Wartość skuteczna
 prądu tranzystora wynosi więc:
 \begin{equation}
@@ -352,7 +352,7 @@ Każdy kanał zasila osobna przetwornica przeciwsobna z~układem SN6507
 i~transformatorem Würth~750319692~\cite[s.~29]{sn6507} o~przekładni 1:1,33~\cite[s.~1]{wurth750319692} z~odczepem środkowym
 uzwojenia wtórnego. Układ ten jest przeznaczony do izolowanych zasilaczy
 sterowników bramkowych, pracuje przy napięciu wejściowym od
-\SI{3}{\volt} do \SI{36}{\volt}, a~jego łączniki przewodzą prąd
+\SI{3}{\volt} do \SI{36}{\volt}, a~jego wewnętrzne tranzystory przewodzą prąd
 do \SI{0,5}{\ampere}~\cite[s.~1]{sn6507}. Prostownik mostkowy z~odczepem
 środkowym daje dwa napięcia o~przeciwnych znakach względem
 odczepu~\cite[s.~29]{sn6507}. Przy napięciu wejściowym \SI{15}{\volt}
@@ -415,7 +415,7 @@ i~wymaganą pojemność kondensatorów
 elektrolitycznych~\cite[s.~118--119, 202]{mohan2012},
 \cite[s.~1]{vujacic2017}. Składowe o~częstotliwości przełączania zamyka
 kondensator o~małej indukcyjności własnej, umieszczony tuż przy
-łącznikach~\cite[s.~203]{mohan2012}. Modulacja bipolarna obciąża
+tranzystorach~\cite[s.~203]{mohan2012}. Modulacja bipolarna obciąża
 kondensatory DC-link większym prądem tętnień niż
 unipolarna~\cite[s.~7]{baburajan2020}.
 
@@ -1506,7 +1506,7 @@ tranzystorów.
 
 \subsubsection*{Radiator tranzystorów płytki filtru wejściowego}
 
-Tranzystor diody idealnej i~wyłącznik nadnapięciowy (oba typu IXTH48P20P)
+Tranzystor diody idealnej i~tranzystor wyłącznika napięciowego (oba typu IXTH48P20P)
 nie przełączają się podczas normalnej pracy, więc występują w~nich tylko
 straty przewodzenia. Przez pierwszy płynie prąd zasilacza, a~przez drugi
 prąd mostka~\eqref{eq:Ic}. W~temperaturze \SI{100}{\celsius}
@@ -1571,7 +1571,7 @@ wszystkich zabezpieczeń zestawiono w~tabeli~\ref{tab:zabezpieczenia}.
     Nadprądowe (B2) & $\left|i_\mathrm{DC}\right| > \SI{10}{\ampere}$
       & wyłączenie tranzystorów sygnałem FAULT do czasu skasowania zatrzasku \\
     Nadnapięciowe (B3) & $U_\mathrm{DC} > \SI{120}{\volt}$
-      & rozwarcie wyłącznika nadnapięciowego, wyłączenie tranzystorów sygnałem FAULT do czasu skasowania zatrzasku \\
+      & zadziałanie wyłącznika napięciowego, wyłączenie tranzystorów mostka sygnałem FAULT do czasu skasowania zatrzasku \\
     Blokada podnapięciowa (B5) & zbyt niskie napięcie zasilania sterownika
       & wyłączenie tranzystora przez sterownik \\
     \bottomrule
@@ -1827,9 +1827,9 @@ wykrywający jest taki sam jak w~zabezpieczeniu nadprądowym
 $\pm U_\mathrm{ref}$, zasilany z~tych samych napięć odniesienia
 $\pm U_\mathrm{5}$, oraz zatrzask. Zabezpieczenie działa więc także przy
 ujemnym napięciu na dzielniku. Zatrzask wystawia sygnał OV, który
-rozwiera wyłącznik nadnapięciowy i~przez sygnał FAULT wyłącza tranzystory
+wyłącza tranzystor wyłącznika napięciowego, a~przez sygnał FAULT także tranzystory
 mostka (podrozdział~\ref{subsec:zab-fault}). Sygnał OV trwa aż do
-świadomego skasowania zatrzasku, więc wyłącznik nie przełącza się
+świadomego skasowania zatrzasku, więc tranzystor ten nie przełącza się
 wielokrotnie przy napięciu bliskim progu. Po włączeniu zasilania
 oba zabezpieczenia zaczynają działać z~opóźnieniem. Zapewniający je układ
 opisano w~podrozdziale~\ref{subsec:model-zabezpieczenia} i~pokazano na
@@ -1879,16 +1879,16 @@ Przy progu przez dzielnik napięcia DC-link płynie prąd
 wtedy napięcie ok.~\SI{30}{\volt}, a~moc tracona w~nim nie przekracza
 \SI{4}{\milli\watt}.
 
-Wyłącznikiem nadnapięciowym jest tranzystor MOSFET z~kanałem typu~P,
-który odłącza płytkę obwodu mocy od zasilacza i~kondensatorów
-elektrolitycznych. Musi on spełniać trzy wymagania:
+Wyłącznik napięciowy odłącza płytkę obwodu mocy od zasilacza i~kondensatorów
+elektrolitycznych. Składa się z~tranzystora MOSFET z~kanałem typu~P i~układu
+sterującego jego bramką. Tranzystor musi spełniać trzy wymagania:
 \begin{itemize}
   \item napięcie przebicia co najmniej \SI{180}{\volt}, tak jak tranzystory
     mostka (zależność~\eqref{eq:ubr-wym}), ponieważ w~stanie wyłączenia blokuje
     napięcie DC-link,
   \item prąd drenu co najmniej $I_\mathrm{DC,max} = \SI{10}{\ampere}$,
-    zarówno przez kanał, jak i~przez diodę wewnętrzną, która po rozwarciu
-    wyłącznika przewodzi energię zwracaną z~obciążenia do kondensatorów
+    zarówno przez kanał, jak i~przez diodę wewnętrzną, która po wyłączeniu
+    tranzystora przewodzi energię zwracaną z~obciążenia do kondensatorów
     elektrolitycznych
     (podrozdział~\ref{sec: Architektura projektowanego stanowiska}),
   \item ograniczenie napięcia bramka--źródło w~układzie sterowania, ponieważ
