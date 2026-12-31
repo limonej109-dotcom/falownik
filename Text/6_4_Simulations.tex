@@ -558,7 +558,7 @@ poniżej.
 Napięcie mostka $u_\mathrm{AB}$, napięcie wyjściowe $u_\mathrm{o}$ i~prąd
 wyjściowy $i_\mathrm{o}$ w~jednym okresie składowej podstawowej pokazano
 na rys.~\ref{fig:sym-bip-uo} i~\ref{fig:sym-uni-uo}. Po filtrze napięcie
-i~prąd wyjściowy są praktycznie sinusoidalne i~w~fazie, bo odbiornik jest
+i~prąd wyjściowy są praktycznie sinusoidalne i~w~fazie, ponieważ odbiornik jest
 rezystancyjny.
 
 Wartość skuteczna składowej podstawowej napięcia wyjściowego jest
@@ -650,13 +650,14 @@ Widma napięcia mostka $u_\mathrm{AB}$ i~napięcia wyjściowego $u_\mathrm{o}$
 pokazano na rys.~\ref{fig:sym-widma}. Położenie pierwszej
 grupy harmonicznych napięcia mostka zgadza się
 z~tabelą~\ref{tab:porownanie-pwm}. Filtr tłumi te harmoniczne wielokrotnie, dlatego THD napięcia
-wyjściowego jest małe. Tłumienie najsilniejszej harmonicznej tej grupy
-zgadza się z~obliczonym (tabela~\ref{tab:sym-modulacje}),
+wyjściowego wynosi \SI{1,49}{\percent} przy modulacji bipolarnej
+i~\SI{1,35}{\percent} przy unipolarnej (tabela~\ref{tab:sym-modulacje}). Tłumienie najsilniejszej harmonicznej tej grupy
+zgadza się z~obliczonym,
 co potwierdza dobór kondensatora filtru. W~widmie napięcia wyjściowego
 widać też harmoniczne niskich rzędów, które wynikają z~czasu martwego. Na
-stanowisku THD napięcia wyjściowego będzie większe niż w~symulacji, bo
+stanowisku THD napięcia wyjściowego będzie większe niż w~symulacji, ponieważ
 model nie odwzorowuje wszystkich zjawisk pasożytniczych i~nieliniowości
-rzeczywistych elementów, np. zależności indukcyjności dławików od prądu.
+rzeczywistych elementów, np. zależności indukcyjności dławików od prądu~\cite[s.~132]{mohan2012}.
 
 \begin{figure}[htbp]
   \centering
@@ -704,7 +705,7 @@ załącza się przy napięciu bliskim zeru, czyli miękko, dlatego na jego
 bramce nie ma plateau Millera.
 
 Na rys.~\ref{fig:sym-przelaczanie}b wyłącza się tranzystor $Q_1$, ale
-napięcie gałęzi się nie zmienia, bo prąd przechodzi tylko z~kanału do
+napięcie gałęzi się nie zmienia, ponieważ prąd przechodzi tylko z~kanału do
 diody $D_1$. Po czasie martwym tranzystor $Q_2$ załącza się przy pełnym
 napięciu i~odbiera prąd diodzie, czyli twardo. Widać to jako krótki
 szczyt prądu drenu ponad prąd obciążenia i~plateau Millera na bramce.
@@ -768,21 +769,21 @@ większość składowej $2f_1$, a~resztę zasilacz
 (podrozdział~\ref{subsec:sym-obciazenia}), dlatego prąd kondensatora
 elektrolitycznego przy modulacji bipolarnej jest mniejszy od obliczonego.
 
-Składowa $2f_1$ jest przy obu modulacjach podobna, bo wynika z~pulsacji
+Składowa $2f_1$ jest przy obu modulacjach podobna, ponieważ wynika z~pulsacji
 mocy odbiornika. Mniejszy prąd przy modulacji unipolarnej wynika
 z~mniejszej składowej o~częstotliwości przełączania: w~stanach zerowych
 prąd obciążenia nie płynie przez DC-link.
 
 Kondensatory foliowe przewodzą głównie krótkie impulsy w~chwilach
-przełączeń, bo przy częstotliwości przełączania bateria kondensatorów
+przełączeń, ponieważ przy częstotliwości przełączania bateria kondensatorów
 elektrolitycznych ma znacznie mniejszą impedancję. Wymaganie dla nich,
 wyznaczone przy założeniu, że przejmują całą składową o~częstotliwości
 przełączania, jest więc mocno zawyżone.
 
 Amplituda impulsów (rys.~\ref{fig:sym-dc-link}) zmienia się jak wartość
 bezwzględna prądu dławika, a~w~otoczeniu szczytów napięcia wyjściowego
-impulsy zanikają, bo tranzystory przestają się przełączać. Przy modulacji
-unipolarnej impulsy są około dwa razy mniejsze, bo prąd pobierany
+impulsy zanikają, ponieważ tranzystory przestają się przełączać. Przy modulacji
+unipolarnej impulsy są około dwa razy mniejsze, ponieważ prąd pobierany
 z~DC-link zmienia się między $i_L$ a~zerem, a~nie między $i_L$ a~$-i_L$.
 
 \subsubsection*{Wnioski}
@@ -855,11 +856,11 @@ i~$\Delta I_{L,\mathrm{pp,max}}$ z~zależności~\eqref{eq:tetnienia-bip}.
 Tętnienia prądu dławika zgadzają się z~obliczonymi i~maleją odwrotnie
 proporcjonalnie do częstotliwości przełączania, a~czas martwy praktycznie
 na nie nie wpływa (tabela~\ref{tab:sym-fs-td}). Przy
-$f_\mathrm{s} = \SI{10}{\kilo\hertz}$ zniekształcenie prądu wyjściowego
-jest małe, a~wydłużenie czasu martwego zwiększa THD prądu około
-dwukrotnie. Przy \num{50} i~\SI{100}{\kilo\hertz} prąd w~pobliżu
+$f_\mathrm{s} = \SI{10}{\kilo\hertz}$ THD prądu wyjściowego
+wynosi \SI{1,49}{\percent}, a~po wydłużeniu czasu martwego do
+\SI{2}{\micro\second} rośnie do \SI{3,15}{\percent}. Przy \num{50} i~\SI{100}{\kilo\hertz} prąd w~pobliżu
 przejścia przez zero pozostaje przez pewien czas bliski zeru
-(rys.~\ref{fig:sym-czas-martwy}a), bo średnie napięcie wyjściowe jest tam
+(rys.~\ref{fig:sym-czas-martwy}a), ponieważ średnie napięcie wyjściowe jest tam
 mniejsze od błędu napięcia z~zależności~\eqref{eq:dead-time}. Zakres ten
 rośnie z~częstotliwością przełączania, a~THD prądu rośnie kilkukrotnie,
 głównie przez 3. i~5.~harmoniczną~\cite[s.~882]{murai1987}.
@@ -882,7 +883,7 @@ W~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika} prąd
 pobierany przez mostek z~DC-link i~wymagania dla kondensatorów wyznaczono
 dla amplitudy prądu wyjściowego \SI{10}{\ampere} i~dowolnego kąta $\varphi$
 (zależności~\eqref{eq:id-sr} i~\eqref{eq:Id2}). Najmniej korzystny jest
-odbiornik czysto bierny, bo zasilacz dostarcza wtedy tylko straty,
+odbiornik czysto bierny, ponieważ zasilacz dostarcza wtedy tylko straty,
 a~składową prądu o~częstotliwości $2f_1$ przejmują kondensatory. Aby to
 sprawdzić, zbadano trzy odbiorniki różniące się kątem $\varphi$:
 \begin{itemize}
@@ -965,7 +966,7 @@ Napięcie $u_\mathrm{o}$ i~prąd $i_\mathrm{o}$ przy trzech odbiornikach
 pokazano na rys.~\ref{fig:sym-obciazenia}. Kąt $\varphi_\mathrm{o}$ z~symulacji
 zgadza się z~obliczonym dla wszystkich odbiorników
 (tabela~\ref{tab:sym-obciazenia}). Amplituda prądu jest nieco mniejsza
-od \SI{10}{\ampere} z~punktu pracy, bo dławiki filtru i~tranzystory
+od \SI{10}{\ampere} z~punktu pracy, ponieważ dławiki filtru i~tranzystory
 zwiększają moduł impedancji obwodu.
 
 \begin{figure}[htbp]
@@ -994,7 +995,7 @@ w~okresie przełączania pokazano na rys.~\ref{fig:sym-obciazenia-dc}.
 \end{figure}
 
 Składowa stała prądu zasilacza z~symulacji jest o~2--\SI{9}{\percent}
-większa od obliczonej (tabela~\ref{tab:sym-obciazenia}), bo obejmuje
+większa od obliczonej (tabela~\ref{tab:sym-obciazenia}), ponieważ obejmuje
 straty w~tranzystorach i~dławikach.
 Amplituda składowej o~częstotliwości $2f_1$ prądu pobieranego przez mostek
 prawie nie zależy od kąta $\varphi$ (zależność~\eqref{eq:Id2}), jej
@@ -1014,7 +1015,7 @@ Przy odbiorniku RL prąd zasilacza spada do zera tylko na krótko, łącznie
 na około \SI{3}{\milli\second} w~okresie, więc kondensatory przejmują
 podobną część składowej $2f_1$ jak przy odbiorniku R.
 
-Przy odbiorniku L składowa stała jest mała, a~prąd zasilacza jest równy
+Przy odbiorniku L składowa stała wynosi tylko \SI{1,40}{\ampere}, a~prąd zasilacza jest równy
 zeru przez około połowę okresu. Kondensatory przejmują wtedy około trzech
 czwartych składowej $2f_1$.
 
@@ -1032,7 +1033,7 @@ stanu ustalonego, a~obliczoną wyznaczono z~zależności~\eqref{eq:tetnienia-bip
 wartości są zgodne dla wszystkich odbiorników
 (tabela~\ref{tab:sym-obciazenia}). Przy odbiornikach
 R i~RL prąd nie przekracza progu zabezpieczenia nadprądowego. Przy
-odbiorniku L próg zostaje przekroczony, bo amplituda prądu wyjściowego jest
+odbiorniku L próg zostaje przekroczony, ponieważ amplituda prądu wyjściowego jest
 większa od dopuszczalnej z~tabeli~\ref{tab:filtr-warianty-L}. Szczyt prądu
 wypada wtedy w~pobliżu przejścia napięcia przez zero
 (rys.~\ref{fig:sym-obciazenia}), gdzie przy modulacji bipolarnej tętnienia
@@ -1040,7 +1041,7 @@ są największe.
 
 Przy odbiorniku biernym amplitudę prądu trzeba więc ograniczyć. Amplitudę
 bliską \SI{10}{\ampere} można uzyskać tylko przy współczynniku mocy bliskim
-jedności, bo wtedy szczyt prądu wypada tam, gdzie tętnienia są najmniejsze
+jedności, ponieważ wtedy szczyt prądu wypada tam, gdzie tętnienia są najmniejsze
 (podrozdział~\ref{subsec:sym-modulacje}).
 
 % ---------------------------------------------------------------------
@@ -1307,7 +1308,7 @@ przez napięcie dzielnika. Model nie obejmuje izolatorów cyfrowych, bramki
 OR i~sterowników bramkowych, więc jest to czas zadziałania detekcji.
 Tor nie ma wzmacniacza, dlatego czas ten jest prawie dziesięciokrotnie
 krótszy niż w~zabezpieczeniu nadprądowym (podrozdział~\ref{subsec:sym-oc}).
-Napięcie DC-link narasta znacznie wolniej, bo ogranicza je pojemność
+Napięcie DC-link narasta znacznie wolniej, ponieważ ogranicza je pojemność
 baterii kondensatorów, więc czas zadziałania jest wystarczający.
 
 \subsubsection*{Rozwarcie wyłącznika}
@@ -1374,7 +1375,7 @@ wyłącznikiem. Po zakończeniu zwrotu rozwarty wyłącznik blokuje napięcie
 foliowych.
 
 Energia trafia do kondensatorów elektrolitycznych, których napięcie
-rośnie, bo ochrona przed odwrotną polaryzacją blokuje prąd w~stronę
+rośnie, ponieważ ochrona przed odwrotną polaryzacją blokuje prąd w~stronę
 zasilacza. Ochrona ta wyłączyła się około \SI{15}{\micro\second} po
 pojawieniu się prądu zwrotnego, co widać jako niewielki skok napięcia
 $u_\mathrm{el}$.
@@ -1439,7 +1440,7 @@ tranzystora, \SI{200}{\volt}, jest większe od wymaganych \SI{150}{\volt}
 Po prawidłowym podłączeniu tranzystor załącza się, a~dioda Zenera
 ogranicza jego napięcie bramka--źródło do około $-\SI{12}{\volt}$.
 Kondensatory ładują się prądem o~wartości szczytowej około
-\SI{9}{\ampere}. W~stanie ustalonym spadek napięcia na tranzystorze i~moc
-w~nim tracona są małe (tabela~\ref{tab:sym-polaryzacja}).
+\SI{9}{\ampere}. W~stanie ustalonym spadek napięcia na tranzystorze wynosi
+\SI{0,35}{\volt}, a~moc w~nim tracona \SI{1,7}{\watt} (tabela~\ref{tab:sym-polaryzacja}).
 
 

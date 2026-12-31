@@ -1884,14 +1884,14 @@ który odłącza płytkę obwodu mocy od zasilacza i~kondensatorów
 elektrolitycznych. Musi on spełniać trzy wymagania:
 \begin{itemize}
   \item napięcie przebicia co najmniej \SI{180}{\volt}, tak jak tranzystory
-    mostka (zależność~\eqref{eq:ubr-wym}), bo w~stanie wyłączenia blokuje
+    mostka (zależność~\eqref{eq:ubr-wym}), ponieważ w~stanie wyłączenia blokuje
     napięcie DC-link,
   \item prąd drenu co najmniej $I_\mathrm{DC,max} = \SI{10}{\ampere}$,
     zarówno przez kanał, jak i~przez diodę wewnętrzną, która po rozwarciu
     wyłącznika przewodzi energię zwracaną z~obciążenia do kondensatorów
     elektrolitycznych
     (podrozdział~\ref{sec: Architektura projektowanego stanowiska}),
-  \item ograniczenie napięcia bramka--źródło w~układzie sterowania, bo
+  \item ograniczenie napięcia bramka--źródło w~układzie sterowania, ponieważ
     źródło tranzystora jest na potencjale DC-link.
 \end{itemize}
 Wymagania te spełnia tranzystor IXTH48P20P, taki sam jak w~ochronie przed
