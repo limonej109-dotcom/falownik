@@ -435,6 +435,11 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
     \midrule
     \multicolumn{4}{@{}l}{\textit{Obwód mocy}} \\
     \cmidrule{1-4}
+    Zakres liniowy modulacji (\ref{subsec:sym-liniowa})
+      & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
+      & modulacja bipolarna; $m_\mathrm{a} = 0{,}8$; $t_\mathrm{d} = \SI{0,5}{\micro\second}$; $L_\mathrm{f} = \SI{1,32}{\milli\henry}$, $C_\mathrm{f} = \SI{22}{\micro\farad}$; $R_\mathrm{o} = \SI{4,8}{\ohm}$
+      & $u_\mathrm{AB}$, $u_\mathrm{o}$, $i_L$, $i_\mathrm{o}$, $U_{\mathrm{o}(1)}$, THD, $\Delta I_{L,\mathrm{pp,max}}$ \\
+    \cmidrule{1-4}
     Metody modulacji (\ref{subsec:sym-modulacje})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
       & modulacja bipolarna ($L_\mathrm{f} = \SI{1,32}{\milli\henry}$ i~\SI{0,44}{\milli\henry}) oraz unipolarna ($L_\mathrm{f} = \SI{0,44}{\milli\henry}$); $C_\mathrm{f} = \SI{22}{\micro\farad}$; odbiornik rezystancyjny $R_\mathrm{o} = \SI{4,8}{\ohm}$, a~dla prądów kondensatorów odbiornik L; $f_\mathrm{s} = \SI{10}{\kilo\hertz}$
@@ -444,11 +449,6 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
       & modulacja bipolarna; $L_\mathrm{f} = \SI{1,32}{\milli\henry}$, $C_\mathrm{f} = \SI{22}{\micro\farad}$; $f_\mathrm{s} = \num{10}$, \num{50} i~\SI{100}{\kilo\hertz}; $t_\mathrm{d} = \num{1}$ i~\SI{2}{\micro\second}
       & $U_{\mathrm{o}(1)}$, THD, $\Delta I_{L,\mathrm{pp,max}}$, zniekształcenie prądu przy przejściu przez zero \\
-    \cmidrule{1-4}
-    Zakres liniowy modulacji (\ref{subsec:sym-liniowa})
-      & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
-      & modulacja bipolarna; $m_\mathrm{a} = 0{,}8$; $t_\mathrm{d} = \SI{0,5}{\micro\second}$; $L_\mathrm{f} = \SI{1,32}{\milli\henry}$, $C_\mathrm{f} = \SI{22}{\micro\farad}$; $R_\mathrm{o} = \SI{4,8}{\ohm}$
-      & $u_\mathrm{AB}$, $u_\mathrm{o}$, $i_L$, $i_\mathrm{o}$, $U_{\mathrm{o}(1)}$, THD, $\Delta I_{L,\mathrm{pp,max}}$ \\
     \cmidrule{1-4}
     Praca z~różnymi odbiornikami (\ref{subsec:sym-obciazenia})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
@@ -509,10 +509,67 @@ i~najmniejszej wartości tego prądu w~okresie przełączania, w~którym tętnie
 największe (zależności~\eqref{eq:tetnienia-bip} i~\eqref{eq:tetnienia-uni}).
 
 % ---------------------------------------------------------------------
+\subsection{Praca w~zakresie liniowym modulacji}
+\label{subsec:sym-liniowa}
+
+W~pierwszym badaniu wyznaczono przebiegi przed filtrem i~na odbiorniku w~zakresie
+liniowym modulacji (podrozdział~\ref{sec: Metody modulacji PWM}). Przyjęto
+$m_\mathrm{a} = 0{,}8$ i~najmniejszy czas martwy stanowiska, $t_\mathrm{d} = \SI{0,5}{\micro\second}$. Najkrótszy impuls
+napięcia mostka trwa wtedy \SI{10}{\micro\second}, czyli dwadzieścia razy dłużej niż
+czas martwy. Zastosowano modulację bipolarną, a~pozostałe parametry były takie jak
+w~punkcie wyjścia (podrozdział~\ref{subsec:plan-badan}).
+
+Na rys.~\ref{fig:sym-liniowa} pokazano napięcie i~prąd przed filtrem, czyli
+napięcie mostka $u_\mathrm{AB}$ i~prąd dławika $i_L$, oraz napięcie
+$u_\mathrm{o}$ i~prąd $i_\mathrm{o}$ odbiornika. Wyniki porównano z~obliczeniami
+w~tabeli~\ref{tab:sym-liniowa}.
+
+\begin{figure}[htbp]
+  \centering
+  \IfFileExists{Pictures/5_Simulations/rys_liniowa.pdf}%
+    {\includegraphics{Pictures/5_Simulations/rys_liniowa.pdf}}%
+    {\rysunekdouzup{u\_AB i~u\_o; i\_L i~i\_o w~jednym okresie}}
+  \caption{Przebiegi przed filtrem i~na odbiorniku w~zakresie liniowym modulacji:
+    a)~napięcie mostka i~napięcie wyjściowe, b)~prąd dławika i~prąd wyjściowy;
+    modulacja bipolarna, $m_\mathrm{a} = 0{,}8$,
+    $t_\mathrm{d} = \SI{0,5}{\micro\second}$,
+    $R_\mathrm{o} = \SI{4,8}{\ohm}$, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
+    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
+  \label{fig:sym-liniowa}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Wyniki symulacji w~zakresie liniowym modulacji w~porównaniu
+    z~obliczeniami}
+  \label{tab:sym-liniowa}
+  \small
+  \begin{tabular}{@{}L{70mm} C{35mm} C{35mm}@{}}
+    \toprule
+    \textbf{Wielkość} & \textbf{Symulacja} & \textbf{Obliczenia} \\
+    \midrule
+    $U_{\mathrm{o}(1)}$                    & XX & \SI{24,7}{\volt} \\
+    THD napięcia $u_\mathrm{o}$            & XX & -- \\
+    THD prądu $i_\mathrm{o}$               & XX & -- \\
+    $\Delta I_{L,\mathrm{pp,max}}$         & XX & \SI{1,82}{\ampere} \\
+    Największa wartość prądu dławika $i_L$ & XX & $\leq \SI{10,1}{\ampere}$ \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip\footnotesize Obliczenia: $U_{\mathrm{o}(1)}$
+  z~zależności~\eqref{eq:uo1-sym}, tętnienia z~zależności~\eqref{eq:tetnienia-bip},
+  próg zabezpieczenia nadprądowego
+  \zrodlo{opracowanie własne}
+\end{table}
+
+% UZUPEŁNIĆ po symulacji: omówienie wyników (impulsy w całym okresie, THD, zgodność z obliczeniami).
+
+% ---------------------------------------------------------------------
 \subsection{Porównanie metod modulacji}
 \label{subsec:sym-modulacje}
 
-Obie metody modulacji zbadano w~punkcie pracy z~obliczeń, przy
+Obie metody modulacji zbadano w~punkcie pracy z~obliczeń
+($m_\mathrm{a} = 1$, $t_\mathrm{d} = \SI{1}{\micro\second}$), przy
 odbiorniku czysto rezystancyjnym $R_\mathrm{o} = \SI{4,8}{\ohm}$, każdą
 z~filtrem dobranym dla niej (tabela~\ref{tab:model-parametry}). Przy takim
 odbiorniku prąd wyjściowy jest w~fazie z~napięciem, więc różnice między
@@ -899,68 +956,6 @@ częstotliwość przełączania, tym większą część okresu składowej podsta
 obejmuje ten stan. Zwiększenie
 częstotliwości przełączania zmniejsza więc tętnienia prądu dławika, ale
 przy stałym czasie martwym zwiększa zniekształcenie prądu wyjściowego.
-
-% ---------------------------------------------------------------------
-\subsection{Praca w~zakresie liniowym modulacji}
-\label{subsec:sym-liniowa}
-
-W~poprzednich badaniach przyjęto $m_\mathrm{a} = 1$, czyli wartość z~punktu pracy,
-dla którego dobierano elementy. Leży ona na granicy zakresu liniowego
-(podrozdział~\ref{sec: Metody modulacji PWM}), dlatego w~pobliżu szczytów napięcia
-wyjściowego impulsy napięcia mostka zanikają
-(rys.~\ref{fig:sym-bip-uo} i~\ref{fig:sym-uni-uo}). W~tym badaniu przyjęto
-$m_\mathrm{a} = 0{,}8$ i~najmniejszy czas martwy stanowiska,
-$t_\mathrm{d} = \SI{0,5}{\micro\second}$. Najkrótszy impuls trwa wtedy
-\SI{10}{\micro\second}, czyli dwadzieścia razy dłużej niż czas martwy. Pozostałe
-parametry były takie jak przy modulacji bipolarnej
-w~podrozdziale~\ref{subsec:sym-modulacje}.
-
-Na rys.~\ref{fig:sym-liniowa} pokazano napięcie i~prąd przed filtrem, czyli
-napięcie mostka $u_\mathrm{AB}$ i~prąd dławika $i_L$, oraz napięcie
-$u_\mathrm{o}$ i~prąd $i_\mathrm{o}$ odbiornika. Wyniki porównano z~punktem pracy
-z~obliczeń w~tabeli~\ref{tab:sym-liniowa}.
-
-\begin{figure}[htbp]
-  \centering
-  \IfFileExists{Pictures/5_Simulations/rys_liniowa.pdf}%
-    {\includegraphics{Pictures/5_Simulations/rys_liniowa.pdf}}%
-    {\rysunekdouzup{u\_AB i~u\_o; i\_L i~i\_o w~jednym okresie}}
-  \caption{Przebiegi przed filtrem i~na odbiorniku w~zakresie liniowym modulacji:
-    a)~napięcie mostka i~napięcie wyjściowe, b)~prąd dławika i~prąd wyjściowy;
-    modulacja bipolarna, $m_\mathrm{a} = 0{,}8$,
-    $t_\mathrm{d} = \SI{0,5}{\micro\second}$,
-    $R_\mathrm{o} = \SI{4,8}{\ohm}$, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
-    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
-  \label{fig:sym-liniowa}
-  \zrodlo{opracowanie własne w~programie LTspice}
-\end{figure}
-
-\begin{table}[htbp]
-  \centering
-  \caption{Praca w~zakresie liniowym modulacji w~porównaniu z~punktem pracy z~obliczeń;
-    modulacja bipolarna}
-  \label{tab:sym-liniowa}
-  \small
-  \begin{tabular}{@{}L{52mm} C{32mm} C{32mm} C{32mm}@{}}
-    \toprule
-    \textbf{Wielkość} & \textbf{$m_\mathrm{a} = 1$, $t_\mathrm{d} = \SI{1}{\micro\second}$}
-      & \textbf{$m_\mathrm{a} = 0{,}8$, $t_\mathrm{d} = \SI{0,5}{\micro\second}$}
-      & \textbf{Obliczenia dla $m_\mathrm{a} = 0{,}8$} \\
-    \midrule
-    $U_{\mathrm{o}(1)}$                    & \SI{30,5}{\volt}    & XX & \SI{24,7}{\volt} \\
-    THD napięcia $u_\mathrm{o}$            & \SI{1,49}{\percent} & XX & -- \\
-    THD prądu $i_\mathrm{o}$               & \SI{1,49}{\percent} & XX & -- \\
-    $\Delta I_{L,\mathrm{pp,max}}$         & \SI{1,80}{\ampere}  & XX & \SI{1,82}{\ampere} \\
-    Największa wartość prądu dławika $i_L$ & \SI{9,14}{\ampere}  & XX & $\leq \SI{10,1}{\ampere}$ \\
-    \bottomrule
-  \end{tabular}
-  \par\smallskip\footnotesize Obliczenia: $U_{\mathrm{o}(1)}$
-  z~zależności~\eqref{eq:uo1-sym}, tętnienia z~zależności~\eqref{eq:tetnienia-bip},
-  próg zabezpieczenia nadprądowego
-  \zrodlo{opracowanie własne}
-\end{table}
-
-% UZUPEŁNIĆ po symulacji: omówienie wyników (impulsy w całym okresie, THD, zgodność z obliczeniami).
 
 % ---------------------------------------------------------------------
 \subsection{Praca przy różnych obciążeniach}
