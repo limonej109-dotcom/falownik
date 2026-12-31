@@ -1102,17 +1102,17 @@ Prąd cewki odbiornika płynie dalej przez kondensator filtru i~przeładowuje
 go (rys.~\ref{fig:sym-fault}a), a~napięcie na odbiorniku drga wokół
 napięcia DC-link (rys.~\ref{fig:sym-fault}b). Dochodzi ono do
 \SI{99,6}{\volt}, czyli nieco ponad $2U_\mathrm{DC}$, a~prąd dławika do
-\SI{13,0}{\ampere}, czyli mniej niż prąd nasycenia dławika. Przy tym samym
-odbiorniku napięcia i~prądy w~obwodzie rosną proporcjonalnie do napięcia
-DC-link. Przy pracy z~napięciem \SI{100}{\volt} napięcie na odbiorniku
-może więc przekroczyć \SI{200}{\volt}, a~prąd dławika prąd nasycenia
-\SI{14}{\ampere}. Zabezpieczenie nadnapięciowe mierzy tylko napięcie
-DC-link, więc napięcia na odbiorniku nie ogranicza. Kondensator filtru
-(\SI{500}{\volt}) ma duży zapas, ale odbiornik i~przyrządy pomiarowe
-dołączone do wyjścia muszą wytrzymać takie napięcie. Przy napięciu DC-link
-większym niż w~badaniu należy więc zwiększyć impedancję odbiornika
-indukcyjnego, tak aby największy prąd dławika nie przekroczył prądu
-nasycenia.
+\SI{13,0}{\ampere}, czyli mniej niż prąd nasycenia dławika
+(\SI{14}{\ampere}). Przy większym napięciu DC-link wartości te będą większe,
+a~prąd dławika może przekroczyć prąd nasycenia.
+
+Zabezpieczenie nadnapięciowe mierzy tylko napięcie DC-link, więc napięcia na
+odbiorniku nie ogranicza. Kondensator filtru (\SI{500}{\volt}) ma duży zapas,
+ale to samo napięcie występuje na odbiorniku i~przyrządach pomiarowych
+dołączonych do wyjścia. Zabezpieczenie powinno działać niezależnie od
+dołączonego odbiornika, dlatego przed pracą z~większym napięciem DC-link układ
+należy uzupełnić o~ogranicznik napięcia na wyjściu, np. warystor dołączony
+równolegle do kondensatora filtru.
 
 \begin{table}[htbp]
   \centering
@@ -1146,8 +1146,6 @@ więc nie można ich porównać wprost. Symulacja potwierdza jednak założenia
 zależności~\eqref{eq:energia-zwrot}: energia z~indukcyjności wraca do
 kondensatorów DC-link, zasilacz jej nie przejmuje, a~tranzystory blokują
 tylko napięcie DC-link.
-
-\FloatBarrier
 
 % ---------------------------------------------------------------------
 \subsection{Zabezpieczenie nadprądowe}
