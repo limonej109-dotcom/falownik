@@ -784,7 +784,7 @@ większość składowej $2f_1$, a~resztę zasilacz
 elektrolitycznego przy modulacji bipolarnej jest mniejszy od obliczonego.
 
 Składowa $2f_1$ jest przy obu modulacjach podobna, ponieważ wynika z~pulsacji
-mocy odbiornika. Mniejszy prąd przy modulacji unipolarnej wynika
+mocy chwilowej odbiornika~\cite[s.~202]{mohan2012}. Mniejszy prąd przy modulacji unipolarnej wynika
 z~mniejszej składowej o~częstotliwości przełączania: w~stanach zerowych
 prąd obciążenia nie płynie przez DC-link.
 
@@ -795,8 +795,12 @@ wyznaczone przy założeniu, że przejmują całą składową o~częstotliwości
 przełączania, jest więc mocno zawyżone.
 
 Amplituda impulsów (rys.~\ref{fig:sym-dc-link}) zmienia się jak wartość
-bezwzględna prądu dławika, a~w~otoczeniu szczytów napięcia wyjściowego
-impulsy zanikają, ponieważ tranzystory przestają się przełączać. Przy modulacji
+bezwzględna prądu dławika. W~otoczeniu szczytów napięcia wyjściowego impulsy
+zanikają. Przy $m_\mathrm{a} = 1$ amplituda sygnału referencyjnego jest równa
+amplitudzie nośnej, dlatego w~pobliżu szczytu impulsy wyłączające przewodzącą
+parę tranzystorów stają się krótsze od czasu potrzebnego na przełączenie. Para ta
+przewodzi wtedy bez przerwy przez kilka okresów nośnej, a~prąd pobierany
+z~DC-link zmienia się bez skoków. Przy modulacji
 unipolarnej impulsy są około dwa razy mniejsze, ponieważ prąd pobierany
 z~DC-link zmienia się między $i_L$ a~zerem, a~nie między $i_L$ a~$-i_L$.
 
