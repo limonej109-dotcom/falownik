@@ -628,7 +628,7 @@ gdzie przy modulacji bipolarnej tętnienia praktycznie znikają
 (zależność~\eqref{eq:tetnienia-bip}), więc nawet z~filtrem
 \SI{0,44}{\milli\henry} próg nie zostaje przekroczony. Dopuszczalną
 amplitudę prądu wyjściowego w~tabeli~\ref{tab:filtr-warianty-L} wyznaczono dla
-najmniej korzystnego przypadku, czyli odbiornika czysto biernego
+najmniej korzystnego przypadku, czyli odbiornika indukcyjnego ($\varphi \approx \SI{90}{\degree}$)
 (podrozdział~\ref{subsec:sym-obciazenia}). Jeżeli amplituda ta nie zostanie
 przekroczona, zabezpieczenie nadprądowe nie zadziała przy żadnym odbiorniku.
 
@@ -902,7 +902,8 @@ W~rozdziale~\ref{chap: Dobór elementów obwodu mocy falownika} prąd
 pobierany przez mostek z~DC-link i~wymagania dla kondensatorów wyznaczono
 dla amplitudy prądu wyjściowego \SI{10}{\ampere} i~dowolnego kąta $\varphi$
 (zależności~\eqref{eq:id-sr} i~\eqref{eq:Id2}). Najmniej korzystny jest
-odbiornik czysto bierny, ponieważ zasilacz dostarcza wtedy tylko straty,
+odbiornik indukcyjny ($\varphi \approx \SI{90}{\degree}$), ponieważ zasilacz pokrywa wtedy
+tylko straty mocy,
 a~składową prądu o~częstotliwości $2f_1$ przejmują kondensatory. Aby to
 sprawdzić, zbadano trzy odbiorniki różniące się kątem $\varphi$:
 \begin{itemize}
@@ -1038,7 +1039,7 @@ Przy odbiorniku L składowa stała wynosi tylko \SI{1,40}{\ampere}, a~prąd zasi
 zeru przez około połowę okresu. Kondensatory przejmują wtedy około trzech
 czwartych składowej $2f_1$.
 
-Prąd kondensatorów jest więc największy przy odbiorniku biernym, co
+Prąd kondensatorów jest więc największy przy odbiorniku indukcyjnym, co
 potwierdza założenie
 z~rozdziału~\ref{chap: Dobór elementów obwodu mocy falownika}. We
 wszystkich przypadkach tętnienia napięcia DC-link i~prądy kondensatorów
@@ -1058,7 +1059,7 @@ wypada wtedy w~pobliżu przejścia napięcia przez zero
 (rys.~\ref{fig:sym-obciazenia}), gdzie przy modulacji bipolarnej tętnienia
 są największe.
 
-Przy odbiorniku biernym amplitudę prądu trzeba więc ograniczyć. Amplitudę
+Przy odbiorniku indukcyjnym amplitudę prądu trzeba więc ograniczyć. Amplitudę
 bliską \SI{10}{\ampere} można uzyskać tylko przy współczynniku mocy bliskim
 jedności, ponieważ wtedy szczyt prądu wypada tam, gdzie tętnienia są najmniejsze
 (podrozdział~\ref{subsec:sym-modulacje}).
