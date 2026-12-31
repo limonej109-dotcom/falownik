@@ -895,6 +895,68 @@ częstotliwości przełączania zmniejsza więc tętnienia prądu dławika, ale
 przy stałym czasie martwym zwiększa zniekształcenie prądu wyjściowego.
 
 % ---------------------------------------------------------------------
+\subsection{Praca w~zakresie liniowym modulacji}
+\label{subsec:sym-liniowa}
+
+W~poprzednich badaniach przyjęto $m_\mathrm{a} = 1$, czyli wartość z~punktu pracy,
+dla którego dobierano elementy. Leży ona na granicy zakresu liniowego
+(podrozdział~\ref{sec: Metody modulacji PWM}), dlatego w~pobliżu szczytów napięcia
+wyjściowego impulsy napięcia mostka zanikają
+(rys.~\ref{fig:sym-bip-uo} i~\ref{fig:sym-uni-uo}). W~tym badaniu przyjęto
+$m_\mathrm{a} = 0{,}8$ i~najmniejszy czas martwy stanowiska,
+$t_\mathrm{d} = \SI{0,5}{\micro\second}$. Najkrótszy impuls trwa wtedy
+\SI{10}{\micro\second}, czyli dwadzieścia razy dłużej niż czas martwy. Pozostałe
+parametry były takie jak przy modulacji bipolarnej
+w~podrozdziale~\ref{subsec:sym-modulacje}.
+
+Na rys.~\ref{fig:sym-liniowa} pokazano napięcie i~prąd przed filtrem, czyli
+napięcie mostka $u_\mathrm{AB}$ i~prąd dławika $i_L$, oraz napięcie
+$u_\mathrm{o}$ i~prąd $i_\mathrm{o}$ odbiornika. Wyniki porównano z~punktem pracy
+z~obliczeń w~tabeli~\ref{tab:sym-liniowa}.
+
+\begin{figure}[htbp]
+  \centering
+  \IfFileExists{Pictures/5_Simulations/rys_liniowa.pdf}%
+    {\includegraphics{Pictures/5_Simulations/rys_liniowa.pdf}}%
+    {\rysunekdouzup{u\_AB i~u\_o; i\_L i~i\_o w~jednym okresie}}
+  \caption{Przebiegi przed filtrem i~na odbiorniku w~zakresie liniowym modulacji:
+    a)~napięcie mostka i~napięcie wyjściowe, b)~prąd dławika i~prąd wyjściowy;
+    modulacja bipolarna, $m_\mathrm{a} = 0{,}8$,
+    $t_\mathrm{d} = \SI{0,5}{\micro\second}$,
+    $R_\mathrm{o} = \SI{4,8}{\ohm}$, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
+    $C_\mathrm{f} = \SI{22}{\micro\farad}$}
+  \label{fig:sym-liniowa}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Praca w~zakresie liniowym modulacji w~porównaniu z~punktem pracy z~obliczeń;
+    modulacja bipolarna}
+  \label{tab:sym-liniowa}
+  \small
+  \begin{tabular}{@{}L{52mm} C{32mm} C{32mm} C{32mm}@{}}
+    \toprule
+    \textbf{Wielkość} & \textbf{$m_\mathrm{a} = 1$, $t_\mathrm{d} = \SI{1}{\micro\second}$}
+      & \textbf{$m_\mathrm{a} = 0{,}8$, $t_\mathrm{d} = \SI{0,5}{\micro\second}$}
+      & \textbf{Obliczenia dla $m_\mathrm{a} = 0{,}8$} \\
+    \midrule
+    $U_{\mathrm{o}(1)}$                    & \SI{30,5}{\volt}    & XX & \SI{24,7}{\volt} \\
+    THD napięcia $u_\mathrm{o}$            & \SI{1,49}{\percent} & XX & -- \\
+    THD prądu $i_\mathrm{o}$               & \SI{1,49}{\percent} & XX & -- \\
+    $\Delta I_{L,\mathrm{pp,max}}$         & \SI{1,80}{\ampere}  & XX & \SI{1,82}{\ampere} \\
+    Największa wartość prądu dławika $i_L$ & \SI{9,14}{\ampere}  & XX & $\leq \SI{10,1}{\ampere}$ \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip\footnotesize Obliczenia: $U_{\mathrm{o}(1)}$
+  z~zależności~\eqref{eq:uo1-sym}, tętnienia z~zależności~\eqref{eq:tetnienia-bip},
+  próg zabezpieczenia nadprądowego
+  \zrodlo{opracowanie własne}
+\end{table}
+
+% UZUPEŁNIĆ po symulacji: omówienie wyników (impulsy w całym okresie, THD, zgodność z obliczeniami).
+
+% ---------------------------------------------------------------------
 \subsection{Praca przy różnych obciążeniach}
 \label{subsec:sym-obciazenia}
 
