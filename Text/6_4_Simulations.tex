@@ -437,7 +437,7 @@ parametry były takie jak w~punkcie wyjścia (tabela~\ref{tab:plan-badan}).
     \cmidrule{1-4}
     Zakres liniowy modulacji (\ref{subsec:sym-liniowa})
       & obwód mocy (rys.~\ref{fig:model-obwod-mocy})
-      & modulacja bipolarna; $m_\mathrm{a} = 0{,}8$; $t_\mathrm{d} = \SI{0,5}{\micro\second}$; $L_\mathrm{f} = \SI{1,32}{\milli\henry}$, $C_\mathrm{f} = \SI{22}{\micro\farad}$; $R_\mathrm{o} = \SI{4,8}{\ohm}$
+      & modulacja bipolarna (\SI{1,32}{\milli\henry}) i~unipolarna (\SI{0,44}{\milli\henry}); $m_\mathrm{a} = 0{,}8$; $t_\mathrm{d} = \SI{0,5}{\micro\second}$; $R_\mathrm{o} = \SI{4,8}{\ohm}$
       & $u_\mathrm{AB}$, $u_\mathrm{o}$, $i_L$, $i_\mathrm{o}$, $U_{\mathrm{o}(1)}$, THD, $\Delta I_{L,\mathrm{pp,max}}$ \\
     \cmidrule{1-4}
     Metody modulacji (\ref{subsec:sym-modulacje})
@@ -513,29 +513,39 @@ największe (zależności~\eqref{eq:tetnienia-bip} i~\eqref{eq:tetnienia-uni}).
 \label{subsec:sym-liniowa}
 
 W~pierwszym badaniu wyznaczono przebiegi przed filtrem i~na odbiorniku w~zakresie
-liniowym modulacji (podrozdział~\ref{sec: Metody modulacji PWM}). Przyjęto
-$m_\mathrm{a} = 0{,}8$ i~najmniejszy czas martwy stanowiska, $t_\mathrm{d} = \SI{0,5}{\micro\second}$. Najkrótszy impuls
-napięcia mostka trwa wtedy \SI{10}{\micro\second}, czyli dwadzieścia razy dłużej niż
-czas martwy. Zastosowano modulację bipolarną, a~pozostałe parametry były takie jak
-w~punkcie wyjścia (podrozdział~\ref{subsec:plan-badan}).
+liniowym modulacji (podrozdział~\ref{sec: Metody modulacji PWM}) dla obu metod
+modulacji, każdej z~filtrem dobranym dla niej (tabela~\ref{tab:model-parametry}).
+Przyjęto $m_\mathrm{a} = 0{,}8$ i~najmniejszy czas martwy stanowiska,
+$t_\mathrm{d} = \SI{0,5}{\micro\second}$. Najkrótszy stan załączenia tranzystora trwa
+wtedy około \SI{10}{\micro\second}, czyli dwadzieścia razy dłużej niż czas martwy.
+Pozostałe parametry były takie jak w~punkcie wyjścia
+(podrozdział~\ref{subsec:plan-badan}).
 
-Na rys.~\ref{fig:sym-liniowa} pokazano napięcie i~prąd przed filtrem, czyli
-napięcie mostka $u_\mathrm{AB}$ i~prąd dławika $i_L$, oraz napięcie
-$u_\mathrm{o}$ i~prąd $i_\mathrm{o}$ odbiornika. Wyniki porównano z~obliczeniami
-w~tabeli~\ref{tab:sym-liniowa}.
+Na rys.~\ref{fig:sym-liniowa} i~\ref{fig:sym-liniowa-uni} pokazano napięcie i~prąd
+przed filtrem, czyli napięcie mostka $u_\mathrm{AB}$ i~prąd dławika $i_L$, oraz
+napięcie $u_\mathrm{o}$ i~prąd $i_\mathrm{o}$ odbiornika. Wyniki porównano
+z~obliczeniami w~tabeli~\ref{tab:sym-liniowa}.
 
 \begin{figure}[htbp]
   \centering
-  \IfFileExists{Pictures/5_Simulations/rys_liniowa.pdf}%
-    {\includegraphics{Pictures/5_Simulations/rys_liniowa.pdf}}%
-    {\rysunekdouzup{u\_AB i~u\_o; i\_L i~i\_o w~jednym okresie}}
-  \caption{Przebiegi przed filtrem i~na odbiorniku w~zakresie liniowym modulacji:
-    a)~napięcie mostka i~napięcie wyjściowe, b)~prąd dławika i~prąd wyjściowy;
-    modulacja bipolarna, $m_\mathrm{a} = 0{,}8$,
-    $t_\mathrm{d} = \SI{0,5}{\micro\second}$,
+  \includegraphics{Pictures/5_Simulations/rys_liniowa.pdf}
+  \caption{Przebiegi przed filtrem i~na odbiorniku w~zakresie liniowym, modulacja
+    bipolarna: a)~napięcie mostka i~napięcie wyjściowe, b)~prąd dławika i~prąd
+    wyjściowy; $m_\mathrm{a} = 0{,}8$, $t_\mathrm{d} = \SI{0,5}{\micro\second}$,
     $R_\mathrm{o} = \SI{4,8}{\ohm}$, $L_\mathrm{f} = \SI{1,32}{\milli\henry}$,
     $C_\mathrm{f} = \SI{22}{\micro\farad}$}
   \label{fig:sym-liniowa}
+  \zrodlo{opracowanie własne w~programie LTspice}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{Pictures/5_Simulations/rys_liniowa_uni.pdf}
+  \caption{Przebiegi przed filtrem i~na odbiorniku w~zakresie liniowym, modulacja
+    unipolarna: a)~napięcie mostka i~napięcie wyjściowe, b)~prąd dławika i~prąd
+    wyjściowy; $L_\mathrm{f} = \SI{0,44}{\milli\henry}$, pozostałe parametry jak na
+    rys.~\ref{fig:sym-liniowa}}
+  \label{fig:sym-liniowa-uni}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
@@ -545,24 +555,38 @@ w~tabeli~\ref{tab:sym-liniowa}.
     z~obliczeniami}
   \label{tab:sym-liniowa}
   \small
-  \begin{tabular}{@{}L{70mm} C{35mm} C{35mm}@{}}
+  \begin{tabular}{@{}L{46mm} C{24mm} C{24mm} C{24mm} C{24mm}@{}}
     \toprule
-    \textbf{Wielkość} & \textbf{Symulacja} & \textbf{Obliczenia} \\
+    & \multicolumn{2}{c}{\textbf{Bipolarna, \SI{1,32}{\milli\henry}}}
+      & \multicolumn{2}{c@{}}{\textbf{Unipolarna, \SI{0,44}{\milli\henry}}} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    \textbf{Wielkość} & \textbf{Symulacja} & \textbf{Obliczenia}
+      & \textbf{Symulacja} & \textbf{Obliczenia} \\
     \midrule
-    $U_{\mathrm{o}(1)}$                    & XX & \SI{24,7}{\volt} \\
-    THD napięcia $u_\mathrm{o}$            & XX & -- \\
-    THD prądu $i_\mathrm{o}$               & XX & -- \\
-    $\Delta I_{L,\mathrm{pp,max}}$         & XX & \SI{1,82}{\ampere} \\
-    Największa wartość prądu dławika $i_L$ & XX & $\leq \SI{10,1}{\ampere}$ \\
+    $U_{\mathrm{o}(1)}$            & \SI{24,5}{\volt}    & \SI{24,7}{\volt}   & \SI{25,6}{\volt}   & \SI{25,7}{\volt} \\
+    THD napięcia $u_\mathrm{o}$    & \SI{1,15}{\percent} & --                 & XX                 & -- \\
+    THD prądu $i_\mathrm{o}$       & \SI{1,15}{\percent} & --                 & XX                 & -- \\
+    $\Delta I_{L,\mathrm{pp,max}}$ & \SI{1,80}{\ampere}  & \SI{1,82}{\ampere} & \SI{1,36}{\ampere} & \SI{1,36}{\ampere} \\
+    Największa wartość prądu dławika $i_L$
+                                   & \SI{7,58}{\ampere}  & $\leq \SI{10,1}{\ampere}$ & \SI{8,00}{\ampere} & $\leq \SI{10,1}{\ampere}$ \\
     \bottomrule
   \end{tabular}
   \par\smallskip\footnotesize Obliczenia: $U_{\mathrm{o}(1)}$
-  z~zależności~\eqref{eq:uo1-sym}, tętnienia z~zależności~\eqref{eq:tetnienia-bip},
-  próg zabezpieczenia nadprądowego
+  z~zależności~\eqref{eq:uo1-sym}, tętnienia z~zależności~\eqref{eq:tetnienia-bip}
+  i~\eqref{eq:tetnienia-uni}, próg zabezpieczenia nadprądowego
   \zrodlo{opracowanie własne}
 \end{table}
 
-% UZUPEŁNIĆ po symulacji: omówienie wyników (impulsy w całym okresie, THD, zgodność z obliczeniami).
+W~zakresie liniowym tranzystory przełączają przez cały okres napięcia wyjściowego,
+ponieważ nawet najkrótszy stan załączenia jest znacznie dłuższy od czasu martwego.
+Przy modulacji unipolarnej napięcie mostka przyjmuje także wartość zero, a~jego impulsy
+mają dwukrotnie większą częstotliwość. Dlatego tętnienia prądu dławika są wtedy mniejsze,
+mimo że indukcyjność filtru jest trzykrotnie mniejsza.
+
+Składowa podstawowa napięcia wyjściowego różni się od obliczonej o~mniej niż
+\SI{1}{\percent}, a~tętnienia prądu dławika o~mniej niż \SI{2}{\percent}. Napięcie
+i~prąd odbiornika są prawie sinusoidalne, a~największy prąd dławika pozostaje poniżej
+progu zabezpieczenia nadprądowego.
 
 % ---------------------------------------------------------------------
 \subsection{Porównanie metod modulacji}
