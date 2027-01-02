@@ -1168,15 +1168,15 @@ w~tabeli~\ref{tab:sym-fault}.
   \caption{Wyłączenie mostka sygnałem FAULT: a)~prąd dławika, odbiornika
     i~kondensatora filtru, b)~napięcie na odbiorniku i~kondensatorze filtru
     na tle napięcia DC-link (uśrednionego w~okresie przełączania),
-    c)~napięcie dren--źródło tranzystorów gałęzi~A; odbiornik
-    $L_\mathrm{o} = \SI{14}{\milli\henry}$, \SI{1}{\ohm}; sygnał FAULT
-    w~chwili $t = \SI{1}{\milli\second}$; modulacja bipolarna,
+    c)~napięcie dren--źródło tranzystorów gałęzi~A, d)~sygnał FAULT; odbiornik
+    $L_\mathrm{o} = \SI{14}{\milli\henry}$, \SI{1}{\ohm}; modulacja bipolarna,
     konfiguracja K1}
   \label{fig:sym-fault}
   \zrodlo{opracowanie własne w~programie LTspice}
 \end{figure}
 
-Po sygnale FAULT tranzystory przestają się przełączać
+Sygnał FAULT przechodzi w~stan wysoki w~chwili $t = \SI{1}{\milli\second}$
+(rys.~\ref{fig:sym-fault}d) i~tranzystory przestają się przełączać
 (rys.~\ref{fig:sym-fault}c). Największe napięcie dren--źródło jest
 praktycznie równe napięciu DC-link i~dużo mniejsze od napięcia przebicia
 \SI{200}{\volt}.
