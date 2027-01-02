@@ -1319,7 +1319,13 @@ pomiarowy, a~komparator, funkcja OR i~zatrzask około
 Pozostałe elementy toru (izolatory, bramka OR, sterownik) wydłużają ten
 czas tylko o~kilkadziesiąt nanosekund, więc czas zadziałania detekcji z~symulacji jest zgodny
 z~czasem zadziałania całego toru oszacowanym
-zależnością~\eqref{eq:t-oc}. Czas zadziałania jest wystarczający dla naszego układu.
+zależnością~\eqref{eq:t-oc}.
+
+Przy przeciążeniu i~zwarciu na wyjściu filtru czas ten jest wystarczający,
+ponieważ narastanie prądu ograniczają dławiki. Przy zwarciu w~gałęzi mostka
+prąd narasta znacznie szybciej, dlatego zabezpieczenie nie gwarantuje wtedy
+ochrony tranzystorów. Takiemu zwarciu zapobiega czas martwy, a~trwałe zwarcie
+przerywa bezpiecznik (podrozdział~\ref{subsec:zab-bezpiecznik}).
 
 % ---------------------------------------------------------------------
 \subsection{Zabezpieczenie nadnapięciowe}
